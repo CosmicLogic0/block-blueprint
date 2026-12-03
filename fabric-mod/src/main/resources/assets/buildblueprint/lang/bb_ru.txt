@@ -452,6 +452,8 @@ Draw distance: {0}	Дальность отрисовки: {0}
 How far away ghost blocks are still drawn. Lower = faster.	Как далеко ещё рисуются блоки-призраки. Меньше = быстрее.
 Red boxes: {0}	Красные рамки: {0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	Красная рамка вокруг блоков, которые мешают постройке или стоят не той стороной, и счётчик «исправить» в меню постройки.
+Broken block alert: {0}	Сломанный блок: {0}
+When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Если уже готовый блок постройки сломан, мод скажет об этом и рамка-подсказка будет указывать на него, пока он не вернётся.
 Check direction: {0}	Проверять направление: {0}
 Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	Блоки засчитываются, только если стоят правильной стороной: ступеньки, плиты (верх или низ), брёвна, двери, кнопки... Блок, стоящий не той стороной, получает красную рамку.
 Pick from ghost: {0}	Брать из призрака: {0}
@@ -475,6 +477,11 @@ The details are filled in on the GitHub page (and copied). Add what happened, th
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	Данные скопированы. Вставьте их на github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	Открывает отчёт об ошибке на GitHub, где уже указаны версия Minecraft, версия мода и последняя проблема. Ничего не отправляется, пока вы не нажмёте Create на странице.
 Hover a button to see what it does.	Наведи на кнопку, чтобы узнать, что она делает.
+Everything is packed!	Всё собрано!
+To carry: 1 stack - fits in your inventory	Нести: 1 стак - влезет в инвентарь
+To carry: {0} stacks - fits in your inventory	Нести: {0} стаков - влезет в инвентарь
+To carry: {0} stacks - 1 shulker box	Нести: {0} стаков - 1 шалкер
+To carry: {0} stacks - {1} shulker boxes	Нести: {0} стаков - шалкеров: {1}
 Copy list	Копировать список
 Copy the list as text, to paste in a chat or a note, or to print.	Копирует список текстом, чтобы вставить в чат или заметку или распечатать.
 1 stack + {0}	1 стак + {0}
@@ -488,7 +495,10 @@ Copied - paste it anywhere (Ctrl+V)	Скопировано — вставьте 
 What you still have to get, after what you carry and the chests you've opened nearby.	Что ещё нужно добыть с учётом того, что у вас с собой, и открытых сундуков рядом.
 Layer {0}	Слой {0}
 in chests	в сундуках
+all packed	собрано
 got it	есть
+Packed. Click to untick.	Собрано. Нажми, чтобы снять отметку.
+Click to tick it off when it's packed.	Нажми, чтобы отметить, когда соберёшь.
 {0} in 1 chest near you	{0} в 1 сундуке рядом
 {0} in {1} chests near you	{0} в {1} сундуках рядом
 Open your chests once so their blocks are counted.	Откройте сундуки один раз, чтобы их блоки посчитались.
@@ -571,6 +581,8 @@ Off	Выкл
 Level up	Новый уровень
 Challenge	Испытание
 Wrong way round: this {0} {1}  ·  break it and place it again	Не той стороной: этот {0} {1}  ·  сломай и поставь заново
+You broke part of your build: {0}. The box shows where it goes back.	Часть постройки сломана: {0}. Рамка показывает, куда вернуть.
+{0} blocks of your build were broken. The box shows where they go back.	Сломано блоков постройки: {0}. Рамка показывает, куда их вернуть.
 All fixed! Nothing wrong in the build any more.	Всё исправлено! В постройке больше нет ошибок.
 Fixed! {0} left  ·  {1}	Исправлено! Осталось {0}  ·  {1}
 Nothing to fix - every placed block is right.	Нечего исправлять - все поставленные блоки верны.
@@ -579,6 +591,7 @@ Stopped showing mistakes. The red boxes stay - turn them off in Settings > More.
 this {0} {1}	этот {0} {1}
 a {0} shouldn't be here - break it	здесь не должно быть {0} - сломайте
 a {0} is where {1} goes - break it	{0} стоит там, где должен быть {1} - сломай
+Put back: {0}	Вернуть: {0}
 Fix: {0}	Исправить: {0}
 Showing all layers	Показаны все слои
 A block in layer {0} was broken - back to layer {1}	Сломан блок в слое {0} - назад к слою {1}
@@ -705,6 +718,7 @@ Couldn't add it - add {0} in Multiplayer > Add Server.	Не получилось
 Auto-swap: holding {0}	Автозамена: в руке {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint готов — нажми Page Up, чтобы открыть.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	Загрузи файл постройки, выбери бесплатную постройку в Шаблонах или преврати картинку в постройку. Клавишу можно сменить в Настройки > Управление > Клавиши.
+Share your builds or get help on the Discord: {0}	Делись постройками и получай помощь в Discord: {0}
 is the wrong way round	стоит не той стороной
 should {0}	должен {0}
 face up	смотреть вверх

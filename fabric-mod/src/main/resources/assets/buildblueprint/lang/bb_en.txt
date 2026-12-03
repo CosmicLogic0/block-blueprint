@@ -487,6 +487,8 @@ Draw distance: {0}
 How far away ghost blocks are still drawn. Lower = faster.
 Red boxes: {0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.
+Broken block alert: {0}
+When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.
 Check direction: {0}
 Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.
 Pick from ghost: {0}
@@ -511,6 +513,11 @@ Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.
 the settings menu
 Hover a button to see what it does.
+Everything is packed!
+To carry: 1 stack - fits in your inventory
+To carry: {0} stacks - fits in your inventory
+To carry: {0} stacks - 1 shulker box
+To carry: {0} stacks - {1} shulker boxes
 Copy list
 Copy the list as text, to paste in a chat or a note, or to print.
 1 stack + {0}
@@ -518,6 +525,7 @@ Copy the list as text, to paste in a chat or a note, or to print.
 {0} stacks + {1}
 {0} stacks
 To get:
+[x] 
 Already got (carried or in chests):
 Nothing left to get!
 Copied - paste it anywhere (Ctrl+V)
@@ -525,7 +533,10 @@ the shopping list
 What you still have to get, after what you carry and the chests you've opened nearby.
 Layer {0}
 in chests
+all packed
 got it
+Packed. Click to untick.
+Click to tick it off when it's packed.
 {0} in 1 chest near you
 {0} in {1} chests near you
 Open your chests once so their blocks are counted.
@@ -634,6 +645,8 @@ Challenge
 materials list
 Block{{0}}
 Wrong way round: this {0} {1}  ·  break it and place it again
+You broke part of your build: {0}. The box shows where it goes back.
+{0} blocks of your build were broken. The box shows where they go back.
 All fixed! Nothing wrong in the build any more.
 Fixed! {0} left  ·  {1}
 Nothing to fix - every placed block is right.
@@ -642,6 +655,7 @@ Stopped showing mistakes. The red boxes stay - turn them off in Settings > More.
 this {0} {1}
 a {0} shouldn't be here - break it
 a {0} is where {1} goes - break it
+Put back: {0}
 Fix: {0}
 Showing all layers
 A block in layer {0} was broken - back to layer {1}
@@ -782,8 +796,10 @@ Logic Survival is already in your server list.
 Added! Open Multiplayer to join Logic Survival.
 Couldn't add it - add {0} in Multiplayer > Add Server.
 Auto-swap: holding {0}
+discord.gg/xD6zRFZ87P
 Build Blueprint is ready - press Page Up to open it.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.
+Share your builds or get help on the Discord: {0}
 is the wrong way round
 should {0}
 face up

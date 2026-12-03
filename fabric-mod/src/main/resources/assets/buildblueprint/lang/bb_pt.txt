@@ -452,6 +452,8 @@ Draw distance: {0}	Distância de desenho: {0}
 How far away ghost blocks are still drawn. Lower = faster.	Até que distância os blocos fantasma são desenhados. Menos = mais rápido.
 Red boxes: {0}	Caixas vermelhas: {0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	Contorno vermelho nos blocos que atrapalham a construção ou estão colocados ao contrário, e a contagem "para consertar" no menu da construção.
+Broken block alert: {0}	Aviso de bloco quebrado: {0}
+When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Quando um bloco da sua construção que já estava pronto é quebrado, avisa e a caixa guia aponta para ele até ele voltar.
 Check direction: {0}	Checar direção: {0}
 Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	Os blocos só contam como prontos quando estão virados certo: escadas, lajes (em cima ou embaixo), troncos, portas, botões... Um bloco virado errado ganha uma caixa vermelha.
 Pick from ghost: {0}	Pegar do fantasma: {0}
@@ -475,6 +477,11 @@ The details are filled in on the GitHub page (and copied). Add what happened, th
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	Dados copiados. Cole em github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	Abre um relato de erro no GitHub com sua versão do Minecraft, a do mod e o último problema já preenchidos. Nada é enviado até você clicar em Create na página.
 Hover a button to see what it does.	Passe o mouse num botão para ver o que ele faz.
+Everything is packed!	Tudo guardado!
+To carry: 1 stack - fits in your inventory	Para levar: 1 pilha - cabe no seu inventário
+To carry: {0} stacks - fits in your inventory	Para levar: {0} pilhas - cabe no seu inventário
+To carry: {0} stacks - 1 shulker box	Para levar: {0} pilhas - 1 caixa de shulker
+To carry: {0} stacks - {1} shulker boxes	Para levar: {0} pilhas - {1} caixas de shulker
 Copy list	Copiar lista
 Copy the list as text, to paste in a chat or a note, or to print.	Copia a lista como texto, para colar num chat ou nota, ou imprimir.
 1 stack + {0}	1 pilha + {0}
@@ -488,7 +495,10 @@ Copied - paste it anywhere (Ctrl+V)	Copiada: cole onde quiser (Ctrl+V)
 What you still have to get, after what you carry and the chests you've opened nearby.	O que você ainda precisa conseguir, contando o que carrega e os baús que abriu por perto.
 Layer {0}	Camada {0}
 in chests	em baús
+all packed	guardado
 got it	pronto
+Packed. Click to untick.	Guardado. Clique para desmarcar.
+Click to tick it off when it's packed.	Clique para marcar quando estiver guardado.
 {0} in 1 chest near you	{0} em 1 baú perto
 {0} in {1} chests near you	{0} em {1} baús perto
 Open your chests once so their blocks are counted.	Abra seus baús uma vez para os blocos serem contados.
@@ -571,6 +581,8 @@ Off	Desligado
 Level up	Subir de nível
 Challenge	Desafio
 Wrong way round: this {0} {1}  ·  break it and place it again	Virado errado: este {0} {1}  ·  quebre e coloque de novo
+You broke part of your build: {0}. The box shows where it goes back.	Você quebrou parte da sua construção: {0}. A caixa mostra onde ele volta.
+{0} blocks of your build were broken. The box shows where they go back.	{0} blocos da sua construção foram quebrados. A caixa mostra onde eles voltam.
 All fixed! Nothing wrong in the build any more.	Tudo corrigido! Não tem mais nada errado na construção.
 Fixed! {0} left  ·  {1}	Corrigido! Faltam {0}  ·  {1}
 Nothing to fix - every placed block is right.	Nada para corrigir - todos os blocos colocados estão certos.
@@ -579,6 +591,7 @@ Stopped showing mistakes. The red boxes stay - turn them off in Settings > More.
 this {0} {1}	este {0} {1}
 a {0} shouldn't be here - break it	aqui não deveria ter {0}: quebre
 a {0} is where {1} goes - break it	tem {0} onde vai {1} - quebre
+Put back: {0}	Coloque de volta: {0}
 Fix: {0}	Corrigir: {0}
 Showing all layers	Mostrando todas as camadas
 A block in layer {0} was broken - back to layer {1}	Um bloco da camada {0} foi quebrado - de volta à camada {1}
@@ -705,6 +718,7 @@ Couldn't add it - add {0} in Multiplayer > Add Server.	Não deu para adicionar -
 Auto-swap: holding {0}	Troca automática: segurando {0}
 Build Blueprint is ready - press Page Up to open it.	O Build Blueprint está pronto: aperte Page Up para abrir.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	Carregue um arquivo de construção, escolha uma grátis em Modelos ou transforme uma imagem em construção. Mude a tecla em Opções > Controles > Atalhos.
+Share your builds or get help on the Discord: {0}	Compartilhe suas construções ou peça ajuda no Discord: {0}
 is the wrong way round	está virado errado
 should {0}	deveria {0}
 face up	virar para cima

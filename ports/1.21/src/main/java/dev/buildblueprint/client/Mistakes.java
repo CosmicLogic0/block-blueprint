@@ -25,7 +25,43 @@ public final class Mistakes {
 
     public static int count() { return list.size(); }
     public static List<Mistake> all() { return list; }
-    public static boolean showing() { return focus != null; }
+    public static boolean showing() { return focus != null || brokenAt() != null; }
+
+    // ---- "You broke this": a block of the build that was done, broken again (by you, a creeper, a friend...) ----
+    private static final java.util.LinkedHashMap<Long, String[]> broken = new java.util.LinkedHashMap<>();   // pos -> {state, itemId}, oldest first
+    private static int newBroken; private static String lastBroken; private static long lastSaid;
+    public static int brokenCount() { return broken.size(); }
+    static void clearBroken() { broken.clear(); newBroken = 0; }
+    static void broke(long pos, String state, String itemId) {
+        if (!Settings.brokenWarn || broken.size() >= 64) return;
+        if (broken.put(pos, new String[]{state, itemId}) == null) { newBroken++; lastBroken = name(itemId, state); }
+    }
+    static void back(long pos) { broken.remove(pos); }
+    /** After a check: one short message for the blocks that just got broken. */
+    static void sayBroken() {
+        if (!Settings.brokenWarn) { broken.clear(); newBroken = 0; return; }
+        if (newBroken == 0) return;
+        long now = System.currentTimeMillis();
+        if (now - lastSaid > 4000) {
+            Chat.bar(newBroken == 1 ? "You broke part of your build: " + lastBroken + ". The box shows where it goes back."
+                                    : newBroken + " blocks of your build were broken. The box shows where they go back.");
+            Chat.ding(true);
+            lastSaid = now;
+        }
+        newBroken = 0;
+    }
+    /** The broken block to point at: the nearest one. */
+    private static BlockPos brokenAt() {
+        if (broken.isEmpty() || !Settings.brokenWarn) return null;
+        Minecraft mc = Minecraft.getInstance();
+        BlockPos best = null; double bd = 0;
+        for (long l : broken.keySet()) {
+            BlockPos b = BlockPos.of(l);
+            double d = mc.player == null ? 0 : sq(b.getX() + 0.5 - mc.player.getX()) + sq(b.getY() + 0.5 - mc.player.getY()) + sq(b.getZ() + 0.5 - mc.player.getZ());
+            if (best == null || d < bd) { best = b; bd = d; }
+        }
+        return best;
+    }
 
     static Mistake make(long pos, String want, String have, String itemId, boolean wrongWay) { return new Mistake(pos, want, have, itemId, wrongWay); }
 
@@ -50,6 +86,7 @@ public final class Mistakes {
     }
     /** Stop pointing at mistakes ("Stop fixing" in the build menu). */
     public static void stop() {
+        broken.clear();
         if (focus == null) return;
         focus = null;
         Chat.bar("Stopped showing mistakes. The red boxes stay - turn them off in Settings > More.");
@@ -92,6 +129,18 @@ public final class Mistakes {
      */
     public static boolean aim(Minecraft mc) {
         if (focus != null && (!Settings.redOutline || !BuildBlueprintClient.SESSION.loaded())) focus = null;   // red boxes turned off, or the build is gone: stop
+        if (!BuildBlueprintClient.SESSION.loaded()) broken.clear();
+        if (focus == null && mc.player != null) {   // nothing being fixed: point at a block that got broken
+            BlockPos b = brokenAt();
+            if (b == null) return false;
+            String[] w = broken.get(b.asLong());
+            Hint.pos = b; Hint.state = w[0]; Hint.icon = Materials.stackFor(w[1]);
+            Hint.name = "Put back: " + name(w[1], w[0]);
+            Hint.inHand = false;
+            double dx = b.getX() + 0.5 - mc.player.getX(), dy = b.getY() + 0.5 - mc.player.getEyeY(), dz = b.getZ() + 0.5 - mc.player.getZ();
+            Hint.dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            return true;
+        }
         if (focus == null || mc.player == null) return false;
         Mistake m = current();
         if (m == null) return false;

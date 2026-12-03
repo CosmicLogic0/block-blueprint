@@ -451,6 +451,8 @@ Distancia de dibujo: {0}
 Hasta qué distancia se dibujan los bloques fantasma. Menos = más rápido.
 Cajas rojas: {0}
 Contorno rojo en los bloques que estorban la construcción o están colocados al revés, y el recuento "por arreglar" en el menú de construcción.
+Aviso de bloque roto: {0}
+Cuando se rompe un bloque de tu construcción que ya estaba hecho, te avisa y la caja guía lo señala hasta que vuelvas a ponerlo.
 Comprobar dirección: {0}
 Los bloques solo cuentan como hechos si miran hacia el lado correcto: escaleras, losas (arriba o abajo), troncos, puertas, botones... Un bloque al revés recibe una caja roja.
 Coger del fantasma: {0}
@@ -474,6 +476,11 @@ Los datos están rellenados en la página de GitHub (y copiados). Añade lo que 
 Datos copiados. Pégalos en github.com/CosmicLogic0/block-blueprint/issues
 Abre un informe de error en GitHub con tu versión de Minecraft, la del mod y el último problema ya rellenados. No se envía nada hasta que pulses Create en la página.
 Pasa el ratón por un botón para ver qué hace.
+¡Todo empacado!
+Para llevar: 1 pila - cabe en tu inventario
+Para llevar: {0} pilas - cabe en tu inventario
+Para llevar: {0} pilas - 1 caja de shulker
+Para llevar: {0} pilas - {1} cajas de shulker
 Copiar lista
 Copia la lista como texto, para pegarla en un chat o una nota, o imprimirla.
 1 stack + {0}
@@ -487,7 +494,10 @@ Copiada: pégala donde quieras (Ctrl+V)
 Lo que aún tienes que conseguir, contando lo que llevas y los cofres que has abierto cerca.
 Capa {0}
 en cofres
+empacado
 listo
+Empacado. Haz clic para desmarcar.
+Haz clic para marcarlo cuando lo tengas empacado.
 {0} en 1 cofre cerca
 {0} en {1} cofres cerca
 Abre tus cofres una vez para que se cuenten sus bloques.
@@ -570,6 +580,8 @@ Apagado
 Subir de nivel
 Desafío
 Al revés: este {0} {1}  ·  rómpelo y colócalo otra vez
+Rompiste parte de tu construcción: {0}. La caja muestra dónde va.
+Se rompieron {0} bloques de tu construcción. La caja muestra dónde van.
 ¡Todo arreglado! Ya no hay nada mal en la construcción.
 ¡Arreglado! Quedan {0}  ·  {1}
 Nada que arreglar: todos los bloques colocados están bien.
@@ -578,6 +590,7 @@ Ya no se muestran los errores. Los recuadros rojos siguen; desactívalos en Ajus
 este {0} {1}
 aquí no debería haber {0}: rómpelo
 hay {0} donde va {1}: rómpelo
+Vuelve a poner: {0}
 Arreglar: {0}
 Mostrando todas las capas
 Se rompió un bloque en la capa {0}: vuelta a la capa {1}
@@ -704,6 +717,7 @@ No se pudo añadir: añade {0} en Multijugador > Añadir servidor.
 Cambio automático: sostienes {0}
 Build Blueprint está listo: pulsa Page Up para abrirlo.
 Carga un archivo de construcción, elige una gratis en Plantillas o convierte una imagen en construcción. Cambia la tecla en Opciones > Controles > Asignación de teclas.
+Comparte tus construcciones o pide ayuda en el Discord: {0}
 está al revés
 debería {0}
 mirar hacia arriba

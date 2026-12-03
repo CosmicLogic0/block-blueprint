@@ -451,6 +451,8 @@ Distance d'affichage : {0}
 Jusqu'à quelle distance les blocs fantômes sont dessinés. Moins = plus rapide.
 Boîtes rouges : {0}
 Contour rouge sur les blocs qui gênent la construction ou sont posés à l'envers, et le nombre « à corriger » dans le menu de construction.
+Alerte bloc cassé : {0}
+Quand un bloc déjà posé de ta construction est cassé, te prévient et la boîte guide le montre jusqu'à ce qu'il soit remis.
 Vérifier le sens : {0}
 Les blocs ne comptent comme faits que s'ils sont dans le bon sens : escaliers, dalles (haut ou bas), bûches, portes, boutons... Un bloc posé dans le mauvais sens reçoit une boîte rouge.
 Prendre du fantôme : {0}
@@ -474,6 +476,11 @@ Les détails sont remplis sur la page GitHub (et copiés). Ajoute ce qui s'est p
 Détails copiés. Colle-les sur github.com/CosmicLogic0/block-blueprint/issues
 Ouvre un rapport de bug sur GitHub avec ta version de Minecraft, celle du mod et le dernier problème déjà remplis. Rien n'est envoyé tant que tu n'as pas cliqué sur Create sur la page.
 Survole un bouton pour voir ce qu'il fait.
+Tout est emballé !
+À porter : 1 pile - tient dans ton inventaire
+À porter : {0} piles - tient dans ton inventaire
+À porter : {0} piles - 1 boîte de shulker
+À porter : {0} piles - {1} boîtes de shulker
 Copier la liste
 Copie la liste en texte, pour la coller dans un chat ou une note, ou l'imprimer.
 1 pile + {0}
@@ -487,7 +494,10 @@ Copiée – colle-la où tu veux (Ctrl+V)
 Ce qu'il te reste à trouver, en comptant ce que tu portes et les coffres ouverts à proximité.
 Couche {0}
 dans les coffres
+emballé
 ok
+Emballé. Clique pour décocher.
+Clique pour le cocher quand il est emballé.
 {0} dans 1 coffre proche
 {0} dans {1} coffres proches
 Ouvre tes coffres une fois pour que leurs blocs soient comptés.
@@ -570,6 +580,8 @@ Désactivé
 Niveau supérieur
 Défi
 Dans le mauvais sens : ce {0} {1}  ·  casse-le et repose-le
+Une partie de ta construction a été cassée : {0}. La boîte montre où la remettre.
+{0} blocs de ta construction ont été cassés. La boîte montre où les remettre.
 Tout est corrigé ! Plus rien de faux dans la construction.
 Corrigé ! Encore {0}  ·  {1}
 Rien à corriger - tous les blocs posés sont bons.
@@ -578,6 +590,7 @@ Les erreurs ne sont plus montrées. Les cadres rouges restent - désactive-les d
 ce {0} {1}
 un(e) {0} ne devrait pas être ici - casse-le
 un {0} est là où va {1} - casse-le
+À remettre : {0}
 Corriger : {0}
 Toutes les couches affichées
 Un bloc de la couche {0} a été cassé - retour à la couche {1}
@@ -704,6 +717,7 @@ Impossible de l'ajouter - ajoute {0} dans Multijoueur > Ajouter un serveur.
 Échange auto : tu tiens {0}
 Build Blueprint est prêt : appuie sur Page Up pour l'ouvrir.
 Charge un fichier de construction, choisis-en une gratuite dans Modèles ou transforme une image en construction. Change la touche dans Options > Commandes > Touches.
+Partage tes constructions ou demande de l'aide sur le Discord : {0}
 est dans le mauvais sens
 devrait {0}
 regarder vers le haut

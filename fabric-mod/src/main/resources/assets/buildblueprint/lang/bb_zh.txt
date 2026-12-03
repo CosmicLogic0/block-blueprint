@@ -452,6 +452,8 @@ Draw distance: {0}	绘制距离：{0}
 How far away ghost blocks are still drawn. Lower = faster.	多远以内的幽灵方块会被绘制。越小越流畅。
 Red boxes: {0}	红色框：{0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	给挡住建筑或方向放反的方块加红色边框，并在建筑菜单中显示“要修正”的数量。
+Broken block alert: {0}	方块被破坏提醒：{0}
+When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	建筑中已放好的方块被破坏时提醒你，并用引导框指向它，直到放回去。
 Check direction: {0}	检查方向：{0}
 Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	方块只有朝向正确才算完成：楼梯、台阶（上半或下半）、原木、门、按钮……方向放反的方块会显示红色框。
 Pick from ghost: {0}	从幽灵拿取：{0}
@@ -475,6 +477,11 @@ The details are filled in on the GitHub page (and copied). Add what happened, th
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	已复制详细信息。请粘贴到 github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	在 GitHub 上打开问题报告，你的 Minecraft 版本、模组版本和最近的问题都已填好。在页面上点 Create 之前不会发送任何内容。
 Hover a button to see what it does.	把鼠标移到按钮上可以看到它的作用。
+Everything is packed!	全部装好了！
+To carry: 1 stack - fits in your inventory	需携带：1 组 - 背包装得下
+To carry: {0} stacks - fits in your inventory	需携带：{0} 组 - 背包装得下
+To carry: {0} stacks - 1 shulker box	需携带：{0} 组 - 1 个潜影盒
+To carry: {0} stacks - {1} shulker boxes	需携带：{0} 组 - {1} 个潜影盒
 Copy list	复制清单
 Copy the list as text, to paste in a chat or a note, or to print.	把清单复制为文本，可以粘贴到聊天或笔记里，或者打印。
 1 stack + {0}	1 组 + {0}
@@ -488,7 +495,10 @@ Copied - paste it anywhere (Ctrl+V)	已复制——可粘贴到任何地方（Ct
 What you still have to get, after what you carry and the chests you've opened nearby.	还需要获取的东西（已扣除你携带的和附近打开过的箱子里的）。
 Layer {0}	第 {0} 层
 in chests	箱子里
+all packed	已装好
 got it	已有
+Packed. Click to untick.	已装好。点击取消勾选。
+Click to tick it off when it's packed.	装好后点击勾选。
 {0} in 1 chest near you	附近 1 个箱子里有 {0}
 {0} in {1} chests near you	附近 {1} 个箱子里有 {0}
 Open your chests once so their blocks are counted.	把你的箱子打开一次，里面的方块就会被计入。
@@ -571,6 +581,8 @@ Off	关
 Level up	升级
 Challenge	挑战
 Wrong way round: this {0} {1}  ·  break it and place it again	方向放反了：这个{0}{1}  ·  打掉重新放
+You broke part of your build: {0}. The box shows where it goes back.	你的建筑有一部分被破坏了：{0}。方框标出该放回的位置。
+{0} blocks of your build were broken. The box shows where they go back.	你的建筑有 {0} 个方块被破坏了。方框标出该放回的位置。
 All fixed! Nothing wrong in the build any more.	全部修正！建筑里没有错误了。
 Fixed! {0} left  ·  {1}	已修正！还剩 {0} 处  ·  {1}
 Nothing to fix - every placed block is right.	没有要修正的 - 所有放置的方块都是对的。
@@ -579,6 +591,7 @@ Stopped showing mistakes. The red boxes stay - turn them off in Settings > More.
 this {0} {1}	这个{0}{1}
 a {0} shouldn't be here - break it	这里不该有{0}——把它打掉
 a {0} is where {1} goes - break it	{0} 放在了 {1} 的位置 - 打掉它
+Put back: {0}	放回：{0}
 Fix: {0}	修正：{0}
 Showing all layers	显示所有层
 A block in layer {0} was broken - back to layer {1}	第 {0} 层的一个方块被破坏了 - 回到第 {1} 层
@@ -705,6 +718,7 @@ Couldn't add it - add {0} in Multiplayer > Add Server.	添加失败——请在 
 Auto-swap: holding {0}	自动切换：手持 {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint 已就绪——按 Page Up 打开。
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	加载建筑文件、从模板中挑选免费建筑，或把图片变成建筑。可在 选项 > 控制 > 按键绑定 中更改按键。
+Share your builds or get help on the Discord: {0}	在 Discord 分享你的建筑或获取帮助：{0}
 is the wrong way round	方向放反了
 should {0}	应该{0}
 face up	朝上
