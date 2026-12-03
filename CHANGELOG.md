@@ -1,3 +1,10 @@
+## 1.9.0
+- **Christmas builds:** 12 new free builds made for Build Blueprint, first in Get free builds: Giant Christmas Tree, Gingerbread House, Santa's Workshop, Snowman, Giant Present, Reindeer Stable, Christmas Market Stall, Santa's Sleigh, Candy Cane Arch, Ice Skating Rink, Snow Globe and Nutcracker Statue.
+- **19 more new free builds:** Village Tavern, Wizard Tower, Lighthouse, Treehouse, Stone Arch Bridge, Town Fountain, Barn and Silo, Modern Villa, Tea House, Harbor Dock, Pirate Ship, Airship, Village Bakery, Stone Chapel, Wishing Well, Mushroom House, Desert House, Mine Entrance and Garden Gazebo.
+- **Cleaner free builds list:** every free build was looked at one by one. Copies of Minecraft's own village houses and structures, unfinished or broken builds, plain filled boxes and repeats were taken out, so the list is the good ones.
+- **Tells new players the key:** a few seconds after joining a world, a chat message says which key opens Build Blueprint (B unless you changed it). It stops once you have opened the menu, and never shows more than 3 times.
+- Fixed: a build whose bottom layers are empty (air only) no longer opens on an empty layer showing nothing. It starts on the first layer that has blocks, and Next layer / Previous layer skip the empty ones.
+
 ## 1.8.1
 - **Chests look like chests:** a chest you still need to place now shows as a chest in the world: the wood box with the dark line under the lid and the latch on the front, facing the right way (double chests too, with the latch in the middle). Ender chests get their gold latch. Before, it was a plain wood block that looked like planks.
 
