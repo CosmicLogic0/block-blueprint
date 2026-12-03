@@ -59,6 +59,7 @@ public final class Settings {
     // the first-time tour of the build menu was shown (or skipped). Players who had the mod before 1.5.1 count as done
     public static boolean tourDone = false;
     public static boolean menuOpened = false;   // opened the Build Blueprint menu at least once (no more join reminders)
+    public static String challengeBuild = "";   // the weekly challenge build saved from the server: week|file|saved name
     public static String mapArt = "";           // map art placed on the map grid: x,z,zoom,maps across,maps down,name (MapHelp)
     public static int welcomeShown = 0;         // how many join reminders were shown (at most 3)
 
@@ -82,7 +83,7 @@ public final class Settings {
         tourDone = b(p, "tourDone", true);   // a settings file from before the tour: they already know the mod
         menuOpened = b(p, "menuOpened", true);   // ...and how to open it
         welcomeShown = i(p, "welcomeShown", 0);
-        mapArt = p.getProperty("mapArt", "");
+        mapArt = p.getProperty("mapArt", ""); challengeBuild = p.getProperty("challengeBuild", "");
     }
 
     public static void save() {
@@ -95,7 +96,7 @@ public final class Settings {
         p.setProperty("nextHint", "" + nextHint); p.setProperty("ghostPick", "" + ghostPick); p.setProperty("preview3d", "" + preview3d); p.setProperty("chestFinder", "" + chestFinder); p.setProperty("checkFacing", "" + checkFacing); p.setProperty("hudStats", "" + hudStats); p.setProperty("sounds", "" + sounds);
         p.setProperty("rawMats", "" + rawMats); p.setProperty("layerMap", "" + layerMap); p.setProperty("scaffold", "" + scaffold);
         p.setProperty("ghostColor", "" + ghostColor); p.setProperty("redColor", "" + redColor); p.setProperty("hintColor", "" + hintColor); p.setProperty("chestColor", "" + chestColor); p.setProperty("scaffoldColor", "" + scaffoldColor);
-        p.setProperty("spotColor", "" + spotColor); p.setProperty("heldSpots", "" + heldSpots); p.setProperty("autoSwap", "" + autoSwap); p.setProperty("buildArrow", "" + buildArrow); p.setProperty("timeLeft", "" + timeLeft); p.setProperty("shareBuilds", "" + shareBuilds); p.setProperty("layerSound", "" + layerSound); p.setProperty("buildSound", "" + buildSound); p.setProperty("soundVolume", "" + soundVolume); p.setProperty("serverOffered", "" + serverOffered); p.setProperty("tourDone", "" + tourDone); p.setProperty("menuOpened", "" + menuOpened); p.setProperty("welcomeShown", "" + welcomeShown); p.setProperty("mapArt", mapArt);
+        p.setProperty("spotColor", "" + spotColor); p.setProperty("heldSpots", "" + heldSpots); p.setProperty("autoSwap", "" + autoSwap); p.setProperty("buildArrow", "" + buildArrow); p.setProperty("timeLeft", "" + timeLeft); p.setProperty("shareBuilds", "" + shareBuilds); p.setProperty("layerSound", "" + layerSound); p.setProperty("buildSound", "" + buildSound); p.setProperty("soundVolume", "" + soundVolume); p.setProperty("serverOffered", "" + serverOffered); p.setProperty("tourDone", "" + tourDone); p.setProperty("menuOpened", "" + menuOpened); p.setProperty("welcomeShown", "" + welcomeShown); p.setProperty("mapArt", mapArt); p.setProperty("challengeBuild", challengeBuild);
         try { Files.createDirectories(file().getParent()); try (Writer w = Files.newBufferedWriter(file())) { p.store(w, "Build Blueprint settings"); } } catch (IOException ignored) {}
     }
 

@@ -1,18 +1,34 @@
+Desafio semanal
+Pegar a construção
+Coloca a construção desta semana nas suas construções salvas. Carregue, posicione e construa: os blocos que você colocar contam.
+Voltar
+Sem desafio esta semana: o servidor ainda não tem construções.
+Esta semana: {0}
+Construa no seu mundo. Quem terminar primeiro lidera a tabela.
+Classificação
+Ninguém começou ainda. Seja o primeiro!
+terminou!
+Você ainda não está na tabela: posicione a construção e comece a construir.
+Você: posição {0}, {1}% feito
 Build Blueprint: sua construção precisa do bloco em verde
 Build Blueprint: sua construção precisa dos blocos em verde
 Construir com amigos
 Copiar código co-op
 Mande este código para seus amigos. Eles colam em Construções salvas > Colar, e a construção aparece neste mesmo lugar para eles.
 Quantas pessoas vão construir. Todos devem escolher o mesmo número.
-Qual construtor você é. Cada amigo escolhe um número diferente.
+Qual construtor você é. Cada amigo escolhe um número diferente. Ou seja o coletor: você vê a construção inteira e busca os blocos para todos.
+Lado a lado: cada construtor fica com uma faixa. Andares: cada construtor fica com algumas camadas, de baixo para cima, com quase o mesmo número de blocos. Todos devem escolher o mesmo.
 Convidar e entrar neste servidor ({0})
 Convidar e entrar neste servidor
 Convide jogadores deste servidor para sua construção ou entre nas deles - sem enviar códigos.
 Pronto
 Construtores: {0}
 só eu
-Sou o construtor {0}
 Sou o construtor -
+Sou o coletor
+Sou o construtor {0}
+Divisão: andares (de baixo para cima)
+Divisão: lado a lado
 Carregue uma construção primeiro.
 Coloque a construção primeiro (Delete), para os amigos a terem no mesmo lugar.
 Copiado! Mande para seus amigos.
@@ -21,6 +37,7 @@ Não deu para carregar essa construção: {0}
 1. Mande a construção para eles. Ela aparece neste mesmo lugar.
 2. Dividam o trabalho. Todos escolhem o mesmo número de
    construtores e um número de construtor diferente.
+Você é o coletor: vê a construção inteira e a lista de compras de todos.
 Você constrói {0}. Você só vê a sua parte.
 Todos veem a construção inteira.
 Copiado
@@ -173,6 +190,7 @@ Só no Criativo: coloca a construção inteira para você, começando pela camad
 Só no Criativo: coloca só a camada em que você está.
 Desfazer
 Coloca de volta o que tinha antes da última construção automática.
+Cooperativo: coletor
 Co-op {0}/{1}
 Co-op
 Construa com amigos: mande um código que coloca a construção neste mesmo lugar, e dividam para cada um fazer a sua parte.
@@ -257,7 +275,6 @@ Plano é fácil de construir. Escada sobe e desce os blocos para o mapa mostrar 
 Salva em Construções salvas. Carregue no mundo a partir de lá.
 Construir aqui (grade do mapa)
 Salva e coloca no mundo onde você está, alinhada com a grade do mapa, para que um mapa feito aqui mostre a imagem inteira.
-Voltar
 Brilho {0}
 Contraste {0}
 Deitada (chão)
@@ -369,6 +386,9 @@ Entrar em {1} de {0}
 Coloca a construção de {0} no lugar dela, já colocada, para construírem juntos.
 Pegar {0}
 Coloca esta construção do servidor em Construções salvas.
+Você curtiu esta construção. Clique para desfazer.
+Curta esta construção. As mais curtidas aparecem primeiro.
+A construção desta semana para disputar com os outros jogadores do servidor.
 + Adicionar minha construção
 Operadores: adiciona a construção carregada às construções do servidor, para todos com o mod. Donos do servidor também podem colocar arquivos na pasta gallery do servidor.
 Jogadores com Build Blueprint
@@ -547,6 +567,7 @@ Não deu para compartilhar sua construção.
 Convidou {0}!
 uma construção
 "{0}" salva em Construções salvas.
+Salvo "{0}": carregue e construa. Seu progresso conta depois de posicionado.
 Não foi possível ler {0}: {1}
 {0} convidou você para construir junto! Abra o menu > Construir com amigos para entrar.
 Pesquise por nome ou criador...
@@ -684,12 +705,15 @@ Desfazer terminado.
 Construção automática pronta! {0} blocos colocados. Use Desfazer no menu Page Up (ou /buildblueprint autobuild undo) para tirar de volta.
 Build Blueprint {0} saiu (você tem a {1}).
 Atualize no app do CurseForge, ou baixe em curseforge.com/minecraft/mc-mods/build-blueprint
+o coletor - os blocos de todos
+nenhuma camada
+camadas {0}-{1}
+parte {0} de {1} ({2})
 a ponta oeste
 a ponta norte
 a ponta leste
 a ponta sul
 o meio
-parte {0} de {1} ({2})
 {0} à frente
 {0} atrás
 {0} à direita

@@ -17,6 +17,7 @@ public class ServerScreen extends Screen {
     private final Screen parent;
     private String msg = "";
     private int shownPlayers = -1, shownBuilds = -1, shownGallery = -1, wait;
+    private String shownLikes = "", shownChallenge = "";
 
     public ServerScreen(Screen parent) { super(Component.literal(Tr.t("On this server"))); this.parent = parent; }
 
@@ -28,7 +29,7 @@ public class ServerScreen extends Screen {
 
     @Override protected void init() {
         SyncClient.askPlayers();
-        if (shownGallery < 0) SyncClient.askGallery();
+        if (shownGallery < 0) { SyncClient.askGallery(); SyncClient.askChallenge(); }
         int x = px(), w = pw(), col = col(), top = 58, max = Math.max(1, (height - top - 40) / 22);
         List<String> ps = SyncClient.players();
         for (int i = 0; i < Math.min(max, ps.size()); i++) {
@@ -50,17 +51,25 @@ public class ServerScreen extends Screen {
                     .tooltip(Tooltip.create(Component.literal(Tr.t("Puts " + o.owner + "'s build in their spot, placed, so you can build it together.")))).build());
         }
         // the server's builds
-        List<String[]> gal = SyncClient.gallery();
-        int gx = x + 2 * (col + 10), gmax = SyncClient.canAddToGallery() ? max - 1 : max;
+        List<String[]> gal = new java.util.ArrayList<>(SyncClient.gallery());
+        boolean social = SyncClient.social();
+        if (social) gal.sort((a, b) -> Integer.compare(SyncClient.likes(b[0]), SyncClient.likes(a[0])));   // the most liked first
+        int gx = x + 2 * (col + 10), gmax = SyncClient.canAddToGallery() ? max - 1 : max, lw = social ? 40 : 0;
         for (int i = 0; i < Math.min(gmax, gal.size()); i++) {
             String file = gal.get(i)[0];
-            addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Get " + SyncClient.galleryName(file), col - 8)), b -> msg = SyncClient.getFromGallery(file)).bounds(gx, top + i * 22, col, 20)
+            addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Get " + SyncClient.galleryName(file), col - lw - 10)), b -> msg = SyncClient.getFromGallery(file)).bounds(gx, top + i * 22, col - lw - (social ? 2 : 0), 20)
                     .tooltip(Tooltip.create(Component.literal(Tr.t("Puts this server build in your Saved builds.")))).build());
+            if (social) addRenderableWidget(Button.builder(Component.literal((SyncClient.liked(file) ? "\u2665 " : "\u2661 ") + SyncClient.likes(file)), b -> SyncClient.like(file)).bounds(gx + col - lw, top + i * 22, lw, 20)
+                    .tooltip(Tooltip.create(Component.literal(Tr.t(SyncClient.liked(file) ? "You like this build. Click to take your like back." : "Like this build. The most liked server builds come first.")))).build());
         }
+        if (social && !SyncClient.challengeFile().isEmpty())
+            addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Weekly challenge", 150 - 8)), b -> Mc.setScreen(new ChallengeScreen(this))).bounds(x + w - 150, 18, 150, 20)
+                    .tooltip(Tooltip.create(Component.literal(Tr.t("This week's build to race the other players on this server.")))).build());
         if (SyncClient.canAddToGallery())
             addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "+ Add my build", col - 8)), b -> msg = SyncClient.addToGallery()).bounds(gx, top + Math.min(gmax, gal.size()) * 22, col, 20)
                     .tooltip(Tooltip.create(Component.literal(Tr.t("Ops: adds the build you have loaded to the server builds, for everyone with the mod. Server owners can also put build files in the server's gallery folder.")))).build());
         shownPlayers = ps.size(); shownBuilds = list.size(); shownGallery = gal.size() + (SyncClient.canAddToGallery() ? 1000 : 0);
+        shownLikes = likeSig(); shownChallenge = SyncClient.challengeFile();
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", 100 - 8)), b -> onClose()).bounds(width / 2 - 50, height - 28, 100, 20).build());
     }
 
@@ -71,7 +80,14 @@ public class ServerScreen extends Screen {
         String note = SyncClient.takeNote();
         if (!note.isEmpty()) msg = note;
         int ng = SyncClient.gallery().size() + (SyncClient.canAddToGallery() ? 1000 : 0);
-        if (SyncClient.players().size() != shownPlayers || (nb != shownBuilds || ng != shownGallery) && wait % 10 == 0) { ServerScreen n = new ServerScreen(parent); n.msg = msg; n.wait = wait; n.shownGallery = shownGallery; Mc.setScreen(n); }
+        boolean socialChanged = !likeSig().equals(shownLikes) || !SyncClient.challengeFile().equals(shownChallenge);
+        if (SyncClient.players().size() != shownPlayers || (nb != shownBuilds || ng != shownGallery || socialChanged) && wait % 10 == 0) { ServerScreen n = new ServerScreen(parent); n.msg = msg; n.wait = wait; n.shownGallery = shownGallery; Mc.setScreen(n); }
+    }
+
+    private static String likeSig() {
+        StringBuilder sb = new StringBuilder();
+        for (String[] g : SyncClient.gallery()) sb.append(SyncClient.likes(g[0])).append(SyncClient.liked(g[0]) ? '+' : '-');
+        return sb.toString();
     }
 
     @Override public void onClose() { Mc.setScreen(parent); }

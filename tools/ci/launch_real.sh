@@ -145,6 +145,7 @@ grep -E "BBUITEST.*(failed|Exception)|\[Build Blueprint\] problem" game.log | he
 if [ -n "${SERVER_KIND:-}" ]; then   # the in-game invite must have gone to the server and back
   grep -q "BBUITEST sync: available=true" game.log || fail "the mod didn't find the Build Blueprint server part on the $SERVER_KIND server: $(grep -o 'BBUITEST sync:.*' game.log | head -1)"
   grep -q "BBUITEST gallery got: Starter Cabin" game.log || fail "the server build didn't come from the $SERVER_KIND server: $(grep -o 'BBUITEST gallery.*' game.log | head -2 | tr '\n' ' ')"
+  grep -q "BBUITEST social: version2 true, likes 1 liked true, challenge [^ ]* 20[0-9][0-9]-W[0-9][0-9]" game.log || fail "likes / weekly challenge didn't come back from the $SERVER_KIND server: $(grep -o 'BBUITEST social:.*' game.log | head -1)"
   grep -q "BBUITEST sync check: invites 1" game.log || fail "the invite didn't come back from the $SERVER_KIND server: $(grep -o 'BBUITEST sync check:.*' game.log | head -1)"
 fi
 if [ -s errs.txt ]; then fail "the mod reported errors: $(head -1 errs.txt)"; fi
@@ -154,6 +155,7 @@ grep -q "BBUITEST broken alert: 1 pointing true (Put back: .*), after putting ba
 grep -q "BBUITEST gather run: To carry: 40 stacks - 2 shulker boxes | To carry: 12 stacks - fits in your inventory | 2 stacks + 8 | 2 stacks + 2" game.log || fail "the shopping list's shulker box count is wrong: $(grep -o 'BBUITEST gather run:.*' game.log | head -1)"
 grep -q "BBUITEST picture: [1-9]" game.log || fail "build from a picture made no blocks: $(grep -o 'BBUITEST picture:.*' game.log | head -1)"
 grep -q "BBUITEST picture adjust: kinds [1-9][0-9]* -> [1-9][0-9]*, corner minecraft:[a-z_]* / minecraft:[a-z_]*, only mine: .*, back to [1-9]" game.log || fail "picture brightness / contrast / only-mine didn't work: $(grep -o 'BBUITEST picture adjust:.*' game.log | head -1)"
+grep -q "BBUITEST co-op roles: strips [1-9][0-9]*, floors part 1 of 2 (layer[s]* [0-9-]*) [1-9][0-9]*, gatherer [1-9][0-9]* (.*), code split 1/0" game.log || fail "co-op floors / gatherer didn't work: $(grep -o 'BBUITEST co-op roles:.*' game.log | head -1)"
 grep -q "BBUITEST map art: [1-9]" game.log || fail "map art made no blocks: $(grep -o 'BBUITEST map art:.*' game.log | head -1)"
 grep -q "BBUITEST loaded [1-9]" game.log || fail "the test build did not load in the world"
 { echo "PASS $name"; grep -E "BBUITEST" game.log | head -20; } > "$R"; cat "$R"
