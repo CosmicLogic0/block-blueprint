@@ -315,7 +315,7 @@ public final class UiTest {
             case "world-held-check" -> {
                 System.out.println("BBUITEST held spots: " + PreviewModule.spotCount() + ", next block box green: " + Hint.inHand);
                 var pl = net.minecraft.client.Minecraft.getInstance().player;   // broken-block alert: a done block goes missing, then comes back
-                long at = pl == null ? 0L : pl.blockPosition().offset(2, 0, 2).asLong();
+                long at = pl == null ? 0L : net.minecraft.core.BlockPos.asLong((int) Math.floor(pl.getX()) + 2, (int) Math.floor(pl.getY()), (int) Math.floor(pl.getZ()) + 2);
                 Mistakes.broke(at, "minecraft:oak_planks", "minecraft:oak_planks"); Mistakes.sayBroken();
                 int n1 = Mistakes.brokenCount(); boolean pointing = Mistakes.aim(net.minecraft.client.Minecraft.getInstance()); String hint = Hint.name;
                 Mistakes.back(at);
