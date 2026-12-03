@@ -63,6 +63,13 @@ def main(jar):
                     if len(bl) >= 20: vanilla.append((n[len('data/minecraft/structure/'):-4], size, bl))
                 except Exception: pass
     print(f'# {len(vanilla)} vanilla structures', file=sys.stderr)
+    if not vanilla:
+        with zipfile.ZipFile(jar) as z:
+            names = z.namelist()
+            print(f'# jar has {len(names)} files; with "structure":', file=sys.stderr)
+            for n in [n for n in names if 'structure' in n][:40]: print('#  ', n, file=sys.stderr)
+            print('# .nbt files:', [n for n in names if n.endswith('.nbt')][:20], file=sys.stderr)
+            print('# jars inside:', [n for n in names if n.endswith('.jar')][:20], file=sys.stderr)
     byfoot = collections.defaultdict(list)
     for v in vanilla: byfoot[tuple(sorted((v[1][0], v[1][2])))].append(v)
     print('file\tbest\tscore\tblocks')
