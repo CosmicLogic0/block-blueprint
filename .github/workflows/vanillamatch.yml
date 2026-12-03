@@ -1,0 +1,32 @@
+# Finds templates that copy Minecraft's own structures. Runs when branch "vanillamatch" is pushed;
+# the list goes to branch "vanillamatch-results" (vanilla.tsv: file, closest vanilla structure, match 0..1).
+name: Vanilla match
+
+on:
+  push:
+    branches: [vanillamatch]
+
+permissions:
+  contents: write
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Minecraft client
+        run: |
+          url=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python3 -c "import json,sys,urllib.request; m=json.load(sys.stdin); v=[x for x in m['versions'] if x['id']=='26.3'][0]; print(json.load(urllib.request.urlopen(v['url']))['downloads']['client']['url'])")
+          curl -sL "$url" -o client.jar && ls -la client.jar
+      - name: Match
+        run: |
+          pip install -q nbtlib
+          mkdir -p res && python3 tools/templates/vanilla_match.py client.jar > res/vanilla.tsv 2> res/log.txt || true
+      - name: Save
+        if: always()
+        run: |
+          cd res && echo "${GITHUB_SHA}" > COMMIT
+          git init -q -b vanillamatch-results && git config user.name ci && git config user.email ci@example.com
+          git add -A && git commit -qm "vanilla match ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" vanillamatch-results
