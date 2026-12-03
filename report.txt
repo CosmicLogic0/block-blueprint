@@ -1,0 +1,1322 @@
+templates: 2672
+downloaded: 1076 MB
+Modrinth projects with an open license in worldgen: 3968
+skip (remakes/changes existing structures): trek
+none: lets-do-addon-structures (MIT, 90 structure files)
+skip (remakes/changes existing structures): repurposed-structures-farmers-delight-compat
+skip (remakes/changes existing structures): repurposed-structures-better-witch-huts-compat
+skip (remakes/changes existing structures): lost-cities-modern-tweaks
+skip (remakes/changes existing structures): repurposed-structures-friends-and-foes-compat
+skip (remakes/changes existing structures): repurposed-structures-better-strongholds-compat
+skip (remakes/changes existing structures): repurposed-structures-villagerplus-compat
+skip (remakes/changes existing structures): repurposed-structures-better-dungeons-compat
+skip (remakes/changes existing structures): repurposed-structures-bygone-nether-compat
+skip (remakes/changes existing structures): repurposed-structures-bountiful-compat
+skip (remakes/changes existing structures): repurposed-structures-better-ocean-monuments-compat
+skip (remakes/changes existing structures): repurposed-structures-chefs-delight-compat
+skip (remakes/changes existing structures): improved-pillager-outpost
+none: ships (Apache-2.0, 35 structure files)
+skip (remakes/changes existing structures): better-end-cities-betterend
+KEPT 4: cobblemon-legendary (MIT, 27 structure files)
+KEPT 2: standard-skyblock (MIT, 1118 structure files)
+KEPT 1: cobblemon-legendary-structures (CC0-1.0, 5 structure files)
+skip (remakes/changes existing structures): repurposed-structures-better-desert-temples-compat
+skip (remakes/changes existing structures): repurposed-structures-better-jungle-temples
+skip (remakes/changes existing structures): epicterrain
+skip (remakes/changes existing structures): better-trees
+skip (remakes/changes existing structures): repurposed-structures-sawmill-compat
+skip (remakes/changes existing structures): vb-compat
+KEPT 22: cobbletowns (MIT, 213 structure files)
+skip (remakes/changes existing structures): better-end-cities-vanilla
+KEPT 60: kogtyv-tav (MIT, 3494 structure files)
+skip (remakes/changes existing structures): repurposed-structures-illager-invasion-compat
+skip (remakes/changes existing structures): vb-mob-variants-compat
+skip (remakes/changes existing structures): arboria
+skip (remakes/changes existing structures): unwrecked-ships
+skip (remakes/changes existing structures): better-lush-caves
+KEPT 36: svm-powers (MIT, 93 structure files)
+none: radical-gyms-cobblemon (MIT, 9 structure files)
+skip (remakes/changes existing structures): legacy-nether-extended
+skip (remakes/changes existing structures): vanilla-one-block
+skip (remakes/changes existing structures): better-loot
+KEPT 11: towers-of-the-wild-reworked (MIT, 28 structure files)
+skip (remakes/changes existing structures): legacy-mechanics
+none: no-void-structures (MIT, 0 structure files)
+none: superflat-dimensions (MIT, 2 structure files)
+none: rct-structures (MIT, 8 structure files)
+none: legendarystructures (MIT, 6 structure files)
+skip (remakes/changes existing structures): trims-overhaul
+none: no-more-ruined-portals (MIT, 0 structure files)
+skip (remakes/changes existing structures): better-cave-worlds
+none: no-more-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): backported-wolves-terralith-compat
+none: no-more-pillager-outposts (MIT, 0 structure files)
+none: no-more-ocean-monuments (MIT, 0 structure files)
+skip (remakes/changes existing structures): the-backrooms-legacy
+none: revamped-floating-islands (MIT, 0 structure files)
+skip (remakes/changes existing structures): no-build-limit
+skip (remakes/changes existing structures): lost-cities-modern-tweaks-nolighting
+skip (remakes/changes existing structures): repurposed-structures-better-nether-fortress-compat
+skip (remakes/changes existing structures): wilderness_
+none: no-more-woodland-mansions (MIT, 0 structure files)
+none: big-globe-when-dungeons-arise-compatibility (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): vanilla-stoneblock
+none: no-more-ocean-ruins (MIT, 0 structure files)
+none: dungeons-and-villages-deeper-and-darker (MIT, 89 structure files)
+KEPT 14: expanded-world (CC0-1.0, 350 structure files)
+none: aios-extra-structures (CC-BY-4.0, 34 structure files)
+none: big-globe-towns-and-towers-compatibility (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): better-oil-deposits
+none: no-more-shipwrecks (MIT, 0 structure files)
+none: eternal-battletowers (CC-BY-4.0, 54 structure files)
+skip (remakes/changes existing structures): moss-ruins
+none: towers-of-the-wild-modded-extra-towers (MIT, 136 structure files)
+none: twilight-forest-forms-cobblemon (MIT, 0 structure files)
+none: skyblock-void-worldgen (MIT, 1116 structure files)
+skip (remakes/changes existing structures): simple-structures-caves
+KEPT 8: professor-porkers-legendary-dungeons (MIT, 146 structure files)
+none: terralith-no-structures (MIT, 0 structure files)
+none: no-more-trail-ruins (MIT, 0 structure files)
+skip (remakes/changes existing structures): seasons
+none: cobblemon-no-waystones (MIT, 0 structure files)
+KEPT 28: simple-structures-desert (MIT, 37 structure files)
+skip (remakes/changes existing structures): thuns-structures
+skip (remakes/changes existing structures): repurposed-structures-wizards-compat-datapack
+skip (remakes/changes existing structures): big-globe-unwrecked-ships-compatibility
+none: nether-floating-islands (MIT, 0 structure files)
+none: big-globe-remove-abandoned-city (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): gd-betterloot
+none: no-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): legacy-nether-modrinth
+KEPT 29: timo (BSD-3-Clause, 108 structure files)
+KEPT 3: dungeon-and-village-ad-astra (MIT, 169 structure files)
+none: big-globe-antique-trading-ship (CC0-1.0, 0 structure files)
+none: dnt-enchant-disabler (MIT, 0 structure files)
+KEPT 34: cobblemon-cities-structures (MIT, 199 structure files)
+skip (remakes/changes existing structures): repurposed-structures-ice-and-fire-compat
+KEPT 1: trial-towers (Apache-2.0, 6 structure files)
+skip (remakes/changes existing structures): backported-wolves-regions-unexplored-compat
+KEPT 7: simple-structure-ad-astra (MIT, 101 structure files)
+none: big-globe-dungeon-now-loading-compatibility (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-20x
+none: big-globe-remove-portal-temple (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): repurposed-structures-oh-the-biomes-youll-go-compat
+skip (remakes/changes existing structures): mining-dimension-create
+skip (remakes/changes existing structures): more-ancient-debris-5x
+skip (remakes/changes existing structures): repurposed-structures-savage--ravage-compat
+KEPT 19: simple-structure-pale-garden (MIT, 27 structure files)
+none: tvf-infinite-village-datapack (MIT, 0 structure files)
+KEPT 60: mvs-moogs-voyager-structure-config-pack (MIT, 402 structure files)
+skip (remakes/changes existing structures): one-block-game
+none: big-globe-stalwart-dungeons-compatibility (CC0-1.0, 0 structure files)
+none: no-more-jungle-temples (MIT, 0 structure files)
+skip (remakes/changes existing structures): repurposed-structures-irons-spells-n-spellbooks-compat
+none: big-globe-call-of-yucatn-compatibility (CC0-1.0, 0 structure files)
+KEPT 60: minecraft-structure-to-modified-op-structure (MIT, 655 structure files)
+skip (remakes/changes existing structures): repurposed-structures-gazebo
+KEPT 4: need-more-structures (MIT, 11 structure files)
+none: battle-shrines (MIT, 2 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-10x
+skip (remakes/changes existing structures): repurposed-structures-paladins
+skip (remakes/changes existing structures): repurposed-structures-hexerei-compat
+skip (remakes/changes existing structures): lankasters-nether
+KEPT 19: simplestructure-mushroom-fields (CC-BY-4.0, 30 structure files)
+none: cobblemon-aether-expansion (MIT, 11 structure files)
+skip (remakes/changes existing structures): cobblemon-regions-unexplored-compat
+none: superflat-plus (CC0-1.0, 0 structure files)
+KEPT 11: snowy-ruins (MIT, 39 structure files)
+KEPT 9: forest-villages (MIT, 55 structure files)
+KEPT 1: goodwill-structures (MIT, 3 structure files)
+skip (remakes/changes existing structures): draconic-ascension
+skip (remakes/changes existing structures): repurposed-structures-more-villagers-compat
+KEPT 9: cottages (Apache-2.0, 10 structure files)
+skip (remakes/changes existing structures): cobblemon-snomfix
+KEPT 7: simple-structure-nostalgia (MIT, 20 structure files)
+skip (remakes/changes existing structures): muffins-structures
+skip (remakes/changes existing structures): floravive
+skip (remakes/changes existing structures): repurposed-structures-pneumaticcraft-repressurized-compat
+KEPT 6: jungle-and-swamp-villages (MIT, 244 structure files)
+KEPT 23: tales-of-silta (Apache-2.0, 32 structure files)
+skip (remakes/changes existing structures): big-globe-biome-tags
+KEPT 45: trial-airship (Apache-2.0, 111 structure files)
+skip (remakes/changes existing structures): orefix
+skip (remakes/changes existing structures): tbirds-structures
+KEPT 4: undermagic-ii (MIT, 14 structure files)
+KEPT 1: cursed-blade-muramasa (MIT, 1 structure files)
+none: sans-cobblemon-structures (MIT, 19 structure files)
+KEPT 29: deadworld (MIT, 216 structure files)
+none: legendary-monuments-x-aether (MIT, 0 structure files)
+skip (remakes/changes existing structures): lushier
+skip (remakes/changes existing structures): sky-void-amplified-nether
+skip (remakes/changes existing structures): rexles-better-overworld
+skip (remakes/changes existing structures): ocean-revamp
+skip (remakes/changes existing structures): structures-rebalanced
+none: matcha-flavoured-re-villages (CC0-1.0, 0 structure files)
+none: cobblemon-trials-edition-default-datapack (MIT, 0 structure files)
+KEPT 60: tates-structure-reworks (MIT, 534 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-3x
+skip (remakes/changes existing structures): sky-void-terralith
+KEPT 60: tav (MIT, 2716 structure files)
+KEPT 11: endless-desert (MIT, 35 structure files)
+skip (remakes/changes existing structures): repurposed-structures-biome-makeover-compat
+KEPT 8: structure_plus (MIT, 14 structure files)
+none: endless-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): trial-chamber-fix
+skip (remakes/changes existing structures): big-globe-compat-dungeons-and-taverns
+skip (remakes/changes existing structures): betterworldgen
+skip (remakes/changes existing structures): gye-structures
+skip (remakes/changes existing structures): better-dappled-forest
+skip (remakes/changes existing structures): sky-void-nullscape
+none: no-spore-structures (Apache-2.0, 0 structure files)
+none: villager-knights (MIT, 0 structure files)
+skip (remakes/changes existing structures): repurposed-structures-buzzier-bees-compat
+skip (remakes/changes existing structures): better-x-bop
+skip (remakes/changes existing structures): repurposed-structures-immersive-engineering-compat
+skip (remakes/changes existing structures): landahoy
+skip (remakes/changes existing structures): cascades-cool-biomes
+skip (remakes/changes existing structures): big-globe-remove-vanilla-structures
+none: limited-cotv-buildings (MIT, 0 structure files)
+none: infinite-stronghold (MIT, 0 structure files)
+skip (remakes/changes existing structures): village-ruins-80-abandoned-villages
+skip (remakes/changes existing structures): repurposed-structures-incubation-compat
+KEPT 23: enter-the-bungeon (Apache-2.0, 75 structure files)
+KEPT 4: ashsailships (MIT, 4 structure files)
+KEPT 1: tiltkin-origin (MIT, 1 structure files)
+skip (remakes/changes existing structures): pixelburen
+skip (remakes/changes existing structures): evergreen-trees
+none: simplestructure-bewitchment (CC-BY-4.0, 10 structure files)
+skip (remakes/changes existing structures): big-globe-compat-yungs-better-mineshafts
+KEPT 14: more-villages-datapack (MIT, 62 structure files)
+skip (remakes/changes existing structures): repurposed-structures-caves-and-cliffs-backport-compat
+none: infinitevillage (MIT, 0 structure files)
+skip (remakes/changes existing structures): cactus-flower-compat
+none: village-for-bewitchment (CC-BY-4.0, 38 structure files)
+skip (remakes/changes existing structures): repurposed-structures-apocalyptic-fortress-compat
+skip (remakes/changes existing structures): trial-chamber-generation-adjustment-eternal_starlight
+skip (remakes/changes existing structures): a-better-pale-garden
+KEPT 4: ashships (MIT, 4 structure files)
+KEPT 2: collectible-hearts (MIT, 4 structure files)
+KEPT 28: luwus-wayfarers-capsule (MIT, 30 structure files)
+skip (remakes/changes existing structures): better-end-cities-villagestyle
+none: no-more-trail-chambers (MIT, 0 structure files)
+skip (remakes/changes existing structures): zombie-towns
+skip (remakes/changes existing structures): better-cave-worlds-updated
+KEPT 8: too-many-trials (Apache-2.0, 105 structure files)
+skip (remakes/changes existing structures): big-globe-compat-choicetheorems-overhauled-village
+none: dungeon-and-village-botania (MIT, 31 structure files)
+skip (remakes/changes existing structures): repurposed-structures-environmental-compat
+skip (remakes/changes existing structures): calcite-crafting
+skip (remakes/changes existing structures): repurposed-structures-advanced-peripherals-compat
+none: eeeabs-mobs-nameless-guardian-returns (MIT, 1 structure files)
+skip (remakes/changes existing structures): repurposed-structures-floralis-compat
+KEPT 1: rogue-worlds (MIT, 6 structure files)
+KEPT 6: ancient-city-landmarks (MIT, 10 structure files)
+skip (remakes/changes existing structures): repurposed-structures-domestication-innovation-compat
+skip (remakes/changes existing structures): austins-biomes-expansion
+skip (remakes/changes existing structures): dnt-stellarity-compat
+skip (remakes/changes existing structures): little-world-tweaks
+skip (remakes/changes existing structures): create-striated-stones-fix
+none: trail-ruins-maps (MIT, 0 structure files)
+none: disable-structures-choice (MIT, 0 structure files)
+skip (remakes/changes existing structures): wonderous-sky-world
+KEPT 44: trail-villages (Apache-2.0, 84 structure files)
+none: evaporated-waterfalls (CC-BY-4.0, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-yungs-better-ocean-monument
+none: ancient-structures-edo-japan-dp (MIT, 11 structure files)
+skip (remakes/changes existing structures): repurposed-structures-create-dynamic-village-compat
+skip (remakes/changes existing structures): improved-desert
+KEPT 48: more-chinese-structures (MIT, 280 structure files)
+skip (remakes/changes existing structures): big-globe-compat-moogs-voyager-structures
+skip (remakes/changes existing structures): new-big-trees
+skip (remakes/changes existing structures): pillager-outpost-fix
+skip (remakes/changes existing structures): crazygen
+skip (remakes/changes existing structures): ardwick
+skip (remakes/changes existing structures): big-globe-compat-incendium
+skip (remakes/changes existing structures): better-tricky-trials
+skip (remakes/changes existing structures): ninjago-spinjitzu-legacy
+skip (remakes/changes existing structures): warium_tweaks
+skip (remakes/changes existing structures): wasteland-refabricated
+skip (remakes/changes existing structures): re-structured
+skip (remakes/changes existing structures): kinda-winter-mode-vanilla-foliage
+skip (remakes/changes existing structures): vanilla-caves
+KEPT 1: supplementary-villages (MIT, 264 structure files)
+KEPT 10: deserters-camps (MIT, 82 structure files)
+skip (remakes/changes existing structures): taleks-better-forest
+skip (remakes/changes existing structures): explorers-blend
+skip (remakes/changes existing structures): kinda-winter-mode
+skip (remakes/changes existing structures): trial-chamber-generation-adjustment-the-end
+none: drought-waterless-worldgen (MIT, 0 structure files)
+KEPT 1: elytra-trials (MIT, 2 structure files)
+KEPT 9: no-wither-skulls-for-cwsm (MIT, 10 structure files)
+none: infinitely-dense-village-world (MIT, 0 structure files)
+none: stripify (MIT, 0 structure files)
+skip (remakes/changes existing structures): repurposed-structures-simply-cats-compat
+skip (remakes/changes existing structures): ethereal-structures
+KEPT 13: christmas-dimension (MIT, 24 structure files)
+KEPT 8: ashusnavyships (MIT, 8 structure files)
+none: no-terralith-fortified-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-moogs-nether-structures
+skip (remakes/changes existing structures): vanilla-veins
+skip (remakes/changes existing structures): spelunked-yungs-better-jungle-temples-compat-datapack
+skip (remakes/changes existing structures): miencrap-2-minerat
+skip (remakes/changes existing structures): big-globe-compat-yungs-better-nether-fortresses
+skip (remakes/changes existing structures): moose-gen
+skip (remakes/changes existing structures): spacefrogs-datapack-tweaks
+none: no-shipwrecks (MIT, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-betternether
+skip (remakes/changes existing structures): repurposed-structures-rats-compat
+skip (remakes/changes existing structures): minecraft_remade
+skip (remakes/changes existing structures): regon
+skip (remakes/changes existing structures): big-globe-compat-galosphere
+skip (remakes/changes existing structures): better-end-cities-byg
+skip (remakes/changes existing structures): better-chorus-trees
+skip (remakes/changes existing structures): l18-loot
+none: progressive-no-structures (Apache-2.0, 0 structure files)
+KEPT 3: musiccollection_jsab (MIT, 4 structure files)
+skip (remakes/changes existing structures): repurposed-structures-cobblemon-compat
+skip (remakes/changes existing structures): repurposed-structures-etched-compat
+skip (remakes/changes existing structures): big-globe-compat-moogs-soaring-structures
+none: new-mesa-palace-structure (MIT, 14 structure files)
+none: spawn-in-seperate-villages (MIT, 0 structure files)
+KEPT 19: new-desert-dungeon (MIT, 46 structure files)
+skip (remakes/changes existing structures): snowy-shepherd-house-fix
+skip (remakes/changes existing structures): amethyst-skyblock
+none: wither-fortress (MIT, 12 structure files)
+skip (remakes/changes existing structures): big-globe-compat-ribbits
+KEPT 36: various-structures (CC-BY-4.0, 55 structure files)
+skip (remakes/changes existing structures): repurposed-structures-monobank-compat
+skip (remakes/changes existing structures): big-globe-compat-ars-nouveau
+skip (remakes/changes existing structures): repurposed-structures-wares
+none: terrainless-superflat (MIT, 0 structure files)
+KEPT 2: gem-upgrades (MIT, 6 structure files)
+skip (remakes/changes existing structures): wxvbmvc
+skip (remakes/changes existing structures): big-globe-compat-hopo-better-underwater-ruins
+skip (remakes/changes existing structures): cf-structures
+none: break-block-spawn-random-structure (MIT, 0 structure files)
+KEPT 53: townfall (MIT, 111 structure files)
+KEPT 5: swords-and-axes-dungeon (Apache-2.0, 42 structure files)
+skip (remakes/changes existing structures): biome-rebalance
+KEPT 2: immersive-skyblock (MIT, 152 structure files)
+KEPT 3: structures-addition (MIT, 5 structure files)
+none: scorched-guns-structures (MIT, 53 structure files)
+skip (remakes/changes existing structures): enhanced-temples
+KEPT 1: bieluuus-hard-dungeons (MIT, 79 structure files)
+none: villagehere (MIT, 202 structure files)
+KEPT 20: captured-serenity (CC0-1.0, 104 structure files)
+skip (remakes/changes existing structures): better-backrooms-datapack
+skip (remakes/changes existing structures): dark-forest
+skip (remakes/changes existing structures): metals-a-progression-overhaul
+skip (remakes/changes existing structures): backrooms-kelp
+skip (remakes/changes existing structures): big-globe-compat-philips-ruins
+skip (remakes/changes existing structures): otherside-remake
+skip (remakes/changes existing structures): less-predictable-cave-biomes
+skip (remakes/changes existing structures): cobblemonyungscompatibility
+skip (remakes/changes existing structures): repurposed-structures-all-bark-all-bite
+KEPT 28: understructure-liminal-nostalgic-builds (MIT, 49 structure files)
+KEPT 6: abyssalisk (MIT, 6 structure files)
+skip (remakes/changes existing structures): steve-must-die-difficulty
+skip (remakes/changes existing structures): big-globe-x-cold-sweat
+skip (remakes/changes existing structures): endergetic-expansion-x-yungs-better-end-island
+skip (remakes/changes existing structures): still-life-mangrove-fix
+skip (remakes/changes existing structures): superdead
+skip (remakes/changes existing structures): treeplacer-terralith-compatibility
+skip (remakes/changes existing structures): diamond-rework
+skip (remakes/changes existing structures): structures-everywhere
+skip (remakes/changes existing structures): taiga-biome-water-fix
+KEPT 14: restored-ancient-city (Apache-2.0, 47 structure files)
+KEPT 11: descent-dimension (MIT, 47 structure files)
+skip (remakes/changes existing structures): flower-plains
+skip (remakes/changes existing structures): advanced-ore-generation
+skip (remakes/changes existing structures): better-end-cities-enderscape
+KEPT 3: mysterious-structures (CC0-1.0, 12 structure files)
+KEPT 1: no-more-elytra (CC-BY-SA-4.0, 1 structure files)
+skip (remakes/changes existing structures): big-globe-compat-sky-villages
+none: disable-zombie-sieges (MIT, 0 structure files)
+KEPT 3: carpet-stairs-mansion (CC0-1.0, 3 structure files)
+none: i-call-them-cities (MIT, 0 structure files)
+skip (remakes/changes existing structures): foxys-wgw-meadow-standalone
+skip (remakes/changes existing structures): big-globe-compat-pale-garden-backport
+none: no-end-cities (CC0-1.0, 0 structure files)
+none: illager-only-mansions (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-pyrellium
+KEPT 16: newstructures (MIT, 16 structure files)
+skip (remakes/changes existing structures): repurposed-structures-jellyfishing-compat
+none: flower-rings (MIT, 4 structure files)
+skip (remakes/changes existing structures): big-globe-compat-oritech
+KEPT 5: unruined-trail-ruins (MIT, 56 structure files)
+KEPT 6: pale-garden-village (MIT, 12 structure files)
+skip (remakes/changes existing structures): gems-metals_expansion
+skip (remakes/changes existing structures): drop-grow
+skip (remakes/changes existing structures): matcha-enderscape
+KEPT 1: elytra-vaults (CC-BY-4.0, 20 structure files)
+skip (remakes/changes existing structures): improved-pillager-outpost-26.3
+none: cloud-storage-structures-moved-to-aether (MIT, 0 structure files)
+skip (remakes/changes existing structures): repurposed-structures-new-tardis-mod-compat
+skip (remakes/changes existing structures): vanilla-plus_structures
+skip (remakes/changes existing structures): v-mod-villages
+KEPT 12: piersprawl (Apache-2.0, 38 structure files)
+skip (remakes/changes existing structures): cheks-mint-structures
+skip (remakes/changes existing structures): big-globe-compat-immersive-engineering
+skip (remakes/changes existing structures): big-globe-compat-burnt
+skip (remakes/changes existing structures): desert-well-but-better
+skip (remakes/changes existing structures): anlidan-vanilla-structures
+skip (remakes/changes existing structures): create-tfmg-deep-oil-fix
+KEPT 9: create-the-server-datapack (MIT, 31 structure files)
+skip (remakes/changes existing structures): enhanced-wilderness
+KEPT 3: ancient-totems (MIT, 3 structure files)
+none: n_s-bigger-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): loot-novum
+none: super-cartographers (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): structureoverhaul
+skip (remakes/changes existing structures): vanilla_revamped
+skip (remakes/changes existing structures): discs-redistributed
+skip (remakes/changes existing structures): ruins-plus
+skip (remakes/changes existing structures): repurposed-structures-tidbits-compat
+none: wwg-wierd-world-generation (MIT, 0 structure files)
+KEPT 1: serpentine-legendary-origin (MIT, 1 structure files)
+KEPT 12: overworld-biome-additions (MIT, 12 structure files)
+skip (remakes/changes existing structures): adamraichu-structures
+KEPT 1: endship-replacement (Apache-2.0, 1 structure files)
+none: expanded-cooking (MIT, 1 structure files)
+skip (remakes/changes existing structures): repurposed-structures-drunken-mug-compat
+skip (remakes/changes existing structures): better-ancient-city-loot
+KEPT 4: summoner-datapack (MIT, 4 structure files)
+none: scarce-world (MIT, 0 structure files)
+KEPT 7: dappled-dens (MIT, 11 structure files)
+skip (remakes/changes existing structures): vanilla-expanded-structures
+skip (remakes/changes existing structures): big-globe-compat-ars-additions
+none: spawncamp (MIT, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-geore
+skip (remakes/changes existing structures): big-globe-compat-cinderscapes
+KEPT 11: scraptown (Apache-2.0, 18 structure files)
+skip (remakes/changes existing structures): masky-minecraft-earth-pigs
+skip (remakes/changes existing structures): big-globe-compat-mine-cells
+skip (remakes/changes existing structures): big-globe-vanilla-backport
+none: skyleaf-biomes (MIT, 0 structure files)
+skip (remakes/changes existing structures): uhc-world-generation
+none: no-dungeons (MIT, 0 structure files)
+skip (remakes/changes existing structures): big-globe-compat-floralis
+KEPT 7: stmetro (CC-BY-4.0, 58 structure files)
+none: randomized-structures (MIT, 0 structure files)
+none: numify (Apache-2.0, 0 structure files)
+skip (remakes/changes existing structures): no-netherite-revamp
+none: no-more-end-ships (CC-BY-4.0, 0 structure files)
+skip (remakes/changes existing structures): 16x-vanilla-world-gen
+none: pride-banner-structure-expansion (MIT, 12 structure files)
+skip (remakes/changes existing structures): 2x-vanilla-world-gen
+none: bigglobe-companions-compat (MIT, 0 structure files)
+skip (remakes/changes existing structures): survival-overhaul
+KEPT 7: ctw-datapack (MIT, 37 structure files)
+none: too-many-villages (MIT, 0 structure files)
+KEPT 13: skysprawl (Apache-2.0, 41 structure files)
+KEPT 4: rus-for-mods-structure-translator (MIT, 35 structure files)
+skip (remakes/changes existing structures): restless-remnants
+skip (remakes/changes existing structures): structurefix
+KEPT 1: savanna-farms-no-more-flooding (MIT, 5 structure files)
+skip (remakes/changes existing structures): vesperquartz-reliquaries
+skip (remakes/changes existing structures): 64x-vanilla-world-gen
+skip (remakes/changes existing structures): 4x-vanilla-world-gen
+KEPT 3: likely-structures (MIT, 4 structure files)
+skip (remakes/changes existing structures): 8x-vanilla-world-gen
+KEPT 7: rousings-dungeon (MIT, 59 structure files)
+none: zero-diamonds (MIT, 0 structure files)
+none: flashing-nexus-towers (CC0-1.0, 2 structure files)
+none: safevillages (MIT, 0 structure files)
+skip (remakes/changes existing structures): cataclysm-x-betterend-new-dawn-fix
+none: widespreadstructures (MIT, 0 structure files)
+none: villagerunknown-villagercoin-underground-coin-cache-structure (CC-BY-4.0, 5 structure files)
+none: mariss-custom-dungeon-modded (MIT, 1 structure files)
+none: big-globe-x-swampier-swamps (MIT, 0 structure files)
+KEPT 1: birch-house-structure (MIT, 1 structure files)
+skip (remakes/changes existing structures): legacy-islands-datapack
+skip (remakes/changes existing structures): villagerunknown-villagercoin-loot-betterarcheology
+none: no-music-discs-from-creepers (CC0-1.0, 0 structure files)
+none: starter-fort (MIT, 1 structure files)
+none: canvas-dimensions (MIT, 0 structure files)
+KEPT 7: obhs-stem-club-structure-pack (CC-BY-SA-4.0, 10 structure files)
+none: betrayal-smp-addon (MIT, 1 structure files)
+skip (remakes/changes existing structures): farmers-delight-refabricated-still-life-compat
+skip (remakes/changes existing structures): arcane-aeronautics-tweaks
+skip (remakes/changes existing structures): better-birch-biome
+skip (remakes/changes existing structures): 32x-vanilla-world-gen
+skip (remakes/changes existing structures): infinite-sky-dimension
+none: radical-gyms-into-villages-cobblemon (MIT, 39 structure files)
+skip (remakes/changes existing structures): cobble-vanilla-backport
+KEPT 36: timeworn-datapack (MIT, 39 structure files)
+skip (remakes/changes existing structures): pale-garden_better
+skip (remakes/changes existing structures): 2x2-big-oak-trees
+skip (remakes/changes existing structures): ancient_city
+KEPT 3: toms-structures-dpe (MIT, 4 structure files)
+skip (remakes/changes existing structures): desert-pyramid-trial
+KEPT 16: home-of-creativity (MIT, 20 structure files)
+skip (remakes/changes existing structures): big-globe-compat-nautec
+skip (remakes/changes existing structures): vivs-vanilla-villagers
+skip (remakes/changes existing structures): lets-do-bloomingnature-x-treeplacer
+skip (remakes/changes existing structures): bleak-and-grim
+skip (remakes/changes existing structures): aquamirae-spawn-generation-fix
+none: toms-loot-dpe (MIT, 0 structure files)
+skip (remakes/changes existing structures): v-mod-villages-farmers-delight
+none: boats-void (MIT, 0 structure files)
+skip (remakes/changes existing structures): nmlut
+skip (remakes/changes existing structures): equator-nostalgica
+skip (remakes/changes existing structures): no-vanila-data
+skip (remakes/changes existing structures): aeroscapes-andesite-generation-fix
+skip (remakes/changes existing structures): biome-tints
+skip (remakes/changes existing structures): infinity-deep-ocean
+skip (remakes/changes existing structures): sulfur_caves
+skip (remakes/changes existing structures): aoa-but-chunks-are-random
+skip (remakes/changes existing structures): amplified-nether-air-pressure-fix
+skip (remakes/changes existing structures): ntmm
+none: divine-structures-plus (MIT, 46 structure files)
+none: aether-no-dungeons (MIT, 0 structure files)
+skip (remakes/changes existing structures): cobblemon-ru-tropics-fix
+none: no-pile-hay (MIT, 0 structure files)
+skip (remakes/changes existing structures): sensible-structure-tweaks
+skip (remakes/changes existing structures): orevolution-compat
+skip (remakes/changes existing structures): swamp
+skip (remakes/changes existing structures): trek
+none: the-lost-cities (MIT, 0 structure files)
+none: chefs-delight (MIT, 10 structure files)
+skip (remakes/changes existing structures): moogs-voyager-structures
+none: structure-layout-optimizer (MIT, 0 structure files)
+none: sparsestructures (MIT, 0 structure files)
+skip (remakes/changes existing structures): snow-real-magic
+skip (remakes/changes existing structures): better-archeology
+none: bygone-nether (MIT, 30 structure files)
+none: guard-villagers-fabricquilt (MIT, 0 structure files)
+skip (remakes/changes existing structures): fwaystones
+none: structure-pool-api (MIT, 0 structure files)
+skip (remakes/changes existing structures): betterend-crashed-ships-tweaks
+none: prefab (MIT, 0 structure files)
+none: lets-do-addon-structures (MIT, 90 structure files)
+skip (remakes/changes existing structures): repurposed-structures-farmers-delight-compat
+skip (remakes/changes existing structures): delightful
+skip (remakes/changes existing structures): lost-cities-modern-tweaks
+KEPT 15: abridged (MIT, 21 structure files)
+skip (remakes/changes existing structures): repurposed-structures-friends-and-foes-compat
+skip (remakes/changes existing structures): improved-village-placement
+none: stalwart-dungeons (MIT, 7 structure files)
+none: wits (MIT, 0 structure files)
+skip (remakes/changes existing structures): improved-pillager-outpost
+KEPT 35: dungeonz (MIT, 62 structure files)
+skip (remakes/changes existing structures): beautify
+KEPT 1: dungeon-now-loading (MIT, 187 structure files)
+skip (remakes/changes existing structures): cosmopolitan
+skip (remakes/changes existing structures): reintegrated-chipped
+none: create-structures-arise (MIT, 90 structure files)
+skip (remakes/changes existing structures): better-end-cities-base
+none: ships (Apache-2.0, 35 structure files)
+skip (remakes/changes existing structures): immersive-snow
+skip (remakes/changes existing structures): mystical-agriculture
+none: standard-skyblock (MIT, 1118 structure files)
+none: cobblemon-legendary-structures (CC0-1.0, 5 structure files)
+KEPT 12: it-takes-a-pillage-continuation (MIT, 46 structure files)
+KEPT 11: desert-dungeon-dungeonz-addon (MIT, 15 structure files)
+skip (remakes/changes existing structures): chunk-save-fix
+none: eternal-nether (MIT, 30 structure files)
+skip (remakes/changes existing structures): celestisynth
+skip (remakes/changes existing structures): epicterrain
+skip (remakes/changes existing structures): better-trees
+skip (remakes/changes existing structures): terrablenderfix
+skip (remakes/changes existing structures): alekiships
+KEPT 10: roadweaver (MIT, 39 structure files)
+KEPT 1: veggies-delight (MIT, 22 structure files)
+skip (remakes/changes existing structures): better-end-cities-for-betterend
+skip (remakes/changes existing structures): vb-compat
+skip (remakes/changes existing structures): earlygame
+skip (remakes/changes existing structures): tofucraftreload
+skip (remakes/changes existing structures): moss-fix
+skip (remakes/changes existing structures): cell
+KEPT 60: kogtyv-tav (MIT, 3494 structure files)
+skip (remakes/changes existing structures): betterend-neoforge
+KEPT 29: underground-villages (MIT, 128 structure files)
+KEPT 15: underground-village-stoneholm (MIT, 169 structure files)
+skip (remakes/changes existing structures): vb-mob-variants-compat
+KEPT 47: bloxys-structures (MIT, 207 structure files)
+none: valkyrien-pirates (MIT, 32 structure files)
+skip (remakes/changes existing structures): better-snow-coverage
+skip (remakes/changes existing structures): netherite_tweaks
+skip (remakes/changes existing structures): disable-structures
+skip (remakes/changes existing structures): worldgenfeaturefix
+skip (remakes/changes existing structures): twilight-forest-cave-fix
+skip (remakes/changes existing structures): pale-garden-backport
+skip (remakes/changes existing structures): galacticraft-legacy
+skip (remakes/changes existing structures): betternether-neoforge
+none: countereds-settlement-roads (MIT, 0 structure files)
+KEPT 11: subterrestrial (MIT, 67 structure files)
+skip (remakes/changes existing structures): unwrecked-ships
+skip (remakes/changes existing structures): sporeunderground-bunker-spawner-compat
+skip (remakes/changes existing structures): better-lush-caves
+skip (remakes/changes existing structures): betterend-forge
+none: svm-powers (MIT, 93 structure files)
+KEPT 1: more_ships (MIT, 32 structure files)
+none: radical-gyms-cobblemon (MIT, 9 structure files)
+skip (remakes/changes existing structures): larion-worldgen
+skip (remakes/changes existing structures): legacy-nether-extended
+skip (remakes/changes existing structures): vanilla-one-block
+none: structure-expansion (MIT, 0 structure files)
+KEPT 2: cult-of-azazel (MIT, 41 structure files)
+skip (remakes/changes existing structures): bren
+skip (remakes/changes existing structures): better-loot
+none: self-sustainable (CC-BY-4.0, 16 structure files)
+none: towers-of-the-wild-reworked (MIT, 28 structure files)
+none: silents-gems (MIT, 0 structure files)
+skip (remakes/changes existing structures): bwt-hc-tweaks
+skip (remakes/changes existing structures): legacy-mechanics
+none: no-void-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): feature-nbt-deadlock-be-gone
+none: the-aurorian (MIT, 0 structure files)
+none: superflat-dimensions (MIT, 2 structure files)
+skip (remakes/changes existing structures): fog-looks-good-now
+none: create-pillager-arise (MIT, 32 structure files)
+none: warden-tools (MIT, 0 structure files)
+none: prefabricated (MIT, 0 structure files)
+none: lost-souls (MIT, 0 structure files)
+none: roadarchitect (Apache-2.0, 0 structure files)
+none: first-step-mod (MIT, 0 structure files)
+none: backrooms (MIT, 26 structure files)
+KEPT 4: dungeons-plus-towers (MIT, 24 structure files)
+skip (remakes/changes existing structures): tfc-improved-badlands
+KEPT 4: taxoceanvillager (MIT, 9 structure files)
+skip (remakes/changes existing structures): trims-overhaul
+skip (remakes/changes existing structures): create-new-beginnings
+KEPT 29: flying_castles (MIT, 108 structure files)
+skip (remakes/changes existing structures): reintegrated-arts-and-crafts
+KEPT 4: betternether-forge (MIT, 108 structure files)
+skip (remakes/changes existing structures): even-better-archeology
+skip (remakes/changes existing structures): mp-moogs-paths
+skip (remakes/changes existing structures): skniros-nether-end-ores
+skip (remakes/changes existing structures): enderite-cj-edition
+none: no-more-ruined-portals (MIT, 0 structure files)
+none: regrowth (MIT, 0 structure files)
+skip (remakes/changes existing structures): traverse-legacy
+skip (remakes/changes existing structures): the-ultimate-compat-mod
+none: sructurized-reborn (MIT, 0 structure files)
+none: unlit-campfire (MIT, 0 structure files)
+skip (remakes/changes existing structures): compat-structure
+skip (remakes/changes existing structures): infernal-expansion
+skip (remakes/changes existing structures): resource-nether-ores
+none: no-more-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): backported-wolves-terralith-compat
+none: no-more-pillager-outposts (MIT, 0 structure files)
+skip (remakes/changes existing structures): fullers-pokecenters
+skip (remakes/changes existing structures): create-structures-overhaul
+none: no-more-ocean-monuments (MIT, 0 structure files)
+skip (remakes/changes existing structures): ore-tweaker
+none: commandstructures (MIT, 0 structure files)
+skip (remakes/changes existing structures): soft-glow-ores
+skip (remakes/changes existing structures): the-backrooms-legacy
+none: revamped-floating-islands (MIT, 0 structure files)
+skip (remakes/changes existing structures): no-build-limit
+skip (remakes/changes existing structures): lost-cities-modern-tweaks-nolighting
+skip (remakes/changes existing structures): morefoodmod
+skip (remakes/changes existing structures): immersive-snow-reloaded
+skip (remakes/changes existing structures): wilderness_
+KEPT 4: lone-houses (MIT, 5 structure files)
+none: doomlike-dungeons (MIT, 0 structure files)
+none: no-more-woodland-mansions (MIT, 0 structure files)
+skip (remakes/changes existing structures): maple
+none: big-globe-when-dungeons-arise-compatibility (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): worldgen-patches
+skip (remakes/changes existing structures): carpetskyadditionsreborn
+skip (remakes/changes existing structures): basicskyblock
+skip (remakes/changes existing structures): i-want-it-earlier
+skip (remakes/changes existing structures): fossils-and-archaeology-legacy
+KEPT 9: stoneholm (MIT, 105 structure files)
+none: no-more-ocean-ruins (MIT, 0 structure files)
+none: dungeons-and-villages-deeper-and-darker (MIT, 89 structure files)
+none: expanded-world (CC0-1.0, 350 structure files)
+skip (remakes/changes existing structures): foodables
+skip (remakes/changes existing structures): emendatusenigmatica
+none: aios-extra-structures (CC-BY-4.0, 34 structure files)
+none: big-globe-towns-and-towers-compatibility (CC0-1.0, 0 structure files)
+none: creat-aeronautics-structures (MIT, 12 structure files)
+KEPT 3: treasures-of-the-dead (MIT, 168 structure files)
+skip (remakes/changes existing structures): better-oil-deposits
+none: no-more-shipwrecks (MIT, 0 structure files)
+none: eternal-battletowers (CC-BY-4.0, 54 structure files)
+skip (remakes/changes existing structures): basic-nether-ores
+skip (remakes/changes existing structures): chocolate-quest-repoured
+KEPT 14: rpg-stash (MIT, 14 structure files)
+KEPT 1: millager (MIT, 28 structure files)
+skip (remakes/changes existing structures): ore-veines-plus
+skip (remakes/changes existing structures): moss-ruins
+skip (remakes/changes existing structures): better-enchanting
+skip (remakes/changes existing structures): dynamic-trees-soils-compat
+skip (remakes/changes existing structures): deeper-oceans-refabricated
+none: seedguard (MIT, 0 structure files)
+KEPT 33: cozy-cabins-and-cottages (MIT, 36 structure files)
+none: towers-of-the-wild-modded-extra-towers (MIT, 136 structure files)
+skip (remakes/changes existing structures): project-red-exploration
+none: chronopyre (ISC, 24 structure files)
+skip (remakes/changes existing structures): falldropbackport
+KEPT 14: emerald-craft (MIT, 115 structure files)
+none: enchantsmith (MIT, 1 structure files)
+KEPT 11: cinchs-abandoned-houses (MIT, 31 structure files)
+none: twilight-forest-forms-cobblemon (MIT, 0 structure files)
+skip (remakes/changes existing structures): enhanced-farming
+skip (remakes/changes existing structures): foragers-insight
+KEPT 7: slayersbeasts (MIT, 32 structure files)
+KEPT 14: more_underground_structures (MIT, 120 structure files)
+none: dynamictreestfc (MIT, 0 structure files)
+skip (remakes/changes existing structures): simple-structures-caves
+none: professor-porkers-legendary-dungeons (MIT, 146 structure files)
+KEPT 2: vaulted-end (Apache-2.0, 2 structure files)
+skip (remakes/changes existing structures): spontaneous-replace
+none: terralith-no-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): illagers-plus
+none: no-more-trail-ruins (MIT, 0 structure files)
+skip (remakes/changes existing structures): lazy-chunk-load
+skip (remakes/changes existing structures): perfect-parity-pale-garden-awakens
+skip (remakes/changes existing structures): superchargedchunkloading
+skip (remakes/changes existing structures): starryskies
+none: simple-structures-desert (MIT, 37 structure files)
+skip (remakes/changes existing structures): thuns-structures
+KEPT 1: cobblemon-explore-legendary-dungeons (MIT, 162 structure files)
+skip (remakes/changes existing structures): repurposed-structures-wizards-compat-datapack
+none: 7-days-to-mine (MIT, 0 structure files)
+skip (remakes/changes existing structures): better-biomes
+skip (remakes/changes existing structures): big-globe-unwrecked-ships-compatibility
+none: hollowmarch (MIT, 17 structure files)
+none: nether-floating-islands (MIT, 0 structure files)
+skip (remakes/changes existing structures): mc-stargate
+none: big-globe-remove-abandoned-city (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): gd-betterloot
+skip (remakes/changes existing structures): rethinking-ores
+KEPT 5: relics-artifacts (Apache-2.0, 8 structure files)
+none: no-villages (MIT, 0 structure files)
+skip (remakes/changes existing structures): legacy-nether-modrinth
+none: timo (BSD-3-Clause, 108 structure files)
+none: dungeon-and-village-ad-astra (MIT, 169 structure files)
+skip (remakes/changes existing structures): perfect-parity-1-21-5
+none: big-globe-antique-trading-ship (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): melius-worldmanager
+none: buildgpt (CC0-1.0, 0 structure files)
+none: buried-wrecks (MIT, 20 structure files)
+skip (remakes/changes existing structures): i-hate-flesh-reborn-ihfr
+none: cobblemon-cities-structures (MIT, 199 structure files)
+skip (remakes/changes existing structures): impillagers
+none: trial-towers (Apache-2.0, 6 structure files)
+skip (remakes/changes existing structures): the-silver-age
+skip (remakes/changes existing structures): pyrellium
+KEPT 1: dungeon-conquest-stormborn-tomb (MIT, 20 structure files)
+skip (remakes/changes existing structures): backported-wolves-regions-unexplored-compat
+none: sohatuys-medieval-structures (Apache-2.0, 15 structure files)
+none: biome-tag-villagers (MIT, 0 structure files)
+skip (remakes/changes existing structures): perfect-parity-the-garden-awakens-edition
+none: simple-structure-ad-astra (MIT, 101 structure files)
+none: big-globe-dungeon-now-loading-compatibility (CC0-1.0, 0 structure files)
+KEPT 11: cherry-blossom-grotto (CC0-1.0, 82 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-20x
+none: big-globe-remove-portal-temple (CC0-1.0, 0 structure files)
+none: advancedlocate (MIT, 0 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-5x
+skip (remakes/changes existing structures): jabs-fixed-minecraft
+skip (remakes/changes existing structures): jitl
+none: simple-structure-pale-garden (MIT, 27 structure files)
+skip (remakes/changes existing structures): endium-enhanced
+none: create-northstar-structures (MIT, 341 structure files)
+none: seed-atlas (CC0-1.0, 0 structure files)
+KEPT 41: mvs-moogs-voyager-structure-config-pack (MIT, 402 structure files)
+skip (remakes/changes existing structures): loot-geodes
+skip (remakes/changes existing structures): earthbounds
+skip (remakes/changes existing structures): one-block-game
+skip (remakes/changes existing structures): more-gear
+none: big-globe-stalwart-dungeons-compatibility (CC0-1.0, 0 structure files)
+KEPT 21: abandoned-world (MIT, 49 structure files)
+none: ars-structurize (MIT, 25 structure files)
+none: no-more-jungle-temples (MIT, 0 structure files)
+skip (remakes/changes existing structures): burnt-dynamic-trees
+none: eureka-unofficial-port (Apache-2.0, 0 structure files)
+none: all-roads (MIT, 0 structure files)
+KEPT 5: expanded-caves (CC0-1.0, 22 structure files)
+skip (remakes/changes existing structures): cataclysm-x-yungs-better-nether-fortress
+none: turbo-for-distant-horizons (MIT, 0 structure files)
+skip (remakes/changes existing structures): mazeworld
+skip (remakes/changes existing structures): cavern-root
+skip (remakes/changes existing structures): betterendcities
+KEPT 1: capybara-fabric (MIT, 1 structure files)
+skip (remakes/changes existing structures): skys-netherite-ore-remined
+skip (remakes/changes existing structures): mar-mars-enhanced-ore-variety
+skip (remakes/changes existing structures): ruins-of-growsseth
+none: villagercoin (MIT, 0 structure files)
+skip (remakes/changes existing structures): hendrixs-better-spring-to-life
+skip (remakes/changes existing structures): superior-ores
+skip (remakes/changes existing structures): yeleefffs-enderite
+skip (remakes/changes existing structures): fish-fix
+skip (remakes/changes existing structures): enriched
+KEPT 12: sakes-structures-dungeons (MIT, 17 structure files)
+skip (remakes/changes existing structures): eternal-starlight-vo
+skip (remakes/changes existing structures): better-world-options
+skip (remakes/changes existing structures): terraplusplus
+skip (remakes/changes existing structures): lithium-raycast-fix
+skip (remakes/changes existing structures): 8187
+skip (remakes/changes existing structures): repurposed-structures-gazebo
+skip (remakes/changes existing structures): repairsmith
+none: fluid-tick-structure-processor (Apache-2.0, 0 structure files)
+none: need-more-structures (MIT, 11 structure files)
+KEPT 23: better-mini-structures (MIT, 24 structure files)
+none: battle-shrines (MIT, 2 structure files)
+skip (remakes/changes existing structures): more-ancient-debris-10x
+skip (remakes/changes existing structures): terrainapi
+skip (remakes/changes existing structures): repurposed-structures-paladins
+skip (remakes/changes existing structures): ancient-debris-tweak
+none: no-more-structures-full (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): better-birch-forest
+skip (remakes/changes existing structures): enhancer-mod
+skip (remakes/changes existing structures): lankasters-nether
+none: zhengelss_techguns_addon (MIT, 0 structure files)
+none: simplestructure-mushroom-fields (CC-BY-4.0, 30 structure files)
+none: outer-end-wilds (MIT, 5 structure files)
+none: snowy-ruins (MIT, 39 structure files)
+none: forest-villages (MIT, 55 structure files)
+KEPT 60: above-and-below (MIT, 105 structure files)
+none: goodwill-structures (MIT, 3 structure files)
+skip (remakes/changes existing structures): repurposed-structures-better-ocean-monuments-compat-port
+skip (remakes/changes existing structures): bonus-blocks-bta
+skip (remakes/changes existing structures): betterendfix
+none: brick-pyramid-infdev-upport (MIT, 1 structure files)
+KEPT 6: cinchs-villager-statues (MIT, 32 structure files)
+skip (remakes/changes existing structures): dense-ores-refabricated
+skip (remakes/changes existing structures): natural-philosophy
+skip (remakes/changes existing structures): ritro-the-end-update
+none: cottages (Apache-2.0, 10 structure files)
+KEPT 2: under-the-stars (MIT, 2 structure files)
+skip (remakes/changes existing structures): 1.21.4-backport
+skip (remakes/changes existing structures): dark-fantasy-church-of-sin-vanilla
+KEPT 55: complementary-structures (MIT, 64 structure files)
+skip (remakes/changes existing structures): crabs-backport
+KEPT 4: magical-relics (MIT, 24 structure files)
+skip (remakes/changes existing structures): createstructures
+skip (remakes/changes existing structures): simple-silver
+KEPT 18: bygone-fortress (MIT, 25 structure files)
+none: endship-elytra-nuker (MIT, 0 structure files)
+KEPT 10: neopasterdream (MIT, 189 structure files)
+skip (remakes/changes existing structures): the-lead-age
+none: simple-structure-nostalgia (MIT, 20 structure files)
+skip (remakes/changes existing structures): muffins-structures
+none: nirslands-minecraft-dlc-mod (MIT, 5 structure files)
+skip (remakes/changes existing structures): wmap
+skip (remakes/changes existing structures): wandering-wildlife
+skip (remakes/changes existing structures): the-1.21.5-backport
+skip (remakes/changes existing structures): ores-ores-ores
+skip (remakes/changes existing structures): floravive
+skip (remakes/changes existing structures): better-than-battle-towers
+skip (remakes/changes existing structures): treevamped
+skip (remakes/changes existing structures): primal-winter-reimagined
+none: the-radio-towers-horror-element (MIT, 2 structure files)
+skip (remakes/changes existing structures): repurposed-structures-pneumaticcraft-repressurized-compat
+KEPT 19: archaeology-ruins (MIT, 51 structure files)
+none: asoteria (MIT, 16 structure files)
+skip (remakes/changes existing structures): caves-and-cliffs-bta
+none: multi-village-selector (MIT, 0 structure files)
+skip (remakes/changes existing structures): arboreal-nature
+skip (remakes/changes existing structures): d3v_cs-terrain-overhaul
+none: no-more-structures-essential (CC0-1.0, 0 structure files)
+none: oceanopolis (MIT, 10 structure files)
+skip (remakes/changes existing structures): big-globe-biome-tags
+none: quarry-mining-dimension (MIT, 0 structure files)
+skip (remakes/changes existing structures): marshlawsbetterend
+skip (remakes/changes existing structures): dungeons-arise-seven-seas-sparse-structures-compat
+none: trial-airship (Apache-2.0, 111 structure files)
+skip (remakes/changes existing structures): orefix
+skip (remakes/changes existing structures): assorted-discoveries
+skip (remakes/changes existing structures): middgard-foxed
+skip (remakes/changes existing structures): enhanced-world-creation
+skip (remakes/changes existing structures): lake-crash-fix
+skip (remakes/changes existing structures): tbirds-structures
+none: javadungeons (MIT, 1 structure files)
+skip (remakes/changes existing structures): ores-to-the-nether
+skip (remakes/changes existing structures): vibranium
+none: world-of-wonders-reforged (MIT, 7 structure files)
+none: undermagic-ii (MIT, 14 structure files)
+skip (remakes/changes existing structures): desolate
+skip (remakes/changes existing structures): ultimate-compression
+skip (remakes/changes existing structures): custom-clear-lag
+none: cursed-blade-muramasa (MIT, 1 structure files)
+none: ruined-dappled-forest (MIT, 32 structure files)
+skip (remakes/changes existing structures): missing-trees
+KEPT 2: technoblademod (MIT, 2 structure files)
+none: intelligent-villagers (MIT, 0 structure files)
+skip (remakes/changes existing structures): rocks-done-right
+none: depths-of-madness (MIT, 0 structure files)
+skip (remakes/changes existing structures): lushier
+KEPT 3: workshops-of-doom (MIT, 86 structure files)
+skip (remakes/changes existing structures): nuclearcraft-neohaul
+none: artemis-thin-logs (MIT, 0 structure files)
+skip (remakes/changes existing structures): sky-void-amplified-nether
+skip (remakes/changes existing structures): rexles-better-overworld
+none: villagerunknown-headhunters (MIT, 2 structure files)
+skip (remakes/changes existing structures): ocean-revamp
+skip (remakes/changes existing structures): traveled-tracks
+none: starflight-innovation (MIT, 17 structure files)
+skip (remakes/changes existing structures): what-is-stone-colorful-caves
+skip (remakes/changes existing structures): unnofficial-port-apocalyptic-fortress
+skip (remakes/changes existing structures): create-switzerland
+skip (remakes/changes existing structures): experience-ore
+skip (remakes/changes existing structures): instant-feedback-backport
+skip (remakes/changes existing structures): the-only-isle
+skip (remakes/changes existing structures): more-ancient-debris-3x
+skip (remakes/changes existing structures): realitymod
+skip (remakes/changes existing structures): floral-tonics-and-tinctures
+skip (remakes/changes existing structures): biome-houses
+skip (remakes/changes existing structures): world-height-limit
+KEPT 21: my_village_pack (MIT, 56 structure files)
+skip (remakes/changes existing structures): sky-void-terralith
+none: dungeon-finder (BSD-3-Clause, 0 structure files)
+skip (remakes/changes existing structures): hbs-ore-clusters-and-regen
+skip (remakes/changes existing structures): rebetterend
+KEPT 6: immersive-aircraft-structures (MIT, 7 structure files)
+none: box3-blocks (Apache-2.0, 0 structure files)
+none: villagerunknown-innsandinnkeepers (MIT, 7 structure files)
+skip (remakes/changes existing structures): physis
+skip (remakes/changes existing structures): strange
+skip (remakes/changes existing structures): oraclium
+skip (remakes/changes existing structures): theelementguys-more-metals
+skip (remakes/changes existing structures): more-ancient-debris-mod
+none: structure_plus (MIT, 14 structure files)
+skip (remakes/changes existing structures): randomite
+KEPT 2: droids-create-sturcture (MIT, 17 structure files)
+KEPT 3: halloween-biome (MIT, 14 structure files)
+skip (remakes/changes existing structures): ae2-dynamic-trees-fix
+skip (remakes/changes existing structures): better-dappled-forest
+none: tfc-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): fancy-weather
+none: falcraft (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): sky-void-nullscape
+KEPT 16: premier-pain-mod (MIT, 91 structure files)
+none: still-water (MIT, 2 structure files)
+none: appletree (MIT, 0 structure files)
+skip (remakes/changes existing structures): create-structures-overhaul-bop-integration
+skip (remakes/changes existing structures): villager-coin
+none: water-world-atolls (Apache-2.0, 0 structure files)
+skip (remakes/changes existing structures): faes-gardencraft
+KEPT 1: technoblade-memorial (MIT, 1 structure files)
+KEPT 1: battle-castles (Apache-2.0, 1 structure files)
+skip (remakes/changes existing structures): mc-237017-fix
+skip (remakes/changes existing structures): better-firefliesbff
+KEPT 4: berezkas-castle (MIT, 5 structure files)
+none: sec-of-uni (MIT, 3 structure files)
+none: more-structure-control (MIT, 0 structure files)
+none: aliens-and-ufos (MIT, 1 structure files)
+skip (remakes/changes existing structures): the-biomes-weve-gone-waystones-compat
+none: structure-finder (MIT, 0 structure files)
+none: hbs-satellites (MIT, 0 structure files)
+none: disabler (MIT, 0 structure files)
+KEPT 15: dungeons-and-dragons (MIT, 70 structure files)
+KEPT 11: pillager-apocalypse-structures (MIT, 15 structure files)
+skip (remakes/changes existing structures): better-x-bop
+none: umines (MIT, 2 structure files)
+skip (remakes/changes existing structures): cyan-rose-upport
+skip (remakes/changes existing structures): landahoy
+KEPT 6: lairs-structures (MIT, 20 structure files)
+skip (remakes/changes existing structures): cascades-cool-biomes
+none: villagernames (MIT, 0 structure files)
+none: cubicstruct (MIT, 0 structure files)
+skip (remakes/changes existing structures): big-globe-remove-vanilla-structures
+skip (remakes/changes existing structures): yazzs-redstone-golem
+none: infinite-stronghold (MIT, 0 structure files)
+skip (remakes/changes existing structures): simple-bushes
+none: hydrogen-performance (MIT, 0 structure files)
+skip (remakes/changes existing structures): mcbig-legacy
+skip (remakes/changes existing structures): sift-backport
+KEPT 60: combat-structures (MIT, 198 structure files)
+skip (remakes/changes existing structures): flat-world
+none: twigonometry (MIT, 0 structure files)
+none: dimensional-structure-restrict (MIT, 0 structure files)
+skip (remakes/changes existing structures): beta-recobbled
+none: simplestructure-bewitchment (CC-BY-4.0, 10 structure files)
+skip (remakes/changes existing structures): another-pale-garden-backport
+KEPT 9: just-a-structure-mod (MIT, 64 structure files)
+none: gyaras-plants (MIT, 0 structure files)
+skip (remakes/changes existing structures): nether-structure-tweaks
+skip (remakes/changes existing structures): g1axfixer
+skip (remakes/changes existing structures): hollows-tweaks
+skip (remakes/changes existing structures): a-better-foods
+skip (remakes/changes existing structures): free-farming
+skip (remakes/changes existing structures): dungeons-arise-sparse-structures-compat
+skip (remakes/changes existing structures): tfcreate-compat
+none: oresbia (MIT, 0 structure files)
+skip (remakes/changes existing structures): caves-revamp
+KEPT 1: villager-tower-mod (CC-BY-4.0, 2 structure files)
+none: dragon-shouts (MIT, 1 structure files)
+skip (remakes/changes existing structures): cactus-flower-compat
+none: village-for-bewitchment (CC-BY-4.0, 38 structure files)
+KEPT 1: houseki-no-kuni-rebuild-and-shatter (Apache-2.0, 54 structure files)
+skip (remakes/changes existing structures): trial-chamber-generation-adjustment-eternal_starlight
+skip (remakes/changes existing structures): a-better-pale-garden
+skip (remakes/changes existing structures): advanced-valuables
+skip (remakes/changes existing structures): copper-plus-plus
+none: collectible-hearts (MIT, 4 structure files)
+none: villagerunknown-customvillagernames (MIT, 0 structure files)
+skip (remakes/changes existing structures): terracraft
+skip (remakes/changes existing structures): tweaked-adventure
+skip (remakes/changes existing structures): oozy-codex
+none: fractal-forests (MIT, 0 structure files)
+skip (remakes/changes existing structures): ather-remade
+skip (remakes/changes existing structures): skygrid-challenge
+none: luwus-wayfarers-capsule (MIT, 30 structure files)
+none: mcp-server-mod (CC0-1.0, 0 structure files)
+none: physical_structures (MIT, 2 structure files)
+skip (remakes/changes existing structures): astruct
+KEPT 26: more-mob-tower-variants (MIT, 28 structure files)
+none: no-more-trail-chambers (MIT, 0 structure files)
+skip (remakes/changes existing structures): better-cave-worlds-updated
+skip (remakes/changes existing structures): noborder
+none: too-many-trials (Apache-2.0, 105 structure files)
+KEPT 3: sigma-gigachad-mod (MIT, 7 structure files)
+none: script-blocks (MIT, 0 structure files)
+none: dungeon-and-village-botania (MIT, 31 structure files)
+KEPT 37: rzgyms (MIT, 92 structure files)
+skip (remakes/changes existing structures): shattered-world-limits
+skip (remakes/changes existing structures): zhengelss-additions
+KEPT 2: crying-obsidian-upgrade-cou (MIT, 9 structure files)
+skip (remakes/changes existing structures): calcite-crafting
+KEPT 13: natural-structures (MIT, 14 structure files)
+none: eeeabs-mobs-nameless-guardian-returns (MIT, 1 structure files)
+skip (remakes/changes existing structures): repurposed-structures-floralis-compat
+none: dungeon-conquest-api (MIT, 1 structure files)
+none: battle-dungeons (Apache-2.0, 1 structure files)
+KEPT 24: stonevault-dungeons-towers (MIT, 104 structure files)
+none: rogue-worlds (MIT, 6 structure files)
+KEPT 3: enchanted-villagers (MIT, 5 structure files)
+skip (remakes/changes existing structures): better-villages-lukis-grand-capitals-compatibility
+none: stronghold-finder-one-eye (MIT, 0 structure files)
+skip (remakes/changes existing structures): jammy-furniture
+skip (remakes/changes existing structures): apocalyptic-fortress
+skip (remakes/changes existing structures): little-world-tweaks
+skip (remakes/changes existing structures): gravel-placers
+KEPT 1: jewish-mod (Apache-2.0, 1 structure files)
+skip (remakes/changes existing structures): ethicalmeatfields
+none: astral (MIT, 0 structure files)
+none: lost-city-svanger (MIT, 0 structure files)
+skip (remakes/changes existing structures): cavemushroomfix
+none: genshin-domains (MIT, 2 structure files)
+none: btdm (MIT, 0 structure files)
+none: magnetization (CC0-1.0, 51 structure files)
+none: oddyseycraft (MIT, 0 structure files)
+skip (remakes/changes existing structures): create-striated-stones-fix
+skip (remakes/changes existing structures): tfc-structure
+skip (remakes/changes existing structures): spicy-coal
+skip (remakes/changes existing structures): tallstickmans-better-pies
+KEPT 2: connected-caves (MIT, 53 structure files)
+skip (remakes/changes existing structures): canadian-content
+skip (remakes/changes existing structures): pokecube-legacy
+none: evaporated-waterfalls (CC-BY-4.0, 0 structure files)
+none: summoner-mod (MIT, 4 structure files)
+skip (remakes/changes existing structures): aeroworld
+none: em4es (MIT, 0 structure files)
+none: superflat-features-and-structures (MIT, 0 structure files)
+KEPT 13: the-pit (MIT, 22 structure files)
+KEPT 13: endless-highways (MIT, 14 structure files)
+skip (remakes/changes existing structures): improved-desert
+KEPT 3: bladebound (MIT, 4 structure files)
+skip (remakes/changes existing structures): lsoresandmore
+skip (remakes/changes existing structures): dynamic-trees-enhanced-mushrooms
+skip (remakes/changes existing structures): new-big-trees
+skip (remakes/changes existing structures): exitian-tweaks
+skip (remakes/changes existing structures): weird-wonderful-wildlife
+none: exc-jackpot (MIT, 0 structure files)
+skip (remakes/changes existing structures): sparrows-better-mc
+skip (remakes/changes existing structures): alpha-qol
+skip (remakes/changes existing structures): crazygen
+skip (remakes/changes existing structures): ardwick
+KEPT 6: warhammer-universe-mod (MIT, 37 structure files)
+skip (remakes/changes existing structures): ninjago-spinjitzu-legacy
+skip (remakes/changes existing structures): warium_tweaks
+skip (remakes/changes existing structures): riverreeds
+skip (remakes/changes existing structures): enhanced-playthrough
+none: reemergent-villages (MIT, 0 structure files)
+KEPT 2: seasonal-the-wicked-harvest (MIT, 8 structure files)
+skip (remakes/changes existing structures): leafier-litter
+none: computer-scientists-begone (MIT, 5 structure files)
+skip (remakes/changes existing structures): charta-compat
+none: hbs-structures-over-time (MIT, 1 structure files)
+skip (remakes/changes existing structures): lakeside
+skip (remakes/changes existing structures): zygzags-mod
+skip (remakes/changes existing structures): rough-beginnings
+KEPT 6: toms-structures (MIT, 16 structure files)
+skip (remakes/changes existing structures): kinda-winter-mode-vanilla-foliage
+skip (remakes/changes existing structures): better-pillager
+skip (remakes/changes existing structures): create-nuclear-ore-gen-tweaks
+skip (remakes/changes existing structures): autumn-drop-backport
+skip (remakes/changes existing structures): reef
+none: regrowth-revamped (MIT, 0 structure files)
+none: secret-of-the-ancient-city-echo-dimension (MIT, 0 structure files)
+none: superflat-progression (MIT, 0 structure files)
+skip (remakes/changes existing structures): star-miner-reborn
+none: deserters-camps (MIT, 82 structure files)
+skip (remakes/changes existing structures): taleks-better-forest
+KEPT 15: natreoms-ambient-structures (MIT, 24 structure files)
+none: jewel-craft (MIT, 36 structure files)
+skip (remakes/changes existing structures): kinda-winter-mode
+KEPT 1: planetarydiaries (BSD-2-Clause, 1 structure files)
+skip (remakes/changes existing structures): trial-chamber-generation-adjustment-the-end
+skip (remakes/changes existing structures): arcanum-of-wisdom
+KEPT 1: project-flattened-utilities (MIT, 1 structure files)
+none: camping (MIT, 0 structure files)
+none: mega-world-height (MIT, 0 structure files)
+skip (remakes/changes existing structures): jmgs-better-than-ever
+KEPT 12: ancient-ruins (MIT, 12 structure files)
+KEPT 2: soggy_swamps (MIT, 94 structure files)
+none: elytra-trials (MIT, 2 structure files)
+none: the-flatworld (MIT, 0 structure files)
+none: blueprint-strings (MIT, 0 structure files)
+KEPT 4: mushri (MIT, 10 structure files)
+none: stripify (MIT, 0 structure files)
+none: towering-heights (MIT, 0 structure files)
+KEPT 3: fronduris (MIT, 51 structure files)
+skip (remakes/changes existing structures): mirage_deserts
+KEPT 13: survivalmod (MIT, 45 structure files)
+KEPT 2: basalt-arena (MIT, 3 structure files)
+none: terrasect (MIT, 0 structure files)
+skip (remakes/changes existing structures): ore-tuner
+skip (remakes/changes existing structures): superior-trees
+skip (remakes/changes existing structures): structure_lib
+skip (remakes/changes existing structures): fabulous-ores
+skip (remakes/changes existing structures): border-overhaul
+none: superflat-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): vermilion
+skip (remakes/changes existing structures): neatly-better
+skip (remakes/changes existing structures): miencrap-2-minerat
+none: coconutpalm (MIT, 0 structure files)
+none: downstas-decor (MIT, 24 structure files)
+none: sky-spheres (MIT, 0 structure files)
+skip (remakes/changes existing structures): moose-gen
+skip (remakes/changes existing structures): garunixpansion
+none: finns-dragonite (CC-BY-4.0, 0 structure files)
+none: no-shipwrecks (MIT, 0 structure files)
+skip (remakes/changes existing structures): legacy-boat-ruins
+skip (remakes/changes existing structures): rustys-sylvan
+skip (remakes/changes existing structures): industrial-recrafted
+none: adaptiveruinedportals (MIT, 0 structure files)
+none: reforested (MIT, 0 structure files)
+KEPT 24: genshin-impact-lunar-expansion (MIT, 46 structure files)
+KEPT 60: clutter-and-homes (MIT, 186 structure files)
+skip (remakes/changes existing structures): better-chorus-trees
+none: stonevaults (MIT, 208 structure files)
+none: diabolical-islands-x-incendium (MIT, 0 structure files)
+none: progressive-no-structures (Apache-2.0, 0 structure files)
+none: alloy-innovations (MIT, 11 structure files)
+skip (remakes/changes existing structures): legacy-end-rings
+none: oploot (MIT, 0 structure files)
+none: project-niflheim (Apache-2.0, 49 structure files)
+none: no-more-villagers (CC0-1.0, 0 structure files)
+skip (remakes/changes existing structures): create-x-cobblemon-compat
+skip (remakes/changes existing structures): visceral-heap-fix
+KEPT 9: ldshadowladys-chicken-dungeons-rebrushed (MIT, 10 structure files)
+skip (remakes/changes existing structures): we-like-those-ores
+skip (remakes/changes existing structures): surface-ore-pebbles
+KEPT 7: murcs-zombie-additions (MIT, 23 structure files)
+none: no-zombie-villagers (MIT, 0 structure files)
+none: extra_professions (CC0-1.0, 24 structure files)
+none: aetherial-structure-compatibility (MIT, 0 structure files)
+skip (remakes/changes existing structures): end-expanse
+skip (remakes/changes existing structures): shulkersfaithfulfactories
+none: sable-encounters (CC0-1.0, 12 structure files)
+skip (remakes/changes existing structures): tensura-byg
+KEPT 3: snowsextendedstructuresandbiomes (MIT, 6 structure files)
+KEPT 5: pig-villages (MIT, 30 structure files)
+skip (remakes/changes existing structures): weather-overhaul
+none: mansioneer (Apache-2.0, 0 structure files)
+none: megaroidandmegasitelocator (MIT, 0 structure files)
+KEPT 6: classic-battle-towers (MIT, 30 structure files)
+skip (remakes/changes existing structures): extra-ruby
+skip (remakes/changes existing structures): vanillaplus-ultimate
+none: wither-fortress (MIT, 12 structure files)
+none: instant-world-mirror (Apache-2.0, 0 structure files)
+skip (remakes/changes existing structures): better-emerald-generation
+skip (remakes/changes existing structures): please-despawn
+none: arcreactorlocator (MIT, 0 structure files)
+skip (remakes/changes existing structures): water-enhanced
+KEPT 4: nakronastructure (MIT, 16 structure files)
+skip (remakes/changes existing structures): structureless
+skip (remakes/changes existing structures): fredos-vanilla-items
+none: its-not-copper-tools (MIT, 0 structure files)
+skip (remakes/changes existing structures): better-with-bigshrooms
+skip (remakes/changes existing structures): wxvbmvc
+none: no-distractions (MIT, 0 structure files)
+none: hxwi1structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): bta-skygrid
+none: battle-towers-stationapi (MIT, 0 structure files)
+skip (remakes/changes existing structures): telsterrain-stationapi
+skip (remakes/changes existing structures): dynamic-trees-project-mmo-compat
+skip (remakes/changes existing structures): orpiment
+skip (remakes/changes existing structures): vanilla_enhanced
+skip (remakes/changes existing structures): structures-loot-tweak
+skip (remakes/changes existing structures): structure-saver
+none: straw-hat-structures-east-blue (Apache-2.0, 1 structure files)
+skip (remakes/changes existing structures): better-ore-progression
+skip (remakes/changes existing structures): cf-structures
+skip (remakes/changes existing structures): improved-crystals
+skip (remakes/changes existing structures): better-end-portal
+none: townfall (MIT, 111 structure files)
+skip (remakes/changes existing structures): unoredinary
+skip (remakes/changes existing structures): true-oremistry
+KEPT 1: wanderers-campsite (MIT, 1 structure files)
+skip (remakes/changes existing structures): astralite
+none: forgermod (MIT, 0 structure files)
+skip (remakes/changes existing structures): biome-rebalance
+skip (remakes/changes existing structures): minecraft-but-structures-spawn-100x-more
+KEPT 6: the-golden-vault (CC-BY-4.0, 16 structure files)
+skip (remakes/changes existing structures): maple-tree
+skip (remakes/changes existing structures): skillbound-rpg
+skip (remakes/changes existing structures): charons-echo
+skip (remakes/changes existing structures): wits-prettified-what-is-this-structure-prettified
+KEPT 2: snowys-christmas-mod (MIT, 3 structure files)
+KEPT 3: john (MIT, 53 structure files)
+none: scorched-guns-structures (MIT, 53 structure files)
+skip (remakes/changes existing structures): mineshaft-babric
+none: bieluuus-hard-dungeons (MIT, 79 structure files)
+skip (remakes/changes existing structures): buried-barrels
+none: captured-serenity (CC0-1.0, 104 structure files)
+none: rotwire (MIT, 0 structure files)
+none: ore-renewal (MIT, 0 structure files)
+KEPT 6: roman-structures (MIT, 6 structure files)
+skip (remakes/changes existing structures): mcluckpotionmod
+none: infinigen (MIT, 23 structure files)
+KEPT 3: winter-enchantments (Apache-2.0, 3 structure files)
+skip (remakes/changes existing structures): dark-forest
+skip (remakes/changes existing structures): metals-a-progression-overhaul
+skip (remakes/changes existing structures): fallingblocktweaks
+skip (remakes/changes existing structures): backrooms-kelp
+KEPT 1: little-home (MIT, 1 structure files)
+skip (remakes/changes existing structures): pale-pumpkins
+skip (remakes/changes existing structures): crystal-infused
+skip (remakes/changes existing structures): better_village_mod
+none: rural-routes (MIT, 15 structure files)
+skip (remakes/changes existing structures): better-lava-lakes
+KEPT 26: 2525 (MIT, 115 structure files)
+none: structurecodex (MIT, 0 structure files)
+skip (remakes/changes existing structures): abnormal-camps
+skip (remakes/changes existing structures): less-predictable-cave-biomes
+skip (remakes/changes existing structures): wylls-armory
+skip (remakes/changes existing structures): villematica
+skip (remakes/changes existing structures): better-underground
+KEPT 1: tiktok-farlands (MIT, 1 structure files)
+skip (remakes/changes existing structures): voidweaver
+skip (remakes/changes existing structures): naturalist-patched
+skip (remakes/changes existing structures): simple-electrum
+none: dungeonlootconfigurator (MIT, 0 structure files)
+KEPT 3: piglin-outposts (MIT, 3 structure files)
+skip (remakes/changes existing structures): worldshaper-new-vanilla
+none: understructure-liminal-nostalgic-builds (MIT, 49 structure files)
+KEPT 1: weidestcraft (MIT, 2 structure files)
+skip (remakes/changes existing structures): hoav
+skip (remakes/changes existing structures): peanutbutter
+none: gnomeland (MIT, 3 structure files)
+none: ancient (MIT, 3 structure files)
+skip (remakes/changes existing structures): simply-natural-biomes
+skip (remakes/changes existing structures): configurable-mc-237017-fix
+skip (remakes/changes existing structures): portals-dimensions
+KEPT 31: fractum-mod (Apache-2.0, 47 structure files)
+none: teleport-circles-henge-structure (CC0-1.0, 1 structure files)
+none: village-terrain-filter (MIT, 0 structure files)
+none: old_villages (MIT, 0 structure files)
+none: easyroads-karcari5 (MIT, 0 structure files)
+skip (remakes/changes existing structures): more-big-trees
+skip (remakes/changes existing structures): bat-blooms
+none: villagecraft-3-essentials (MIT, 0 structure files)
+skip (remakes/changes existing structures): corner-log
+KEPT 8: villagekeeper (CC0-1.0, 484 structure files)
+skip (remakes/changes existing structures): treeplacer-terralith-compatibility
+KEPT 7: easter-egg-hunt (MIT, 9 structure files)
+skip (remakes/changes existing structures): aegis-gear
+none: solar-mythos (MIT, 25 structure files)
+skip (remakes/changes existing structures): twindling-tweaks
+skip (remakes/changes existing structures): apples
+skip (remakes/changes existing structures): new-nature-overhaul
+none: cydun (MIT, 61 structure files)
+none: mossy-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): spireds-pale-revamp
+skip (remakes/changes existing structures): more-armors-and-srtuctures
+none: structurepile (Apache-2.0, 0 structure files)
+KEPT 9: villages-reimagined (MIT, 22 structure files)
+skip (remakes/changes existing structures): enlivened-end
+none: no-glow-lichen (CC-BY-4.0, 0 structure files)
+skip (remakes/changes existing structures): end-platform-fix
+skip (remakes/changes existing structures): scythes-erick00
+KEPT 2: railcity (MIT, 60 structure files)
+none: descent-dimension (MIT, 47 structure files)
+none: dungeon_quest (MIT, 1 structure files)
+skip (remakes/changes existing structures): calcite-veins
+none: plastic-craft (MIT, 0 structure files)
+skip (remakes/changes existing structures): captercraft
+skip (remakes/changes existing structures): mycoscape
+none: carpet-stairs-mansion (CC0-1.0, 3 structure files)
+skip (remakes/changes existing structures): regions-unexplored-biome-book-compat
+skip (remakes/changes existing structures): wixterus
+skip (remakes/changes existing structures): dimensional-additions
+KEPT 6: ruined-worlds (MIT, 20 structure files)
+none: capybaras-elequacitys-take (MIT, 0 structure files)
+skip (remakes/changes existing structures): mitchells-sunflowers
+skip (remakes/changes existing structures): lava-gen-tweaks
+skip (remakes/changes existing structures): imovinc_the_minecraft_extension
+skip (remakes/changes existing structures): foxys-wgw-meadow-standalone
+skip (remakes/changes existing structures): the-dungeon-experience
+skip (remakes/changes existing structures): pjs-enhanced-gold
+KEPT 2: eqlans (MIT, 3 structure files)
+KEPT 2: castles-and-outposts (MIT, 2 structure files)
+skip (remakes/changes existing structures): the-end-void-rings-generation-fix
+KEPT 1: brawl-town (MIT, 1 structure files)
+KEPT 19: more-more-and-even-more (Apache-2.0, 20 structure files)
+none: yangs-electricity (MIT, 0 structure files)
+KEPT 1: vllr-cursed-villager (MIT, 3 structure files)
+none: raijins-wrath (MIT, 0 structure files)
+skip (remakes/changes existing structures): spaces-better-stuff
+skip (remakes/changes existing structures): more_tree_sizes
+none: power-artifacts-plus-underground-boxes (MIT, 8 structure files)
+none: minestruct-recrafted (MIT, 8 structure files)
+skip (remakes/changes existing structures): nostructures
+KEPT 6: celestial_adventure (Apache-2.0, 17 structure files)
+skip (remakes/changes existing structures): cinnabar-sulfur-backport
+skip (remakes/changes existing structures): kts-jungle-worldgen
+skip (remakes/changes existing structures): better-coal
+none: battletowers (MIT, 30 structure files)
+none: rot-villager (MIT, 0 structure files)
+none: lvn (MIT, 0 structure files)
+none: ultra-daynight-switcher (Apache-2.0, 0 structure files)
+none: singleplayer-anticheat (MIT, 0 structure files)
+skip (remakes/changes existing structures): biome-ore-richness
+skip (remakes/changes existing structures): huge-end-flowers
+skip (remakes/changes existing structures): falling-tree
+none: project-tiger (MIT, 2 structure files)
+none: gojo-statue-structure (MIT, 0 structure files)
+none: same-place-structures (MIT, 0 structure files)
+skip (remakes/changes existing structures): legacy-console-world-sizer
+skip (remakes/changes existing structures): collapsing-skies
+skip (remakes/changes existing structures): swapped-biomes-o-plenty-bush
+none: killer-bees (MIT, 0 structure files)
+none: bricks-n-blocks (MIT, 7 structure files)
+none: weapon-armory (MIT, 1 structure files)
+skip (remakes/changes existing structures): configured-feature-saplings-forgified
+skip (remakes/changes existing structures): matcha-enderscape
+none: novillage (MIT, 0 structure files)
+skip (remakes/changes existing structures): emerald-and-things
+skip (remakes/changes existing structures): exampledifficult
+skip (remakes/changes existing structures): pale-oak-backport
+skip (remakes/changes existing structures): largeorenodesremove
+skip (remakes/changes existing structures): world-scanners
+KEPT 1: creations-of-tygrys (MIT, 2 structure files)
+skip (remakes/changes existing structures): v-mod-villages
+none: camps-and-colors (MIT, 0 structure files)
+none: entity_block (MIT, 0 structure files)
+none: op-ruby-addon (MIT, 0 structure files)
+skip (remakes/changes existing structures): bloat-cozy-cooks
+skip (remakes/changes existing structures): unoredinary-legacy
+none: avalinexus (MIT, 45 structure files)
+none: no-world (MIT, 21 structure files)
+none: ancient-city-underground (CC0-1.0, 0 structure files)
+none: mercury-madness (MIT, 0 structure files)
+skip (remakes/changes existing structures): bonus_tent
+KEPT 2: divinetowers (CC0-1.0, 17 structure files)
+none: echo-relics (MIT, 0 structure files)
+skip (remakes/changes existing structures): fruit-madness
+none: spayzers-battle-towerz (Apache-2.0, 2 structure files)
+skip (remakes/changes existing structures): cursed-end-update
+KEPT 1: pirate_mod (MIT, 1 structure files)
+none: echoes-of-past (Apache-2.0, 1 structure files)
+skip (remakes/changes existing structures): neutral-structures
+KEPT 2: the-voidlands-of-entody (MIT, 2 structure files)
+skip (remakes/changes existing structures): glowcaves
+skip (remakes/changes existing structures): vancer-ores

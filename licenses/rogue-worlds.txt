@@ -1,0 +1,5 @@
+Rogue Worlds by magnusMakesGames
+https://modrinth.com/datapack/rogue-worlds
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

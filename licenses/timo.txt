@@ -1,0 +1,5 @@
+Timo by Timo_11
+https://modrinth.com/datapack/timo
+License: BSD-3-Clause
+
+(no license file in the download; license as listed on Modrinth)
