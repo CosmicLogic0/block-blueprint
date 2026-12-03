@@ -24,7 +24,8 @@ def kind(name):
     return n
 
 def read(data):
-    t = nbtlib.File.parse(io.BytesIO(gzip.decompress(data)))
+    if data[:2] == b'\x1f\x8b': data = gzip.decompress(data)
+    t = nbtlib.File.parse(io.BytesIO(data))
     pal = t['palette'] if 'palette' in t else t['palettes'][0]
     names = [str(b['Name']).split(':')[-1] for b in pal]
     size = tuple(int(v) for v in t['size'])
@@ -61,7 +62,9 @@ def main(jar):
                 try:
                     size, bl = read(z.read(n))
                     if len(bl) >= 20: vanilla.append((n[len('data/minecraft/structure/'):-4], size, bl))
-                except Exception: pass
+                except Exception as e:
+                    bad = locals().get('bad', 0) + 1
+                    if bad <= 3: print('# cannot read', n, repr(e)[:300], z.read(n)[:8], file=sys.stderr)
     print(f'# {len(vanilla)} vanilla structures', file=sys.stderr)
     if not vanilla:
         with zipfile.ZipFile(jar) as z:
