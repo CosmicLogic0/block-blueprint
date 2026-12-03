@@ -718,7 +718,7 @@ Couldn't add it - add {0} in Multiplayer > Add Server.	No se pudo añadir: añad
 Auto-swap: holding {0}	Cambio automático: sostienes {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint está listo: pulsa Page Up para abrirlo.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	Carga un archivo de construcción, elige una gratis en Plantillas o convierte una imagen en construcción. Cambia la tecla en Opciones > Controles > Asignación de teclas.
-Share your builds or get help on the Discord: {0}	Comparte tus construcciones o pide ayuda en el Discord: {0}
+Post your builds on our Discord to get them added to Build Blueprint: {0}	Publica tus construcciones en nuestro Discord para que las añadamos a Build Blueprint: {0}
 is the wrong way round	está al revés
 should {0}	debería {0}
 face up	mirar hacia arriba

@@ -717,7 +717,7 @@ Impossible de l'ajouter - ajoute {0} dans Multijoueur > Ajouter un serveur.
 Échange auto : tu tiens {0}
 Build Blueprint est prêt : appuie sur Page Up pour l'ouvrir.
 Charge un fichier de construction, choisis-en une gratuite dans Modèles ou transforme une image en construction. Change la touche dans Options > Commandes > Touches.
-Partage tes constructions ou demande de l'aide sur le Discord : {0}
+Publie tes constructions sur notre Discord pour qu'elles soient ajoutées à Build Blueprint : {0}
 est dans le mauvais sens
 devrait {0}
 regarder vers le haut

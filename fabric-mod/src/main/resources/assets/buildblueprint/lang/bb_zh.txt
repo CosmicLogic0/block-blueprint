@@ -718,7 +718,7 @@ Couldn't add it - add {0} in Multiplayer > Add Server.	添加失败——请在 
 Auto-swap: holding {0}	自动切换：手持 {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint 已就绪——按 Page Up 打开。
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	加载建筑文件、从模板中挑选免费建筑，或把图片变成建筑。可在 选项 > 控制 > 按键绑定 中更改按键。
-Share your builds or get help on the Discord: {0}	在 Discord 分享你的建筑或获取帮助：{0}
+Post your builds on our Discord to get them added to Build Blueprint: {0}	在我们的 Discord 发布你的建筑，就能被加入 Build Blueprint：{0}
 is the wrong way round	方向放反了
 should {0}	应该{0}
 face up	朝上

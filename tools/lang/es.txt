@@ -717,7 +717,7 @@ No se pudo añadir: añade {0} en Multijugador > Añadir servidor.
 Cambio automático: sostienes {0}
 Build Blueprint está listo: pulsa Page Up para abrirlo.
 Carga un archivo de construcción, elige una gratis en Plantillas o convierte una imagen en construcción. Cambia la tecla en Opciones > Controles > Asignación de teclas.
-Comparte tus construcciones o pide ayuda en el Discord: {0}
+Publica tus construcciones en nuestro Discord para que las añadamos a Build Blueprint: {0}
 está al revés
 debería {0}
 mirar hacia arriba

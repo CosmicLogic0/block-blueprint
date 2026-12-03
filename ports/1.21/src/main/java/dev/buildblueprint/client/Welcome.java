@@ -25,7 +25,7 @@ public final class Welcome {
             Settings.save();
             Chat.ok("Build Blueprint is ready - press Page Up to open it.");   // "Page Up" becomes the real menu key (Tr)
             Chat.say("Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.");
-            if (Settings.welcomeShown == 1) Chat.say("Share your builds or get help on the Discord: " + DISCORD);   // only the first time
+            if (Settings.welcomeShown == 1) Chat.say("Post your builds on our Discord to get them added to Build Blueprint: " + DISCORD);   // only the first time
         }));
     }
 

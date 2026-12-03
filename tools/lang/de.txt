@@ -717,7 +717,7 @@ Konnte nicht hinzugefügt werden - füge {0} unter Mehrspieler > Server hinzufü
 Auto-Tausch: du hältst {0}
 Build Blueprint ist bereit – drücke Page Up, um es zu öffnen.
 Lade eine Bau-Datei, wähle einen kostenlosen Bau aus den Vorlagen oder mach aus einem Bild einen Bau. Die Taste änderst du unter Optionen > Steuerung > Tastenbelegung.
-Teile deine Bauten oder hol dir Hilfe im Discord: {0}
+Poste deine Bauten in unserem Discord, damit sie in Build Blueprint aufgenommen werden: {0}
 ist falsch herum
 sollte {0}
 nach oben zeigen

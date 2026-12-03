@@ -799,7 +799,7 @@ Auto-swap: holding {0}
 discord.gg/xD6zRFZ87P
 Build Blueprint is ready - press Page Up to open it.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.
-Share your builds or get help on the Discord: {0}
+Post your builds on our Discord to get them added to Build Blueprint: {0}
 is the wrong way round
 should {0}
 face up
