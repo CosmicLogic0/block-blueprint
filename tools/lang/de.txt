@@ -702,6 +702,8 @@ Logic Survival ist schon in deiner Serverliste.
 Hinzugefügt! Öffne Mehrspieler, um Logic Survival beizutreten.
 Konnte nicht hinzugefügt werden - füge {0} unter Mehrspieler > Server hinzufügen hinzu.
 Auto-Tausch: du hältst {0}
+Build Blueprint ist bereit – drücke Page Up, um es zu öffnen.
+Lade eine Bau-Datei, wähle einen kostenlosen Bau aus den Vorlagen oder mach aus einem Bild einen Bau. Die Taste änderst du unter Optionen > Steuerung > Tastenbelegung.
 ist falsch herum
 sollte {0}
 nach oben zeigen

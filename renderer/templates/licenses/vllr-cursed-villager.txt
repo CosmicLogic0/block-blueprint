@@ -1,5 +1,0 @@
-VLLR: Cursed Villager by TNK
-https://modrinth.com/mod/vllr-cursed-villager
-License: MIT
-
-(no license file in the download; license as listed on Modrinth)

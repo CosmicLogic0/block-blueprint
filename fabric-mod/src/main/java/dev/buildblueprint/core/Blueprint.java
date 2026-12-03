@@ -25,6 +25,14 @@ public final class Blueprint {
         return c == 0 ? null : palette[c - 1];
     }
 
+    /** True when layer y (0 = bottom) has at least one block - build files often have empty air layers at the bottom or top. */
+    public boolean layerHasBlocks(int y) {
+        if (y < 0 || y >= sy) return false;
+        int from = y * sz * sx, to = from + sz * sx;
+        for (int i = from; i < to; i++) if (cells[i] != 0) return true;
+        return false;
+    }
+
     public int blockCount() {
         int n = 0;
         for (int c : cells) if (c != 0) n++;

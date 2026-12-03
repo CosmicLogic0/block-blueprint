@@ -36,6 +36,7 @@ final class Modules {
         Chests.init();
         SessionStore.init();
         UpdateCheck.init();
+        Welcome.init();
         run("PreviewModule");
         run("HudModule");
         run("ChestHighlight");   // green frames on the slots you need, inside chests
@@ -48,6 +49,6 @@ final class Modules {
     static boolean openMenu() {
         Method m = call("dev.buildblueprint.client.MenuModule", "open");
         if (m == null) return false;
-        try { m.invoke(null); return true; } catch (ReflectiveOperationException | LinkageError e) { return false; }
+        try { m.invoke(null); Welcome.opened(); return true; } catch (ReflectiveOperationException | LinkageError e) { return false; }
     }
 }

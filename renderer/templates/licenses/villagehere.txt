@@ -1,5 +1,0 @@
-VillageHere by Andyroo
-https://modrinth.com/datapack/villagehere
-License: MIT
-
-(no license file in the download; license as listed on Modrinth)

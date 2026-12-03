@@ -418,6 +418,7 @@ public final class UiTest {
             case "tour" -> { Settings.tourDone = false; Mc.setScreen(new MaterialsScreen()); }   // a new player's first menu: the tour opens
             case "help-keys" -> {   // the shortcut page (and: did the tour open by itself?)
                 System.out.println("BBUITEST tour: shown " + Settings.tourDone + " on " + (Mc.screen() == null ? "none" : Mc.screen().getClass().getSimpleName()));
+                System.out.println("BBUITEST welcome key: " + Welcome.menuKey());
                 Mc.setScreen(new HelpScreen(null, 8));
             }
             case "settings-extras" -> { SettingsScreen.more = false; SettingsScreen.extras = true; Mc.setScreen(new SettingsScreen(null)); }

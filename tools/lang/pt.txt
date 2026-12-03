@@ -702,6 +702,8 @@ Logic Survival já está na sua lista de servidores.
 Adicionado! Abra o Multijogador para entrar no Logic Survival.
 Não deu para adicionar - adicione {0} em Multijogador > Adicionar servidor.
 Troca automática: segurando {0}
+O Build Blueprint está pronto: aperte Page Up para abrir.
+Carregue um arquivo de construção, escolha uma grátis em Modelos ou transforme uma imagem em construção. Mude a tecla em Opções > Controles > Atalhos.
 está virado errado
 deveria {0}
 virar para cima
