@@ -14,6 +14,9 @@ const BUILDY = /structure|village|house|tower|ship|castle|dungeon|ruin|temple|bu
 const OUT = process.argv[2] || 'out';
 const MAX_PER_PROJECT = 60, MIN_BLOCKS = 60, MAX_BYTES = 120_000_000;
 const SKIP_BLOCKS = new Set(['jigsaw', 'structure_block', 'structure_void', 'air', 'cave_air', 'void_air']);
+// Minecraft's own village / shipwreck / end city piece names: packs that reuse them are copies or recolors of Mojang's builds
+const VANILLA_PIECE = /((plains|desert|savanna|snowy|taiga|swamp|jungle|birch(forest)?|dark_?forest|forest|mangrove|cherry|badlands|mesa|beach|mushroom)_(armorer(_house)?|butcher_shop|cartographer(_house)?|fisher_cottage|fletcher_house|library|masons?_house|shepherds?_house|tannery|tool_?smith|weaponsmith|temple|(small|medium|big)_house|animal_pen|meeting_point|stable|lamp_?\d*)|rightsideup_(full|fronthalf|backhalf)|upsidedown_(full|fronthalf|backhalf)|sideways_(full|fronthalf|backhalf)|with_mast|end_ship)(_degraded)?_?\d*\.nbt$/i;
+const shapeKeys = new Set();   // same shape already kept (a recolor in another wood or stone)
 fs.mkdirSync(path.join(OUT, 'schem'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'licenses'), { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -68,6 +71,23 @@ for (const h of hits) {
         const b = S.schematicToBuild(new Uint8Array(raw), path.basename(e.entryName, '.nbt'));
         const blocks = b.blocks.filter((x) => !SKIP_BLOCKS.has(x[3]));
         if (blocks.length < MIN_BLOCKS) continue;
+        if (VANILLA_PIECE.test(e.entryName)) continue;                     // a Minecraft structure piece, or a recolor of one
+        if (b.blocks.filter((x) => x[3] === 'jigsaw').length >= 3) continue;   // a piece of a bigger generated structure
+        {   // a solid box (a room meant to be buried underground): almost every spot on the outside is filled
+          let mn0 = [1e9, 1e9, 1e9], mx0 = [-1e9, -1e9, -1e9];
+          for (const [x, y, z] of blocks) { mn0 = [Math.min(mn0[0], x), Math.min(mn0[1], y), Math.min(mn0[2], z)]; mx0 = [Math.max(mx0[0], x), Math.max(mx0[1], y), Math.max(mx0[2], z)]; }
+          const w = mx0[0] - mn0[0] + 1, hh = mx0[1] - mn0[1] + 1, d = mx0[2] - mn0[2] + 1;
+          const set = new Set(blocks.map(([x, y, z]) => x + ',' + y + ',' + z));
+          let shell = 0, filled = 0;
+          for (let x = mn0[0]; x <= mx0[0]; x++) for (let y = mn0[1]; y <= mx0[1]; y++) for (let z = mn0[2]; z <= mx0[2]; z++) {
+            if (x !== mn0[0] && x !== mx0[0] && y !== mx0[1] && z !== mn0[2] && z !== mx0[2]) continue;
+            shell++; if (set.has(x + ',' + y + ',' + z)) filled++;
+          }
+          if (w > 3 && d > 3 && hh > 3 && filled / shell > 0.85) continue;
+          const key = [...set].sort().join(';');
+          if (shapeKeys.has(key)) continue;
+          shapeKeys.add(key);
+        }
         if (blocks.some((x) => String(x[3]).includes(':'))) continue;   // modded blocks: the app can't show them
         const types = new Set(blocks.map((x) => x[3]));
         if (types.size < 4) continue;                                    // a slab of one block isn't a build
