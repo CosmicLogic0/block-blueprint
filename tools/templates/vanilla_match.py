@@ -27,7 +27,7 @@ def read(data):
     if data[:2] == b'\x1f\x8b': data = gzip.decompress(data)
     t = nbtlib.File.parse(io.BytesIO(data))
     pal = t['palette'] if 'palette' in t else t['palettes'][0]
-    names = [str(b['Name']).split(':')[-1] for b in pal]
+    names = [str(b.get('Name', b.get('id'))).split(':')[-1] for b in pal]
     size = tuple(int(v) for v in t['size'])
     out = {}
     for b in t['blocks']:

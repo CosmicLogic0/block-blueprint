@@ -13,7 +13,7 @@ SKIP = {'minecraft:air', 'minecraft:cave_air', 'minecraft:void_air', 'minecraft:
 
 def load(p):
     t = nbtlib.load(p)
-    pal = [str(b['Name']) for b in t['palette']] if 'palette' in t else [str(b['Name']) for b in t['palettes'][0]]
+    pal = [str(b.get('Name', b.get('id'))) for b in t['palette']] if 'palette' in t else [str(b.get('Name', b.get('id'))) for b in t['palettes'][0]]
     size = [int(v) for v in t['size']]
     cnt = collections.Counter(); jig = 0; ys = collections.Counter(); pos = []
     for b in t['blocks']:
