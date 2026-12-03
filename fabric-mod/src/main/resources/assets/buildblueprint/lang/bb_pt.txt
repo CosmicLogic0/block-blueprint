@@ -703,6 +703,8 @@ Logic Survival is already in your server list.	Logic Survival já está na sua l
 Added! Open Multiplayer to join Logic Survival.	Adicionado! Abra o Multijogador para entrar no Logic Survival.
 Couldn't add it - add {0} in Multiplayer > Add Server.	Não deu para adicionar - adicione {0} em Multijogador > Adicionar servidor.
 Auto-swap: holding {0}	Troca automática: segurando {0}
+Build Blueprint is ready - press Page Up to open it.	O Build Blueprint está pronto: aperte Page Up para abrir.
+Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	Carregue um arquivo de construção, escolha uma grátis em Modelos ou transforme uma imagem em construção. Mude a tecla em Opções > Controles > Atalhos.
 is the wrong way round	está virado errado
 should {0}	deveria {0}
 face up	virar para cima
