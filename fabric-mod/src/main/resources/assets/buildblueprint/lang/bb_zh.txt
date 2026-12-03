@@ -249,18 +249,23 @@ My picture	我的图片
 Build from a picture	用图片建造
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.	竖立：面向你的一面墙。平铺：铺在地上。地图画：让这里的地图显示这张图片。
 How many blocks across the long side of the picture is (up to 256).	图片长边有多少个方块（最多 256）。
-Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare.	地毯便宜又快（16 种颜色）。所有地图颜色会用到地图能显示的全部方块（约 60 种颜色），有些很稀有。
-Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks.	羊毛、混凝土和陶瓦容易获得，颜色也多。所有完整方块颜色最接近，但会用到更稀有的方块。
+Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.	地毯便宜又快（16 种颜色）。所有地图颜色会用上地图能显示的全部方块（约 60 种颜色），其中一些很稀有。只用我有的：只用你身上或附近箱子里的方块。
+Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks. Only ones I have: just the blocks you carry or have in chests near you.	羊毛、混凝土和陶瓦容易获得，颜色也多。所有完整方块颜色最接近，但会用到更稀有的方块。只用我有的：只用你身上或附近箱子里的方块。
+Makes the picture lighter (+) or darker (-) before the blocks are picked. Click to reset.	在挑选方块前把图片调亮（+）或调暗（-）。点击重置。
+More contrast (+) makes colors stand apart, so dull or washed-out pictures come out clearer. Less (-) softens them. Click to reset.	提高对比度（+）让颜色更分明，暗淡或发白的图片会更清楚。降低（-）则更柔和。点击重置。
 The map's zoom level. Zoomed-out maps cover more ground: each map pixel is a bigger square of blocks.	地图的缩放级别。缩得越小的地图覆盖范围越大：每个地图像素是更大的一块方块。
 Flat is easy to build. Staircase steps the blocks up and down so the map shows 3 shades of each color - nicer, but taller and harder to build.	平面容易建造。阶梯会让方块上下错开，地图就能显示每种颜色的 3 种深浅——更好看，但更高也更难建。
 Saves it in Saved builds. Load it into the world from there.	保存到“已保存的建筑”。从那里加载到世界中。
 Build here (map grid)	在这里建造（地图网格）
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.	保存并放到你所在的位置，与地图网格对齐，这样在这里做的地图会显示整张图片。
 Back	返回
+Brightness {0}	亮度 {0}
+Contrast {0}	对比度 {0}
 Lying flat (floor)	平铺（地面）
 Map art	地图画
 Standing up (wall)	竖立（墙）
 Maps: {0} x {1}	地图：{0} x {1}
+Blocks: only ones I have	方块：只用我有的
 Blocks: carpets	方块：地毯
 Blocks: every map color	方块：所有地图颜色
 Zoom {0} ({1} blocks a map)	缩放 {0}（每张地图 {1} 格）
@@ -269,8 +274,10 @@ Shading: flat	明暗：平面
 {0} x {1} blocks	{0} x {1} 个方块
 Blocks: every full block	方块：所有完整方块
 Blocks: wool, concrete...	方块：羊毛、混凝土...
+You have none of the blocks a picture can use: get some wool, concrete or terracotta.	你没有图片能用的方块：去拿些羊毛、混凝土或陶瓦。
 No blocks to use.	没有可用的方块。
 Too big: at most {0} blocks across. Pick fewer maps or a lower zoom.	太大了：最多 {0} 格宽。请选更少的地图或更低的缩放。
+You have none of the blocks a map can show: get some carpets or wool.	你没有地图能显示的方块：去拿些地毯或羊毛。
 Too tall for most worlds ({0} blocks): try flat shading or a lower zoom.	对大多数世界来说太高了（{0} 格）：试试平面明暗或更低的缩放。
 Couldn't read that picture.	无法读取该图片。
 Map art placed on the map grid: {0}, {1}. Make a map standing anywhere on it.	地图画已按地图网格放置：{0}，{1}。站在它上面任意位置制作地图即可。
@@ -719,6 +726,11 @@ Auto-swap: holding {0}	自动切换：手持 {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint 已就绪——按 Page Up 打开。
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	加载建筑文件、从模板中挑选免费建筑，或把图片变成建筑。可在 选项 > 控制 > 按键绑定 中更改按键。
 Post your builds on our Discord to get them added to Build Blueprint: {0}	在我们的 Discord 发布你的建筑，就能被加入 Build Blueprint：{0}
+Map art: you're on the map	地图画：你在地图上
+Map art: you're on map {0} of {1}	地图画：你在第 {0} 张地图上（共 {1} 张）
+Use an empty map here to make it	在这里使用空地图来制作
+Make a map here, then zoom it out once	在这里制作地图，然后扩大一次
+Make a map here, then zoom it out {0} times	在这里制作地图，然后扩大 {0} 次
 is the wrong way round	方向放反了
 should {0}	应该{0}
 face up	朝上

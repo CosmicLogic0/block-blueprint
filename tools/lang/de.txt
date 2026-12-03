@@ -248,18 +248,23 @@ Mein Bild
 Aus einem Bild bauen
 Stehend: eine Wand vor dir. Liegend: auf dem Boden. Map-Art: damit eine Karte des Ortes das Bild zeigt.
 Wie viele Blöcke die lange Seite des Bildes hat (bis 256).
-Teppiche sind billig und schnell (16 Farben). Alle Kartenfarben nutzen alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche davon selten.
-Wolle, Beton und Keramik sind leicht zu bekommen und haben viele Farben. Alle vollen Blöcke geben die genauesten Farben, brauchen aber seltenere Blöcke.
+Teppiche sind billig und schnell (16 Farben). Jede Kartenfarbe nutzt alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche selten. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
+Wolle, Beton und Keramik sind leicht zu bekommen und haben viele Farben. Jeder volle Block gibt die genauesten Farben, nutzt aber seltenere Blöcke. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
+Macht das Bild heller (+) oder dunkler (-), bevor die Blöcke gewählt werden. Klicken zum Zurücksetzen.
+Mehr Kontrast (+) hebt die Farben voneinander ab, so werden matte oder blasse Bilder klarer. Weniger (-) macht sie weicher. Klicken zum Zurücksetzen.
 Die Zoomstufe der Karte. Herausgezoomte Karten decken mehr Fläche ab: jedes Kartenpixel ist ein größeres Quadrat aus Blöcken.
 Flach ist leicht zu bauen. Treppe setzt die Blöcke höher und tiefer, damit die Karte 3 Töne jeder Farbe zeigt - schöner, aber höher und schwerer zu bauen.
 Speichert es in Gespeicherte Bauwerke. Von dort in die Welt laden.
 Hier bauen (Kartenraster)
 Speichert es und setzt es dort in die Welt, wo du stehst, am Kartenraster ausgerichtet, damit eine hier gemachte Karte das ganze Bild zeigt.
 Zurück
+Helligkeit {0}
+Kontrast {0}
 Liegend (Boden)
 Map-Art
 Stehend (Wand)
 Karten: {0} x {1}
+Blöcke: nur meine
 Blöcke: Teppiche
 Blöcke: alle Kartenfarben
 Zoom {0} ({1} Blöcke pro Karte)
@@ -268,8 +273,10 @@ Schattierung: flach
 {0} x {1} Blöcke
 Blöcke: alle vollen
 Blöcke: Wolle, Beton...
+Du hast keinen der Blöcke, die ein Bild nutzen kann: hol dir Wolle, Beton oder Keramik.
 Keine Blöcke verfügbar.
 Zu groß: höchstens {0} Blöcke breit. Wähle weniger Karten oder weniger Zoom.
+Du hast keinen der Blöcke, die eine Karte zeigen kann: hol dir Teppiche oder Wolle.
 Zu hoch für die meisten Welten ({0} Blöcke): versuch flache Schattierung oder weniger Zoom.
 Das Bild konnte nicht gelesen werden.
 Map-Art am Kartenraster gesetzt: {0}, {1}. Mach eine Karte, während du irgendwo darauf stehst.
@@ -718,6 +725,11 @@ Auto-Tausch: du hältst {0}
 Build Blueprint ist bereit – drücke Page Up, um es zu öffnen.
 Lade eine Bau-Datei, wähle einen kostenlosen Bau aus den Vorlagen oder mach aus einem Bild einen Bau. Die Taste änderst du unter Optionen > Steuerung > Tastenbelegung.
 Poste deine Bauten in unserem Discord, damit sie in Build Blueprint aufgenommen werden: {0}
+Kartenkunst: du stehst auf der Karte
+Kartenkunst: du stehst auf Karte {0} von {1}
+Benutze hier eine leere Karte
+Mach hier eine Karte und vergrößere sie dann einmal
+Mach hier eine Karte und vergrößere sie dann {0} Mal
 ist falsch herum
 sollte {0}
 nach oben zeigen

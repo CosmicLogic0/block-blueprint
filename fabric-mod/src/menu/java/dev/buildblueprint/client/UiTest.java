@@ -412,7 +412,10 @@ public final class UiTest {
                 try { javax.imageio.ImageIO.write(im, "png", out); } catch (java.io.IOException e) { throw new RuntimeException(e); }
                 Mc.setScreen(new PictureScreen(null, "test-picture.png", out.toByteArray()));
             }
-            case "picture-check" -> System.out.println("BBUITEST picture: " + (Mc.screen() instanceof PictureScreen ? ((PictureScreen) Mc.screen()).blocks() : -1) + " blocks");
+            case "picture-check" -> {
+                System.out.println("BBUITEST picture: " + (Mc.screen() instanceof PictureScreen ? ((PictureScreen) Mc.screen()).blocks() : -1) + " blocks");
+                if (Mc.screen() instanceof PictureScreen) System.out.println("BBUITEST picture adjust: " + ((PictureScreen) Mc.screen()).testArt());
+            }
             case "map-art" -> {   // the same picture as map art: 2 x 1 maps of carpets
                 PictureScreen.testMode(2);
                 java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(60, 30, java.awt.image.BufferedImage.TYPE_INT_ARGB);

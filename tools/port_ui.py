@@ -13,7 +13,7 @@ MOD = ROOT / 'fabric-mod/src'
 FILES = [(SRC, n) for n in ['MaterialsScreen', 'SettingsScreen', 'CopyScreen', 'SwapScreen', 'SavedBuildsScreen', 'MenuModule', 'UiKit', 'HudModule', 'UiTest', 'HelpScreen', 'ChestHighlight', 'CoopScreen', 'TemplatesScreen', 'BuildPicture', 'ShoppingScreen', 'SyncClient', 'ServerScreen', 'PictureScreen']] + \
         [(MOD / 'keys/java/dev/buildblueprint/client', 'KeysModule'), (MOD / 'main/java/dev/buildblueprint/client', 'Copier'),
          (MOD / 'main/java/dev/buildblueprint/client', 'Swapper')] + \
-        [(MOD / 'main/java/dev/buildblueprint/client', n) for n in ['Materials', 'Settings', 'Coop', 'Mistakes', 'Hide', 'Stats', 'Tr', 'Hint', 'Chat', 'Welcome']]
+        [(MOD / 'main/java/dev/buildblueprint/client', n) for n in ['Materials', 'Settings', 'Coop', 'Mistakes', 'Hide', 'Stats', 'Tr', 'Hint', 'Chat', 'Welcome', 'MapHelp']]
 GLFW = {'LCONTROL': 'LEFT_CONTROL', 'RCONTROL': 'RIGHT_CONTROL', 'LSHIFT': 'LEFT_SHIFT', 'RSHIFT': 'RIGHT_SHIFT', 'PAGEDOWN': 'PAGE_DOWN', 'PAGEUP': 'PAGE_UP', 'LALT': 'LEFT_ALT', 'RALT': 'RIGHT_ALT', 'EQUALS': 'EQUAL'}
 
 SUBS = [
