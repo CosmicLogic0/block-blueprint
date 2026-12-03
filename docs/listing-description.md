@@ -65,6 +65,12 @@ Put Build Blueprint on the server too and players can invite each other in game 
 - **Fabric, Forge and NeoForge servers:** put this same mod file in the server's mods folder.
 - It never changes the world, and players without the mod notice nothing. Don't want your build shared? Settings > Extras > Share my build: OFF.
 
+## 💬 Discord: submit your builds
+
+Join the CosmicLogic Discord: **https://discord.gg/xD6zRFZ87P**
+
+Made a great build? Post it in the **build-submissions** forum with the build file (.nbt, .schem, .schematic, .litematic or .mcstructure) and 3 screenshots from different angles. Accepted builds are added to the free **Templates** in game, with your name on them. It's also the place to get help, suggest features and see what's coming next.
+
 ## 🎮 Play on the creator's server
 
 **Logic Survival** (`play.logicsurvival.fyi`) is the survival server run by the maker of this mod. **Heads up:** the mod adds Logic Survival to the end of your Multiplayer server list once, the first time it starts. If you don't want it, just delete it there - it won't come back by itself (How it works → More helpers can add it again).
