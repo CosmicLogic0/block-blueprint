@@ -56,8 +56,11 @@ m_cinchs_abandoned_houses_abandoned_houses_normal_abandoned_houses_abandoned_hou
 m_summoner_datapack_abandoned_hut	m_summoner_datapack_abandoned_hut.nbt	Abandoned Hut	Houses	7x7x7	199	whitnlan000	MIT	https://modrinth.com/datapack/summoner-datapack
 m_cinchs_abandoned_houses_abandoned_houses_normal_abandoned_houses_abandoned_mas	m_cinchs_abandoned_houses_abandoned_houses_normal_abandoned_houses_abandoned_mas.nbt	Abandoned Masons House	Houses	13x9x11	511	cinchtail	MIT	https://modrinth.com/mod/cinchs-abandoned-houses
 m_cinchs_abandoned_houses_abandoned_houses_abandoned_taiga_houses_abandoned_taig	m_cinchs_abandoned_houses_abandoned_houses_abandoned_taiga_houses_abandoned_taig.nbt	Abandoned Taiga House 1	Houses	12x14x13	714	cinchtail	MIT	https://modrinth.com/mod/cinchs-abandoned-houses
+m_clutter_and_homes_abandoned_acacia_house_1	m_clutter_and_homes_abandoned_acacia_house_1.nbt	Acacia Stilt House	Houses	12x13x10	490	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_combat_structures_acacia_traveling_trade_boat	m_combat_structures_acacia_traveling_trade_boat.nbt	Acacia Traveling Trade Boat	Ships	10x10x17	664	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_celestial_adventure_ancient_church	m_celestial_adventure_ancient_church.nbt	Ancient Church	Ruins & Temples	12x10x5	218	hde020812	Apache-2.0	https://modrinth.com/mod/celestial_adventure
+m_dungeons_and_dragons_ancient_dungeon	m_dungeons_and_dragons_ancient_dungeon.nbt	Ancient Hall	Community Builds	25x15x41	5418	Colossal_Sanctuary	MIT	https://modrinth.com/mod/dungeons-and-dragons
+m_abandoned_world_ancient_pyramid	m_abandoned_world_ancient_pyramid.nbt	Ancient Pyramid	Community Builds	47x25x47	17533	Bubobaric	MIT	https://modrinth.com/mod/abandoned-world
 m_bloxys_structures_ancientmonolith5	m_bloxys_structures_ancientmonolith5.nbt	Ancientmonolith5	Community Builds	39x209x73	242138	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
 m_above_and_below_apothecary	m_above_and_below_apothecary.nbt	Apothecary	Community Builds	15x18x13	1428	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
 m_skysprawl_sky_village_profession_archer	m_skysprawl_sky_village_profession_archer.nbt	Archer	Community Builds	9x11x15	275	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
@@ -80,11 +83,16 @@ m_my_village_pack_swamp_village_barn	m_my_village_pack_swamp_village_barn.nbt	Ba
 m_basalt_arena_basalt_arena	m_basalt_arena_basalt_arena.nbt	Basalt Arena	Community Builds	47x27x47	12426	LAirHisson	MIT	https://modrinth.com/mod/basalt-arena
 m_battle_castles_battlecastlebutgood	m_battle_castles_battlecastlebutgood.nbt	Battlecastlebutgood	Castles & Forts	33x16x36	7021	creamtip	Apache-2.0	https://modrinth.com/mod/battle-castles
 m_combat_structures_beach_house	m_combat_structures_beach_house.nbt	Beach House	Houses	12x12x15	853	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
+m_understructure_liminal_nostalgic_builds_big_brick_house	m_understructure_liminal_nostalgic_builds_big_brick_house.nbt	Big Brick House	Houses	30x14x16	1749	WorkerBee	MIT	https://modrinth.com/datapack/understructure-liminal-nostalgic-builds
+m_clutter_and_homes_abandoned_cherry_4	m_clutter_and_homes_abandoned_cherry_4.nbt	Big Cherry Cottage	Houses	15x14x15	1375	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_more_villages_datapack_village_cherry_town_center_big_cherry_tree	m_more_villages_datapack_village_cherry_town_center_big_cherry_tree.nbt	Big Cherry Tree	Community Builds	35x31x38	3478	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
+m_villages_reimagined_big_rich_house1	m_villages_reimagined_big_rich_house1.nbt	Big Family House	Houses	26x15x21	2116	Kootryne	MIT	https://modrinth.com/mod/villages-reimagined
+m_bloxys_structures_cowlinoutpost5	m_bloxys_structures_cowlinoutpost5.nbt	Big Forest Outpost	Camps & Outposts	65x17x65	9187	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
 m_more_villages_datapack_village_underground_buildings_big_house	m_more_villages_datapack_village_underground_buildings_big_house.nbt	Big House	Houses	9x12x10	563	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_more_villages_datapack_village_cherry_buildings_big_house	m_more_villages_datapack_village_cherry_buildings_big_house.nbt	Big House	Houses	17x16x9	712	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_deserters_camps_acacia_big_camp_buildings_big_magician_tent	m_deserters_camps_acacia_big_camp_buildings_big_magician_tent.nbt	Big Magician Tent	Camps & Outposts	13x8x10	345	Swuks	MIT	https://modrinth.com/datapack/deserters-camps
 m_complementary_structures_b_big_oak_house	m_complementary_structures_b_big_oak_house.nbt	Big Oak House	Houses	22x21x15	2316	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_big_oak_tree	m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_big_oak_tree.nbt	Big Oak Tree	Community Builds	26x22x22	2390	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
 m_kogtyv_tav_desert_pyramid_centers_big_pyramid_01	m_kogtyv_tav_desert_pyramid_centers_big_pyramid_01.nbt	Big Pyramid 01	Community Builds	40x20x38	6548	kogtyv	MIT	https://modrinth.com/mod/kogtyv-tav
 m_deserters_camps_acacia_big_camp_buildings_big_sleeping_tent	m_deserters_camps_acacia_big_camp_buildings_big_sleeping_tent.nbt	Big Sleeping Tent	Camps & Outposts	13x8x10	340	Swuks	MIT	https://modrinth.com/datapack/deserters-camps
 m_it_takes_a_pillage_continuation_pillager_camp_big_tent	m_it_takes_a_pillage_continuation_pillager_camp_big_tent.nbt	Big Tent	Camps & Outposts	9x7x9	153	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
@@ -93,13 +101,18 @@ m_immersive_aircraft_structures_biplane_airfield	m_immersive_aircraft_structures
 m_combat_structures_birch_cottage	m_combat_structures_birch_cottage.nbt	Birch Cottage	Houses	12x14x17	1178	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_overworld_biome_additions_birch_house	m_overworld_biome_additions_birch_house.nbt	Birch House	Houses	14x9x14	612	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_birch_house_structure_birch_house	m_birch_house_structure_birch_house.nbt	Birch House	Houses	13x9x13	779	ManilManune	MIT	https://modrinth.com/datapack/birch-house-structure
+m_clutter_and_homes_abandoned_birch_2	m_clutter_and_homes_abandoned_birch_2.nbt	Birch House	Houses	13x10x9	425	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_tales_of_silta_birch_outpost	m_tales_of_silta_birch_outpost.nbt	Birch Outpost	Camps & Outposts	13x16x8	328	frantisekv8	Apache-2.0	https://modrinth.com/datapack/tales-of-silta
 m_piersprawl_ocean_village_profession_blacksmith	m_piersprawl_ocean_village_profession_blacksmith.nbt	Blacksmith	Village Buildings	12x8x11	363	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
 m_pale_garden_village_village_pale_buildings_blacksmith	m_pale_garden_village_village_pale_buildings_blacksmith.nbt	Blacksmith	Decor	9x10x11	381	Luminyst	MIT	https://modrinth.com/datapack/pale-garden-village
+m_above_and_below_fountain	m_above_and_below_fountain.nbt	Blackstone Fountain	Decor	11x10x11	297	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
+m_complementary_structures_b_blackstone_tower	m_complementary_structures_b_blackstone_tower.nbt	Blackstone Tower	Towers	17x26x17	2172	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_tales_of_silta_tent_taiga	m_tales_of_silta_tent_taiga.nbt	Blue Tent	Camps & Outposts	9x5x13	213	frantisekv8	Apache-2.0	https://modrinth.com/datapack/tales-of-silta
 m_combat_structures_boat	m_combat_structures_boat.nbt	Boat	Ships	9x25x31	1008	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_neopasterdream_bocchi_0	m_neopasterdream_bocchi_0.nbt	Bocchi 0	Community Builds	14x17x16	867	LOAE_U987	MIT	https://modrinth.com/mod/neopasterdream
 m_more_mob_tower_variants_bogged	m_more_mob_tower_variants_bogged.nbt	Bogged	Towers	16x22x15	1675	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_more_mob_tower_variants_breeze	m_more_mob_tower_variants_breeze.nbt	Breeze	Towers	15x22x15	1660	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
+m_villages_reimagined_school	m_villages_reimagined_school.nbt	Brick School	Community Builds	18x22x24	3451	Kootryne	MIT	https://modrinth.com/mod/villages-reimagined
 m_skysprawl_sky_village_bridges_bridge_long	m_skysprawl_sky_village_bridges_bridge_long.nbt	Bridge Long	Decor	20x4x7	174	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
 m_skysprawl_sky_village_bridges_building_stack_quad	m_skysprawl_sky_village_bridges_building_stack_quad.nbt	Building Stack Quad	Decor	29x41x29	2060	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
 m_ldshadowladys_chicken_dungeons_rebrushed_bunny	m_ldshadowladys_chicken_dungeons_rebrushed_bunny.nbt	Bunny	Community Builds	10x22x9	373	XunaBerry	MIT	https://modrinth.com/mod/ldshadowladys-chicken-dungeons-rebrushed
@@ -112,6 +125,7 @@ m_expanded_caves_cabins_cabin_spruce	m_expanded_caves_cabins_cabin_spruce.nbt	Ca
 m_it_takes_a_pillage_continuation_pillager_camp_cages	m_it_takes_a_pillage_continuation_pillager_camp_cages.nbt	Cages	Camps & Outposts	9x10x18	476	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_various_structures_camp	m_various_structures_camp.nbt	Camp	Camps & Outposts	11x5x15	231	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_piersprawl_ocean_village_rec_camp_pit	m_piersprawl_ocean_village_rec_camp_pit.nbt	Camp Pit	Camps & Outposts	11x7x11	210	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
+m_lairs_structures_tente	m_lairs_structures_tente.nbt	Camp Tent	Camps & Outposts	9x11x12	665	LAirHisson	MIT	https://modrinth.com/mod/lairs-structures
 m_ancient_ruins_campsite_well	m_ancient_ruins_campsite_well.nbt	Campsite Well	Ruins & Temples	15x9x15	982	MingXti	MIT	https://modrinth.com/mod/ancient-ruins
 m_luwus_wayfarers_capsule_capsule_cherry_t4	m_luwus_wayfarers_capsule_capsule_cherry_t4.nbt	Capsule Cherry T4	Community Builds	17x44x17	3324	Luwushi	MIT	https://modrinth.com/datapack/luwus-wayfarers-capsule
 m_luwus_wayfarers_capsule_capsule_darkforest_t4	m_luwus_wayfarers_capsule_capsule_darkforest_t4.nbt	Capsule Darkforest T4	Community Builds	15x43x15	3102	Luwushi	MIT	https://modrinth.com/datapack/luwus-wayfarers-capsule
@@ -125,9 +139,12 @@ m_piersprawl_ocean_village_farms_carrot_farm	m_piersprawl_ocean_village_farms_ca
 m_cozy_cabins_and_cottages_cartagraphers_house	m_cozy_cabins_and_cottages_cartagraphers_house.nbt	Cartagraphers House	Houses	13x12x12	689	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_my_village_pack_swamp_village_cartographer	m_my_village_pack_swamp_village_cartographer.nbt	Cartographer	Community Builds	9x8x9	343	Libliga	MIT	https://modrinth.com/mod/my_village_pack
 m_timo_cherry_cartographer	m_timo_cherry_cartographer.nbt	Cartographer	Community Builds	9x18x11	443	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_sakes_structures_dungeons_lone_cartographer	m_sakes_structures_dungeons_lone_cartographer.nbt	Cartographer Hill	Community Builds	18x7x17	840	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
 m_more_villages_datapack_village_cherry_buildings_cartographer_house_1	m_more_villages_datapack_village_cherry_buildings_cartographer_house_1.nbt	Cartographer House 1	Houses	11x10x15	641	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_cartographer_tower_base	m_mvs_moogs_voyager_structure_config_pack_1_20_0_cartographer_tower_base.nbt	Cartographer Tower	Towers	22x48x18	2544	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
 m_berezkas_castle_caste_evil	m_berezkas_castle_caste_evil.nbt	Caste Evil	Castles & Forts	20x12x21	1400	berezka	MIT	https://modrinth.com/mod/berezkas-castle
 m_berezkas_castle_caste_ruins	m_berezkas_castle_caste_ruins.nbt	Caste Ruins	Castles & Forts	20x12x21	1328	berezka	MIT	https://modrinth.com/mod/berezkas-castle
+m_berezkas_castle_caste_ruins2	m_berezkas_castle_caste_ruins2.nbt	Castle Ruins	Castles & Forts	20x12x21	1342	berezka	MIT	https://modrinth.com/mod/berezkas-castle
 m_more_chinese_structures_castle_castle_top	m_more_chinese_structures_castle_castle_top.nbt	Castle Top	Castles & Forts	31x18x31	1944	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_ctw_datapack_castle1	m_ctw_datapack_castle1.nbt	Castle1	Castles & Forts	34x37x33	7546	MrMagmaPT	MIT	https://modrinth.com/datapack/ctw-datapack
 m_ctw_datapack_castle2	m_ctw_datapack_castle2.nbt	Castle2	Castles & Forts	35x38x33	7745	MrMagmaPT	MIT	https://modrinth.com/datapack/ctw-datapack
@@ -135,10 +152,18 @@ m_ctw_datapack_castle3	m_ctw_datapack_castle3.nbt	Castle3	Castles & Forts	35x38x
 m_ctw_datapack_castle4	m_ctw_datapack_castle4.nbt	Castle4	Castles & Forts	34x37x24	3964	MrMagmaPT	MIT	https://modrinth.com/datapack/ctw-datapack
 m_ldshadowladys_chicken_dungeons_rebrushed_cat	m_ldshadowladys_chicken_dungeons_rebrushed_cat.nbt	Cat	Community Builds	11x17x9	350	XunaBerry	MIT	https://modrinth.com/mod/ldshadowladys-chicken-dungeons-rebrushed
 m_it_takes_a_pillage_continuation_bastille_center_tower	m_it_takes_a_pillage_continuation_bastille_center_tower.nbt	Center Tower	Towers	27x22x27	1918	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
+m_timo_cherry_armorer	m_timo_cherry_armorer.nbt	Cherry Armorer	Community Builds	9x10x13	331	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_clutter_and_homes_abandoned_cherry_2	m_clutter_and_homes_abandoned_cherry_2.nbt	Cherry Cottage	Houses	15x14x12	797	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_overworld_biome_additions_cherry_house	m_overworld_biome_additions_cherry_house.nbt	Cherry House	Houses	14x8x14	595	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_svm_powers_cherry_house	m_svm_powers_cherry_house.nbt	Cherry House	Houses	11x9x11	408	LordGacie	MIT	https://modrinth.com/datapack/svm-powers
+m_timo_cherry_house_1	m_timo_cherry_house_1.nbt	Cherry House	Houses	11x9x13	368	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
 m_svm_powers_cherry_house5	m_svm_powers_cherry_house5.nbt	Cherry House5	Houses	9x11x9	287	LordGacie	MIT	https://modrinth.com/datapack/svm-powers
+m_timo_cherry_shepherd	m_timo_cherry_shepherd.nbt	Cherry Shepherd House	Community Builds	11x11x17	518	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_svm_powers_cherry_island	m_svm_powers_cherry_island.nbt	Cherry Sky Island	Community Builds	36x41x39	8963	LordGacie	MIT	https://modrinth.com/datapack/svm-powers
 m_more_more_and_even_more_cherry_tree	m_more_more_and_even_more_cherry_tree.nbt	Cherry Tree	Community Builds	30x27x37	1429	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_medium_cherry_tree	m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_medium_cherry_tree.nbt	Cherry Tree	Community Builds	16x16x13	516	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
+m_bloxys_structures_cowlincampchieftain	m_bloxys_structures_cowlincampchieftain.nbt	Chieftain Camp	Camps & Outposts	34x7x35	1625	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_more_chinese_structures_castle_castle_base	m_more_chinese_structures_castle_castle_base.nbt	Chinese Castle Tower	Castles & Forts	31x37x31	13025	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_snowys_christmas_mod_christmas_tree	m_snowys_christmas_mod_christmas_tree.nbt	Christmas Tree	Community Builds	35x38x35	2610	SnowyRedstone	MIT	https://modrinth.com/mod/snowys-christmas-mod
 m_christmas_dimension_village_church	m_christmas_dimension_village_church.nbt	Church	Ruins & Temples	15x21x11	898	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
 m_slayersbeasts_church1	m_slayersbeasts_church1.nbt	Church1	Ruins & Temples	20x27x37	3866	InvictusSlayer	MIT	https://modrinth.com/mod/slayersbeasts
@@ -148,6 +173,7 @@ m_my_village_pack_swamp_village_cleric	m_my_village_pack_swamp_village_cleric.nb
 m_svm_powers_clock_tower	m_svm_powers_clock_tower.nbt	Clock Tower	Towers	11x48x11	1907	LordGacie	MIT	https://modrinth.com/datapack/svm-powers
 m_it_takes_a_pillage_continuation_bastille_gate_closed_jail	m_it_takes_a_pillage_continuation_bastille_gate_closed_jail.nbt	Closed Jail	Community Builds	27x29x36	3277	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_immersive_aircraft_structures_copperfin_deploy_station	m_immersive_aircraft_structures_copperfin_deploy_station.nbt	Copperfin Deploy Station	Community Builds	11x6x17	242	x7bbbbbbb	MIT	https://modrinth.com/mod/immersive-aircraft-structures
+m_rus_for_mods_structure_translator_council_room	m_rus_for_mods_structure_translator_council_room.nbt	Council Hall	Community Builds	24x12x19	1924	NamyPizza	MIT	https://modrinth.com/datapack/rus-for-mods-structure-translator
 m_ldshadowladys_chicken_dungeons_rebrushed_cow	m_ldshadowladys_chicken_dungeons_rebrushed_cow.nbt	Cow	Community Builds	10x17x13	343	XunaBerry	MIT	https://modrinth.com/mod/ldshadowladys-chicken-dungeons-rebrushed
 m_cozy_cabins_and_cottages_cozy_acacia_loft	m_cozy_cabins_and_cottages_cozy_acacia_loft.nbt	Cozy Acacia Loft	Houses	9x11x19	820	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_badlands_house	m_cozy_cabins_and_cottages_cozy_badlands_house.nbt	Cozy Badlands House	Houses	8x6x16	442	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
@@ -160,8 +186,10 @@ m_cozy_cabins_and_cottages_cozy_birch_farmhouse	m_cozy_cabins_and_cottages_cozy_
 m_cozy_cabins_and_cottages_cozy_cherry_cottage	m_cozy_cabins_and_cottages_cozy_cherry_cottage.nbt	Cozy Cherry Cottage	Houses	14x10x13	842	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_dark_oak_cabin	m_cozy_cabins_and_cottages_cozy_dark_oak_cabin.nbt	Cozy Dark Oak Cabin	Houses	8x10x14	554	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_desert_cookery	m_cozy_cabins_and_cottages_cozy_desert_cookery.nbt	Cozy Desert Cookery	Houses	9x6x16	449	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
+m_cozy_cabins_and_cottages_cozy_hobbit_hole	m_cozy_cabins_and_cottages_cozy_hobbit_hole.nbt	Cozy Hill House	Houses	17x9x17	972	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_houseboat	m_cozy_cabins_and_cottages_cozy_houseboat.nbt	Cozy Houseboat	Houses	7x8x14	354	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_icespike	m_cozy_cabins_and_cottages_cozy_icespike.nbt	Cozy Icespike	Houses	7x18x7	366	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
+m_cozy_cabins_and_cottages_cozy_igloo	m_cozy_cabins_and_cottages_cozy_igloo.nbt	Cozy Igloo	Houses	9x7x11	287	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_mangrove_hut	m_cozy_cabins_and_cottages_cozy_mangrove_hut.nbt	Cozy Mangrove Hut	Houses	15x12x10	587	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_oak_cabin	m_cozy_cabins_and_cottages_cozy_oak_cabin.nbt	Cozy Oak Cabin	Houses	9x11x13	607	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_cozy_cabins_and_cottages_cozy_oak_farmhouse	m_cozy_cabins_and_cottages_cozy_oak_farmhouse.nbt	Cozy Oak Farmhouse	Houses	20x15x16	1696	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
@@ -174,7 +202,12 @@ m_cozy_cabins_and_cottages_cozy_stone_lighthouse	m_cozy_cabins_and_cottages_cozy
 m_various_structures_crashed_plane	m_various_structures_crashed_plane.nbt	Crashed Plane	Community Builds	27x10x24	1611	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_more_mob_tower_variants_creeper_111	m_more_mob_tower_variants_creeper_111.nbt	Creeper 111	Towers	15x22x15	1639	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_ashships_cruise	m_ashships_cruise.nbt	Cruise	Ships	29x25x93	23714	AshKiano	MIT	https://modrinth.com/datapack/ashships
+m_bloxys_structures_illagercastle1	m_bloxys_structures_illagercastle1.nbt	Dark Oak Castle	Castles & Forts	41x22x41	8576	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
 m_overworld_biome_additions_dark_oak_house	m_overworld_biome_additions_dark_oak_house.nbt	Dark Oak House	Houses	14x8x14	578	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
+m_clutter_and_homes_abandoned_dark_3	m_clutter_and_homes_abandoned_dark_3.nbt	Dark Oak House	Houses	11x10x10	453	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_medium_dark_oak_tree	m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_medium_dark_oak_tree.nbt	Dark Oak Tree	Community Builds	26x25x26	2987	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
+m_stonevault_dungeons_towers_pillager_dungeon_entrances_entrance_tower	m_stonevault_dungeons_towers_pillager_dungeon_entrances_entrance_tower.nbt	Dark Oak Turret	Towers	9x10x9	230	Reggarf	MIT	https://modrinth.com/mod/stonevault-dungeons-towers
+m_above_and_below_throne2	m_above_and_below_throne2.nbt	Dark Throne Tower	Community Builds	20x44x35	4188	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
 m_combat_structures_darkoak_illager_ship	m_combat_structures_darkoak_illager_ship.nbt	Darkoak Illager Ship	Ships	13x35x46	4318	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_captured_serenity_serenity_decor_extra_med_1	m_captured_serenity_serenity_decor_extra_med_1.nbt	Decor Extra Med 1	Decor	16x15x16	1660	Bro-Omg56977	CC0-1.0	https://modrinth.com/datapack/captured-serenity
 m_captured_serenity_serenity_decor_extra_med_2	m_captured_serenity_serenity_decor_extra_med_2.nbt	Decor Extra Med 2	Decor	11x31x11	1918	Bro-Omg56977	CC0-1.0	https://modrinth.com/datapack/captured-serenity
@@ -183,12 +216,14 @@ m_captured_serenity_serenity_decor_extra_med_4	m_captured_serenity_serenity_deco
 m_captured_serenity_serenity_decor_large_exitmiddle	m_captured_serenity_serenity_decor_large_exitmiddle.nbt	Decor Large Exitmiddle	Decor	43x48x47	26866	Bro-Omg56977	CC0-1.0	https://modrinth.com/datapack/captured-serenity
 m_captured_serenity_serenity_decor_large_exittop	m_captured_serenity_serenity_decor_large_exittop.nbt	Decor Large Exittop	Decor	43x33x43	15317	Bro-Omg56977	CC0-1.0	https://modrinth.com/datapack/captured-serenity
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_deepslate_house	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_deepslate_house.nbt	Deepslate House	Houses	22x12x21	1529	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
+m_ancient_city_landmarks_ancient_landmark_landmarks_pyramid	m_ancient_city_landmarks_ancient_landmark_landmarks_pyramid.nbt	Deepslate Pyramid	Community Builds	15x10x15	738	Mazzarin	MIT	https://modrinth.com/datapack/ancient-city-landmarks
 m_neopasterdream_desert_cottage_0	m_neopasterdream_desert_cottage_0.nbt	Desert Cottage 0	Houses	11x9x9	330	LOAE_U987	MIT	https://modrinth.com/mod/neopasterdream
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_desert_house	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_desert_house.nbt	Desert House	Houses	10x8x12	362	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_overworld_biome_additions_desert_house	m_overworld_biome_additions_desert_house.nbt	Desert House	Houses	14x8x14	466	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_millager_village_desert_houses_desert_infantry_hut	m_millager_village_desert_houses_desert_infantry_hut.nbt	Desert Infantry Hut	Houses	8x10x8	409	LZYZL6	MIT	https://modrinth.com/mod/millager
 m_bieluuus_hard_dungeons_desert_mansion	m_bieluuus_hard_dungeons_desert_mansion.nbt	Desert Mansion	Community Builds	27x8x48	2553	Unlstd	MIT	https://modrinth.com/datapack/bieluuus-hard-dungeons
 m_villagekeeper_village_desert_town_centers_desert_meeting_point_1	m_villagekeeper_village_desert_town_centers_desert_meeting_point_1.nbt	Desert Meeting Point 1	Castles & Forts	14x12x9	565	Non	CC0-1.0	https://modrinth.com/mod/villagekeeper
+m_endless_desert_medium_oasis	m_endless_desert_medium_oasis.nbt	Desert Oasis	Community Builds	12x10x14	291	Truff1e	MIT	https://modrinth.com/datapack/endless-desert
 m_endless_desert_desert_tradesman_hut	m_endless_desert_desert_tradesman_hut.nbt	Desert Tradesman Hut	Houses	17x21x16	1539	Truff1e	MIT	https://modrinth.com/datapack/endless-desert
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_diorite_and_deepslate_ho	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_diorite_and_deepslate_ho.nbt	Diorite And Deepslate House	Houses	19x22x16	1686	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_diorite_tower	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_diorite_tower.nbt	Diorite Tower	Houses	19x24x19	2088	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
@@ -200,6 +235,7 @@ m_various_structures_enchanting_room	m_various_structures_enchanting_room.nbt	En
 m_survivalmod_end_castle	m_survivalmod_end_castle.nbt	End Castle	Castles & Forts	18x15x17	1143	Tomate65	MIT	https://modrinth.com/mod/survivalmod
 m_complementary_structures_e_end_crimson_tree_altar	m_complementary_structures_e_end_crimson_tree_altar.nbt	End Crimson Tree Altar	Community Builds	23x19x23	1659	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_easter_egg_hunt_end_egg	m_easter_egg_hunt_end_egg.nbt	End Egg	Community Builds	21x22x21	1198	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
+m_combat_structures_smallendislandhouse2	m_combat_structures_smallendislandhouse2.nbt	End Island House	Houses	17x13x21	929	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_complementary_structures_e_end_mangrove_tree_altar	m_complementary_structures_e_end_mangrove_tree_altar.nbt	End Mangrove Tree Altar	Community Builds	23x18x23	2059	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_complementary_structures_e_end_tower_2	m_complementary_structures_e_end_tower_2.nbt	End Tower 2	Towers	16x38x16	2893	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_mob_tower_variants_evoker	m_more_mob_tower_variants_evoker.nbt	Evoker	Towers	15x22x15	1521	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
@@ -209,27 +245,52 @@ m_my_village_pack_dark_grove_village_farm_2	m_my_village_pack_dark_grove_village
 m_it_takes_a_pillage_continuation_pillager_camp_farmland	m_it_takes_a_pillage_continuation_pillager_camp_farmland.nbt	Farmland	Camps & Outposts	18x7x9	303	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_roman_structures_ferrarius	m_roman_structures_ferrarius.nbt	Ferrarius	Community Builds	29x23x20	2898	ZoniCraft	MIT	https://modrinth.com/mod/roman-structures
 m_timo_cherry_fisher	m_timo_cherry_fisher.nbt	Fisher	Community Builds	12x10x20	487	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_underground_villages_village_underground_houses_fisher_cottage_1	m_underground_villages_village_underground_houses_fisher_cottage_1.nbt	Fisher Cottage	Houses	11x9x10	322	Mrbysco	MIT	https://modrinth.com/mod/underground-villages
 m_neopasterdream_fisherman_hut_0	m_neopasterdream_fisherman_hut_0.nbt	Fisherman Hut 0	Houses	7x11x7	168	LOAE_U987	MIT	https://modrinth.com/mod/neopasterdream
 m_neopasterdream_fisherman_hut_1	m_neopasterdream_fisherman_hut_1.nbt	Fisherman Hut 1	Houses	13x13x9	308	LOAE_U987	MIT	https://modrinth.com/mod/neopasterdream
 m_more_more_and_even_more_fishermans_dock	m_more_more_and_even_more_fishermans_dock.nbt	Fishermans Dock	Community Builds	21x16x23	1073	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
+m_understructure_liminal_nostalgic_builds_fishing_spot	m_understructure_liminal_nostalgic_builds_fishing_spot.nbt	Fishing Pond	Community Builds	18x4x15	814	WorkerBee	MIT	https://modrinth.com/datapack/understructure-liminal-nostalgic-builds
 m_piersprawl_ocean_village_profession_fishmonger	m_piersprawl_ocean_village_profession_fishmonger.nbt	Fishmonger	Community Builds	9x9x10	282	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
 m_timo_cherry_fletcher	m_timo_cherry_fletcher.nbt	Fletcher	Community Builds	11x11x13	438	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
 m_my_village_pack_swamp_village_fletcher	m_my_village_pack_swamp_village_fletcher.nbt	Fletcher	Community Builds	9x6x9	213	Libliga	MIT	https://modrinth.com/mod/my_village_pack
+m_bloxys_structures_floatinghouse3	m_bloxys_structures_floatinghouse3.nbt	Floating Cottage	Houses	20x27x21	2998	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_bloxys_structures_floatinghouse2fixed	m_bloxys_structures_floatinghouse2fixed.nbt	Floating House	Houses	14x21x14	1020	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_floating_islands	m_mvs_moogs_voyager_structure_config_pack_1_20_0_nature_floating_islands.nbt	Floating Islands	Community Builds	26x19x30	1527	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
+m_bloxys_structures_floating_planet	m_bloxys_structures_floating_planet.nbt	Floating Planet	Community Builds	80x47x74	49035	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_home_of_creativity_portal_altar	m_home_of_creativity_portal_altar.nbt	Floating Portal Altar	Houses	15x11x15	322	aromkot	MIT	https://modrinth.com/datapack/home-of-creativity
+m_timeworn_datapack_island_0	m_timeworn_datapack_island_0.nbt	Floating Rock Island	Community Builds	23x48x26	6999	joyboyisalive	MIT	https://modrinth.com/datapack/timeworn-datapack
+m_bloxys_structures_floatingvillage	m_bloxys_structures_floatingvillage.nbt	Floating Village	Community Builds	87x38x77	20300	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
 m_natural_structures_flowers_andbees_forest	m_natural_structures_flowers_andbees_forest.nbt	Flowers Andbees Forest	Community Builds	30x10x30	2329	NO_CHEESE_	MIT	https://modrinth.com/mod/natural-structures
 m_sakes_structures_dungeons_forbidden_house	m_sakes_structures_dungeons_forbidden_house.nbt	Forbidden House	Houses	27x31x23	5756	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
 m_easter_egg_hunt_forest_egg	m_easter_egg_hunt_forest_egg.nbt	Forest Egg	Community Builds	19x20x19	1386	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
 m_tales_of_silta_forest_hall	m_tales_of_silta_forest_hall.nbt	Forest Hall	Community Builds	20x15x20	2253	frantisekv8	Apache-2.0	https://modrinth.com/datapack/tales-of-silta
+m_no_wither_skulls_for_cwsm_forest_storm_spawn_platform	m_no_wither_skulls_for_cwsm_forest_storm_spawn_platform.nbt	Forest Hilltop House	Community Builds	23x18x21	2383	b_az	MIT	https://modrinth.com/datapack/no-wither-skulls-for-cwsm
+m_bloxys_structures_cowlinoutpost3fixed	m_bloxys_structures_cowlinoutpost3fixed.nbt	Forest Outpost	Camps & Outposts	48x17x48	6303	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_natural_structures_pond2	m_natural_structures_pond2.nbt	Forest Pond	Community Builds	16x9x17	669	NO_CHEESE_	MIT	https://modrinth.com/mod/natural-structures
+m_above_and_below_small_island2	m_above_and_below_small_island2.nbt	Forest Sky Island	Community Builds	48x42x48	25366	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
 m_bladebound_frieren_tower	m_bladebound_frieren_tower.nbt	Frieren Tower	Towers	22x48x19	2502	omueller51	MIT	https://modrinth.com/mod/bladebound
+m_dappled_dens_frog_statue	m_dappled_dens_frog_statue.nbt	Frog Statue	Decor	15x8x15	586	joshieman	MIT	https://modrinth.com/datapack/dappled-dens
+m_more_mob_tower_variants_frog	m_more_mob_tower_variants_frog.nbt	Frog Tower	Towers	15x22x15	1444	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_more_more_and_even_more_frostwood_majesty	m_more_more_and_even_more_frostwood_majesty.nbt	Frostwood Majesty	Community Builds	56x148x61	31296	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_fractum_mod_castle_full_tower_q	m_fractum_mod_castle_full_tower_q.nbt	Full Tower Q	Towers	15x35x15	2142	Gloxinia_04	Apache-2.0	https://modrinth.com/mod/fractum-mod
+m_ashsailships_alejandra	m_ashsailships_alejandra.nbt	Galleon Alejandra	Ships	80x68x25	18041	AshKiano	MIT	https://modrinth.com/datapack/ashsailships
+m_ashsailships_lucia	m_ashsailships_lucia.nbt	Galleon Lucia	Ships	72x62x25	15586	AshKiano	MIT	https://modrinth.com/datapack/ashsailships
 m_slayersbeasts_gallery	m_slayersbeasts_gallery.nbt	Gallery	Community Builds	11x15x15	472	InvictusSlayer	MIT	https://modrinth.com/mod/slayersbeasts
 m_fractum_mod_castle_gate_p	m_fractum_mod_castle_gate_p.nbt	Gate P	Castles & Forts	25x39x25	5039	Gloxinia_04	Apache-2.0	https://modrinth.com/mod/fractum-mod
 m_toms_structures_dpe_gemuetlicheueberdachung	m_toms_structures_dpe_gemuetlicheueberdachung.nbt	Gemuetlicheueberdachung	Community Builds	22x20x21	1270	GuSchu_Gaming	MIT	https://modrinth.com/datapack/toms-structures-dpe
+m_easter_egg_hunt_desert_egg	m_easter_egg_hunt_desert_egg.nbt	Giant Easter Egg	Community Builds	19x18x20	1743	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
 m_christmas_dimension_terrain_gingerbread_man_1	m_christmas_dimension_terrain_gingerbread_man_1.nbt	Gingerbread Man 1	Community Builds	3x15x11	222	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
 m_goodwill_structures_goodwill_main	m_goodwill_structures_goodwill_main.nbt	Goodwill Main	Community Builds	27x11x38	4110	RerunA	MIT	https://modrinth.com/datapack/goodwill-structures
+m_jewish_mod_sinagoga	m_jewish_mod_sinagoga.nbt	Grand Synagogue	Community Builds	74x69x41	22301	Sudak	Apache-2.0	https://modrinth.com/mod/jewish-mod
+m_timeworn_datapack_great_henge_0	m_timeworn_datapack_great_henge_0.nbt	Great Henge	Community Builds	19x10x24	382	joyboyisalive	MIT	https://modrinth.com/datapack/timeworn-datapack
+m_more_more_and_even_more_pyramid	m_more_more_and_even_more_pyramid.nbt	Great Pyramid	Community Builds	56x34x56	23099	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
+m_above_and_below_market	m_above_and_below_market.nbt	Green Roof Market	Decor	11x6x11	293	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
+m_above_and_below_temple	m_above_and_below_temple.nbt	Green Roof Temple	Ruins & Temples	15x21x11	866	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
 m_more_more_and_even_more_green_tree	m_more_more_and_even_more_green_tree.nbt	Green Tree	Community Builds	30x27x37	1429	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_halloween_biome_hauntedhouse	m_halloween_biome_hauntedhouse.nbt	Hauntedhouse	Houses	16x16x12	1235	mooredesign13_63897	MIT	https://modrinth.com/mod/halloween-biome
 m_overworld_biome_additions_hill_house	m_overworld_biome_additions_hill_house.nbt	Hill House	Houses	14x10x14	621	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
+m_sakes_structures_dungeons_lone_well	m_sakes_structures_dungeons_lone_well.nbt	Hill Well	Decor	13x10x13	711	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
+m_eqlans_home_of_saveliev	m_eqlans_home_of_saveliev.nbt	Hillside Home	Houses	27x20x33	8217	skzEt	MIT	https://modrinth.com/mod/eqlans
 m_toms_structures_hochhaus_1a	m_toms_structures_hochhaus_1a.nbt	Hochhaus 1a	Community Builds	16x48x16	3997	GuSchu_Gaming	MIT	https://modrinth.com/mod/toms-structures
 m_toms_structures_hochhaus_1b	m_toms_structures_hochhaus_1b.nbt	Hochhaus 1b	Community Builds	14x36x14	1612	GuSchu_Gaming	MIT	https://modrinth.com/mod/toms-structures
 m_scraptown_village_home1	m_scraptown_village_home1.nbt	Home1	Houses	14x10x17	1014	PeaGravel	Apache-2.0	https://modrinth.com/datapack/scraptown
@@ -258,17 +319,23 @@ m_combat_structures_huge_dark_oak_tree	m_combat_structures_huge_dark_oak_tree.nb
 m_combat_structures_huge_mangrove_tree	m_combat_structures_huge_mangrove_tree.nbt	Huge Mangrove Tree	Community Builds	34x35x33	3686	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_combat_structures_huge_mangrove_tree_hut	m_combat_structures_huge_mangrove_tree_hut.nbt	Huge Mangrove Tree Hut	Houses	33x35x32	4125	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_combat_structures_huge_spruce_tree	m_combat_structures_huge_spruce_tree.nbt	Huge Spruce Tree	Community Builds	27x48x28	4667	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
+m_divinetowers_ice_base	m_divinetowers_ice_base.nbt	Ice Base	Towers	15x9x15	363	Ohno17	CC0-1.0	https://modrinth.com/mod/divinetowers
 m_structure_plus_ice_pic_house1	m_structure_plus_ice_pic_house1.nbt	Ice Pic House1	Houses	5x13x5	167	Pokrag	MIT	https://modrinth.com/datapack/structure_plus
 m_townfall_dungeon_data_snow_biome_ice_platform_lake	m_townfall_dungeon_data_snow_biome_ice_platform_lake.nbt	Ice Platform Lake	Community Builds	23x26x19	3965	RedCapeCraft	MIT	https://modrinth.com/mod/townfall
 m_townfall_dungeon_data_snow_biome_ice_platform_tree	m_townfall_dungeon_data_snow_biome_ice_platform_tree.nbt	Ice Platform Tree	Community Builds	23x28x19	3815	RedCapeCraft	MIT	https://modrinth.com/mod/townfall
+m_svm_powers_cold_temple	m_svm_powers_cold_temple.nbt	Ice Temple	Ruins & Temples	9x7x9	159	LordGacie	MIT	https://modrinth.com/datapack/svm-powers
+m_various_structures_iceberg_house	m_various_structures_iceberg_house.nbt	Iceberg House	Houses	7x12x9	480	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_combat_structures_icespiketower	m_combat_structures_icespiketower.nbt	Icespiketower	Towers	48x43x46	23900	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
+m_more_more_and_even_more_idyllic_sea_castle	m_more_more_and_even_more_idyllic_sea_castle.nbt	Idyllic Sea Castle	Castles & Forts	106x79x107	259801	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_complementary_structures_i_illager_castle	m_complementary_structures_i_illager_castle.nbt	Illager Castle	Castles & Forts	48x25x48	10084	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_complementary_structures_i_illager_palace	m_complementary_structures_i_illager_palace.nbt	Illager Palace	Community Builds	48x48x48	26804	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_complementary_structures_i_illager_palisade	m_complementary_structures_i_illager_palisade.nbt	Illager Palisade	Community Builds	48x17x48	4530	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_complementary_structures_i_illager_tower	m_complementary_structures_i_illager_tower.nbt	Illager Tower	Towers	15x39x13	3741	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_combat_structures_illagerwarship	m_combat_structures_illagerwarship.nbt	Illagerwarship	Ships	38x48x48	16299	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_ancient_totems_illusioner_cabin_illusioner_cabin	m_ancient_totems_illusioner_cabin_illusioner_cabin.nbt	Illusioner Cabin	Houses	15x10x10	565	Pxiiin	MIT	https://modrinth.com/datapack/ancient-totems
 m_it_takes_a_pillage_continuation_bastille_corner_inside_cage_broken	m_it_takes_a_pillage_continuation_bastille_corner_inside_cage_broken.nbt	Inside Cage Broken	Community Builds	36x34x36	7039	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_more_mob_tower_variants_iron_111	m_more_mob_tower_variants_iron_111.nbt	Iron 111	Towers	15x22x15	1621	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
+m_mysterious_structures_genlab3	m_mysterious_structures_genlab3.nbt	Island Cottage	Community Builds	16x16x15	1313	knutssongustafssonwilliam	CC0-1.0	https://modrinth.com/datapack/mysterious-structures
 m_ashships_jacht	m_ashships_jacht.nbt	Jacht	Ships	103x22x19	10924	AshKiano	MIT	https://modrinth.com/datapack/ashships
 m_above_and_below_jail	m_above_and_below_jail.nbt	Jail	Community Builds	21x48x21	9401	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_big_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_big_house_1.nbt	Jungle Big House 1	Houses	11x7x11	374	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
@@ -279,12 +346,15 @@ m_jungle_and_swamp_villages_village_jungle_houses_jungle_cartographer_1	m_jungle
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_cleric_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_cleric_1.nbt	Jungle Cleric 1	Houses	9x18x13	555	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_fisher_cottage_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_fisher_cottage_1.nbt	Jungle Fisher Cottage 1	Houses	9x8x14	311	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_fletcher_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_fletcher_house_1.nbt	Jungle Fletcher House 1	Houses	12x7x15	461	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
+m_no_wither_skulls_for_cwsm_jungle_storm_spawn_platform	m_no_wither_skulls_for_cwsm_jungle_storm_spawn_platform.nbt	Jungle Hilltop Temple	Community Builds	15x17x13	840	b_az	MIT	https://modrinth.com/datapack/no-wither-skulls-for-cwsm
 m_overworld_biome_additions_jungle_house	m_overworld_biome_additions_jungle_house.nbt	Jungle House	Houses	14x6x14	565	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_combat_structures_jungle_illager_ship	m_combat_structures_jungle_illager_ship.nbt	Jungle Illager Ship	Ships	13x35x46	5522	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_masons_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_masons_house_1.nbt	Jungle Masons House 1	Houses	8x7x8	227	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_house_1.nbt	Jungle Medium House 1	Houses	8x9x8	225	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_house_2	m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_house_2.nbt	Jungle Medium House 2	Houses	8x7x8	219	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_library_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_medium_library_1.nbt	Jungle Medium Library 1	Houses	15x7x10	456	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
+m_clutter_and_homes_abandoned_jungle_4	m_clutter_and_homes_abandoned_jungle_4.nbt	Jungle Ruin House	Houses	12x22x13	853	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
+m_better_mini_structures_jungle_dungeon	m_better_mini_structures_jungle_dungeon.nbt	Jungle Ruins	Community Builds	36x17x35	6237	Jakomi1	MIT	https://modrinth.com/mod/better-mini-structures
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_shepherds_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_shepherds_house_1.nbt	Jungle Shepherds House 1	Houses	8x8x12	365	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_ancient_ruins_jungle_shrine	m_ancient_ruins_jungle_shrine.nbt	Jungle Shrine	Ruins & Temples	7x9x7	246	MingXti	MIT	https://modrinth.com/mod/ancient-ruins
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_small_house_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_small_house_1.nbt	Jungle Small House 1	Houses	7x9x7	170	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
@@ -296,6 +366,8 @@ m_cozy_cabins_and_cottages_jungle_tree_house	m_cozy_cabins_and_cottages_jungle_t
 m_jungle_and_swamp_villages_village_jungle_houses_jungle_weaponsmith_1	m_jungle_and_swamp_villages_village_jungle_houses_jungle_weaponsmith_1.nbt	Jungle Weaponsmith 1	Houses	10x9x12	333	JurassicBeast	MIT	https://modrinth.com/datapack/jungle-and-swamp-villages
 m_more_villages_datapack_village_cherry_buildings_l_house	m_more_villages_datapack_village_cherry_buildings_l_house.nbt	L House	Houses	17x8x17	952	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_more_villages_datapack_pillager_camp_buildings_large_house	m_more_villages_datapack_pillager_camp_buildings_large_house.nbt	Large House	Houses	11x7x12	388	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
+m_above_and_below_large1	m_above_and_below_large1.nbt	Large Sky Island	Community Builds	48x48x48	23395	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
+m_more_chinese_structures_village_ganlan_buildings_ganlan_house_2	m_more_chinese_structures_village_ganlan_buildings_ganlan_house_2.nbt	Large Stilt House	Houses	18x15x14	950	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_large_warped_tower	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_large_warped_tower.nbt	Large Warped Tower	Houses	24x44x30	5047	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_my_village_pack_swamp_village_leatherworker	m_my_village_pack_swamp_village_leatherworker.nbt	Leatherworker	Community Builds	9x7x10	263	Libliga	MIT	https://modrinth.com/mod/my_village_pack
 m_more_villages_datapack_village_underground_buildings_librarian_house_1	m_more_villages_datapack_village_underground_buildings_librarian_house_1.nbt	Librarian House 1	Houses	12x9x9	464	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
@@ -308,8 +380,11 @@ m_various_structures_log_cabin	m_various_structures_log_cabin.nbt	Log Cabin	Hous
 m_lone_houses_lonestructure1	m_lone_houses_lonestructure1.nbt	Lonestructure1	Houses	10x12x8	369	Andper	MIT	https://modrinth.com/mod/lone-houses
 m_lone_houses_lonestructure2	m_lone_houses_lonestructure2.nbt	Lonestructure2	Houses	7x7x7	238	Andper	MIT	https://modrinth.com/mod/lone-houses
 m_lone_houses_lonestructure3	m_lone_houses_lonestructure3.nbt	Lonestructure3	Houses	9x8x7	286	Andper	MIT	https://modrinth.com/mod/lone-houses
+m_clutter_and_homes_abandoned_mangrove_house_5	m_clutter_and_homes_abandoned_mangrove_house_5.nbt	Long Mangrove House	Houses	23x8x22	1530	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
+m_complementary_structures_l_lost_gardens	m_complementary_structures_l_lost_gardens.nbt	Lost Gardens	Decor	48x20x48	17161	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_mob_tower_variants_magma	m_more_mob_tower_variants_magma.nbt	Magma	Towers	15x22x15	1530	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_piersprawl_ocean_village_town_centers_main_center_02	m_piersprawl_ocean_village_town_centers_main_center_02.nbt	Main Center 02	Community Builds	13x10x13	520	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
+m_clutter_and_homes_abandoned_mangrove_house_2	m_clutter_and_homes_abandoned_mangrove_house_2.nbt	Mangrove House	Houses	13x10x15	680	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_complementary_structures_m_mangrove_house_2	m_complementary_structures_m_mangrove_house_2.nbt	Mangrove House 2	Houses	12x7x18	344	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_overworld_biome_additions_mangrove_swamp_house	m_overworld_biome_additions_mangrove_swamp_house.nbt	Mangrove Swamp House	Houses	14x8x14	510	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_roman_structures_marketplace	m_roman_structures_marketplace.nbt	Marketplace	Decor	51x51x59	21146	ZoniCraft	MIT	https://modrinth.com/mod/roman-structures
@@ -322,9 +397,14 @@ m_more_villages_datapack_village_underground_buildings_medium_house	m_more_villa
 m_more_villages_datapack_pillager_camp_buildings_medium_house	m_more_villages_datapack_pillager_camp_buildings_medium_house.nbt	Medium House	Houses	9x7x10	277	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_more_villages_datapack_village_end_buildings_medium_house	m_more_villages_datapack_village_end_buildings_medium_house.nbt	Medium House	Houses	9x8x14	424	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_snowsextendedstructuresandbiomes_micmokum_town1	m_snowsextendedstructuresandbiomes_micmokum_town1.nbt	Micmokum Town1	Community Builds	32x14x32	4495	SnowDev9099	MIT	https://modrinth.com/mod/snowsextendedstructuresandbiomes
+m_understructure_liminal_nostalgic_builds_mini_castle	m_understructure_liminal_nostalgic_builds_mini_castle.nbt	Mini Castle	Castles & Forts	23x7x12	483	WorkerBee	MIT	https://modrinth.com/datapack/understructure-liminal-nostalgic-builds
+m_villages_reimagined_big_rich_house2	m_villages_reimagined_big_rich_house2.nbt	Modern Family House	Houses	26x14x21	2712	Kootryne	MIT	https://modrinth.com/mod/villages-reimagined
 m_various_structures_modern_house	m_various_structures_modern_house.nbt	Modern House	Houses	9x8x9	348	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_stoneholm_entrace_tip_moon_gate_tower	m_stoneholm_entrace_tip_moon_gate_tower.nbt	Moon Gate Tower	Towers	9x28x9	792	thegrimsey	MIT	https://modrinth.com/mod/stoneholm
+m_various_structures_mossroof_house	m_various_structures_mossroof_house.nbt	Moss Roof House	Houses	10x12x11	401	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_abandoned_world_mossy_pyramid	m_abandoned_world_mossy_pyramid.nbt	Mossy Pyramid	Community Builds	39x21x39	11946	Bubobaric	MIT	https://modrinth.com/mod/abandoned-world
+m_dappled_dens_2	m_dappled_dens_2.nbt	Mossy Stone Den	Community Builds	40x28x41	5140	joshieman	MIT	https://modrinth.com/datapack/dappled-dens
+m_bladebound_murasame_shrine	m_bladebound_murasame_shrine.nbt	Mountain Shrine	Ruins & Temples	48x20x34	5307	omueller51	MIT	https://modrinth.com/mod/bladebound
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_mud_brick_house_1	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_mud_brick_house_1.nbt	Mud Brick House 1	Houses	19x24x24	2756	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_easter_egg_hunt_mushroom_egg	m_easter_egg_hunt_mushroom_egg.nbt	Mushroom Egg	Community Builds	17x18x17	897	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
 m_survivalmod_mushroom_house	m_survivalmod_mushroom_house.nbt	Mushroom House	Houses	5x13x5	187	Tomate65	MIT	https://modrinth.com/mod/survivalmod
@@ -336,6 +416,7 @@ m_natreoms_ambient_structures_naught_loghouse	m_natreoms_ambient_structures_naug
 m_natreoms_ambient_structures_naught_rosyhouse	m_natreoms_ambient_structures_naught_rosyhouse.nbt	Naught Rosyhouse	Houses	10x9x10	478	natreom	MIT	https://modrinth.com/mod/natreoms-ambient-structures
 m_natreoms_ambient_structures_naught_woolbaker	m_natreoms_ambient_structures_naught_woolbaker.nbt	Naught Woolbaker	Community Builds	11x10x9	315	natreom	MIT	https://modrinth.com/mod/natreoms-ambient-structures
 m_piersprawl_ocean_village_profession_navigator	m_piersprawl_ocean_village_profession_navigator.nbt	Navigator	Community Builds	11x9x15	580	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
+m_ashusnavyships_uss_arleigh_burke	m_ashusnavyships_uss_arleigh_burke.nbt	Navy Destroyer	Ships	50x81x35	26225	AshKiano	MIT	https://modrinth.com/datapack/ashusnavyships
 m_easter_egg_hunt_nether_egg	m_easter_egg_hunt_nether_egg.nbt	Nether Egg	Community Builds	19x22x19	978	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
 m_combat_structures_nether_hoglin_homestead	m_combat_structures_nether_hoglin_homestead.nbt	Nether Hoglin Homestead	Houses	44x13x25	2755	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_combat_structures_nether_largewarpedfungus5house	m_combat_structures_nether_largewarpedfungus5house.nbt	Nether Largewarpedfungus5house	Houses	7x23x16	560	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
@@ -349,10 +430,14 @@ m_overworld_biome_additions_oak_house	m_overworld_biome_additions_oak_house.nbt	
 m_combat_structures_oak_villager_paddlewheel	m_combat_structures_oak_villager_paddlewheel.nbt	Oak Villager Paddlewheel	Community Builds	11x13x23	1240	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_combat_structures_oak_villager_ship	m_combat_structures_oak_villager_ship.nbt	Oak Villager Ship	Ships	13x36x46	3830	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_ancient_totems_ocean_dome_ruin_ocean_dome_ruin	m_ancient_totems_ocean_dome_ruin_ocean_dome_ruin.nbt	Ocean Dome Ruin	Ruins & Temples	9x9x9	232	Pxiiin	MIT	https://modrinth.com/datapack/ancient-totems
+m_cursed_blade_muramasa_dilapidated_temple	m_cursed_blade_muramasa_dilapidated_temple.nbt	Old Mountain Temple	Ruins & Temples	23x17x21	2238	squidgga	MIT	https://modrinth.com/datapack/cursed-blade-muramasa
 m_ldshadowladys_chicken_dungeons_rebrushed_orange	m_ldshadowladys_chicken_dungeons_rebrushed_orange.nbt	Orange	Community Builds	15x24x14	781	XunaBerry	MIT	https://modrinth.com/mod/ldshadowladys-chicken-dungeons-rebrushed
+m_tales_of_silta_tent	m_tales_of_silta_tent.nbt	Orange Tent	Camps & Outposts	13x5x9	212	frantisekv8	Apache-2.0	https://modrinth.com/datapack/tales-of-silta
 m_much_more_dungeons_outdoor_villa	m_much_more_dungeons_outdoor_villa.nbt	Outdoor Villa	Community Builds	17x10x13	1047	NAIZO	Apache-2.0	https://modrinth.com/mod/much-more-dungeons
 m_it_takes_a_pillage_continuation_bastille_corner_outside_cage	m_it_takes_a_pillage_continuation_bastille_corner_outside_cage.nbt	Outside Cage	Community Builds	36x23x36	3137	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_snowsextendedstructuresandbiomes_overgrown_church	m_snowsextendedstructuresandbiomes_overgrown_church.nbt	Overgrown Church	Ruins & Temples	24x16x11	1927	SnowDev9099	MIT	https://modrinth.com/mod/snowsextendedstructuresandbiomes
+m_planetarydiaries_test_spaceship_abandoned	m_planetarydiaries_test_spaceship_abandoned.nbt	Overgrown Spaceship	Ships	39x26x35	7593	RingieRanger.	BSD-2-Clause	https://modrinth.com/mod/planetarydiaries
+m_pig_villages_pigfolk_village_6	m_pig_villages_pigfolk_village_6.nbt	Pig Village	Community Builds	57x15x57	2804	Bogdan_Tokarev	MIT	https://modrinth.com/mod/pig-villages
 m_pig_villages_pigfolk_village_10	m_pig_villages_pigfolk_village_10.nbt	Pigfolk Village 10	Community Builds	63x15x57	3800	Bogdan_Tokarev	MIT	https://modrinth.com/mod/pig-villages
 m_pig_villages_pigfolk_village_16	m_pig_villages_pigfolk_village_16.nbt	Pigfolk Village 16	Community Builds	63x15x67	5339	Bogdan_Tokarev	MIT	https://modrinth.com/mod/pig-villages
 m_piglin_outposts_piglin_camp_outpost_piglin_camp_outpost	m_piglin_outposts_piglin_camp_outpost_piglin_camp_outpost.nbt	Piglin Camp Outpost	Camps & Outposts	18x8x18	599	MingXti	MIT	https://modrinth.com/mod/piglin-outposts
@@ -361,6 +446,7 @@ m_emerald_craft_shelter_piglin_cutey_shelter	m_emerald_craft_shelter_piglin_cute
 m_more_mob_tower_variants_piglin_tower	m_more_mob_tower_variants_piglin_tower.nbt	Piglin Tower	Towers	15x22x15	1536	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_taxoceanvillager_piglinship	m_taxoceanvillager_piglinship.nbt	Piglinship	Ships	9x22x28	936	TaknaxBo	MIT	https://modrinth.com/mod/taxoceanvillager
 m_timo_pillage_ship	m_timo_pillage_ship.nbt	Pillage Ship	Ships	23x10x7	934	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_the_golden_vault_pillager_base	m_the_golden_vault_pillager_base.nbt	Pillager Base	Community Builds	25x7x21	1276	Muliman	CC-BY-4.0	https://modrinth.com/mod/the-golden-vault
 m_survivalmod_pillager_camp	m_survivalmod_pillager_camp.nbt	Pillager Camp	Camps & Outposts	7x8x8	150	Tomate65	MIT	https://modrinth.com/mod/survivalmod
 m_likely_structures_pillager_church	m_likely_structures_pillager_church.nbt	Pillager Church	Ruins & Temples	7x13x10	374	tibr	MIT	https://modrinth.com/datapack/likely-structures
 m_more_villages_datapack_pillager_camp_town_center_pillager_outpost	m_more_villages_datapack_pillager_camp_town_center_pillager_outpost.nbt	Pillager Outpost	Camps & Outposts	15x21x15	1183	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
@@ -370,6 +456,7 @@ m_ldshadowladys_chicken_dungeons_rebrushed_pink	m_ldshadowladys_chicken_dungeons
 m_more_chinese_structures_village_hui_plains_armorer_house_1	m_more_chinese_structures_village_hui_plains_armorer_house_1.nbt	Plains Armorer House 1	Houses	11x8x8	358	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_more_chinese_structures_village_hui_plains_butcher_1	m_more_chinese_structures_village_hui_plains_butcher_1.nbt	Plains Butcher 1	Community Builds	11x9x12	532	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_more_chinese_structures_village_hui_plains_butcher_2	m_more_chinese_structures_village_hui_plains_butcher_2.nbt	Plains Butcher 2	Community Builds	10x13x15	645	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
+m_2525_plainsvillageshouse4	m_2525_plainsvillageshouse4.nbt	Plains Farmhouse	Houses	16x11x16	898	mooredesign13_63897	MIT	https://modrinth.com/mod/2525
 m_more_chinese_structures_village_hui_plains_hotel_1	m_more_chinese_structures_village_hui_plains_hotel_1.nbt	Plains Hotel 1	Community Builds	13x13x13	820	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_millager_village_plains_houses_plains_infantry_hut	m_millager_village_plains_houses_plains_infantry_hut.nbt	Plains Infantry Hut	Houses	12x10x11	565	LZYZL6	MIT	https://modrinth.com/mod/millager
 m_more_chinese_structures_village_hui_plains_library_1	m_more_chinese_structures_village_hui_plains_library_1.nbt	Plains Library 1	Village Buildings	15x15x17	1175	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
@@ -383,13 +470,19 @@ m_home_of_creativity_portal_altar3	m_home_of_creativity_portal_altar3.nbt	Portal
 m_sakes_structures_dungeons_primsarine_hut	m_sakes_structures_dungeons_primsarine_hut.nbt	Primsarine Hut	Houses	9x9x9	389	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_prismarine_house_1	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_prismarine_house_1.nbt	Prismarine House 1	Houses	16x22x22	2055	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_prismarine_house_2	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_prismarine_house_2.nbt	Prismarine House 2	Houses	19x21x27	2053	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
+m_mvs_moogs_voyager_structure_config_pack_1_20_0_ocean_tower	m_mvs_moogs_voyager_structure_config_pack_1_20_0_ocean_tower.nbt	Prismarine Ocean Tower	Towers	32x44x30	20137	FinnDog_123	MIT	https://modrinth.com/datapack/mvs-moogs-voyager-structure-config-pack
 m_complementary_structures_p_prismarine_tower	m_complementary_structures_p_prismarine_tower.nbt	Prismarine Tower	Towers	23x46x23	6561	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_various_structures_pufferfish_statue	m_various_structures_pufferfish_statue.nbt	Pufferfish Statue	Decor	20x18x20	4346	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_various_structures_pumpkin_dungeon	m_various_structures_pumpkin_dungeon.nbt	Pumpkin Dungeon	Community Builds	10x17x9	516	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
+m_trail_villages_village_trail_tower_large_hall_1	m_trail_villages_village_trail_tower_large_hall_1.nbt	Purple Roof Hall	Towers	12x7x8	335	MonoCode	Apache-2.0	https://modrinth.com/datapack/trail-villages
+m_pillager_apocalypse_structures_raiders_camp	m_pillager_apocalypse_structures_raiders_camp.nbt	Raiders Camp	Camps & Outposts	25x6x26	907	JONI111236	MIT	https://modrinth.com/mod/pillager-apocalypse-structures
 m_ldshadowladys_chicken_dungeons_rebrushed_rainbow	m_ldshadowladys_chicken_dungeons_rebrushed_rainbow.nbt	Rainbow	Community Builds	31x31x31	3827	XunaBerry	MIT	https://modrinth.com/mod/ldshadowladys-chicken-dungeons-rebrushed
 m_lairs_structures_ranch	m_lairs_structures_ranch.nbt	Ranch	Community Builds	48x15x48	6696	LAirHisson	MIT	https://modrinth.com/mod/lairs-structures
+m_combat_structures_ravager_pen	m_combat_structures_ravager_pen.nbt	Ravager Pen	Community Builds	19x15x19	1204	mooredesign13_63897	MIT	https://modrinth.com/mod/combat-structures
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_red_tower	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_red_tower.nbt	Red Tower	Houses	41x48x41	6727	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
+m_snowsextendedstructuresandbiomes_sea	m_snowsextendedstructuresandbiomes_sea.nbt	Riverside Mill	Community Builds	20x15x20	1561	SnowDev9099	MIT	https://modrinth.com/mod/snowsextendedstructuresandbiomes
 m_brawl_town_robot_outpost	m_brawl_town_robot_outpost.nbt	Robot Outpost	Camps & Outposts	15x24x15	1210	LeviathanOrder	MIT	https://modrinth.com/mod/brawl-town
+m_clutter_and_homes_classic_abode_1	m_clutter_and_homes_classic_abode_1.nbt	Round Mansion	Houses	33x15x29	3983	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_timeworn_datapack_ruin_house_0	m_timeworn_datapack_ruin_house_0.nbt	Ruin House 0	Houses	11x11x9	277	joyboyisalive	MIT	https://modrinth.com/datapack/timeworn-datapack
 m_timeworn_datapack_ruin_tower_0	m_timeworn_datapack_ruin_tower_0.nbt	Ruin Tower 0	Towers	7x14x7	222	joyboyisalive	MIT	https://modrinth.com/datapack/timeworn-datapack
 m_timeworn_datapack_ruin_watchpost_0	m_timeworn_datapack_ruin_watchpost_0.nbt	Ruin Watchpost 0	Ruins & Temples	9x11x9	205	joyboyisalive	MIT	https://modrinth.com/datapack/timeworn-datapack
@@ -398,12 +491,20 @@ m_toms_structures_dpe_ruine	m_toms_structures_dpe_ruine.nbt	Ruine	Ruins & Temple
 m_obhs_stem_club_structure_pack_ruined_castle	m_obhs_stem_club_structure_pack_ruined_castle.nbt	Ruined Castle	Castles & Forts	10x16x10	578	teja.mareddy66	CC-BY-SA-4.0	https://modrinth.com/datapack/obhs-stem-club-structure-pack
 m_ruined_worlds_ruined_gate	m_ruined_worlds_ruined_gate.nbt	Ruined Gate	Ruins & Temples	24x16x7	1060	JoasJSD	MIT	https://modrinth.com/mod/ruined-worlds
 m_archaeology_ruins_ruined_monument	m_archaeology_ruins_ruined_monument.nbt	Ruined Monument	Ruins & Temples	32x22x25	4220	mooredesign13_63897	MIT	https://modrinth.com/mod/archaeology-ruins
+m_new_desert_dungeon_sahara_village_sahara_village_house_0	m_new_desert_dungeon_sahara_village_sahara_village_house_0.nbt	Sahara House	Houses	27x19x10	1497	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
+m_new_desert_dungeon_sahara_village_sahara_village_house_4	m_new_desert_dungeon_sahara_village_sahara_village_house_4.nbt	Sahara Palace	Houses	30x20x15	2256	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
 m_new_desert_dungeon_sahara_village_sahara_village_deco_4	m_new_desert_dungeon_sahara_village_sahara_village_deco_4.nbt	Sahara Village Deco 4	Community Builds	11x20x11	711	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
 m_new_desert_dungeon_sahara_village_sahara_village_deco_5	m_new_desert_dungeon_sahara_village_sahara_village_deco_5.nbt	Sahara Village Deco 5	Community Builds	12x40x11	1320	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
 m_new_desert_dungeon_sahara_village_sahara_village_house_1	m_new_desert_dungeon_sahara_village_sahara_village_house_1.nbt	Sahara Village House 1	Houses	11x20x11	711	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
 m_new_desert_dungeon_sahara_village_sahara_village_house_2	m_new_desert_dungeon_sahara_village_sahara_village_house_2.nbt	Sahara Village House 2	Houses	12x40x11	1319	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
 m_new_desert_dungeon_sahara_village_sahara_village_house_3	m_new_desert_dungeon_sahara_village_sahara_village_house_3.nbt	Sahara Village House 3	Houses	19x20x11	1170	AkhiAlby	MIT	https://modrinth.com/datapack/new-desert-dungeon
+m_ashsailships_daniela	m_ashsailships_daniela.nbt	Sailing Ship Daniela	Ships	49x40x25	7064	AshKiano	MIT	https://modrinth.com/datapack/ashsailships
+m_ashsailships_maria	m_ashsailships_maria.nbt	Sailing Ship Maria	Ships	65x52x21	12382	AshKiano	MIT	https://modrinth.com/datapack/ashsailships
+m_ctw_datapack_pyramid	m_ctw_datapack_pyramid.nbt	Sandstone Pyramid	Community Builds	41x27x41	12781	MrMagmaPT	MIT	https://modrinth.com/datapack/ctw-datapack
+m_clutter_and_homes_arg_home7	m_clutter_and_homes_arg_home7.nbt	Sandstone Villa	Houses	15x15x15	1563	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_complementary_structures_s_savana_watchtower	m_complementary_structures_s_savana_watchtower.nbt	Savana Watchtower	Towers	17x38x17	1740	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_various_structures_savanna_farm	m_various_structures_savanna_farm.nbt	Savanna Farm	Village Buildings	19x7x12	524	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
+m_no_wither_skulls_for_cwsm_savanna_storm_spawn_platform	m_no_wither_skulls_for_cwsm_savanna_storm_spawn_platform.nbt	Savanna Hilltop House	Community Builds	15x17x13	992	b_az	MIT	https://modrinth.com/datapack/no-wither-skulls-for-cwsm
 m_overworld_biome_additions_savanna_house	m_overworld_biome_additions_savanna_house.nbt	Savanna House	Houses	14x8x14	636	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_millager_village_savanna_houses_savanna_infantry_hut	m_millager_village_savanna_houses_savanna_infantry_hut.nbt	Savanna Infantry Hut	Houses	8x11x8	368	LZYZL6	MIT	https://modrinth.com/mod/millager
 m_survivalmod_savanna_ruin_1	m_survivalmod_savanna_ruin_1.nbt	Savanna Ruin 1	Ruins & Temples	7x9x7	213	Tomate65	MIT	https://modrinth.com/mod/survivalmod
@@ -425,10 +526,16 @@ m_endless_desert_shrouded_temple	m_endless_desert_shrouded_temple.nbt	Shrouded T
 m_undermagic_ii_demonic_keep_side_tower	m_undermagic_ii_demonic_keep_side_tower.nbt	Side Tower	Towers	15x27x15	1109	Hashs	MIT	https://modrinth.com/datapack/undermagic-ii
 m_more_mob_tower_variants_skeleton	m_more_mob_tower_variants_skeleton.nbt	Skeleton	Towers	17x22x17	1637	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_taxoceanvillager_skeletonship	m_taxoceanvillager_skeletonship.nbt	Skeletonship	Ships	11x22x30	1038	TaknaxBo	MIT	https://modrinth.com/mod/taxoceanvillager
+m_above_and_below_sky_bridge	m_above_and_below_sky_bridge.nbt	Sky Bridge	Decor	46x20x13	5127	MimicKingAxl	MIT	https://modrinth.com/mod/above-and-below
+m_nakronastructure_skyisland	m_nakronastructure_skyisland.nbt	Sky Island Cabin	Community Builds	42x35x48	12738	Nakrona	MIT	https://modrinth.com/mod/nakronastructure
+m_more_chinese_structures_sky_palace_sky_palace_1	m_more_chinese_structures_sky_palace_sky_palace_1.nbt	Sky Palace	Community Builds	25x48x23	6690	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_fractum_mod_sky_sky_pyramid	m_fractum_mod_sky_sky_pyramid.nbt	Sky Pyramid	Community Builds	21x18x21	1706	Gloxinia_04	Apache-2.0	https://modrinth.com/mod/fractum-mod
+m_enchanted_villagers_diamond_tower	m_enchanted_villagers_diamond_tower.nbt	Sky Tower	Towers	13x64x13	2090	SmartStreamLabs	MIT	https://modrinth.com/mod/enchanted-villagers
+m_skysprawl_sky_village_bridges_terminators_bridge_terminator	m_skysprawl_sky_village_bridges_terminators_bridge_terminator.nbt	Sky Village Market	Decor	17x12x13	639	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
 m_deserters_camps_acacia_medium_camp_buildings_sleeping_tent	m_deserters_camps_acacia_medium_camp_buildings_sleeping_tent.nbt	Sleeping Tent	Camps & Outposts	9x7x9	210	Swuks	MIT	https://modrinth.com/datapack/deserters-camps
 m_more_more_and_even_more_small	m_more_more_and_even_more_small.nbt	Small	Community Builds	25x25x22	2997	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_complementary_structures_s_small_birch_house	m_complementary_structures_s_small_birch_house.nbt	Small Birch House	Houses	10x6x8	267	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_townfall_dungeon_data_house_house_small_lighthouse	m_townfall_dungeon_data_house_house_small_lighthouse.nbt	Small Brick Lighthouse	Houses	9x37x9	1379	RedCapeCraft	MIT	https://modrinth.com/datapack/townfall
 m_complementary_structures_s_small_desert_house	m_complementary_structures_s_small_desert_house.nbt	Small Desert House	Houses	13x10x10	448	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_villages_datapack_village_cherry_buildings_small_house	m_more_villages_datapack_village_cherry_buildings_small_house.nbt	Small House	Houses	9x13x9	340	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
 m_more_villages_datapack_village_underground_buildings_small_house	m_more_villages_datapack_village_underground_buildings_small_house.nbt	Small House	Houses	8x9x7	241	Tomqnto	MIT	https://modrinth.com/datapack/more-villages-datapack
@@ -437,20 +544,34 @@ m_piersprawl_ocean_village_houses_small_house_01	m_piersprawl_ocean_village_hous
 m_piersprawl_ocean_village_houses_small_house_02	m_piersprawl_ocean_village_houses_small_house_02.nbt	Small House 02	Houses	7x7x9	237	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
 m_piersprawl_ocean_village_houses_small_house_03	m_piersprawl_ocean_village_houses_small_house_03.nbt	Small House 03	Houses	7x8x9	230	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/piersprawl
 m_complementary_structures_s_small_jungle_house	m_complementary_structures_s_small_jungle_house.nbt	Small Jungle House	Houses	9x11x9	437	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_clutter_and_homes_abandoned_mangrove_house_3	m_clutter_and_homes_abandoned_mangrove_house_3.nbt	Small Mangrove House	Houses	13x10x10	501	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
+m_villages_reimagined_small_rich_house1	m_villages_reimagined_small_rich_house1.nbt	Small Modern House	Houses	13x10x12	825	Kootryne	MIT	https://modrinth.com/mod/villages-reimagined
 m_complementary_structures_s_small_oak_house	m_complementary_structures_s_small_oak_house.nbt	Small Oak House	Houses	18x8x11	766	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_small_pillager_tower	m_mvs_moogs_voyager_structure_config_pack_1_20_0_small_pillager_tower.nbt	Small Pillager Tower	Towers	13x27x13	1087	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
+m_pirate_mod_pirate_ship	m_pirate_mod_pirate_ship.nbt	Small Pirate Ship	Ships	13x24x29	981	ATrain2812	MIT	https://modrinth.com/mod/pirate_mod
 m_easter_egg_hunt_snow_egg	m_easter_egg_hunt_snow_egg.nbt	Snow Egg	Community Builds	15x18x19	932	mooredesign13_63897	MIT	https://modrinth.com/mod/easter-egg-hunt
 m_complementary_structures_s_snow_house	m_complementary_structures_s_snow_house.nbt	Snow House	Houses	17x13x24	2068	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_winter_enchantments_snow_scribe_house	m_winter_enchantments_snow_scribe_house.nbt	Snow Scribe House	Houses	17x8x15	689	King_Tajin	Apache-2.0	https://modrinth.com/mod/winter-enchantments
+m_christmas_dimension_terrain_snowman_3	m_christmas_dimension_terrain_snowman_3.nbt	Snowman with Red Scarf	Community Builds	9x17x15	482	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
+m_christmas_dimension_terrain_snowman_1	m_christmas_dimension_terrain_snowman_1.nbt	Snowman with Scarf	Community Builds	10x17x15	499	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
+m_christmas_dimension_terrain_snowman_2	m_christmas_dimension_terrain_snowman_2.nbt	Snowman with Top Hat	Community Builds	9x16x15	456	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
 m_cottages_cottage_snowy_cottage	m_cottages_cottage_snowy_cottage.nbt	Snowy Cottage	Houses	12x12x10	647	nikvyrn	Apache-2.0	https://modrinth.com/datapack/cottages
 m_millager_village_snowy_houses_snowy_infantry_hut	m_millager_village_snowy_houses_snowy_infantry_hut.nbt	Snowy Infantry Hut	Houses	12x10x11	565	LZYZL6	MIT	https://modrinth.com/mod/millager
+m_townfall_dungeon_data_arena_arena_shroom_2	m_townfall_dungeon_data_arena_arena_shroom_2.nbt	Snowy Mushroom Arena	Community Builds	29x30x43	9052	RedCapeCraft	MIT	https://modrinth.com/datapack/townfall
 m_overworld_biome_additions_snowy_taiga_house	m_overworld_biome_additions_snowy_taiga_house.nbt	Snowy Taiga House	Houses	14x13x14	897	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
+m_ancient_ruins_watchtower_snowy	m_ancient_ruins_watchtower_snowy.nbt	Snowy Watchtower	Towers	7x23x7	621	MingXti	MIT	https://modrinth.com/mod/ancient-ruins
 m_much_more_dungeons_soulfire_crypt	m_much_more_dungeons_soulfire_crypt.nbt	Soulfire Crypt	Ruins & Temples	24x13x31	2322	NAIZO	Apache-2.0	https://modrinth.com/mod/much-more-dungeons
+m_clutter_and_homes_abandoned_spruce_2	m_clutter_and_homes_abandoned_spruce_2.nbt	Spruce House	Houses	11x10x12	483	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_cozy_cabins_and_cottages_spruce_tree_house	m_cozy_cabins_and_cottages_spruce_tree_house.nbt	Spruce Tree House	Houses	12x29x12	700	mooredesign13_63897	MIT	https://modrinth.com/mod/cozy-cabins-and-cottages
 m_it_takes_a_pillage_continuation_pillager_camp_stables	m_it_takes_a_pillage_continuation_pillager_camp_stables.nbt	Stables	Camps & Outposts	9x8x18	443	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
 m_more_more_and_even_more_starter_house_desert	m_more_more_and_even_more_starter_house_desert.nbt	Starter House Desert	Houses	10x9x14	307	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_roadweaver_starting_cabin	m_roadweaver_starting_cabin.nbt	Starting Cabin	Houses	11x9x10	420	shiroha	MIT	https://modrinth.com/mod/roadweaver
 m_rpg_stash_stash_snowy	m_rpg_stash_stash_snowy.nbt	Stash Snowy	Community Builds	9x6x6	154	maevius	MIT	https://modrinth.com/mod/rpg-stash
+m_complementary_structures_j_jungle_pyramid	m_complementary_structures_j_jungle_pyramid.nbt	Stepped Jungle Pyramid	Community Builds	30x19x30	6022	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
+m_more_chinese_structures_village_ganlan_buildings_ganlan_house_1	m_more_chinese_structures_village_ganlan_buildings_ganlan_house_1.nbt	Stilt House	Houses	11x12x14	465	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
+m_bloxys_structures_illagercastle4fixed	m_bloxys_structures_illagercastle4fixed.nbt	Stone Fort	Castles & Forts	25x8x25	2564	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
+m_slayersbeasts_fountain1	m_slayersbeasts_fountain1.nbt	Stone Fountain	Decor	14x6x14	226	InvictusSlayer	MIT	https://modrinth.com/mod/slayersbeasts
+m_sakes_structures_dungeons_smith_beneath	m_sakes_structures_dungeons_smith_beneath.nbt	Stone Smithy	Village Buildings	17x8x17	1132	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
 m_complementary_structures_s_stone_tower	m_complementary_structures_s_stone_tower.nbt	Stone Tower	Towers	13x22x13	740	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_mob_tower_variants_stray	m_more_mob_tower_variants_stray.nbt	Stray	Towers	16x22x16	1627	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_ancient_ruins_sunken_ruins	m_ancient_ruins_sunken_ruins.nbt	Sunken Ruins	Ruins & Temples	9x6x9	165	MingXti	MIT	https://modrinth.com/mod/ancient-ruins
@@ -462,6 +583,7 @@ m_jungle_and_swamp_villages_village_swamp_houses_swamp_cartographer_1	m_jungle_a
 m_soggy_swamps_village_swamp_zombie_town_centers_swamp_center_1	m_soggy_swamps_village_swamp_zombie_town_centers_swamp_center_1.nbt	Swamp Center 1	Community Builds	11x6x11	284	Pneumono	MIT	https://modrinth.com/mod/soggy_swamps
 m_overworld_biome_additions_swamp_house	m_overworld_biome_additions_swamp_house.nbt	Swamp House	Houses	14x10x14	685	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_ancient_ruins_swamp_ruins	m_ancient_ruins_swamp_ruins.nbt	Swamp Ruins	Ruins & Temples	11x13x11	571	MingXti	MIT	https://modrinth.com/mod/ancient-ruins
+m_more_more_and_even_more_sword_in_skeleton_head	m_more_more_and_even_more_sword_in_skeleton_head.nbt	Sword in Skeleton Head	Community Builds	47x107x59	10047	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_overworld_biome_additions_taiga_house	m_overworld_biome_additions_taiga_house.nbt	Taiga House	Houses	14x13x14	824	NullKot	MIT	https://modrinth.com/datapack/overworld-biome-additions
 m_complementary_structures_t_taiga_house	m_complementary_structures_t_taiga_house.nbt	Taiga House	Houses	12x12x11	618	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_millager_village_taiga_houses_taiga_infantry_hut	m_millager_village_taiga_houses_taiga_infantry_hut.nbt	Taiga Infantry Hut	Houses	12x10x11	565	LZYZL6	MIT	https://modrinth.com/mod/millager
@@ -469,9 +591,11 @@ m_2525_taigavillagetree2	m_2525_taigavillagetree2.nbt	Taigavillagetree2	Communit
 m_2525_taigavillagetree3	m_2525_taigavillagetree3.nbt	Taigavillagetree3	Community Builds	17x42x16	1886	mooredesign13_63897	MIT	https://modrinth.com/mod/2525
 m_2525_taigavillagetree4	m_2525_taigavillagetree4.nbt	Taigavillagetree4	Community Builds	9x18x9	429	mooredesign13_63897	MIT	https://modrinth.com/mod/2525
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_tall_house	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_tall_house.nbt	Tall House	Houses	18x21x26	1825	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
+m_clutter_and_homes_abandoned_house_3	m_clutter_and_homes_abandoned_house_3.nbt	Tall Oak House	Houses	13x17x11	769	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_mysterious_structures_tallhouse	m_mysterious_structures_tallhouse.nbt	Tallhouse	Houses	15x30x11	825	knutssongustafssonwilliam	CC0-1.0	https://modrinth.com/datapack/mysterious-structures
 m_halloween_biome_talltree	m_halloween_biome_talltree.nbt	Talltree	Community Builds	11x18x10	613	mooredesign13_63897	MIT	https://modrinth.com/mod/halloween-biome
 m_timo_cherry_tannery	m_timo_cherry_tannery.nbt	Tannery	Community Builds	11x9x13	354	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
+m_more_more_and_even_more_ship	m_more_more_and_even_more_ship.nbt	Teal Galleon	Ships	107x87x27	27368	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_more_chinese_structures_temple_temple_cherry	m_more_chinese_structures_temple_temple_cherry.nbt	Temple Cherry	Ruins & Temples	26x11x15	816	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_more_chinese_structures_temple_temple_forest	m_more_chinese_structures_temple_temple_forest.nbt	Temple Forest	Ruins & Temples	17x12x19	1287	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_more_chinese_structures_temple_temple_hills	m_more_chinese_structures_temple_temple_hills.nbt	Temple Hills	Ruins & Temples	21x32x21	2413	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
@@ -480,9 +604,13 @@ m_more_chinese_structures_temple_temple_savanna	m_more_chinese_structures_temple
 m_more_chinese_structures_temple_temple_snow	m_more_chinese_structures_temple_temple_snow.nbt	Temple Snow	Ruins & Temples	13x13x17	1184	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_more_chinese_structures_temple_temple_sunflower	m_more_chinese_structures_temple_temple_sunflower.nbt	Temple Sunflower	Ruins & Temples	21x20x19	2726	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_wanderers_campsite_campsite_tent	m_wanderers_campsite_campsite_tent.nbt	Tent	Camps & Outposts	9x5x9	168	MingXti	MIT	https://modrinth.com/mod/wanderers-campsite
+m_trail_villages_village_trail_tower_large_hall_4	m_trail_villages_village_trail_tower_large_hall_4.nbt	Terracotta Hall	Towers	12x7x8	333	MonoCode	Apache-2.0	https://modrinth.com/datapack/trail-villages
+m_trail_villages_village_trail_buildings_large_room_4	m_trail_villages_village_trail_buildings_large_room_4.nbt	Terracotta Pavilion	Community Builds	9x5x10	168	MonoCode	Apache-2.0	https://modrinth.com/datapack/trail-villages
 m_tales_of_silta_the_forge	m_tales_of_silta_the_forge.nbt	The Forge	Community Builds	13x8x17	659	frantisekv8	Apache-2.0	https://modrinth.com/datapack/tales-of-silta
+m_tiltkin_origin_the_tilted_tavern	m_tiltkin_origin_the_tilted_tavern.nbt	The Tilted Tavern	Village Buildings	46x47x48	18891	FutureFrost	MIT	https://modrinth.com/datapack/tiltkin-origin
 m_roman_structures_thermopolium1	m_roman_structures_thermopolium1.nbt	Thermopolium1	Community Builds	13x19x12	1025	ZoniCraft	MIT	https://modrinth.com/mod/roman-structures
 m_roman_structures_thermopolium2	m_roman_structures_thermopolium2.nbt	Thermopolium2	Community Builds	13x18x10	852	ZoniCraft	MIT	https://modrinth.com/mod/roman-structures
+m_clutter_and_homes_battle_tower2	m_clutter_and_homes_battle_tower2.nbt	Timber Tower House	Houses	15x20x18	2528	MCLegacy360Edition	MIT	https://modrinth.com/mod/clutter-and-homes
 m_my_village_pack_swamp_village_toolsmith	m_my_village_pack_swamp_village_toolsmith.nbt	Toolsmith	Village Buildings	11x10x10	462	Libliga	MIT	https://modrinth.com/mod/my_village_pack
 m_timo_cherry_toolsmith	m_timo_cherry_toolsmith.nbt	Toolsmith	Village Buildings	9x14x11	413	Timo_11	BSD-3-Clause	https://modrinth.com/datapack/timo
 m_skysprawl_sky_village_profession_topography	m_skysprawl_sky_village_profession_topography.nbt	Topography	Community Builds	8x8x13	359	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
@@ -495,10 +623,12 @@ m_more_chinese_structures_tower_tower_2	m_more_chinese_structures_tower_tower_2.
 m_more_chinese_structures_tower_tower_3	m_more_chinese_structures_tower_tower_3.nbt	Tower 3	Towers	43x35x43	6346	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
 m_much_more_dungeons_tower_dungeon	m_much_more_dungeons_tower_dungeon.nbt	Tower Dungeon	Towers	48x111x48	14523	NAIZO	Apache-2.0	https://modrinth.com/mod/much-more-dungeons
 m_more_more_and_even_more_tower_on_floating_island	m_more_more_and_even_more_tower_on_floating_island.nbt	Tower On Floating Island	Towers	55x188x56	24295	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
+m_scraptown_town_house_apartment	m_scraptown_town_house_apartment.nbt	Town Apartment	Houses	16x19x20	1596	PeaGravel	Apache-2.0	https://modrinth.com/datapack/scraptown
 m_scraptown_town_centers_town_center	m_scraptown_town_centers_town_center.nbt	Town Center	Community Builds	13x13x12	511	PeaGravel	Apache-2.0	https://modrinth.com/datapack/scraptown
 m_christmas_dimension_village_town_center_1	m_christmas_dimension_village_town_center_1.nbt	Town Center 1	Community Builds	14x29x14	1392	Ellipog	MIT	https://modrinth.com/datapack/christmas-dimension
 m_skysprawl_sky_village_town_centers_town_centre_01	m_skysprawl_sky_village_town_centers_town_centre_01.nbt	Town Centre 01	Community Builds	9x11x13	274	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
 m_skysprawl_sky_village_town_centers_town_centre_anchor	m_skysprawl_sky_village_town_centers_town_centre_anchor.nbt	Town Centre Anchor	Community Builds	11x11x11	353	TheSaltySand	Apache-2.0	https://modrinth.com/datapack/skysprawl
+m_complementary_structures_m_medium_trading_post	m_complementary_structures_m_medium_trading_post.nbt	Trading Post	Community Builds	13x7x14	368	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_more_and_even_more_tranquil_garden_gazebo	m_more_more_and_even_more_tranquil_garden_gazebo.nbt	Tranquil Garden Gazebo	Decor	13x12x11	361	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_more_more_and_even_more_tree_house	m_more_more_and_even_more_tree_house.nbt	Tree House	Houses	30x41x31	6130	Janne_MC	Apache-2.0	https://modrinth.com/mod/more-more-and-even-more
 m_2525_village_desert	m_2525_village_desert.nbt	Village Desert	Community Builds	24x19x24	2855	mooredesign13_63897	MIT	https://modrinth.com/mod/2525
@@ -511,6 +641,7 @@ m_the_voidlands_of_entody_voidhouse	m_the_voidlands_of_entody_voidhouse.nbt	Void
 m_various_structures_volcanic_castle	m_various_structures_volcanic_castle.nbt	Volcanic Castle	Castles & Forts	25x20x16	1717	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_bladebound_wado_dojo	m_bladebound_wado_dojo.nbt	Wado Dojo	Community Builds	41x24x41	6293	omueller51	MIT	https://modrinth.com/mod/bladebound
 m_it_takes_a_pillage_continuation_bastille_gate_wall_church	m_it_takes_a_pillage_continuation_bastille_gate_wall_church.nbt	Wall Church	Castles & Forts	27x35x36	4223	faboslav	MIT	https://modrinth.com/mod/it-takes-a-pillage-continuation
+m_complementary_structures_w_wandering_trader_camp	m_complementary_structures_w_wandering_trader_camp.nbt	Wandering Trader Camp	Camps & Outposts	16x7x16	435	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_more_mob_tower_variants_warden	m_more_mob_tower_variants_warden.nbt	Warden	Towers	15x22x15	1488	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_warped_house	m_mvs_moogs_voyager_structure_config_pack_1_20_0_houses_warped_house.nbt	Warped House	Houses	19x11x17	1146	FinnDog_123	MIT	https://modrinth.com/mod/mvs-moogs-voyager-structure-config-pack
 m_complementary_structures_w_warped_house	m_complementary_structures_w_warped_house.nbt	Warped House	Houses	17x19x23	2293	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
@@ -527,10 +658,15 @@ m_stoneholm_courtyard_well_cistern	m_stoneholm_courtyard_well_cistern.nbt	Well C
 m_ancient_totems_wind_spire_wind_spire	m_ancient_totems_wind_spire_wind_spire.nbt	Wind Spire	Community Builds	15x22x15	1340	Pxiiin	MIT	https://modrinth.com/datapack/ancient-totems
 m_various_structures_windmill	m_various_structures_windmill.nbt	Windmill	Towers	11x17x12	610	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
 m_various_structures_wintercabin	m_various_structures_wintercabin.nbt	Wintercabin	Houses	13x11x16	555	KNIZE1007	CC-BY-4.0	https://modrinth.com/datapack/various-structures
+m_better_mini_structures_improved_witch_hut_1	m_better_mini_structures_improved_witch_hut_1.nbt	Witch Hut	Houses	13x18x15	1055	Jakomi1	MIT	https://modrinth.com/mod/better-mini-structures
+m_townfall_dungeon_data_house_house_witch_lighthouse	m_townfall_dungeon_data_house_house_witch_lighthouse.nbt	Witch Lighthouse	Houses	9x26x13	864	RedCapeCraft	MIT	https://modrinth.com/datapack/townfall
+m_complementary_structures_w_witch_potion_circle_witch_potion_circle	m_complementary_structures_w_witch_potion_circle_witch_potion_circle.nbt	Witch Potion Circle	Community Builds	33x4x33	1240	ElAguilaMC623	MIT	https://modrinth.com/mod/complementary-structures
 m_taxoceanvillager_witchship	m_taxoceanvillager_witchship.nbt	Witchship	Ships	9x22x28	1015	TaknaxBo	MIT	https://modrinth.com/mod/taxoceanvillager
 m_more_mob_tower_variants_wither	m_more_mob_tower_variants_wither.nbt	Wither	Towers	16x22x16	1662	SmartStreamLabs	MIT	https://modrinth.com/mod/more-mob-tower-variants
 m_taxoceanvillager_withership	m_taxoceanvillager_withership.nbt	Withership	Ships	10x22x34	1063	TaknaxBo	MIT	https://modrinth.com/mod/taxoceanvillager
+m_bloxys_structures_wizardtower	m_bloxys_structures_wizardtower.nbt	Wizard Spire	Towers	11x31x11	865	Bloxy	MIT	https://modrinth.com/mod/bloxys-structures
 m_roadweaver_bridge_wood_bridge_0	m_roadweaver_bridge_wood_bridge_0.nbt	Wood Bridge 0	Decor	19x6x7	347	shiroha	MIT	https://modrinth.com/mod/roadweaver
 m_roadweaver_bridge_wood_bridge_1	m_roadweaver_bridge_wood_bridge_1.nbt	Wood Bridge 1	Decor	19x5x7	325	shiroha	MIT	https://modrinth.com/mod/roadweaver
 m_sakes_structures_dungeons_wooden_ascension_tower	m_sakes_structures_dungeons_wooden_ascension_tower.nbt	Wooden Ascension Tower	Towers	19x34x19	2473	SakePlayS	MIT	https://modrinth.com/mod/sakes-structures-dungeons
 m_deserters_camps_acacia_medium_camp_buildings_workshop_tent	m_deserters_camps_acacia_medium_camp_buildings_workshop_tent.nbt	Workshop Tent	Camps & Outposts	11x8x11	318	Swuks	MIT	https://modrinth.com/datapack/deserters-camps
+m_more_chinese_structures_village_yurt_buildings_yurt_05	m_more_chinese_structures_village_yurt_buildings_yurt_05.nbt	Yurt	Community Builds	13x8x13	376	shaoxiongduan	MIT	https://modrinth.com/datapack/more-chinese-structures
