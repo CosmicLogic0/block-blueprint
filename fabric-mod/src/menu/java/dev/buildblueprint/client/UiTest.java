@@ -26,7 +26,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -333,9 +333,16 @@ public final class UiTest {
                 System.out.println("BBUITEST sync check: invites " + SyncClient.invites().size());
                 System.out.println("BBUITEST gallery list: " + SyncClient.gallery().size() + " files");
                 if (!SyncClient.gallery().isEmpty()) SyncClient.getFromGallery(SyncClient.gallery().get(0)[0]);   // the test server has one build in its gallery
+                if (!SyncClient.gallery().isEmpty()) SyncClient.like(SyncClient.gallery().get(0)[0]);             // 1.12.0 servers: likes and the weekly challenge
+                SyncClient.askChallenge();
                 if (SyncClient.available()) Mc.setScreen(new ServerScreen(null));
             }
-            case "world-sync-demo" -> { SyncClient.demo(true); Mc.setScreen(new ServerScreen(null)); }   // pictures: a busy server
+            case "world-sync-demo" -> {   // pictures: a busy server (first: did the real server answer the like and the challenge?)
+                String f = SyncClient.gallery().isEmpty() ? "" : SyncClient.gallery().get(0)[0];
+                System.out.println("BBUITEST social: version2 " + SyncClient.social() + ", likes " + SyncClient.likes(f) + " liked " + SyncClient.liked(f) + ", challenge " + (SyncClient.challengeFile().isEmpty() ? "none" : SyncClient.challengeFile()) + " " + SyncClient.challengeWeek());
+                SyncClient.demo(true); Mc.setScreen(new ServerScreen(null));
+            }
+            case "world-challenge-demo" -> Mc.setScreen(new ChallengeScreen(null));
             case "world-coop-demo" -> {
                 System.out.println("BBUITEST gallery got: " + (SyncClient.lastSaved.isEmpty() ? "nothing" : SyncClient.lastSaved));
                 Mc.setScreen(new CoopScreen(null));
@@ -450,7 +457,7 @@ public final class UiTest {
                 Mc.setScreen(new MaterialsScreen(false));
             }
             case "world-extras" -> { MaterialsScreen.testRaw(false); Mc.setScreen(null); if (Mistakes.count() > 0) Mistakes.show(); }
-            case "world-coop" -> { boolean was = Mistakes.showing(); Mistakes.stop(); System.out.println("BBUITEST mistakes: were showing " + was + ", after Stop fixing " + Mistakes.showing()); int m0 = Mistakes.count(); net.minecraft.core.BlockPos stray = strayBlock(); Settings.blankWorld = true; Materials.refresh(); int m1 = Mistakes.count(); Settings.blankWorld = false; Materials.refresh(); if (stray != null) net.minecraft.client.Minecraft.getInstance().level.setBlock(stray, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3); System.out.println("BBUITEST blank world: mistakes " + m0 + " -> " + m1 + " -> " + Mistakes.count()); System.out.println("BBUITEST dirt counts for grass: " + dev.buildblueprint.core.MaterialMap.sameBlock("minecraft:dirt", "minecraft:grass_block") + ", stone for grass: " + dev.buildblueprint.core.MaterialMap.sameBlock("minecraft:stone", "minecraft:grass_block")); Coop.set(2, 1); Materials.refresh(); System.out.println("BBUITEST co-op: " + Coop.where(BuildBlueprintClient.SESSION.blueprint()) + ", my blocks " + Materials.totalBlocks()); Mc.setScreen(null); }
+            case "world-coop" -> { boolean was = Mistakes.showing(); Mistakes.stop(); System.out.println("BBUITEST mistakes: were showing " + was + ", after Stop fixing " + Mistakes.showing()); int m0 = Mistakes.count(); net.minecraft.core.BlockPos stray = strayBlock(); Settings.blankWorld = true; Materials.refresh(); int m1 = Mistakes.count(); Settings.blankWorld = false; Materials.refresh(); if (stray != null) net.minecraft.client.Minecraft.getInstance().level.setBlock(stray, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3); System.out.println("BBUITEST blank world: mistakes " + m0 + " -> " + m1 + " -> " + Mistakes.count()); System.out.println("BBUITEST dirt counts for grass: " + dev.buildblueprint.core.MaterialMap.sameBlock("minecraft:dirt", "minecraft:grass_block") + ", stone for grass: " + dev.buildblueprint.core.MaterialMap.sameBlock("minecraft:stone", "minecraft:grass_block")); Coop.set(2, 1); Materials.refresh(); System.out.println("BBUITEST co-op: " + Coop.where(BuildBlueprintClient.SESSION.blueprint()) + ", my blocks " + Materials.totalBlocks()); int strip = Materials.totalBlocks(); Coop.split = 1; Materials.refresh(); String fl = Coop.where(BuildBlueprintClient.SESSION.blueprint()) + " " + Materials.totalBlocks(); Coop.set(2, 0); Materials.refresh(); System.out.println("BBUITEST co-op roles: strips " + strip + ", floors " + fl + ", gatherer " + Materials.totalBlocks() + " (" + Coop.where(BuildBlueprintClient.SESSION.blueprint()) + "), code split " + CoopScreen.parseHeader("BBCOOP:1,2,3,2,1 BB1:x")[4] + "/" + CoopScreen.parseHeader("BBCOOP:1,2,3,2 BB1:x")[4]); Coop.split = 0; Coop.set(2, 1); Materials.refresh(); Mc.setScreen(null); }
             case "done-card" -> {
                 Coop.off(); Settings.rawMats = false; Settings.layerMap = false; Settings.scaffold = false; Materials.refresh();
                 Stats.completeAt = System.currentTimeMillis(); Stats.completeBlocks = Materials.totalBlocks(); Stats.completeMs = 754000; Stats.completePerMin = 23;

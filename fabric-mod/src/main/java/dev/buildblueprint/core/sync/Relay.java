@@ -58,8 +58,12 @@ public final class Relay<P> {
     private final Map<UUID, P> modded = new LinkedHashMap<>();
     private final Map<String, Build> builds = new LinkedHashMap<>();         // owner uuid + "/" + id
     private final Map<String, Proto.Assembler> uploads = new HashMap<>();
+    private final Map<UUID, Integer> versions = new HashMap<>();            // what each player's mod understands
+    private final Social social;                                            // likes and the weekly challenge (version 2)
 
-    public Relay(Bridge<P> bridge, String kind) { this.bridge = bridge; this.kind = kind; }
+    public Relay(Bridge<P> bridge, String kind) { this.bridge = bridge; this.kind = kind; this.social = new Social(() -> bridge.gallery(), bridge::log); }
+
+    private boolean v2(UUID id) { return versions.getOrDefault(id, 1) >= 2; }
 
     public void receive(P from, byte[] raw) {
         Proto.Msg m;
@@ -68,6 +72,7 @@ public final class Relay<P> {
         switch (m.type) {
             case Proto.HELLO: {
                 boolean isNew = modded.put(me, from) == null;
+                versions.put(me, m.version);
                 bridge.send(from, Proto.hello(kind));
                 for (Build b : builds.values()) if (!b.owner.equals(me)) sendBuild(from, b);
                 if (isNew) bridge.log(bridge.name(from) + " has Build Blueprint");
@@ -104,7 +109,34 @@ public final class Relay<P> {
                 break;
             }
             case Proto.GALLERY_REQ: {
-                if (modded.containsKey(me)) bridge.send(from, Proto.gallery(bridge.canEdit(from), galleryList()));
+                if (!modded.containsKey(me)) break;
+                List<String> files = galleryList();
+                bridge.send(from, Proto.gallery(bridge.canEdit(from), files));
+                if (v2(me)) bridge.send(from, Proto.likes(social.likes(files, me)));
+                break;
+            }
+            case Proto.LIKE: {
+                if (!modded.containsKey(me) || !galleryList().stream().anyMatch(n -> n.startsWith(m.a + "|"))) return;
+                social.toggleLike(m.a, me);
+                List<String> files = galleryList();
+                for (Map.Entry<UUID, P> e : modded.entrySet()) if (v2(e.getKey())) bridge.send(e.getValue(), Proto.likes(social.likes(files, e.getKey())));
+                break;
+            }
+            case Proto.CHALLENGE_REQ: {
+                if (modded.containsKey(me)) sendChallenge(from, me);
+                break;
+            }
+            case Proto.PROGRESS: {
+                if (!modded.containsKey(me)) return;
+                List<String> files = galleryList();
+                String file = social.challengeFile(files);
+                if (file == null || !file.equals(m.a) || m.total <= 0 || m.part < 0) return;
+                if (social.progress(me, bridge.name(from), m.part, m.total)) {   // just finished it
+                    String text = bridge.name(from) + " finished this week's Build Blueprint challenge, " + Social.pretty(file) + "!";
+                    bridge.log(text);
+                    for (P o : modded.values()) bridge.send(o, Proto.note(text));
+                }
+                sendChallenge(from, me);
                 break;
             }
             case Proto.GALLERY_GET: {
@@ -154,6 +186,7 @@ public final class Relay<P> {
     /** A player left: forget them and take their builds away from everyone else. */
     public void quit(P p) {
         UUID me = bridge.id(p);
+        versions.remove(me);
         if (modded.remove(me) == null) return;
         uploads.keySet().removeIf(k -> k.startsWith(me + "/"));
         List<Build> gone = new ArrayList<>();
@@ -179,6 +212,14 @@ public final class Relay<P> {
             }
         } catch (Exception e) { bridge.log("couldn't read the server builds folder " + dir + ": " + e); }
         return out;
+    }
+
+    private void sendChallenge(P to, UUID me) {
+        if (!v2(me)) return;
+        String file = social.challengeFile(galleryList());
+        int[] mine = new int[2];
+        List<String> board = file == null ? new ArrayList<>() : social.board(me, mine);
+        bridge.send(to, Proto.challenge(file == null ? "" : file, social.week(), board, mine[0], mine[1]));
     }
 
     private void sendBuild(P to, Build b) {

@@ -1,18 +1,34 @@
+Desafío semanal
+Conseguir la construcción
+Pone la construcción de esta semana en tus construcciones guardadas. Cárgala, colócala y constrúyela: cuentan los bloques que pongas.
+Atrás
+Sin desafío esta semana: el servidor aún no tiene construcciones.
+Esta semana: {0}
+Constrúyela en tu mundo. El primero en terminar encabeza la tabla.
+Clasificación
+Nadie ha empezado aún. ¡Sé el primero!
+¡terminado!
+Aún no estás en la tabla: coloca la construcción y empieza a construir.
+Tú: puesto {0}, {1}% hecho
 Build Blueprint: tu construcción necesita el bloque en verde
 Build Blueprint: tu construcción necesita los bloques en verde
 Construir con amigos
 Copiar código co-op
 Envía este código a tus amigos. Lo pegan en Construcciones guardadas > Pegar y la construcción aparece en este mismo sitio para ellos.
 Cuántas personas la construyen. Todos deben elegir el mismo número.
-Qué constructor eres tú. Cada amigo elige un número distinto.
+Qué constructor eres. Cada amigo elige un número distinto. O sé el recolector: ves toda la construcción y traes los bloques para todos.
+Lado a lado: cada constructor recibe una franja. Pisos: cada constructor recibe algunas capas, de abajo arriba, con casi los mismos bloques. Todos deben elegir lo mismo.
 Invitar y unirse en este servidor ({0})
 Invitar y unirse en este servidor
 Invita a jugadores de este servidor a tu construcción o únete a las suyas, sin enviar códigos.
 Listo
 Constructores: {0}
 solo yo
-Soy el constructor {0}
 Soy el constructor -
+Soy el recolector
+Soy el constructor {0}
+Reparto: pisos (de abajo arriba)
+Reparto: lado a lado
 Primero carga una construcción.
 Primero coloca la construcción (Supr) para que tus amigos la tengan en el mismo sitio.
 ¡Copiado! Envíaselo a tus amigos.
@@ -21,6 +37,7 @@ No se pudo cargar esa construcción: {0}
 1. Envíales la construcción. Aparece en este mismo sitio.
 2. Repartid el trabajo. Todos eligen el mismo número de
    constructores y un número de constructor distinto.
+Eres el recolector: ves toda la construcción y la lista de compras de todos.
 Construyes {0}. Solo ves tu parte.
 Todos ven la construcción entera.
 Copiado
@@ -173,6 +190,7 @@ Una capa
 Solo en Creativo: coloca solo la capa en la que estás.
 Deshacer
 Vuelve a poner lo que había antes de la última autoconstrucción.
+Cooperativo: recolector
 Co-op {0}/{1}
 Co-op
 Constrúyela con amigos: envíales un código que la pone en este mismo sitio y repartidla para que cada uno haga su parte.
@@ -257,7 +275,6 @@ Plano es fácil de construir. Escalera sube y baja los bloques para que el mapa 
 La guarda en Construcciones guardadas. Cárgala en el mundo desde allí.
 Construir aquí (cuadrícula del mapa)
 La guarda y la pone en el mundo donde estás, alineada con la cuadrícula del mapa, para que un mapa hecho aquí muestre toda la imagen.
-Atrás
 Brillo {0}
 Contraste {0}
 Tumbada (suelo)
@@ -369,6 +386,9 @@ Unirse a {1} de {0}
 Pone la construcción de {0} en su lugar, colocada, para construirla juntos.
 Obtener {0}
 Pone esta construcción del servidor en tus Construcciones guardadas.
+Te gusta esta construcción. Haz clic para quitar tu me gusta.
+Dale me gusta. Las construcciones con más me gusta salen primero.
+La construcción de esta semana para competir con los demás jugadores del servidor.
 + Añadir mi construcción
 Operadores: añade la construcción que tienes cargada a las construcciones del servidor, para todos los que tienen el mod. Los dueños del servidor también pueden poner archivos en la carpeta gallery del servidor.
 Jugadores con Build Blueprint
@@ -547,6 +567,7 @@ No se pudo compartir tu construcción.
 ¡Invitaste a {0}!
 una construcción
 "{0}" guardada en Construcciones guardadas.
+Guardado "{0}": cárgalo y constrúyelo. Tu progreso cuenta cuando esté colocado.
 No se pudo leer {0}: {1}
 ¡{0} te invitó a construir juntos! Abre el menú > Construir con amigos para unirte.
 Busca por nombre o creador...
@@ -684,12 +705,15 @@ Deshacer terminado.
 ¡Autoconstrucción terminada! {0} bloques colocados. Usa Deshacer en el menú Re Pág (o /buildblueprint autobuild undo) para quitarla.
 Ya salió Build Blueprint {0} (tienes la {1}).
 Actualízalo en la app de CurseForge o descárgalo en curseforge.com/minecraft/mc-mods/build-blueprint
+el recolector - los bloques de todos
+sin capas
+capas {0}-{1}
+parte {0} de {1} ({2})
 el extremo oeste
 el extremo norte
 el extremo este
 el extremo sur
 el centro
-parte {0} de {1} ({2})
 {0} delante
 {0} detrás
 {0} a la derecha

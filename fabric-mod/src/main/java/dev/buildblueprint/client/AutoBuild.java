@@ -123,7 +123,7 @@ public final class AutoBuild {
                 p.set(wx, s.oy + y, wz);
                 BlockState here = mc.level.getBlockState(p);
                 if (c == 0) {   // blank world: clear what shouldn't be there (not chests and the like)
-                    if (here.isAir() || here.hasBlockEntity() || !Coop.mine(bp, x, z)) continue;
+                    if (here.isAir() || here.hasBlockEntity() || !Coop.mine(bp, x, y, z)) continue;
                     BlockPos at = p.immutable();
                     jobs.add(new Job(at, AIR, "minecraft:air"));
                     before.add(new Job(at, here, BlockStateParser.serialize(here)));

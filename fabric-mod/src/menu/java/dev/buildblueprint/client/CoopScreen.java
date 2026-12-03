@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 public class CoopScreen extends Screen {
     private final Screen parent;
     private String msg = "";
-    private Button builders, me;
+    private Button builders, me, splitBtn;
 
     public CoopScreen(Screen parent) { super(Component.literal(Tr.t("Build with friends"))); this.parent = parent; }
 
@@ -29,11 +29,13 @@ public class CoopScreen extends Screen {
         int half = (w - 4) / 2;
         builders = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { int p = Coop.parts >= 4 ? 1 : Coop.parts + 1; Coop.set(p, Math.min(Coop.me, p)); after(); })
                 .bounds(x, y + 82, half, 20).tooltip(Tooltip.create(Component.literal(Tr.t("How many people build it. Everyone should pick the same number.")))).build());
-        me = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { Coop.set(Coop.parts, Coop.me >= Coop.parts ? 1 : Coop.me + 1); after(); })
-                .bounds(x + half + 4, y + 82, w - half - 4, 20).tooltip(Tooltip.create(Component.literal(Tr.t("Which builder you are. Each friend picks a different number.")))).build());
+        me = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { Coop.set(Coop.parts, Coop.me == 0 ? 1 : Coop.me >= Coop.parts ? 0 : Coop.me + 1); after(); })
+                .bounds(x + half + 4, y + 82, w - half - 4, 20).tooltip(Tooltip.create(Component.literal(Tr.t("Which builder you are. Each friend picks a different number. Or be the gatherer: you see the whole build and fetch the blocks for everyone.")))).build());
+        splitBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { Coop.split = Coop.split == 0 ? 1 : 0; after(); })
+                .bounds(x, y + 106, w, 20).tooltip(Tooltip.create(Component.literal(Tr.t("Side by side: each builder gets a strip of the build. Floors: each builder gets some layers, bottom to top, with about the same number of blocks. Everyone should pick the same.")))).build());
         if (SyncClient.available()) {   // the server has the Build Blueprint server part: invite and join in game
             int n = SyncClient.invites().size() + SyncClient.others().size();
-            addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, n > 0 ? "Invite & join on this server (" + n + ")" : "Invite & join on this server", w - 8)), b -> Mc.setScreen(new ServerScreen(this))).bounds(x, y + 140, w, 20)
+            addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, n > 0 ? "Invite & join on this server (" + n + ")" : "Invite & join on this server", w - 8)), b -> Mc.setScreen(new ServerScreen(this))).bounds(x, y + 164, w, 20)
                     .tooltip(Tooltip.create(Component.literal(Tr.t("Invite players on this server to your build, or join theirs - no code to send.")))).build());
         }
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Done", 100 - 8)), b -> onClose()).bounds(width / 2 - 50, height - 28, 100, 20).build());
@@ -42,8 +44,10 @@ public class CoopScreen extends Screen {
 
     private void labels() {
         builders.setMessage(Component.literal(Tr.t("Builders: " + (Coop.on() ? String.valueOf(Coop.parts) : "just me"))));
-        me.setMessage(Component.literal(Tr.t(Coop.on() ? "I'm builder " + Coop.me : "I'm builder -")));
+        me.setMessage(Component.literal(Tr.t(!Coop.on() ? "I'm builder -" : Coop.me == 0 ? "I'm the gatherer" : "I'm builder " + Coop.me)));
         me.active = Coop.on();
+        splitBtn.setMessage(Component.literal(Tr.t(Coop.split == 1 ? "Split: floors (bottom to top)" : "Split: side by side")));
+        splitBtn.active = Coop.on();
     }
     private void after() { labels(); Materials.refresh(); SessionStore.dirty(); }
 
@@ -51,7 +55,7 @@ public class CoopScreen extends Screen {
         var s = BuildBlueprintClient.SESSION;
         if (!s.loaded()) { msg = "Load a build first."; return; }
         if (!s.locked) { msg = "Place the build first (Delete), so friends get it in the same spot."; return; }
-        String code = "BBCOOP:" + s.ox + "," + s.oy + "," + s.oz + "," + Math.max(1, Coop.parts) + " " + Copier.appCode(s.blueprint());
+        String code = "BBCOOP:" + s.ox + "," + s.oy + "," + s.oz + "," + Math.max(1, Coop.parts) + "," + Coop.split + " " + Copier.appCode(s.blueprint());
         net.minecraft.client.Minecraft.getInstance().keyboardHandler.setClipboard(code);
         msg = "Copied! Send it to your friends.";
     }
@@ -67,18 +71,19 @@ public class CoopScreen extends Screen {
             if (!known) SavedBuilds.save(cb.name == null || cb.name.isBlank() ? "Co-op build" : cb.name, data);
             BuildBlueprintClient.SESSION.restore(cb, coop[0], coop[1], coop[2], 0, true);
             Coop.set(coop[3], 1);
+            Coop.split = coop[4];
             Materials.refresh(); SessionStore.dirty();
             Chat.ok("Co-op build placed where your friend has it. Pick which builder you are.");
             Mc.setScreen(new CoopScreen(null));
         } catch (Exception e) { Chat.err("Couldn't load that build: " + e.getMessage()); }
     }
 
-    /** Paste side: "BBCOOP:x,y,z,parts BB1:..." -> {x, y, z, parts}, or null if it isn't a co-op code. */
+    /** Paste side: "BBCOOP:x,y,z,parts[,split] BB1:..." -> {x, y, z, parts, split}, or null if it isn't a co-op code. */
     static int[] parseHeader(String text) {
         if (text == null) return null;
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("BBCOOP:(-?\\d+),(-?\\d+),(-?\\d+),(\\d+)").matcher(text);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("BBCOOP:(-?\\d+),(-?\\d+),(-?\\d+),(\\d+)(?:,(\\d))?").matcher(text);
         if (!m.find()) return null;
-        return new int[]{Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)), Integer.parseInt(m.group(4))};
+        return new int[]{Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)), Integer.parseInt(m.group(3)), Integer.parseInt(m.group(4)), m.group(5) == null ? 0 : Math.min(1, Integer.parseInt(m.group(5)))};
     }
 
     @Override public void onClose() { Mc.setScreen(parent); }
@@ -88,15 +93,15 @@ public class CoopScreen extends Screen {
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw(), y = 50;
-        UiKit.panel(g, x - 8, 14, w + 16, SyncClient.available() ? 206 : 168, UiKit.CYAN);
+        UiKit.panel(g, x - 8, 14, w + 16, SyncClient.available() ? 230 : 192, UiKit.CYAN);
         g.text(font, Tr.t("Build with friends"), x, 22, UiKit.GOLD, true);
         g.text(font, Tr.t("1. Send them the build. It appears in this exact spot."), x, y + 8, UiKit.TEXT, false);
         g.text(font, Tr.t("2. Split the work. Everyone picks the same number of"), x, y + 52, UiKit.TEXT, false);
         g.text(font, Tr.t("   builders, and a different builder number."), x, y + 64, UiKit.TEXT, false);
         var s = BuildBlueprintClient.SESSION;
-        String part = Coop.on() && s.loaded() ? "You build " + Coop.where(s.blueprint()) + ". You only see your part." : "Everyone sees the whole build.";
-        g.text(font, Tr.t(UiKit.fit(font, part, w)), x, y + 110, UiKit.CYAN, false);
-        if (!msg.isEmpty()) UiKit.center(g, font, msg, width / 2, y + 126, msg.startsWith("Copied") ? UiKit.GREEN : UiKit.ORANGE);
+        String part = Coop.gatherer() ? "You're the gatherer: you see the whole build and everyone's shopping list." : Coop.on() && s.loaded() ? "You build " + Coop.where(s.blueprint()) + ". You only see your part." : "Everyone sees the whole build.";
+        g.text(font, Tr.t(UiKit.fit(font, part, w)), x, y + 134, UiKit.CYAN, false);
+        if (!msg.isEmpty()) UiKit.center(g, font, msg, width / 2, y + 150, msg.startsWith("Copied") ? UiKit.GREEN : UiKit.ORANGE);
         super.extractRenderState(g, mouseX, mouseY, delta);
     }
 }

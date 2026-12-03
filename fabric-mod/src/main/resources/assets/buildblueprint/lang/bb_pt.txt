@@ -1,19 +1,35 @@
 # Build Blueprint - pt
+Weekly challenge	Desafio semanal
+Get the build	Pegar a construção
+Puts this week's build in your Saved builds. Load it, place it and build it: the blocks you place count.	Coloca a construção desta semana nas suas construções salvas. Carregue, posicione e construa: os blocos que você colocar contam.
+Back	Voltar
+No challenge this week: the server has no server builds yet.	Sem desafio esta semana: o servidor ainda não tem construções.
+This week: {0}	Esta semana: {0}
+Build it in your world. The first to finish tops the board.	Construa no seu mundo. Quem terminar primeiro lidera a tabela.
+Leaderboard	Classificação
+Nobody has started yet. Be the first!	Ninguém começou ainda. Seja o primeiro!
+finished!	terminou!
+You're not on the board yet: place the build and start building.	Você ainda não está na tabela: posicione a construção e comece a construir.
+You: place {0}, {1}% done	Você: posição {0}, {1}% feito
 Build Blueprint: your build needs the block in green	Build Blueprint: sua construção precisa do bloco em verde
 Build Blueprint: your build needs the blocks in green	Build Blueprint: sua construção precisa dos blocos em verde
 Build with friends	Construir com amigos
 Copy co-op code	Copiar código co-op
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.	Mande este código para seus amigos. Eles colam em Construções salvas > Colar, e a construção aparece neste mesmo lugar para eles.
 How many people build it. Everyone should pick the same number.	Quantas pessoas vão construir. Todos devem escolher o mesmo número.
-Which builder you are. Each friend picks a different number.	Qual construtor você é. Cada amigo escolhe um número diferente.
+Which builder you are. Each friend picks a different number. Or be the gatherer: you see the whole build and fetch the blocks for everyone.	Qual construtor você é. Cada amigo escolhe um número diferente. Ou seja o coletor: você vê a construção inteira e busca os blocos para todos.
+Side by side: each builder gets a strip of the build. Floors: each builder gets some layers, bottom to top, with about the same number of blocks. Everyone should pick the same.	Lado a lado: cada construtor fica com uma faixa. Andares: cada construtor fica com algumas camadas, de baixo para cima, com quase o mesmo número de blocos. Todos devem escolher o mesmo.
 Invite & join on this server ({0})	Convidar e entrar neste servidor ({0})
 Invite & join on this server	Convidar e entrar neste servidor
 Invite players on this server to your build, or join theirs - no code to send.	Convide jogadores deste servidor para sua construção ou entre nas deles - sem enviar códigos.
 Done	Pronto
 Builders: {0}	Construtores: {0}
 just me	só eu
-I'm builder {0}	Sou o construtor {0}
 I'm builder -	Sou o construtor -
+I'm the gatherer	Sou o coletor
+I'm builder {0}	Sou o construtor {0}
+Split: floors (bottom to top)	Divisão: andares (de baixo para cima)
+Split: side by side	Divisão: lado a lado
 Load a build first.	Carregue uma construção primeiro.
 Place the build first (Delete), so friends get it in the same spot.	Coloque a construção primeiro (Delete), para os amigos a terem no mesmo lugar.
 Copied! Send it to your friends.	Copiado! Mande para seus amigos.
@@ -22,6 +38,7 @@ Couldn't load that build: {0}	Não deu para carregar essa construção: {0}
 1. Send them the build. It appears in this exact spot.	1. Mande a construção para eles. Ela aparece neste mesmo lugar.
 2. Split the work. Everyone picks the same number of	2. Dividam o trabalho. Todos escolhem o mesmo número de
    builders, and a different builder number.	   construtores e um número de construtor diferente.
+You're the gatherer: you see the whole build and everyone's shopping list.	Você é o coletor: vê a construção inteira e a lista de compras de todos.
 You build {0}. You only see your part.	Você constrói {0}. Você só vê a sua parte.
 Everyone sees the whole build.	Todos veem a construção inteira.
 Copied	Copiado
@@ -174,6 +191,7 @@ Build layer	1 camada
 Creative only: places just the layer you're on.	Só no Criativo: coloca só a camada em que você está.
 Undo build	Desfazer
 Puts back what was there before the last auto-build.	Coloca de volta o que tinha antes da última construção automática.
+Co-op: gatherer	Cooperativo: coletor
 Co-op {0}/{1}	Co-op {0}/{1}
 Co-op	Co-op
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Construa com amigos: mande um código que coloca a construção neste mesmo lugar, e dividam para cada um fazer a sua parte.
@@ -258,7 +276,6 @@ Flat is easy to build. Staircase steps the blocks up and down so the map shows 3
 Saves it in Saved builds. Load it into the world from there.	Salva em Construções salvas. Carregue no mundo a partir de lá.
 Build here (map grid)	Construir aqui (grade do mapa)
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.	Salva e coloca no mundo onde você está, alinhada com a grade do mapa, para que um mapa feito aqui mostre a imagem inteira.
-Back	Voltar
 Brightness {0}	Brilho {0}
 Contrast {0}	Contraste {0}
 Lying flat (floor)	Deitada (chão)
@@ -370,6 +387,9 @@ Join {0}'s {1}	Entrar em {1} de {0}
 Puts {0}'s build in their spot, placed, so you can build it together.	Coloca a construção de {0} no lugar dela, já colocada, para construírem juntos.
 Get {0}	Pegar {0}
 Puts this server build in your Saved builds.	Coloca esta construção do servidor em Construções salvas.
+You like this build. Click to take your like back.	Você curtiu esta construção. Clique para desfazer.
+Like this build. The most liked server builds come first.	Curta esta construção. As mais curtidas aparecem primeiro.
+This week's build to race the other players on this server.	A construção desta semana para disputar com os outros jogadores do servidor.
 + Add my build	+ Adicionar minha construção
 Ops: adds the build you have loaded to the server builds, for everyone with the mod. Server owners can also put build files in the server's gallery folder.	Operadores: adiciona a construção carregada às construções do servidor, para todos com o mod. Donos do servidor também podem colocar arquivos na pasta gallery do servidor.
 Players with Build Blueprint	Jogadores com Build Blueprint
@@ -548,6 +568,7 @@ Couldn't share your build.	Não deu para compartilhar sua construção.
 Invited {0}!	Convidou {0}!
 a build	uma construção
 Saved "{0}" in Saved builds.	"{0}" salva em Construções salvas.
+Saved "{0}": load it and build it. Your progress counts once it's placed.	Salvo "{0}": carregue e construa. Seu progresso conta depois de posicionado.
 Couldn't read {0}: {1}	Não foi possível ler {0}: {1}
 {0} invited you to build together! Open the menu > Build with friends to join.	{0} convidou você para construir junto! Abra o menu > Construir com amigos para entrar.
 Search by name or creator...	Pesquise por nome ou criador...
@@ -685,12 +706,15 @@ Undo finished.	Desfazer terminado.
 Auto-build finished! {0} blocks placed. Use Undo in the Page Up menu (or /buildblueprint autobuild undo) to take it back.	Construção automática pronta! {0} blocos colocados. Use Desfazer no menu Page Up (ou /buildblueprint autobuild undo) para tirar de volta.
 Build Blueprint {0} is out (you have {1}).	Build Blueprint {0} saiu (você tem a {1}).
 Update it in the CurseForge app, or get it from curseforge.com/minecraft/mc-mods/build-blueprint	Atualize no app do CurseForge, ou baixe em curseforge.com/minecraft/mc-mods/build-blueprint
+the gatherer - everyone's blocks	o coletor - os blocos de todos
+no layers	nenhuma camada
+layers {0}-{1}	camadas {0}-{1}
+part {0} of {1} ({2})	parte {0} de {1} ({2})
 the west end	a ponta oeste
 the north end	a ponta norte
 the east end	a ponta leste
 the south end	a ponta sul
 the middle	o meio
-part {0} of {1} ({2})	parte {0} de {1} ({2})
 {0} ahead	{0} à frente
 {0} behind	{0} atrás
 {0} right	{0} à direita
