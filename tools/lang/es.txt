@@ -248,18 +248,23 @@ Mi imagen
 Construir desde una imagen
 De pie: una pared frente a ti. Tumbada: en el suelo. Arte de mapa: para que un mapa del lugar muestre la imagen.
 Cuántos bloques mide el lado largo de la imagen (hasta 256).
-Las alfombras son baratas y rápidas (16 colores). Todos los colores de mapa usan todos los bloques que un mapa puede mostrar (unos 60 colores), algunos raros.
-La lana, el hormigón y la terracota son fáciles de conseguir y tienen muchos colores. Todos los bloques completos dan colores más fieles, pero usan bloques más raros.
+Las alfombras son baratas y rápidas (16 colores). Todos los colores del mapa usa todos los bloques que un mapa puede mostrar (unos 60 colores), algunos raros. Solo los que tengo: solo los bloques que llevas o tienes en cofres cercanos.
+La lana, el hormigón y la terracota son fáciles de conseguir y tienen muchos colores. Todos los bloques completos da los colores más cercanos, pero usa bloques más raros. Solo los que tengo: solo los bloques que llevas o tienes en cofres cercanos.
+Hace la imagen más clara (+) o más oscura (-) antes de elegir los bloques. Haz clic para restablecer.
+Más contraste (+) separa los colores, así las imágenes apagadas o desvaídas quedan más claras. Menos (-) los suaviza. Haz clic para restablecer.
 El nivel de zoom del mapa. Los mapas alejados cubren más terreno: cada píxel del mapa es un cuadrado de bloques más grande.
 Plano es fácil de construir. Escalera sube y baja los bloques para que el mapa muestre 3 tonos de cada color: más bonito, pero más alto y difícil.
 La guarda en Construcciones guardadas. Cárgala en el mundo desde allí.
 Construir aquí (cuadrícula del mapa)
 La guarda y la pone en el mundo donde estás, alineada con la cuadrícula del mapa, para que un mapa hecho aquí muestre toda la imagen.
 Atrás
+Brillo {0}
+Contraste {0}
 Tumbada (suelo)
 Arte de mapa
 De pie (pared)
 Mapas: {0} x {1}
+Bloques: solo los que tengo
 Bloques: alfombras
 Bloques: todos los colores
 Zoom {0} ({1} bloques por mapa)
@@ -268,8 +273,10 @@ Sombreado: plano
 {0} x {1} bloques
 Bloques: todos los completos
 Bloques: lana, hormigón...
+No tienes ninguno de los bloques que puede usar una imagen: consigue lana, hormigón o terracota.
 No hay bloques para usar.
 Demasiado grande: como mucho {0} bloques de ancho. Elige menos mapas o menos zoom.
+No tienes ninguno de los bloques que puede mostrar un mapa: consigue alfombras o lana.
 Demasiado alta para la mayoría de mundos ({0} bloques): prueba el sombreado plano o menos zoom.
 No se pudo leer esa imagen.
 Arte de mapa colocado en la cuadrícula: {0}, {1}. Haz un mapa estando en cualquier parte de él.
@@ -718,6 +725,11 @@ Cambio automático: sostienes {0}
 Build Blueprint está listo: pulsa Page Up para abrirlo.
 Carga un archivo de construcción, elige una gratis en Plantillas o convierte una imagen en construcción. Cambia la tecla en Opciones > Controles > Asignación de teclas.
 Publica tus construcciones en nuestro Discord para que las añadamos a Build Blueprint: {0}
+Arte de mapa: estás sobre el mapa
+Arte de mapa: estás en el mapa {0} de {1}
+Usa un mapa vacío aquí para hacerlo
+Haz un mapa aquí y luego amplíalo una vez
+Haz un mapa aquí y luego amplíalo {0} veces
 está al revés
 debería {0}
 mirar hacia arriba

@@ -123,7 +123,8 @@ public final class HudModule {
         boolean notPlaced = !s.locked;
         boolean coop = Coop.on();
         int far = Settings.buildArrow ? farAway(mc) : -1;   // arrow back to the build when you're far from it
-        int h = 14 + (coop ? 22 : 0) + (far >= 0 ? 11 : 0) + (notPlaced ? 32 : 0) + (Settings.hudBar ? 26 : 0) + (stats ? 11 : 0) + (eta ? 11 : 0) + (hint ? 22 : 0) + 12 + lines * 18 + (shown > lines ? 10 : 0) + (shown == 0 ? 10 : 0) + (Settings.hudHints ? 11 : 0);
+        String[] mapHelp = MapHelp.lines();   // map art: which map you're on
+        int h = 14 + mapHelp.length * 11 + (coop ? 22 : 0) + (far >= 0 ? 11 : 0) + (notPlaced ? 32 : 0) + (Settings.hudBar ? 26 : 0) + (stats ? 11 : 0) + (eta ? 11 : 0) + (hint ? 22 : 0) + 12 + lines * 18 + (shown > lines ? 10 : 0) + (shown == 0 ? 10 : 0) + (Settings.hudHints ? 11 : 0);
         // panel: dark glass with a 1px light edge, like vanilla tooltips
         g.fill(x - 3, y - 3, x + W + 3, y + h, 0xD0100A18);
         g.fill(x - 3, y - 3, x + W + 3, y - 2, 0xFF5A3FA0);
@@ -141,6 +142,7 @@ public final class HudModule {
             int wt = Materials.wholeTotal(), pct = wt == 0 ? 0 : (int) (100L * Materials.wholePlaced() / wt);   // every builder's part, from the blocks in the world
             g.text(font, Tr.t("Everyone together: " + pct + "% done"), x, ly, pct >= 100 ? UiKit.GREEN : 0xFF9FD0FF, false); ly += 11;
         }
+        for (int i = 0; i < mapHelp.length; i++) { g.text(font, Tr.t(UiKit.fit(font, mapHelp[i], W)), x, ly, i == 0 ? 0xFF7FE0FF : UiKit.MUTED, false); ly += 11; }
         if (far >= 0) {
             String arrow = ARROWS[arrowAt], d = "Your build: " + far + " blocks away";
             g.text(font, arrow, x, ly, 0xFFFFB050, true);

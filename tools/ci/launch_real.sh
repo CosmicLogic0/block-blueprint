@@ -153,6 +153,7 @@ grep -q "BBUITEST welcome key: B$" game.log || fail "the join message names the 
 grep -q "BBUITEST broken alert: 1 pointing true (Put back: .*), after putting back 0" game.log || fail "the broken-block alert didn't point at the broken block: $(grep -o 'BBUITEST broken alert:.*' game.log | head -1)"
 grep -q "BBUITEST gather run: To carry: 40 stacks - 2 shulker boxes | To carry: 12 stacks - fits in your inventory | 2 stacks + 8 | 2 stacks + 2" game.log || fail "the shopping list's shulker box count is wrong: $(grep -o 'BBUITEST gather run:.*' game.log | head -1)"
 grep -q "BBUITEST picture: [1-9]" game.log || fail "build from a picture made no blocks: $(grep -o 'BBUITEST picture:.*' game.log | head -1)"
+grep -q "BBUITEST picture adjust: kinds [1-9][0-9]* -> [1-9][0-9]*, corner minecraft:[a-z_]* / minecraft:[a-z_]*, only mine: .*, back to [1-9]" game.log || fail "picture brightness / contrast / only-mine didn't work: $(grep -o 'BBUITEST picture adjust:.*' game.log | head -1)"
 grep -q "BBUITEST map art: [1-9]" game.log || fail "map art made no blocks: $(grep -o 'BBUITEST map art:.*' game.log | head -1)"
 grep -q "BBUITEST loaded [1-9]" game.log || fail "the test build did not load in the world"
 { echo "PASS $name"; grep -E "BBUITEST" game.log | head -20; } > "$R"; cat "$R"

@@ -248,18 +248,23 @@ Mon image
 Construire depuis une image
 Debout : un mur face à vous. À plat : au sol. Map art : pour qu'une carte de l'endroit montre l'image.
 Combien de blocs fait le grand côté de l'image (jusqu'à 256).
-Les tapis sont bon marché et rapides (16 couleurs). Toutes les couleurs de carte utilisent tous les blocs qu'une carte peut montrer (environ 60 couleurs), certains rares.
-La laine, le béton et la terre cuite sont faciles à obtenir et existent en beaucoup de couleurs. Tous les blocs pleins donnent les couleurs les plus proches, mais utilisent des blocs plus rares.
+Les tapis sont bon marché et rapides (16 couleurs). Toutes les couleurs de carte utilise tous les blocs qu'une carte peut montrer (environ 60 couleurs), certains rares. Seulement les miens : juste les blocs que tu portes ou as dans des coffres proches.
+La laine, le béton et la terre cuite sont faciles à trouver et existent en beaucoup de couleurs. Tous les blocs pleins donne les couleurs les plus proches, mais utilise des blocs plus rares. Seulement les miens : juste les blocs que tu portes ou as dans des coffres proches.
+Rend l'image plus claire (+) ou plus sombre (-) avant le choix des blocs. Clique pour réinitialiser.
+Plus de contraste (+) sépare les couleurs, les images ternes ou délavées ressortent mieux. Moins (-) les adoucit. Clique pour réinitialiser.
 Le niveau de zoom de la carte. Les cartes dézoomées couvrent plus de terrain : chaque pixel de la carte est un plus grand carré de blocs.
 Plat est facile à construire. Escalier monte et descend les blocs pour que la carte montre 3 nuances de chaque couleur : plus joli, mais plus haut et plus dur à construire.
 L'enregistre dans Constructions enregistrées. Chargez-la dans le monde depuis là.
 Construire ici (grille de carte)
 L'enregistre et la place dans le monde là où vous êtes, alignée sur la grille des cartes, pour qu'une carte faite ici montre toute l'image.
 Retour
+Luminosité {0}
+Contraste {0}
 À plat (sol)
 Map art
 Debout (mur)
 Cartes : {0} x {1}
+Blocs : seulement les miens
 Blocs : tapis
 Blocs : toutes les couleurs
 Zoom {0} ({1} blocs par carte)
@@ -268,8 +273,10 @@ Ombrage : plat
 {0} x {1} blocs
 Blocs : tous les pleins
 Blocs : laine, béton...
+Tu n'as aucun des blocs qu'une image peut utiliser : prends de la laine, du béton ou de la terre cuite.
 Aucun bloc à utiliser.
 Trop grand : au plus {0} blocs de large. Choisissez moins de cartes ou un zoom plus faible.
+Tu n'as aucun des blocs qu'une carte peut montrer : prends des tapis ou de la laine.
 Trop haute pour la plupart des mondes ({0} blocs) : essayez l'ombrage plat ou un zoom plus faible.
 Impossible de lire cette image.
 Map art placé sur la grille : {0}, {1}. Faites une carte en vous tenant n'importe où dessus.
@@ -718,6 +725,11 @@ Impossible de l'ajouter - ajoute {0} dans Multijoueur > Ajouter un serveur.
 Build Blueprint est prêt : appuie sur Page Up pour l'ouvrir.
 Charge un fichier de construction, choisis-en une gratuite dans Modèles ou transforme une image en construction. Change la touche dans Options > Commandes > Touches.
 Publie tes constructions sur notre Discord pour qu'elles soient ajoutées à Build Blueprint : {0}
+Art de carte : tu es sur la carte
+Art de carte : tu es sur la carte {0} sur {1}
+Utilise une carte vierge ici pour la faire
+Fais une carte ici, puis agrandis-la une fois
+Fais une carte ici, puis agrandis-la {0} fois
 est dans le mauvais sens
 devrait {0}
 regarder vers le haut

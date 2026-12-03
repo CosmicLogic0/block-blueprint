@@ -1,3 +1,8 @@
+## 1.11.0
+- **Map art helper:** after **Build here (map grid)**, the corner list says which map of the art you're standing on ("map 3 of 4") and how to make it: use an empty map there, and for zoomed-out art, how many times to zoom it out.
+- **Brightness and contrast** for pictures: Saved builds > From picture now has Brightness and Contrast buttons under the preview. Make a dark photo lighter, or a washed-out one sharper, before it turns into blocks. Works for map art too.
+- **Only blocks I have:** the Blocks button has a new choice that makes the picture (or map art) only from the blocks you carry (shulker boxes too) or have in chests near you.
+
 ## 1.10.0
 - **"You broke this" alert:** when a block of your build that was already done gets broken (by you, a creeper, a friend...), a message says so and the guide box points at the spot until it's back, showing what goes there. Turn it off in Settings > More > Broken block alert.
 - **Gather runs:** the Shopping list now says how much you have to carry: how many stacks, and whether it fits in your inventory or how many shulker boxes it takes. Click a line to tick it off once it's packed; ticked lines drop to the bottom and out of the count. Copy list gives you a [ ] checklist to print or paste.

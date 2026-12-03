@@ -248,18 +248,23 @@ Minha imagem
 Construir a partir de uma imagem
 Em pé: uma parede de frente para você. Deitada: no chão. Arte de mapa: para que um mapa do lugar mostre a imagem.
 Quantos blocos tem o lado maior da imagem (até 256).
-Tapetes são baratos e rápidos (16 cores). Todas as cores de mapa usam todos os blocos que um mapa pode mostrar (cerca de 60 cores), alguns raros.
-Lã, concreto e terracota são fáceis de conseguir e têm muitas cores. Todos os blocos inteiros dão cores mais fiéis, mas usam blocos mais raros.
+Tapetes são baratos e rápidos (16 cores). Todas as cores do mapa usa todos os blocos que um mapa mostra (cerca de 60 cores), alguns raros. Só os que eu tenho: apenas os blocos que você carrega ou tem em baús por perto.
+Lã, concreto e terracota são fáceis de conseguir e têm muitas cores. Todos os blocos inteiros dá as cores mais próximas, mas usa blocos mais raros. Só os que eu tenho: apenas os blocos que você carrega ou tem em baús por perto.
+Deixa a imagem mais clara (+) ou mais escura (-) antes de escolher os blocos. Clique para redefinir.
+Mais contraste (+) separa as cores, então imagens apagadas ou desbotadas ficam mais nítidas. Menos (-) suaviza. Clique para redefinir.
 O nível de zoom do mapa. Mapas afastados cobrem mais terreno: cada pixel do mapa é um quadrado de blocos maior.
 Plano é fácil de construir. Escada sobe e desce os blocos para o mapa mostrar 3 tons de cada cor: mais bonito, mas mais alto e difícil.
 Salva em Construções salvas. Carregue no mundo a partir de lá.
 Construir aqui (grade do mapa)
 Salva e coloca no mundo onde você está, alinhada com a grade do mapa, para que um mapa feito aqui mostre a imagem inteira.
 Voltar
+Brilho {0}
+Contraste {0}
 Deitada (chão)
 Arte de mapa
 Em pé (parede)
 Mapas: {0} x {1}
+Blocos: só os que eu tenho
 Blocos: tapetes
 Blocos: todas as cores
 Zoom {0} ({1} blocos por mapa)
@@ -268,8 +273,10 @@ Sombreamento: plano
 {0} x {1} blocos
 Blocos: todos os inteiros
 Blocos: lã, concreto...
+Você não tem nenhum dos blocos que uma imagem pode usar: pegue lã, concreto ou terracota.
 Não há blocos para usar.
 Grande demais: no máximo {0} blocos de largura. Escolha menos mapas ou menos zoom.
+Você não tem nenhum dos blocos que um mapa mostra: pegue tapetes ou lã.
 Alta demais para a maioria dos mundos ({0} blocos): tente sombreamento plano ou menos zoom.
 Não foi possível ler essa imagem.
 Arte de mapa colocada na grade: {0}, {1}. Faça um mapa em qualquer lugar sobre ela.
@@ -718,6 +725,11 @@ Troca automática: segurando {0}
 O Build Blueprint está pronto: aperte Page Up para abrir.
 Carregue um arquivo de construção, escolha uma grátis em Modelos ou transforme uma imagem em construção. Mude a tecla em Opções > Controles > Atalhos.
 Publique suas construções no nosso Discord para elas entrarem no Build Blueprint: {0}
+Arte de mapa: você está no mapa
+Arte de mapa: você está no mapa {0} de {1}
+Use um mapa vazio aqui para fazê-lo
+Faça um mapa aqui e depois amplie uma vez
+Faça um mapa aqui e depois amplie {0} vezes
 está virado errado
 deveria {0}
 virar para cima

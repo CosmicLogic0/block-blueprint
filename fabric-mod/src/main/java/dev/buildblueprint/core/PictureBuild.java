@@ -79,6 +79,24 @@ public final class PictureBuild {
         return out;
     }
 
+    /**
+     * The picture with its brightness and contrast changed (each -50..50, 0 = as it is). Brightness moves every color
+     * up or down; contrast pushes colors away from (or toward) the middle gray. See-through pixels stay see-through.
+     */
+    public static Picture adjust(Picture p, int bright, int contrast) {
+        if (bright == 0 && contrast == 0) return p;
+        double f = contrast >= 0 ? 1 + contrast / 25.0 : 1 + contrast / 60.0;   // +50: 3x, -50: about 1/6
+        double add = bright * 2.55;
+        int[] lut = new int[256];
+        for (int v = 0; v < 256; v++) lut[v] = (int) Math.max(0, Math.min(255, Math.round((v - 128) * f + 128 + add)));
+        int[] out = new int[p.argb.length];
+        for (int i = 0; i < out.length; i++) {
+            int c = p.argb[i];
+            out[i] = (c & 0xFF000000) | lut[(c >> 16) & 255] << 16 | lut[(c >> 8) & 255] << 8 | lut[c & 255];
+        }
+        return new Picture(p.w, p.h, out);
+    }
+
     /** The build's size for a picture: the long side is size blocks. */
     public static int[] fit(Picture p, int size) {
         size = Math.max(1, Math.min(MAX_SIZE, size));

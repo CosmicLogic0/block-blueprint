@@ -31,6 +31,9 @@ public class PictureScreen extends Screen {
     private static final int[][] GRIDS = {{1, 1}, {2, 1}, {1, 2}, {2, 2}, {3, 2}, {2, 3}, {3, 3}, {4, 3}, {3, 4}, {4, 4}};
     private static int grid = 0, zoom = 0;
     private static boolean carpets = true, staircase = false;
+    private static boolean onlyMine = false;            // only the blocks you carry or have in chests near you
+    private static int bright = 0, contrast = 0;        // -50..50, picture adjustments before the blocks are picked
+    private Button brightBtn, contrastBtn;
     private MapArt.Plan plan;
     private List<MapArt.Block> mpal;
     private Blueprint mapBuild;   // made when the map art changes (for its size and the buttons)
@@ -60,6 +63,15 @@ public class PictureScreen extends Screen {
     int blocks() { return count; }
     /** The test: which mode the screen opens in (0 standing up, 2 map art). */
     static void testMode(int m) { mode = m; }
+    /** Test: the picture's blocks with brightness / contrast changed, and with only the blocks you have. */
+    String testArt() {
+        int k0 = kinds;
+        bright = 30; contrast = 30; remake(); int k1 = kinds; String c1 = kinds > 0 ? pal.get(spots[0]).id : "-";
+        bright = -40; remake(); String c2 = kinds > 0 ? pal.get(spots[0]).id : "-";
+        bright = 0; contrast = 0; onlyMine = true; remake(); String mine = err.isEmpty() ? kinds + " kinds" : "none";
+        onlyMine = false; remake();
+        return "kinds " + k0 + " -> " + k1 + ", corner " + c1 + " / " + c2 + ", only mine: " + mine + ", back to " + kinds;
+    }
     /** The map art build's size (for the test). */
     String mapSize() { return mapBuild == null ? "none" : mapBuild.sx + "x" + mapBuild.sy + "x" + mapBuild.sz; }
 
@@ -82,10 +94,20 @@ public class PictureScreen extends Screen {
                 .tooltip(Tooltip.create(Component.literal(Tr.t("How many blocks across the long side of the picture is (up to 256).")))).build());
         addRenderableWidget(Button.builder(Component.literal(Tr.t("+")), b -> step(1)).bounds(x + w - 20, y + 58, 20, 20).build());
         boolean map = mode == 2;
-        blocksBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { if (mode == 2) carpets = !carpets; else everyBlock = !everyBlock; remake(); })
+        blocksBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { nextBlocks(); remake(); })
                 .bounds(x, y + 82, w, 20).tooltip(Tooltip.create(Component.literal(Tr.t(map
-                        ? "Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare."
-                        : "Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks.")))).build());
+                        ? "Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you."
+                        : "Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks. Only ones I have: just the blocks you carry or have in chests near you.")))).build());
+        int vw = pw() - cw() - 10, half = (vw - 4) / 2, ay = height - 30;   // under the preview: brightness and contrast
+        addRenderableWidget(Button.builder(Component.literal(Tr.t("-")), b -> { bright = Math.max(-50, bright - 10); remake(); }).bounds(px(), ay, 20, 20).build());
+        brightBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { bright = 0; remake(); }).bounds(px() + 22, ay, half - 44, 20)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("Makes the picture lighter (+) or darker (-) before the blocks are picked. Click to reset.")))).build());
+        addRenderableWidget(Button.builder(Component.literal(Tr.t("+")), b -> { bright = Math.min(50, bright + 10); remake(); }).bounds(px() + half - 20, ay, 20, 20).build());
+        int cx2 = px() + half + 4;
+        addRenderableWidget(Button.builder(Component.literal(Tr.t("-")), b -> { contrast = Math.max(-50, contrast - 10); remake(); }).bounds(cx2, ay, 20, 20).build());
+        contrastBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { contrast = 0; remake(); }).bounds(cx2 + 22, ay, half - 44, 20)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("More contrast (+) makes colors stand apart, so dull or washed-out pictures come out clearer. Less (-) softens them. Click to reset.")))).build());
+        addRenderableWidget(Button.builder(Component.literal(Tr.t("+")), b -> { contrast = Math.min(50, contrast + 10); remake(); }).bounds(cx2 + half - 20, ay, 20, 20).build());
         int sy = y + 112;
         if (map) {
             zoomBtn = addRenderableWidget(Button.builder(Component.literal(Tr.t("")), b -> { zoom = (zoom + 1) % 5; remake(); }).bounds(x, y + 106, w, 20)
@@ -102,7 +124,21 @@ public class PictureScreen extends Screen {
         remake();
     }
 
-    private void rebuild() { Mc.setScreen(this); }   // the buttons differ between the modes: lay the screen out again
+    private void rebuild() { Mc.setScreen(this); }
+
+    /** The blocks button: easy blocks -> every block -> only the ones I have -> easy blocks. */
+    private void nextBlocks() {
+        boolean wide = mode == 2 ? !carpets : everyBlock;
+        if (onlyMine) { onlyMine = false; if (mode == 2) carpets = true; else everyBlock = false; }
+        else if (wide) onlyMine = true;
+        else if (mode == 2) carpets = false; else everyBlock = true;
+    }
+
+    /** You carry some of it (shulker boxes too), or it's in a chest near you you've opened. */
+    private static boolean have(String id, java.util.Map<String, Integer> carried) {
+        return carried.getOrDefault(id, 0) > 0 || Chests.nearby(id, 48)[0] > 0;
+    }
+    private static String signed(int v) { return v > 0 ? "+" + v : String.valueOf(v); }   // the buttons differ between the modes: lay the screen out again
 
     private void step(int d) {
         if (mode == 2) { grid = Math.max(0, Math.min(GRIDS.length - 1, grid + d)); remake(); return; }
@@ -114,11 +150,14 @@ public class PictureScreen extends Screen {
 
     private void labels() {
         if (shapeBtn == null) return;
+        int aw = (pw() - cw() - 10 - 4) / 2 - 52;
+        if (brightBtn != null) brightBtn.setMessage(Component.literal(UiKit.fit(font, "Brightness " + signed(bright), aw)));
+        if (contrastBtn != null) contrastBtn.setMessage(Component.literal(UiKit.fit(font, "Contrast " + signed(contrast), aw)));
         shapeBtn.setMessage(Component.literal(UiKit.fit(font, mode == 1 ? "Lying flat (floor)" : mode == 2 ? "Map art" : "Standing up (wall)", cw() - 8)));
         if (mode == 2) {
             int[] gr = GRIDS[grid];
             sizeBtn.setMessage(Component.literal(UiKit.fit(font, "Maps: " + gr[0] + " x " + gr[1], cw() - 52)));
-            blocksBtn.setMessage(Component.literal(UiKit.fit(font, carpets ? "Blocks: carpets" : "Blocks: every map color", cw() - 8)));
+            blocksBtn.setMessage(Component.literal(UiKit.fit(font, onlyMine ? "Blocks: only ones I have" : carpets ? "Blocks: carpets" : "Blocks: every map color", cw() - 8)));
             if (zoomBtn != null) zoomBtn.setMessage(Component.literal(UiKit.fit(font, "Zoom " + zoom + " (" + MapArt.mapBlocks(zoom) + " blocks a map)", cw() - 8)));
             if (shadeBtn != null) shadeBtn.setMessage(Component.literal(UiKit.fit(font, staircase ? "Shading: staircase" : "Shading: flat", cw() - 8)));
             boolean ok = mapBuild != null && count > 0 && !busy;
@@ -127,7 +166,7 @@ public class PictureScreen extends Screen {
             return;
         }
         sizeBtn.setMessage(Component.literal(UiKit.fit(font, bw > 0 ? bw + " x " + bh + " blocks" : size + " blocks", cw() - 52)));
-        blocksBtn.setMessage(Component.literal(UiKit.fit(font, everyBlock ? "Blocks: every full block" : "Blocks: wool, concrete...", cw() - 8)));
+        blocksBtn.setMessage(Component.literal(UiKit.fit(font, onlyMine ? "Blocks: only ones I have" : everyBlock ? "Blocks: every full block" : "Blocks: wool, concrete...", cw() - 8)));
         saveBtn.active = spots != null && count > 0 && !busy;
     }
 
@@ -136,11 +175,13 @@ public class PictureScreen extends Screen {
         spots = null; bw = bh = kinds = count = 0; plan = null; mapBuild = null; prev = null; err = err.startsWith("Too") ? "" : err;
         if (pic != null && mode == 2) { remakeMap(); labels(); return; }
         if (pic != null) {
-            pal = PictureBuild.palette(everyBlock, id -> !Materials.stackFor(id).isEmpty());   // only blocks this game version has
-            if (pal.isEmpty()) { err = "No blocks to use."; labels(); return; }
+            java.util.Map<String, Integer> mine = onlyMine ? PlayerInfo.carried() : null;
+            pal = PictureBuild.palette(everyBlock || onlyMine, id -> !Materials.stackFor(id).isEmpty() && (mine == null || have(id, mine)));   // only blocks this game version has
+            if (pal.isEmpty()) { err = onlyMine ? "You have none of the blocks a picture can use: get some wool, concrete or terracotta." : "No blocks to use."; labels(); return; }
+            if (err.startsWith("You have none")) err = "";
             int[] s = PictureBuild.fit(pic, size);
             bw = s[0]; bh = s[1];
-            spots = PictureBuild.match(pic, bw, bh, pal);
+            spots = PictureBuild.match(PictureBuild.adjust(pic, bright, contrast), bw, bh, pal);
             boolean[] used = new boolean[pal.size()];
             for (int v : spots) if (v >= 0) { count++; if (!used[v]) { used[v] = true; kinds++; } }
             prevW = bw; prevH = bh; prev = new int[bw * bh];
@@ -159,7 +200,7 @@ public class PictureScreen extends Screen {
             int rgb = BuildPicture.mapColor(id);
             if (rgb >= 0 && !Materials.stackFor(id).isEmpty() && seen.add(rgb)) out.add(new MapArt.Block(id, rgb, true));
         }
-        if (!carpets)   // then every plain full block, one per map color (the easy ones first)
+        if (!carpets || onlyMine)   // then every plain full block, one per map color (the easy ones first)
             for (PictureBuild.Block b : PictureBuild.blocks()) {
                 int rgb = BuildPicture.mapColor(b.id);
                 if (rgb >= 0 && !Materials.stackFor(b.id).isEmpty() && seen.add(rgb)) out.add(new MapArt.Block(b.id, rgb, false));
@@ -171,8 +212,10 @@ public class PictureScreen extends Screen {
         int[] gr = GRIDS[grid];
         if (!MapArt.fits(gr[0], gr[1], zoom)) { err = "Too big: at most " + MapArt.MAX_SIDE + " blocks across. Pick fewer maps or a lower zoom."; return; }
         mpal = mapPalette(carpets);
-        if (mpal.isEmpty()) { err = "No blocks to use."; return; }
-        plan = MapArt.plan(pic, gr[0], gr[1], mpal, staircase);
+        if (onlyMine) { var mine = PlayerInfo.carried(); mpal.removeIf(b -> !have(b.id, mine)); }
+        if (mpal.isEmpty()) { err = onlyMine ? "You have none of the blocks a map can show: get some carpets or wool." : "No blocks to use."; return; }
+        if (err.startsWith("You have none")) err = "";
+        plan = MapArt.plan(PictureBuild.adjust(pic, bright, contrast), gr[0], gr[1], mpal, staircase);
         mapBuild = MapArt.build("map", plan, mpal, zoom, staircase, "minecraft:stone");
         boolean[] used = new boolean[mpal.size()];
         for (int v : plan.block) if (v >= 0) { count++; if (!used[v]) { used[v] = true; kinds++; } }
@@ -215,6 +258,7 @@ public class PictureScreen extends Screen {
             int ox = MapArt.gridStart((int) Math.floor(p.getX()), zoom), oz = MapArt.gridStart((int) Math.floor(p.getZ()), zoom) - north;
             int oy = (int) Math.floor(p.getY());   // on the ground you stand on
             BuildBlueprintClient.SESSION.restore(bp, ox, oy, oz, 0, true);
+            MapHelp.placed(bp.name, ox, oz + north, zoom, GRIDS[grid][0], GRIDS[grid][1]);   // the corner list then says which map you're on
             Coop.off();
             Materials.refresh(); SessionStore.dirty();
             Chat.ok("Map art placed on the map grid: " + ox + ", " + oz + ". Make a map standing anywhere on it.");
@@ -281,7 +325,7 @@ public class PictureScreen extends Screen {
         g.text(font, Tr.t("Build from a picture"), x, 12, UiKit.GOLD, true);
         g.text(font, Tr.t("Name:"), cx(), 30, 0xFFAAAAAA, false);
         // the preview
-        int vx = x, vy = 30, vw = w - cw() - 10, vh = height - 70;
+        int vx = x, vy = 30, vw = w - cw() - 10, vh = height - 84;
         g.fill(vx, vy, vx + vw, vy + vh, 0xFF15151C);
         if (prev == null) {
             String[] lines = pic == null
@@ -314,6 +358,6 @@ public class PictureScreen extends Screen {
         if (mode == 2 && mapBuild != null) g.text(font, Tr.t(UiKit.fit(font, count + " blocks, " + kinds + " colors", cw())), cx(), 30 + 186 + 33, 0xFFAAAAAA, false);
         super.extractRenderState(g, mouseX, mouseY, delta);
         String line = !err.isEmpty() ? err : msg;
-        if (!line.isEmpty()) g.text(font, Tr.t(UiKit.fit(font, line, w - cw() - 14)), x, height - 34, err.isEmpty() ? UiKit.GREEN : 0xFFFF6060, true);
+        if (!line.isEmpty()) g.text(font, Tr.t(UiKit.fit(font, line, w - cw() - 14)), x, height - 46, err.isEmpty() ? UiKit.GREEN : 0xFFFF6060, true);
     }
 }
