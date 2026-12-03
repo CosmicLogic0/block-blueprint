@@ -178,6 +178,7 @@ Début/Fin couche · Pg préc menu
 Couche {0} vue de dessus
 {0} blocs  ·  {1}  ·  {2} par minute
 {0} blocs  ·  {1}
+Page Up > Replay pour la voir s'élever
 Pg préc > Retirer pour l'effacer
 Construction
 Miroir
@@ -194,6 +195,8 @@ Coop : récolteur
 Coop {0}/{1}
 Coop
 Construis-la entre amis : envoie-leur un code qui la place exactement ici, et partagez-la pour que chacun construise sa partie.
+Replay
+Regarde ta construction s'élever bloc par bloc, dans l'ordre où tu les as posés. Enregistre ton écran pour la partager.
 Liste de courses
 Ce qu'il te reste à trouver, en comptant ce que tu portes et les coffres ouverts à proximité, en piles. Copie-la pour la coller ou l'imprimer.
 Retirer
@@ -312,6 +315,20 @@ Impossible d'en faire des blocs.
 {0} x {1} blocs, {2} de haut
 {0} blocs, {1} sortes
 {0} blocs, {1} couleurs
+Recommencer
+Durée du replay complet.
+Pause
+Revoir
+Lire
+{0} secondes
+Dessus
+Face
+3D
+Charge et place une construction pour voir son replay.
+{0} / {1} blocs
+Rien d'enregistré pour cette construction : montrée couche par couche. Construis-la avec le mod et le replay te suivra.
+{0} blocs dans l'ordre où tu les as posés, le reste couche par couche
+{0} blocs dans l'ordre où tu les as posés
 Rechercher
 Rechercher...
 Constructions gratuites

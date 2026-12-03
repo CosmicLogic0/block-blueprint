@@ -256,11 +256,12 @@ public final class HudModule {
         String a = "Build complete!";
         String b = Stats.completePerMin > 0 ? Stats.completeBlocks + " blocks  ·  " + Stats.time(Stats.completeMs) + "  ·  " + Stats.completePerMin + " a minute"
                 : Stats.completeBlocks + " blocks  ·  " + Stats.time(Stats.completeMs);
-        String c = "Page Up > Remove to clear it";
+        String c = "Page Up > Replay to watch it go up", d = "Page Up > Remove to clear it";
         int w = Math.max(font.width(Tr.t(b)), font.width(Tr.t(c))) + 24, x = g.guiWidth() / 2 - w / 2, y = 26;
-        UiKit.panel(g, x, y, w, 44, UiKit.GREEN);
+        UiKit.panel(g, x, y, w, 56, UiKit.GREEN);
         UiKit.center(g, font, a, x + w / 2, y + 6, UiKit.GREEN);
         UiKit.center(g, font, b, x + w / 2, y + 18, UiKit.WHITE);
-        UiKit.center(g, font, c, x + w / 2, y + 30, UiKit.MUTED);
+        UiKit.center(g, font, c, x + w / 2, y + 30, UiKit.CYAN);
+        UiKit.center(g, font, d, x + w / 2, y + 42, UiKit.MUTED);
     }
 }

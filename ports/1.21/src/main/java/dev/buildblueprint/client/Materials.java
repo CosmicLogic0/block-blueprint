@@ -164,7 +164,8 @@ public final class Materials {
         int[] perLayer = new int[bp.sy], totLayer = new int[bp.sy];
         int vol = bp.sx * bp.sy * bp.sz;
         String key = keyOf(bp, s);
-        if (!key.equals(statusKey) || statusBuf.length != vol) { statusBuf = new byte[vol]; statusKey = key; friendDone = new boolean[vol]; Mistakes.clearBroken(); }   // another build, or moved: start fresh
+        if (!key.equals(statusKey) || statusBuf.length != vol) { statusBuf = new byte[vol]; statusKey = key; friendDone = new boolean[vol]; Mistakes.clearBroken(); }
+        if (s.locked) Replay.ensure(bp, s.ox, s.oy, s.oz);   // build replay: this placed build's record   // another build, or moved: start fresh
         if (friendDone.length != vol) friendDone = new boolean[vol];
         int fAll = 0, fDone = 0;   // co-op: the other builders' parts
         byte[] status = statusBuf;   // 0 not seen yet, 1 to place, 2 done, 3 something else in the way, 4 there but the wrong way round
@@ -225,7 +226,10 @@ public final class Materials {
                         else status[idx] = 1;
                     }
                     if (before == 2 && status[idx] == 1) Mistakes.broke(pos.asLong(), st, r.itemId());   // was done, now gone: someone broke it
-                    else if (status[idx] == 2 && before != 2) Mistakes.back(pos.asLong());
+                    else if (status[idx] == 2 && before != 2) {
+                        Mistakes.back(pos.asLong());
+                        if (s.locked) { if (before == 0) Replay.already(idx); else Replay.placed(idx); }   // build replay: the order blocks went in
+                    }
                     if (status[idx] != before) statusChanged = true;
                 }
             }
@@ -258,6 +262,7 @@ public final class Materials {
         sayWrong(wrong, mc);
         Mistakes.update(mistakes);
         Mistakes.sayBroken();
+        Replay.tick();
         totalBlocks = all;
         wholePlaced = done + fDone; wholeTotal = all + fAll;
         Stats.update(bp, done, all);

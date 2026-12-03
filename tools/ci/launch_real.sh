@@ -156,6 +156,7 @@ grep -q "BBUITEST gather run: To carry: 40 stacks - 2 shulker boxes | To carry: 
 grep -q "BBUITEST picture: [1-9]" game.log || fail "build from a picture made no blocks: $(grep -o 'BBUITEST picture:.*' game.log | head -1)"
 grep -q "BBUITEST picture adjust: kinds [1-9][0-9]* -> [1-9][0-9]*, corner minecraft:[a-z_]* / minecraft:[a-z_]*, only mine: .*, back to [1-9]" game.log || fail "picture brightness / contrast / only-mine didn't work: $(grep -o 'BBUITEST picture adjust:.*' game.log | head -1)"
 grep -q "BBUITEST co-op roles: strips [1-9][0-9]*, floors part 1 of 2 (layer[s]* [0-9-]*) [1-9][0-9]*, gatherer [1-9][0-9]* (.*), code split 1/0" game.log || fail "co-op floors / gatherer didn't work: $(grep -o 'BBUITEST co-op roles:.*' game.log | head -1)"
+grep -q "BBUITEST replay: [1-9][0-9]* blocks" game.log || fail "the build replay had no blocks: $(grep -o 'BBUITEST replay:.*' game.log | head -1)"
 grep -q "BBUITEST map art: [1-9]" game.log || fail "map art made no blocks: $(grep -o 'BBUITEST map art:.*' game.log | head -1)"
 grep -q "BBUITEST loaded [1-9]" game.log || fail "the test build did not load in the world"
 { echo "PASS $name"; grep -E "BBUITEST" game.log | head -20; } > "$R"; cat "$R"
