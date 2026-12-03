@@ -8,7 +8,7 @@ python3 tools/templates/vanilla_match.py client.jar > vanilla.tsv
 import sys, io, re, zipfile, pathlib, collections, nbtlib, gzip
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-SCHEM = ROOT / 'renderer/templates/schem'
+SCHEM = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / 'renderer/templates/schem'
 SKIP = {'air', 'cave_air', 'void_air', 'structure_void', 'jigsaw'}
 WOODS = 'oak|spruce|birch|jungle|acacia|dark_oak|mangrove|cherry|bamboo|crimson|warped|pale_oak'
 COLORS = 'white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black'

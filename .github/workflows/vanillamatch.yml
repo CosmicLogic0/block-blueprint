@@ -22,7 +22,13 @@ jobs:
       - name: Match
         run: |
           pip install -q nbtlib
-          mkdir -p res && python3 tools/templates/vanilla_match.py client.jar > res/vanilla.tsv 2> res/log.txt || true
+          mkdir -p res
+          if [ -f .github/vanillamatch-harvest.txt ]; then   # check the newest harvest (branch templates-harvest) instead
+            git fetch -q origin templates-harvest && mkdir -p hv && git archive origin/templates-harvest schem | tar x -C hv
+            python3 tools/templates/vanilla_match.py client.jar hv/schem > res/vanilla.tsv 2> res/log.txt || true
+          else
+            python3 tools/templates/vanilla_match.py client.jar > res/vanilla.tsv 2> res/log.txt || true
+          fi
       - name: Save
         if: always()
         run: |
