@@ -638,6 +638,296 @@ BUILDS = [christmas_tree, gingerbread_house, santas_workshop, snowman, giant_pre
           candy_cane_arch, ice_rink, tavern, wizard_tower, lighthouse, treehouse, stone_bridge, fountain, barn_silo, modern_villa,
           japanese_tea_house, harbor_dock]
 
+
+# ================================================================ batch 2
+
+def snow_globe():
+    b = B('Snow Globe', 'Christmas', 'A giant glass snow globe on a wooden base, with a little snowy house and a tree inside.')
+    disc(b, 0, 0, 0, 8, 'dark_oak_planks'); disc(b, 0, 1, 0, 7.5, 'spruce_planks'); ring(b, 0, 1, 0, 8, 'gold_block')
+    sphere(b, 0, 8, 0, 7.5, 'glass', hollow=True)
+    for (x, y, z), st in list(b.g.items()):
+        if y < 2 and st == 'minecraft:glass': b.set(x, y, z, 'spruce_planks')
+    disc(b, 0, 2, 0, 6.2, 'snow_block')
+    b.box(-2, 3, -1, 1, 5, 1, 'spruce_planks'); b.box(-1, 3, 0, 0, 4, 0, 'air')
+    b.set(-1, 3, -1, 'spruce_door[facing=south,half=lower,hinge=left,open=false,powered=false]'); b.set(-1, 4, -1, 'spruce_door[facing=south,half=upper,hinge=left,open=false,powered=false]')
+    for x in range(-3, 3):
+        b.set(x, 6, -2, stairs('red_nether_brick', 'south')); b.set(x, 6, 2, stairs('red_nether_brick', 'north'))
+        for z in range(-1, 2): b.set(x, 7 if z == 0 else 6, z, 'red_nether_bricks' if z else slab('red_nether_brick'))
+    for x in range(-3, 3): b.set(x, 7, 0, 'snow[layers=2]') if False else None
+    for y in range(3, 5): b.set(3, y, 2, 'spruce_log[axis=y]')
+    for y, r in ((4, 1.5), (5, 1.2), (6, 0.8), (7, 0.4)): disc(b, 3, y, 2, r, 'spruce_leaves[distance=1,persistent=true]')
+    b.set(3, 8, 2, 'gold_block')
+    for x, y, z in ((2, 10, -3), (-3, 11, 2), (0, 13, 1), (4, 9, -1), (-4, 8, -2), (1, 12, -3)): b.set(x, y, z, 'white_wool')
+    return b
+
+
+def nutcracker():
+    b = B('Nutcracker Statue', 'Christmas', 'A 20-block nutcracker soldier statue: red coat, black boots, gold buttons and a tall black hat.')
+    for x in (-2, 1):                                    # legs and boots
+        b.box(x, 0, -1, x + 1, 2, 1, 'black_concrete'); b.box(x, 3, -1, x + 1, 6, 0, 'white_concrete')
+    b.box(-3, 7, -2, 2, 13, 1, 'red_concrete')            # coat
+    for y in (8, 10, 12): b.set(-1, y, -3, 'gold_block'); b.set(0, y, -3, 'gold_block')
+    b.box(-3, 7, -2, 2, 7, 1, 'black_concrete'); b.set(-1, 7, -3, 'gold_block'); b.set(0, 7, -3, 'gold_block')
+    for x in (-4, 3):                                    # arms
+        b.box(x, 8, -1, x, 13, 0, 'red_concrete'); b.box(x, 7, -1, x, 7, 0, 'white_concrete')
+    b.box(-2, 14, -2, 1, 17, 1, 'pink_terracotta')        # head
+    b.set(-1, 16, -2, 'black_concrete'); b.set(0, 16, -2, 'black_concrete')
+    b.box(-1, 14, -3, 0, 14, -3, 'white_concrete'); b.set(-2, 14, -2, 'white_concrete'); b.set(1, 14, -2, 'white_concrete')   # beard
+    b.box(-2, 15, -3, 1, 15, -3, 'white_concrete')
+    b.box(-2, 18, -2, 1, 22, 1, 'black_concrete')          # hat
+    b.box(-2, 18, -2, 1, 18, 1, 'gold_block')
+    b.set(-1, 21, -3, 'gold_block'); b.set(0, 21, -3, 'gold_block')
+    return b
+
+
+def pirate_ship():
+    b = B('Pirate Ship', 'Ships', 'A two-mast pirate ship with black sails, a captain\'s cabin, cannons along the sides and a crow\'s nest.')
+    L, Wd = 30, 4
+    for x in range(0, L + 1):
+        t = x / L
+        half = round(Wd * math.sin(math.pi * min(1, (t + 0.08) / 1.0)) + 0.4)
+        half = max(1, min(Wd, half if x > 2 else 1))
+        for z in range(-half, half + 1):
+            b.set(x, 0, z, 'dark_oak_planks')
+            b.set(x, 1, z, 'dark_oak_planks') if abs(z) == half else None
+        for z in (-half, half):
+            for y in (1, 2, 3): b.set(x, y, z, 'dark_oak_planks')
+            b.set(x, 4, z, fence('dark_oak'))
+        b.box(x, 3, -half + 1, x, 3, half - 1, 'spruce_planks')
+        for z in range(-half + 1, half): b.set(x, -1, z, 'dark_oak_planks') if half > 1 else None
+    for x in range(L + 1, L + 5): b.set(x, 3 + (x - L) // 2, 0, 'dark_oak_log[axis=x]')      # bowsprit
+    b.box(0, 4, -3, 6, 7, 3, 'dark_oak_planks'); b.box(1, 4, -2, 5, 6, 2, 'air')         # captain's cabin
+    for z in (-2, 2): b.set(0, 5, z, 'glass_pane'); b.set(6, 5, z, 'glass_pane') if False else None
+    door(b, 6, 4, 0, 'dark_oak', 'east')
+    b.box(0, 8, -3, 6, 8, 3, 'spruce_planks'); b.walls(0, 9, -3, 6, 9, 3, fence('dark_oak'))
+    b.set(2, 9, 0, 'chest[facing=east,type=single,waterlogged=false]') if False else b.set(2, 4, 0, 'chest[facing=east,type=single,waterlogged=false]')
+    for mx, H in ((12, 18), (22, 16)):                    # masts and black sails
+        for y in range(4, H): b.set(mx, y, 0, 'dark_oak_log[axis=y]')
+        for y in range(H - 9, H - 1):
+            w = 5 if y < H - 3 else 4
+            for z in range(-w, w + 1): b.set(mx + 1, y, z, 'black_wool')
+        for z in range(-6, 7): b.set(mx, H - 1, z, 'dark_oak_log[axis=z]'); b.set(mx, H - 10, z, 'dark_oak_log[axis=z]')
+    disc(b, 12, 18, 0, 1.6, 'spruce_planks'); ring(b, 12, 19, 0, 1.6, fence('dark_oak'))   # crow's nest
+    b.set(12, 20, 0, 'dark_oak_log[axis=y]'); b.set(12, 21, 0, 'black_wool'); b.set(13, 21, 0, 'black_wool'); b.set(12, 21, 1, 'white_wool')
+    for x in (9, 16, 19, 25):                             # cannons
+        for z in (-3, 3): b.set(x, 2, z * 4 // 3 if False else (z // abs(z)) * (Wd + 1), 'black_concrete') if False else None
+    for x in (9, 16, 19, 25):
+        for side in (-1, 1):
+            hz = Wd if 3 < x < L - 3 else 2
+            b.set(x, 2, side * hz, 'black_concrete'); b.set(x, 2, side * (hz + 1), 'anvil[facing=north]') if False else b.set(x, 2, side * (hz + 1), 'coal_block')
+    return b
+
+
+def airship():
+    b = B('Airship', 'Ships', 'A steampunk airship: a long balloon of wool and copper-colored bands, a wooden gondola with propellers.')
+    L = 26
+    for x in range(-L // 2, L // 2 + 1):                  # balloon
+        r = 5.5 * math.sqrt(max(0, 1 - (x / (L / 2 + 0.5)) ** 2)) + 0.3
+        for y in range(-6, 7):
+            for z in range(-6, 7):
+                d = math.sqrt(y * y + z * z)
+                if r - 1.2 < d <= r: b.set(x, 14 + y, z, 'orange_terracotta' if x % 5 == 0 else 'white_wool')
+    for x in range(-6, 8):                                # gondola
+        for z in range(-2, 3): b.set(x, 4, z, 'spruce_planks')
+        b.set(x, 5, -2, 'spruce_planks'); b.set(x, 5, 2, 'spruce_planks'); b.set(x, 6, -2, fence('spruce')); b.set(x, 6, 2, fence('spruce'))
+    b.box(-6, 5, -2, -6, 7, 2, 'spruce_planks'); b.box(7, 5, -2, 7, 6, 2, 'spruce_planks')
+    b.box(-6, 8, -2, -3, 8, 2, 'spruce_slab[type=bottom,waterlogged=false]'); b.box(-5, 5, -1, -3, 7, 1, 'spruce_planks'); b.box(-4, 5, 0, -4, 6, 0, 'air')
+    for x in (-5, 6):                                     # ropes
+        for z in (-2, 2):
+            for y in range(7 if x == 6 else 9, 10): b.set(x, y, z, fence('spruce'))
+    for y in range(4, 10): b.set(-7, y, 0, 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]') if y > 6 else None
+    for z in range(-3, 4): b.set(-8, 6, z, 'iron_block') if z != 0 else b.set(-8, 6, 0, 'gold_block')        # propeller
+    for y in range(4, 9): b.set(-8, y, 0, 'iron_block') if y != 6 else None
+    b.set(8, 5, 0, 'lantern[hanging=false]'); b.set(0, 5, 0, 'lantern[hanging=false]')
+    for x in (-L // 2 - 1, -L // 2 - 2):                  # tail fins
+        for y in range(10, 19): b.set(x, y, 0, 'orange_terracotta') if 12 <= y <= 16 or x == -L // 2 - 1 else None
+        for z in range(-4, 5): b.set(x, 14, z, 'orange_terracotta')
+    return b
+
+
+def bakery():
+    b = B('Village Bakery', 'Medieval', 'A small stone-and-timber bakery with a big brick oven, a counter, flour barrels and hay out back.')
+    W, D = 10, 8
+    b.box(0, 0, 0, W, 0, D, 'cobblestone')
+    b.walls(0, 1, 0, W, 2, D, 'stone_bricks')
+    b.walls(0, 3, 0, W, 4, D, 'oak_planks'); b.frame(0, 1, 0, W, 4, D, 'stripped_oak_log[axis=y]')
+    for x in (5,):
+        for y in range(1, 5): b.set(x, y, 0, 'stripped_oak_log[axis=y]')
+    b.box(1, 1, 1, W - 1, 4, D - 1, 'air'); b.box(1, 0, 1, W - 1, 0, D - 1, 'spruce_planks')
+    door(b, 3, 1, 0, 'oak', 'south')
+    for x in (7, 8): b.set(x, 2, 0, 'glass_pane'); b.set(x, 3, 0, 'glass_pane')
+    for z in (3, 5): b.set(0, 3, z, 'glass_pane')
+    b.gable(0, W, 0, D, 5, 'spruce_stairs', 'oak_planks')
+    b.box(W - 3, 1, D - 3, W - 1, 3, D - 1, 'bricks'); b.set(W - 2, 1, D - 3, 'furnace[facing=north,lit=true]'); b.set(W - 2, 2, D - 3, 'smoker[facing=north,lit=true]')
+    b.box(W - 2, 4, D - 2, W - 2, 11, D - 2, 'bricks')
+    for x in range(1, 5): b.set(x, 1, 4, 'spruce_planks'); b.set(x, 2, 4, 'spruce_slab[type=bottom,waterlogged=false]')
+    b.set(2, 2, 4, 'cake[bites=0]'); b.set(4, 2, 4, 'cake[bites=2]')
+    for z in (6, 7): b.set(1, 1, z, 'barrel[facing=up,open=false]'); b.set(1, 2, z, 'barrel[facing=up,open=false]')
+    for x, z in ((W + 1, 2), (W + 1, 3), (W + 2, 2)): b.set(x, 1, z, 'hay_block[axis=y]')
+    b.set(W + 1, 2, 2, 'hay_block[axis=y]'); b.set(5, 3, 3, HLANTERN)
+    b.set(2, 3, -1, 'oak_wall_sign[facing=north,waterlogged=false]') if False else None
+    return b
+
+
+def chapel():
+    b = B('Stone Chapel', 'Medieval', 'A small stone chapel with a bell tower, tall windows, pews and an altar.')
+    W, D = 9, 18
+    b.box(0, 0, 0, W, 0, D, 'stone_bricks')
+    b.walls(0, 1, 0, W, 7, D, 'stone_bricks'); b.box(1, 1, 1, W - 1, 7, D - 1, 'air'); b.box(1, 0, 1, W - 1, 0, D - 1, 'polished_andesite')
+    for z in range(3, D - 1, 3):
+        for y in range(2, 7): b.set(0, y, z, 'light_blue_stained_glass_pane' if y > 2 else 'stone_bricks'); b.set(W, y, z, 'light_blue_stained_glass_pane' if y > 2 else 'stone_bricks')
+    for x in (3, 4, 5, 6):
+        for y in (1, 2, 3): b.set(x, y, 0, None)
+    door(b, 4, 1, 0, 'dark_oak', 'south'); door(b, 5, 1, 0, 'dark_oak', 'south')
+    b.set(5, 1, 0, 'dark_oak_door[facing=south,half=lower,hinge=right,open=false,powered=false]'); b.set(5, 2, 0, 'dark_oak_door[facing=south,half=upper,hinge=right,open=false,powered=false]')
+    b.set(3, 1, 0, 'stone_bricks'); b.set(3, 2, 0, 'stone_bricks'); b.set(6, 1, 0, 'stone_bricks'); b.set(6, 2, 0, 'stone_bricks')
+    b.gable(0, W, 0, D, 8, 'deepslate_brick_stairs' if False else 'stone_brick_stairs', 'stone_bricks') if False else None
+    # roof along z: build gable sideways
+    n = 0
+    while n <= W // 2:
+        for z in range(-1, D + 2):
+            b.set(n - 1 + 0, 8 + n, z, stairs('dark_oak', 'east')); b.set(W - n + 1 - 0, 8 + n, z, stairs('dark_oak', 'west'))
+        for z in (0, D):
+            for x in range(n, W - n + 1): b.set(x, 8 + n, z, 'stone_bricks')
+        n += 1
+    for z in range(-1, D + 2): b.set(W // 2, 8 + W // 2 + 1, z, slab('dark_oak')) if False else None
+    for z in range(4, D - 3, 2):                          # pews
+        for x in (1, 2, 3, 6, 7, 8): b.set(x, 1, z, stairs('spruce', 'south'))
+    b.box(3, 1, D - 2, 6, 1, D - 2, 'polished_andesite'); b.set(4, 2, D - 2, 'white_carpet'); b.set(5, 2, D - 2, 'white_carpet')
+    b.set(4, 1, D - 1, 'lectern[facing=south,has_book=false,powered=false]') if False else None
+    for x in (2, 7): b.set(x, 6, D // 2, HLANTERN)
+    # bell tower at the front
+    b.box(2, 8, -3, 7, 16, 0, 'stone_bricks'); b.box(3, 8, -2, 6, 16, -1, 'air')
+    for x in (3, 6):
+        for y in (13, 14): b.set(x, y, -3, None)
+    b.set(4, 15, -2, 'bell[attachment=ceiling,facing=north,powered=false]')
+    for n in range(0, 4):
+        for x in range(2 + n, 8 - n):
+            for z in range(-3 + n, 1 - n):
+                if x in (2 + n, 7 - n) or z in (-3 + n, -n): b.set(x, 17 + n, z, 'dark_oak_planks')
+    b.set(4, 21, -2, 'iron_bars[east=false,north=false,south=false,waterlogged=false,west=false]') if False else b.set(4, 21, -1, 'gold_block')
+    return b
+
+
+def wishing_well():
+    b = B('Wishing Well', 'Decor', 'A round cobblestone well with a little wooden roof, a bucket on a rope and flowers around it.')
+    disc(b, 0, 0, 0, 4, 'cobblestone'); disc(b, 0, 0, 0, 1.5, 'water[level=0]')
+    for y in (-1, -2, -3): disc(b, 0, y, 0, 1.5, 'water[level=0]'); ring(b, 0, y, 0, 2.5, 'cobblestone')
+    ring(b, 0, 1, 0, 2.5, 'mossy_cobblestone'); ring(b, 0, 2, 0, 2.5, 'cobblestone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]')
+    for x in (-2, 2):
+        for y in range(3, 6): b.set(x, y, 0, 'spruce_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
+    for x in range(-3, 4):
+        b.set(x, 6, -1, stairs('spruce', 'south')); b.set(x, 6, 1, stairs('spruce', 'north')); b.set(x, 7, 0, slab('spruce'))
+    for x in range(-1, 2): b.set(x, 5, 0, 'spruce_log[axis=x]')
+    b.set(0, 4, 0, 'chain[axis=y,waterlogged=false]') if False else b.set(0, 4, 0, fence('spruce'))
+    b.set(0, 3, 0, 'cauldron[level=0]') if False else None
+    for i, f in enumerate(['poppy', 'dandelion', 'cornflower', 'azure_bluet', 'oxeye_daisy', 'allium']):
+        a = 2 * math.pi * i / 6
+        x, z = round(3.6 * math.cos(a)), round(3.6 * math.sin(a))
+        b.set(x, 0, z, 'grass_block[snowy=false]'); b.set(x, 1, z, f)
+    return b
+
+
+def mushroom_house():
+    b = B('Mushroom House', 'Houses', 'A fairy-tale house inside a giant red mushroom: round stem with windows, a spotted cap and a door.')
+    for y in range(0, 9):                                  # stem
+        ring(b, 0, y, 0, 4, 'mushroom_stem[down=true,east=true,north=true,south=true,up=true,west=true]')
+        if y in (0, 4): disc(b, 0, y, 0, 3.5, 'spruce_planks')
+    for y in range(9, 16):                                 # cap
+        r = 8 - (y - 9) * 0.9 if y > 10 else 8
+        ring(b, 0, y, 0, r, 'red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]')
+        if y == 9: disc(b, 0, y, 0, r - 1, 'red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]')
+    disc(b, 0, 16, 0, 2.2, 'red_mushroom_block[down=true,east=true,north=true,south=true,up=true,west=true]')
+    for (x, y, z) in ((5, 12, 3), (-4, 13, -2), (2, 14, -4), (-6, 10, 4), (0, 15, 2), (6, 10, -3), (-2, 12, 6), (3, 10, 7), (-7, 10, -2)):
+        b.set(x, y, z, 'white_concrete')
+    door(b, 0, 1, -4, 'oak', 'south')
+    for (x, y, z) in ((4, 2, 0), (-4, 2, 0), (0, 6, 4), (4, 6, 0), (-4, 6, 0), (0, 6, -4)): b.set(x, y, z, 'glass_pane')
+    for y in range(1, 4): b.set(2, y, 2, 'ladder[facing=north,waterlogged=false]')
+    b.set(2, 4, 2, None)
+    bed(b, -2, 5, 1, 'red', 'south'); b.set(1, 5, -2, 'crafting_table'); b.set(0, 3, 0, HLANTERN); b.set(0, 8, 0, HLANTERN)
+    for x, z in ((-3, -6), (3, -6), (6, 3)): b.set(x, 0, z, 'red_mushroom') if False else None
+    return b
+
+
+def desert_house():
+    b = B('Desert House', 'Houses', 'A sandstone desert house with a flat roof terrace, a shaded awning, palm-style plants and a courtyard well.')
+    W, D = 12, 10
+    b.box(0, 0, 0, W, 0, D, 'smooth_sandstone')
+    b.walls(0, 1, 0, 7, 5, D, 'cut_sandstone'); b.box(1, 1, 1, 6, 5, D - 1, 'air')
+    b.box(0, 6, 0, 7, 6, D, 'smooth_sandstone')
+    for x in range(0, 8):
+        for z in (0, D): b.set(x, 7, z, 'sandstone_wall[east=low,north=none,south=none,up=false,waterlogged=false,west=low]' if x % 2 else 'chiseled_sandstone')
+    for z in range(0, D + 1): b.set(0, 7, z, 'chiseled_sandstone' if z % 2 == 0 else 'sandstone_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]'); b.set(7, 7, z, 'chiseled_sandstone' if z % 2 == 0 else 'sandstone_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]')
+    door(b, 3, 1, 0, 'acacia', 'south')
+    for z in (3, 7):
+        b.set(0, 3, z, 'glass_pane'); b.set(7, 3, z, 'glass_pane')
+    b.set(5, 3, 0, 'glass_pane')
+    for x in range(8, W + 1):                              # courtyard wall
+        b.set(x, 1, 0, 'sandstone_wall[east=low,north=none,south=none,up=false,waterlogged=false,west=low]'); b.set(x, 1, D, 'sandstone_wall[east=low,north=none,south=none,up=false,waterlogged=false,west=low]')
+    for z in range(0, D + 1): b.set(W, 1, z, 'sandstone_wall[east=none,north=low,south=low,up=false,waterlogged=false,west=none]')
+    b.set(W, 1, 5, None)
+    for x in range(8, 11):                                 # awning
+        for z in (2, 3, 4): b.set(x, 4, z, 'orange_wool' if z != 3 else 'white_wool')
+        b.set(x, 1, 1, None)
+    for y in range(1, 4): b.set(10, y, 2, fence('acacia')); b.set(10, y, 4, fence('acacia'))
+    ring(b, 10, 1, 8, 1, 'sandstone_wall[east=none,north=none,south=none,up=true,waterlogged=false,west=none]'); b.set(10, 0, 8, 'water[level=0]')
+    for y in range(1, 6): b.set(11, y, 6, 'jungle_log[axis=y]')
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1), (2, 0), (-2, 0), (0, 2), (0, -2)): b.set(11 + dx, 6 if abs(dx + dz) == 1 else 5, 6 + dz, 'jungle_leaves[distance=1,persistent=true]')
+    b.set(11, 7, 6, 'jungle_leaves[distance=1,persistent=true]')
+    for i in range(5): b.set(6 - i, 1 + i, D - 1, stairs('sandstone', 'west'))
+    b.set(6, 6, D - 1, None); b.set(5, 6, D - 1, None); b.set(4, 6, D - 1, None)
+    bed(b, 2, 1, 7, 'orange', 'south'); b.set(5, 1, 2, 'barrel[facing=up,open=false]'); b.set(3, 4, 5, HLANTERN)
+    return b
+
+
+def mine_entrance():
+    b = B('Mine Entrance', 'Decor', 'A timber-framed mine entrance in a stone hill, with rails, a minecart track, lanterns and ore piles.')
+    for x in range(-9, 10):                                # the hill
+        for z in range(0, 12):
+            h = int(9 - (x * x) / 12 - (z - 9) ** 2 / 14 + ((x * 3 + z * 5) % 3) * 0.5)
+            for y in range(0, max(0, h)): b.set(x, y, z, 'stone' if (x + y + z) % 5 else ('andesite' if y % 2 else 'cobblestone'))
+            if h > 0: b.set(x, h, z, 'grass_block[snowy=false]')
+    for z in range(-3, 12):                                # tunnel
+        for x in range(-2, 3):
+            for y in range(1, 5): b.set(x, y, z, None)
+        b.set(0, 0, z, 'stone') ; b.set(0, 1, z, 'rail[shape=north_south,waterlogged=false]')
+    for z in range(-2, 12, 3):                             # timber frames
+        for y in range(1, 5): b.set(-2, y, z, 'oak_log[axis=y]'); b.set(2, y, z, 'oak_log[axis=y]')
+        for x in range(-2, 3): b.set(x, 5, z, 'oak_log[axis=x]')
+        b.set(0, 4, z, HLANTERN)
+    for x, z, s in ((-4, -2, 'iron_ore'), (-5, -1, 'coal_ore'), (-4, -1, 'coal_ore'), (4, -2, 'gold_ore'), (5, -2, 'iron_ore'), (4, -3, 'redstone_ore')):
+        b.set(x, 0, z, s)
+    b.set(-3, 1, -3, 'barrel[facing=up,open=false]'); b.set(3, 1, -3, 'chest[facing=south,type=single,waterlogged=false]')
+    for x in range(-3, 4): b.set(x, 0, -3, 'gravel') if x not in (-3, 3) else None
+    return b
+
+
+def gazebo():
+    b = B('Garden Gazebo', 'Decor', 'An eight-sided white garden gazebo with a pointed roof, benches inside and flower beds around.')
+    disc(b, 0, 0, 0, 5, 'smooth_stone'); disc(b, 0, 1, 0, 4.4, 'birch_planks')
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        x, z = round(4.2 * math.cos(a)), round(4.2 * math.sin(a))
+        for y in range(2, 6): b.set(x, y, z, 'birch_fence[east=false,north=false,south=false,waterlogged=false,west=false]')
+        b.set(x, 2, z, 'quartz_pillar[axis=y]')
+    ring(b, 0, 6, 0, 4.6, 'quartz_slab[type=bottom,waterlogged=false]'); ring(b, 0, 6, 0, 3.8, 'white_concrete')
+    for y in range(7, 12): disc(b, 0, y, 0, 4.4 - (y - 7) * 1.0, 'white_concrete') if y < 11 else b.set(0, y, 0, 'white_concrete')
+    for y in range(7, 11): disc(b, 0, y, 0, 3.4 - (y - 7) * 1.0, 'air') if y < 10 else None
+    b.set(0, 12, 0, 'gold_block'); b.set(0, 5, 0, HLANTERN)
+    for i in range(0, 8, 2):
+        a = 2 * math.pi * (i + 0.5) / 8
+        x, z = round(2.8 * math.cos(a)), round(2.8 * math.sin(a))
+        b.set(x, 2, z, stairs('birch', ['west', 'north', 'east', 'south'][i // 2]))
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        x, z = round(6.3 * math.cos(a)), round(6.3 * math.sin(a))
+        b.set(x, 0, z, 'grass_block[snowy=false]'); b.set(x, 1, z, ['rose_bush[half=lower]', 'peony[half=lower]', 'lilac[half=lower]'][i % 3]); b.set(x, 2, z, ['rose_bush[half=upper]', 'peony[half=upper]', 'lilac[half=upper]'][i % 3])
+    for z in range(-8, -4): b.set(0, 0, z, 'gravel')
+    return b
+
+
+BUILDS += [snow_globe, nutcracker, pirate_ship, airship, bakery, chapel, wishing_well, mushroom_house, desert_house, mine_entrance, gazebo]
+
 if __name__ == '__main__':
     out, tsv = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
