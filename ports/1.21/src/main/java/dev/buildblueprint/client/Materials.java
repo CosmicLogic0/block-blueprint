@@ -164,7 +164,7 @@ public final class Materials {
         int[] perLayer = new int[bp.sy], totLayer = new int[bp.sy];
         int vol = bp.sx * bp.sy * bp.sz;
         String key = keyOf(bp, s);
-        if (!key.equals(statusKey) || statusBuf.length != vol) { statusBuf = new byte[vol]; statusKey = key; friendDone = new boolean[vol]; }   // another build, or moved: start fresh
+        if (!key.equals(statusKey) || statusBuf.length != vol) { statusBuf = new byte[vol]; statusKey = key; friendDone = new boolean[vol]; Mistakes.clearBroken(); }   // another build, or moved: start fresh
         if (friendDone.length != vol) friendDone = new boolean[vol];
         int fAll = 0, fDone = 0;   // co-op: the other builders' parts
         byte[] status = statusBuf;   // 0 not seen yet, 1 to place, 2 done, 3 something else in the way, 4 there but the wrong way round
@@ -224,6 +224,8 @@ public final class Materials {
                         if (solid(hs)) { status[idx] = 3; if (mistakes.size() < MAX_MISTAKES) mistakes.add(Mistakes.make(pos.asLong(), st, "Block{" + have + "}", r.itemId(), false)); }
                         else status[idx] = 1;
                     }
+                    if (before == 2 && status[idx] == 1) Mistakes.broke(pos.asLong(), st, r.itemId());   // was done, now gone: someone broke it
+                    else if (status[idx] == 2 && before != 2) Mistakes.back(pos.asLong());
                     if (status[idx] != before) statusChanged = true;
                 }
             }
@@ -255,6 +257,7 @@ public final class Materials {
         placed = done;
         sayWrong(wrong, mc);
         Mistakes.update(mistakes);
+        Mistakes.sayBroken();
         totalBlocks = all;
         wholePlaced = done + fDone; wholeTotal = all + fAll;
         Stats.update(bp, done, all);

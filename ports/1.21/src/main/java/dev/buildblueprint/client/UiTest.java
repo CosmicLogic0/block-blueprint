@@ -290,6 +290,7 @@ public final class UiTest {
             }
             case "shopping" -> {
                 Mc.setScreen(new ShoppingScreen(null, false));
+                System.out.println("BBUITEST gather run: " + ShoppingScreen.carry(40) + " | " + ShoppingScreen.carry(12) + " | " + ShoppingScreen.stacks(40, 16) + " | " + ShoppingScreen.stacks(130, 64));
                 System.out.println("BBUITEST bug report: " + BugReport.text().replace("\n", " | "));
                 StringBuilder kb = new StringBuilder();
                 for (net.minecraft.client.KeyMapping k : net.minecraft.client.Minecraft.getInstance().options.keyMappings)
@@ -311,7 +312,16 @@ public final class UiTest {
                 if (!hold.isEmpty()) net.minecraft.client.Minecraft.getInstance().player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hold.copy());
                 System.out.println("BBUITEST held: " + (hold.isEmpty() ? "nothing (no block still needed)" : hold.getHoverName().getString()));
             }
-            case "world-held-check" -> System.out.println("BBUITEST held spots: " + PreviewModule.spotCount() + ", next block box green: " + Hint.inHand);
+            case "world-held-check" -> {
+                System.out.println("BBUITEST held spots: " + PreviewModule.spotCount() + ", next block box green: " + Hint.inHand);
+                var pl = net.minecraft.client.Minecraft.getInstance().player;   // broken-block alert: a done block goes missing, then comes back
+                long at = pl == null ? 0L : net.minecraft.core.BlockPos.asLong((int) Math.floor(pl.getX()) + 2, (int) Math.floor(pl.getY()), (int) Math.floor(pl.getZ()) + 2);
+                Mistakes.broke(at, "minecraft:oak_planks", "minecraft:oak_planks"); Mistakes.sayBroken();
+                int n1 = Mistakes.brokenCount(); boolean pointing = Mistakes.aim(net.minecraft.client.Minecraft.getInstance()); String hint = Hint.name;
+                Mistakes.back(at);
+                System.out.println("BBUITEST broken alert: " + n1 + " pointing " + pointing + " (" + hint + "), after putting back " + Mistakes.brokenCount());
+                Hint.clear();
+            }
             case "world-sync" -> {   // the server part (when the test server has it): invite yourself, the invite comes back
                 String me = net.minecraft.client.Minecraft.getInstance().player.getName().getString();
                 System.out.println("BBUITEST sync: available=" + SyncClient.available() + " kind=" + SyncClient.serverKind() + " invite: " + (SyncClient.available() ? SyncClient.invite(me) : "-"));

@@ -9,6 +9,9 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 public final class Welcome {
     private Welcome() {}
 
+    /** CosmicLogic's Discord: build submissions for the free Templates, help, ideas. */
+    public static final String DISCORD = "discord.gg/xD6zRFZ87P";
+
     private static int wait;
     private static boolean shownThisWorld;
 
@@ -22,6 +25,7 @@ public final class Welcome {
             Settings.save();
             Chat.ok("Build Blueprint is ready - press Page Up to open it.");   // "Page Up" becomes the real menu key (Tr)
             Chat.say("Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.");
+            if (Settings.welcomeShown == 1) Chat.say("Post your builds on our Discord to get them added to Build Blueprint: " + DISCORD);   // only the first time
         }));
     }
 

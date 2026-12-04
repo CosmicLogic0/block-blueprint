@@ -451,6 +451,8 @@ Sichtweite: {0}
 Wie weit weg Geisterblöcke noch gezeichnet werden. Weniger = schneller.
 Rote Boxen: {0}
 Roter Rahmen um Blöcke, die dem Bauwerk im Weg sind oder falsch herum stehen, und die Anzahl „zu reparieren" im Baumenü.
+Warnung bei abgebautem Block: {0}
+Wenn ein schon fertiger Block deines Baus abgebaut wird, sagt es dir das und der Hilfsrahmen zeigt darauf, bis er wieder da ist.
 Richtung prüfen: {0}
 Blöcke zählen nur als fertig, wenn sie richtig herum stehen: Treppen, Stufen (oben oder unten), Stämme, Türen, Knöpfe... Ein falsch herum gesetzter Block bekommt eine rote Box.
 Aus dem Geist nehmen: {0}
@@ -474,6 +476,11 @@ Die Angaben stehen schon auf der GitHub-Seite (und sind kopiert). Schreib, was p
 Angaben kopiert. Füge sie ein auf github.com/CosmicLogic0/block-blueprint/issues
 Öffnet eine Fehlermeldung auf GitHub, in der deine Minecraft-Version, die Mod-Version und das letzte Problem schon stehen. Nichts wird gesendet, bis du auf der Seite Create drückst.
 Fahr mit der Maus über einen Knopf, um zu sehen, was er tut.
+Alles eingepackt!
+Mitzunehmen: 1 Stapel - passt ins Inventar
+Mitzunehmen: {0} Stapel - passt ins Inventar
+Mitzunehmen: {0} Stapel - 1 Shulkerkiste
+Mitzunehmen: {0} Stapel - {1} Shulkerkisten
 Liste kopieren
 Kopiert die Liste als Text, zum Einfügen in einen Chat oder eine Notiz, oder zum Drucken.
 1 Stapel + {0}
@@ -487,7 +494,10 @@ Kopiert – überall einfügen (Strg+V)
 Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe.
 Schicht {0}
 in Truhen
+eingepackt
 da
+Eingepackt. Klicken zum Abwählen.
+Klicken zum Abhaken, wenn es eingepackt ist.
 {0} in 1 Truhe in der Nähe
 {0} in {1} Truhen in der Nähe
 Öffne deine Truhen einmal, damit ihre Blöcke gezählt werden.
@@ -570,6 +580,8 @@ Aus
 Level-Up
 Herausforderung
 Falsch herum: dieser {0} {1}  ·  abbauen und neu setzen
+Ein Teil deines Baus wurde abgebaut: {0}. Der Rahmen zeigt, wo er hingehört.
+{0} Blöcke deines Baus wurden abgebaut. Der Rahmen zeigt, wo sie hingehören.
 Alles repariert! Nichts mehr falsch im Bau.
 Repariert! Noch {0}  ·  {1}
 Nichts zu reparieren - jeder gesetzte Block stimmt.
@@ -578,6 +590,7 @@ Fehler werden nicht mehr gezeigt. Die roten Rahmen bleiben - schalte sie unter E
 dieser {0} {1}
 hier gehört kein {0} hin - abbauen
 ein {0} ist da, wo {1} hingehört - abbauen
+Zurücksetzen: {0}
 Reparieren: {0}
 Alle Schichten werden gezeigt
 Ein Block in Schicht {0} wurde abgebaut - zurück zu Schicht {1}
@@ -704,6 +717,7 @@ Konnte nicht hinzugefügt werden - füge {0} unter Mehrspieler > Server hinzufü
 Auto-Tausch: du hältst {0}
 Build Blueprint ist bereit – drücke Page Up, um es zu öffnen.
 Lade eine Bau-Datei, wähle einen kostenlosen Bau aus den Vorlagen oder mach aus einem Bild einen Bau. Die Taste änderst du unter Optionen > Steuerung > Tastenbelegung.
+Poste deine Bauten in unserem Discord, damit sie in Build Blueprint aufgenommen werden: {0}
 ist falsch herum
 sollte {0}
 nach oben zeigen

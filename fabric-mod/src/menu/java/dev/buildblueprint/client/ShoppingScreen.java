@@ -7,11 +7,14 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 /**
  * Shopping list (build menu > Shopping list): what you still have to get for the build, after counting what you carry
  * and what's in the chests you've opened nearby, in stacks. Copy it to paste in a chat or a note, or to print.
+ * Gather run: click a line to tick it off once it's packed; the top line says how many inventory slots / shulker
+ * boxes the rest takes.
  */
 public class ShoppingScreen extends Screen {
     private final Screen parent;
@@ -20,7 +23,15 @@ public class ShoppingScreen extends Screen {
     private String msg = "";
 
     /** One line: the block, how many the build still needs, carried, in chests, still to get. */
-    private record Line(Materials.Row row, int need, int have, int chest, int chests, int get) {}
+    private record Line(Materials.Row row, int need, int have, int chest, int chests, int get, int per) {
+        /** Inventory slots what's still to get takes. */
+        int slots() { return (get + per - 1) / per; }
+    }
+
+    /** Gather run: lines ticked off as packed, for this build (cleared when another build is loaded). */
+    private static final java.util.Set<String> packed = new java.util.HashSet<>();
+    private static String packedFor = "";
+    private Line hovered;
 
     public ShoppingScreen(Screen parent, boolean layer) { super(Component.literal(Tr.t("Shopping list"))); this.parent = parent; this.layer = layer; }
 
@@ -38,12 +49,30 @@ public class ShoppingScreen extends Screen {
             if (r.left() <= 0) continue;
             int[] ch = Chests.nearby(r.id(), 48);
             int g = Math.max(0, r.left() - r.have() - ch[0]);
-            (g > 0 ? get : ready).add(new Line(r, r.left(), r.have(), ch[0], ch[1], g));
+            int per = r.icon().isEmpty() ? 64 : Math.max(1, r.icon().getMaxStackSize());
+            (g > 0 ? get : ready).add(new Line(r, r.left(), r.have(), ch[0], ch[1], g, per));
         }
-        get.sort((a, b) -> Integer.compare(b.get, a.get));
+        get.sort((a, b) -> Integer.compare(ticked(a) ? 1 : 0, ticked(b) ? 1 : 0) != 0 ? Integer.compare(ticked(a) ? 1 : 0, ticked(b) ? 1 : 0) : Integer.compare(b.get, a.get));
         get.addAll(ready);
         return get;
     }
+
+    private static boolean ticked(Line l) { syncPacked(); return packed.contains(l.row.id()); }
+    private static void syncPacked() {
+        var s = BuildBlueprintClient.SESSION;
+        String k = s.loaded() ? String.valueOf(s.blueprint().name) + "/" + s.blueprint().sx + "x" + s.blueprint().sy + "x" + s.blueprint().sz : "";
+        if (!k.equals(packedFor)) { packed.clear(); packedFor = k; }
+    }
+
+    /** "To carry: 40 stacks - 2 shulker boxes" for the lines not ticked off yet. */
+    static String carry(int slots) {
+        if (slots == 0) return "Everything is packed!";
+        int boxes = (slots + 26) / 27;
+        if (slots == 1) return "To carry: 1 stack - fits in your inventory";
+        if (slots <= 27) return "To carry: " + slots + " stacks - fits in your inventory";
+        return boxes == 1 ? "To carry: " + slots + " stacks - 1 shulker box" : "To carry: " + slots + " stacks - " + boxes + " shulker boxes";
+    }
+    private int slotsLeft(List<Line> ls) { int n = 0; for (Line l : ls) if (l.get > 0 && !ticked(l)) n += l.slots(); return n; }
 
     @Override protected void init() {
         int x = px(), w = pw(), by = height - 26, bw = (w - 4) / 2;
@@ -52,8 +81,10 @@ public class ShoppingScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", (w - bw - 4) - 8)), b -> onClose()).bounds(x + bw + 4, by, w - bw - 4, 20).build());
     }
 
-    static String stacks(int n) {
-        int st = n / 64, rest = n % 64;
+    static String stacks(int n) { return stacks(n, 64); }
+    static String stacks(int n, int per) {
+        if (per < 16) return String.valueOf(n);
+        int st = n / per, rest = n % per;
         if (st == 0) return String.valueOf(n);
         if (st == 1) return rest > 0 ? "1 stack + " + rest : "1 stack";
         return rest > 0 ? st + " stacks + " + rest : st + " stacks";
@@ -67,8 +98,8 @@ public class ShoppingScreen extends Screen {
         List<Line> ls = lines();
         boolean any = false;
         for (Line l : ls) if (l.get > 0) {
-            if (!any) { sb.append(Tr.t("To get:")).append('\n'); any = true; }
-            sb.append("- ").append(l.row.name()).append(": ").append(l.get).append(l.get >= 64 ? " (" + Tr.t(stacks(l.get)) + ")" : "").append('\n');
+            if (!any) { sb.append(Tr.t("To get:")).append(" ").append(Tr.t(carry(slotsLeft(ls)))).append('\n'); any = true; }
+            sb.append(ticked(l) ? "[x] " : "[ ] ").append(l.row.name()).append(": ").append(l.get).append(l.get >= l.per && l.per >= 16 ? " (" + Tr.t(stacks(l.get, l.per)) + ")" : "").append('\n');
         }
         boolean head = false;
         for (Line l : ls) if (l.get == 0) {
@@ -83,6 +114,16 @@ public class ShoppingScreen extends Screen {
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
         scroll = Math.max(0, Math.min(Math.max(0, lines().size() - rowsFit()), scroll - (int) Math.signum(dy) * 2));
         return true;
+    }
+    @Override public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
+        if (super.mouseClicked(e, dbl)) return true;
+        if (hovered != null && hovered.get > 0) {   // tick off / untick a line of the gather run
+            syncPacked();
+            if (!packed.remove(hovered.row.id())) packed.add(hovered.row.id());
+            msg = "";
+            return true;
+        }
+        return false;
     }
     @Override public boolean keyPressed(KeyEvent e) {
         if (e.key() == 256) { onClose(); return true; }
@@ -100,27 +141,34 @@ public class ShoppingScreen extends Screen {
         g.text(font, Tr.t(UiKit.fit(font, "What you still have to get, after what you carry and the chests you've opened nearby.", w)), x, 22, UiKit.MUTED, false);
         String what = layer ? "Layer " + (Materials.layer() + 1) : "Whole build";
         g.text(font, Tr.t(what), x, 34, UiKit.TEXT, false);
+        List<Line> ls = lines();
+        if (!ls.isEmpty()) { String c = Tr.t(carry(slotsLeft(ls))); g.text(font, c, x + w - font.width(c), 34, UiKit.GOLD, false); }
         int cNeed = x + w - 196, cHave = x + w - 146, cChest = x + w - 96, cGet = x + w - 40;
         g.text(font, Tr.t("need"), cNeed - font.width(Tr.t("need")) / 2, t, UiKit.MUTED, false);
         g.text(font, Tr.t("carried"), cHave - font.width(Tr.t("carried")) / 2, t, UiKit.MUTED, false);
         g.text(font, Tr.t("in chests"), cChest - font.width(Tr.t("in chests")) / 2, t, UiKit.MUTED, false);
         g.text(font, Tr.t("to get"), cGet - font.width(Tr.t("to get")) / 2, t, UiKit.GOLD, false);
-        List<Line> ls = lines();
         scroll = Math.max(0, Math.min(scroll, Math.max(0, ls.size() - rows)));
         int y = t + 12;
         String tip = null;
+        hovered = null;
         for (int i = scroll; i < Math.min(ls.size(), scroll + rows); i++, y += rowH()) {
             Line l = ls.get(i);
             boolean hov = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + rowH();
+            boolean tick = l.get > 0 && ticked(l);
+            if (hov) hovered = l;
             g.fill(x, y, x + w, y + rowH() - 1, hov ? 0x40FFFFFF : (i % 2 == 0 ? 0x14FFFFFF : 0x00000000));
-            g.fill(x, y, x + 2, y + rowH() - 1, l.get > 0 ? UiKit.RED : UiKit.GREEN);
+            g.fill(x, y, x + 2, y + rowH() - 1, l.get > 0 && !tick ? UiKit.RED : UiKit.GREEN);
             if (!l.row.icon().isEmpty()) g.item(l.row.icon(), x + 4, y + 1);
-            g.text(font, Tr.t(UiKit.fit(font, l.row.name(), cNeed - x - 50)), x + 24, y + 5, l.get > 0 ? UiKit.WHITE : UiKit.DIM, true);
+            if (tick) { g.fill(x + 4, y + 1, x + 20, y + 17, 0x9A000000); g.text(font, "x", x + 10, y + 5, UiKit.GREEN, true); }
+            g.text(font, Tr.t(UiKit.fit(font, l.row.name(), cNeed - x - 50)), x + 24, y + 5, l.get > 0 && !tick ? UiKit.WHITE : UiKit.DIM, true);
             num(g, String.valueOf(l.need), cNeed, y + 5, UiKit.TEXT);
             num(g, String.valueOf(l.have), cHave, y + 5, l.have > 0 ? UiKit.GREEN : UiKit.DIM);
             num(g, String.valueOf(l.chest), cChest, y + 5, l.chest > 0 ? 0xFF9FF0FF : UiKit.DIM);
-            num(g, l.get > 0 ? stacks(l.get) : "got it", cGet, y + 5, l.get > 0 ? UiKit.GOLD : UiKit.GREEN);
-            if (hov && l.chests > 0) tip = l.chests == 1 ? l.chest + " in 1 chest near you" : l.chest + " in " + l.chests + " chests near you";
+            num(g, tick ? Tr.t("all packed") : l.get > 0 ? stacks(l.get, l.per) : "got it", cGet, y + 5, l.get > 0 && !tick ? UiKit.GOLD : UiKit.GREEN);
+            if (hov && tick) tip = "Packed. Click to untick.";
+            else if (hov && l.get > 0 && l.chests == 0) tip = "Click to tick it off when it's packed.";
+            else if (hov && l.chests > 0) tip = l.chests == 1 ? l.chest + " in 1 chest near you" : l.chest + " in " + l.chests + " chests near you";
         }
         if (ls.isEmpty()) UiKit.center(g, font, BuildBlueprintClient.SESSION.loaded() ? "Nothing left to get!" : "Load a build first (Saved builds).", x + w / 2, t + 24, UiKit.MUTED);
         if (ls.size() > rows) {

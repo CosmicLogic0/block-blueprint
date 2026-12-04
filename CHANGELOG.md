@@ -1,3 +1,9 @@
+## 1.10.0
+- **"You broke this" alert:** when a block of your build that was already done gets broken (by you, a creeper, a friend...), a message says so and the guide box points at the spot until it's back, showing what goes there. Turn it off in Settings > More > Broken block alert.
+- **Gather runs:** the Shopping list now says how much you have to carry: how many stacks, and whether it fits in your inventory or how many shulker boxes it takes. Click a line to tick it off once it's packed; ticked lines drop to the bottom and out of the count. Copy list gives you a [ ] checklist to print or paste.
+- Blocks that stack to 16 (signs, banners, ender pearls...) or don't stack are counted right in the stack and shulker box totals.
+- The first welcome message also says: post your builds on our Discord to get them added to Build Blueprint.
+
 ## 1.9.0
 - **Christmas builds:** 12 new free builds made for Build Blueprint, first in Get free builds: Giant Christmas Tree, Gingerbread House, Santa's Workshop, Snowman, Giant Present, Reindeer Stable, Christmas Market Stall, Santa's Sleigh, Candy Cane Arch, Ice Skating Rink, Snow Globe and Nutcracker Statue.
 - **19 more new free builds:** Village Tavern, Wizard Tower, Lighthouse, Treehouse, Stone Arch Bridge, Town Fountain, Barn and Silo, Modern Villa, Tea House, Harbor Dock, Pirate Ship, Airship, Village Bakery, Stone Chapel, Wishing Well, Mushroom House, Desert House, Mine Entrance and Garden Gazebo.
