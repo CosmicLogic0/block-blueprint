@@ -249,18 +249,23 @@ My picture	Mein Bild
 Build from a picture	Aus einem Bild bauen
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.	Stehend: eine Wand vor dir. Liegend: auf dem Boden. Map-Art: damit eine Karte des Ortes das Bild zeigt.
 How many blocks across the long side of the picture is (up to 256).	Wie viele Blöcke die lange Seite des Bildes hat (bis 256).
-Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare.	Teppiche sind billig und schnell (16 Farben). Alle Kartenfarben nutzen alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche davon selten.
-Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks.	Wolle, Beton und Keramik sind leicht zu bekommen und haben viele Farben. Alle vollen Blöcke geben die genauesten Farben, brauchen aber seltenere Blöcke.
+Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.	Teppiche sind billig und schnell (16 Farben). Jede Kartenfarbe nutzt alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche selten. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
+Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks. Only ones I have: just the blocks you carry or have in chests near you.	Wolle, Beton und Keramik sind leicht zu bekommen und haben viele Farben. Jeder volle Block gibt die genauesten Farben, nutzt aber seltenere Blöcke. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
+Makes the picture lighter (+) or darker (-) before the blocks are picked. Click to reset.	Macht das Bild heller (+) oder dunkler (-), bevor die Blöcke gewählt werden. Klicken zum Zurücksetzen.
+More contrast (+) makes colors stand apart, so dull or washed-out pictures come out clearer. Less (-) softens them. Click to reset.	Mehr Kontrast (+) hebt die Farben voneinander ab, so werden matte oder blasse Bilder klarer. Weniger (-) macht sie weicher. Klicken zum Zurücksetzen.
 The map's zoom level. Zoomed-out maps cover more ground: each map pixel is a bigger square of blocks.	Die Zoomstufe der Karte. Herausgezoomte Karten decken mehr Fläche ab: jedes Kartenpixel ist ein größeres Quadrat aus Blöcken.
 Flat is easy to build. Staircase steps the blocks up and down so the map shows 3 shades of each color - nicer, but taller and harder to build.	Flach ist leicht zu bauen. Treppe setzt die Blöcke höher und tiefer, damit die Karte 3 Töne jeder Farbe zeigt - schöner, aber höher und schwerer zu bauen.
 Saves it in Saved builds. Load it into the world from there.	Speichert es in Gespeicherte Bauwerke. Von dort in die Welt laden.
 Build here (map grid)	Hier bauen (Kartenraster)
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.	Speichert es und setzt es dort in die Welt, wo du stehst, am Kartenraster ausgerichtet, damit eine hier gemachte Karte das ganze Bild zeigt.
 Back	Zurück
+Brightness {0}	Helligkeit {0}
+Contrast {0}	Kontrast {0}
 Lying flat (floor)	Liegend (Boden)
 Map art	Map-Art
 Standing up (wall)	Stehend (Wand)
 Maps: {0} x {1}	Karten: {0} x {1}
+Blocks: only ones I have	Blöcke: nur meine
 Blocks: carpets	Blöcke: Teppiche
 Blocks: every map color	Blöcke: alle Kartenfarben
 Zoom {0} ({1} blocks a map)	Zoom {0} ({1} Blöcke pro Karte)
@@ -269,8 +274,10 @@ Shading: flat	Schattierung: flach
 {0} x {1} blocks	{0} x {1} Blöcke
 Blocks: every full block	Blöcke: alle vollen
 Blocks: wool, concrete...	Blöcke: Wolle, Beton...
+You have none of the blocks a picture can use: get some wool, concrete or terracotta.	Du hast keinen der Blöcke, die ein Bild nutzen kann: hol dir Wolle, Beton oder Keramik.
 No blocks to use.	Keine Blöcke verfügbar.
 Too big: at most {0} blocks across. Pick fewer maps or a lower zoom.	Zu groß: höchstens {0} Blöcke breit. Wähle weniger Karten oder weniger Zoom.
+You have none of the blocks a map can show: get some carpets or wool.	Du hast keinen der Blöcke, die eine Karte zeigen kann: hol dir Teppiche oder Wolle.
 Too tall for most worlds ({0} blocks): try flat shading or a lower zoom.	Zu hoch für die meisten Welten ({0} Blöcke): versuch flache Schattierung oder weniger Zoom.
 Couldn't read that picture.	Das Bild konnte nicht gelesen werden.
 Map art placed on the map grid: {0}, {1}. Make a map standing anywhere on it.	Map-Art am Kartenraster gesetzt: {0}, {1}. Mach eine Karte, während du irgendwo darauf stehst.
@@ -719,6 +726,11 @@ Auto-swap: holding {0}	Auto-Tausch: du hältst {0}
 Build Blueprint is ready - press Page Up to open it.	Build Blueprint ist bereit – drücke Page Up, um es zu öffnen.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.	Lade eine Bau-Datei, wähle einen kostenlosen Bau aus den Vorlagen oder mach aus einem Bild einen Bau. Die Taste änderst du unter Optionen > Steuerung > Tastenbelegung.
 Post your builds on our Discord to get them added to Build Blueprint: {0}	Poste deine Bauten in unserem Discord, damit sie in Build Blueprint aufgenommen werden: {0}
+Map art: you're on the map	Kartenkunst: du stehst auf der Karte
+Map art: you're on map {0} of {1}	Kartenkunst: du stehst auf Karte {0} von {1}
+Use an empty map here to make it	Benutze hier eine leere Karte
+Make a map here, then zoom it out once	Mach hier eine Karte und vergrößere sie dann einmal
+Make a map here, then zoom it out {0} times	Mach hier eine Karte und vergrößere sie dann {0} Mal
 is the wrong way round	ist falsch herum
 should {0}	sollte {0}
 face up	nach oben zeigen

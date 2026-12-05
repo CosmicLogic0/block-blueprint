@@ -248,18 +248,23 @@ My picture
 Build from a picture
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.
 How many blocks across the long side of the picture is (up to 256).
-Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare.
-Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks.
+Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.
+Wool, concrete and terracotta are easy to get and come in many colors. Every full block gives the closest colors, but uses rarer blocks. Only ones I have: just the blocks you carry or have in chests near you.
+Makes the picture lighter (+) or darker (-) before the blocks are picked. Click to reset.
+More contrast (+) makes colors stand apart, so dull or washed-out pictures come out clearer. Less (-) softens them. Click to reset.
 The map's zoom level. Zoomed-out maps cover more ground: each map pixel is a bigger square of blocks.
 Flat is easy to build. Staircase steps the blocks up and down so the map shows 3 shades of each color - nicer, but taller and harder to build.
 Saves it in Saved builds. Load it into the world from there.
 Build here (map grid)
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.
 Back
+Brightness {0}
+Contrast {0}
 Lying flat (floor)
 Map art
 Standing up (wall)
 Maps: {0} x {1}
+Blocks: only ones I have
 Blocks: carpets
 Blocks: every map color
 Zoom {0} ({1} blocks a map)
@@ -268,8 +273,10 @@ Shading: flat
 {0} x {1} blocks
 Blocks: every full block
 Blocks: wool, concrete...
+You have none of the blocks a picture can use: get some wool, concrete or terracotta.
 No blocks to use.
 Too big: at most {0} blocks across. Pick fewer maps or a lower zoom.
+You have none of the blocks a map can show: get some carpets or wool.
 Too tall for most worlds ({0} blocks): try flat shading or a lower zoom.
 Couldn't read that picture.
 Map art placed on the map grid: {0}, {1}. Make a map standing anywhere on it.
@@ -718,6 +725,11 @@ Auto-swap: holding {0}
 Build Blueprint is ready - press Page Up to open it.
 Load a build file, pick a free build from Templates, or turn a picture into a build. Change the key in Options > Controls > Key Binds.
 Post your builds on our Discord to get them added to Build Blueprint: {0}
+Map art: you're on the map
+Map art: you're on map {0} of {1}
+Use an empty map here to make it
+Make a map here, then zoom it out once
+Make a map here, then zoom it out {0} times
 is the wrong way round
 should {0}
 face up
