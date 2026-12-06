@@ -179,6 +179,7 @@ Home/End layer · PgUp menu	Home/End слой · PgUp меню
 Layer {0} from above	Слой {0} сверху
 {0} blocks  ·  {1}  ·  {2} a minute	блоков: {0}  ·  {1}  ·  {2} в минуту
 {0} blocks  ·  {1}	блоков: {0}  ·  {1}
+Page Up > Replay to watch it go up	Page Up > Повтор, чтобы посмотреть, как она растёт
 Page Up > Remove to clear it	Page Up > Убрать, чтобы очистить
 Build	Постройка
 Mirror	Отразить
@@ -195,6 +196,8 @@ Co-op: gatherer	Кооп: сборщик
 Co-op {0}/{1}	Совместно {0}/{1}
 Co-op	Совместно
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Строй с друзьями: отправь им код, который ставит постройку точно на это место, и разделите её, чтобы каждый строил свою часть.
+Replay	Повтор
+Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	Смотри, как постройка растёт блок за блоком в том порядке, в каком ты их ставил. Запиши экран, чтобы поделиться.
 Shopping list	Список покупок
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	Что ещё нужно добыть с учётом того, что у вас с собой, и открытых сундуков рядом, в стаках. Скопируйте, чтобы вставить или распечатать.
 Remove	Убрать
@@ -313,6 +316,20 @@ Couldn't make blocks from it.	Не удалось сделать из неё б�
 {0} x {1} blocks, {2} high	{0} x {1} блоков, высота {2}
 {0} blocks, {1} kinds	{0} блоков, {1} видов
 {0} blocks, {1} colors	{0} блоков, {1} цветов
+Restart	Сначала
+How long the whole replay takes.	Сколько длится весь повтор.
+Pause	Пауза
+Play again	Ещё раз
+Play	Играть
+{0} seconds	{0} секунд
+Top	Сверху
+Front	Спереди
+3D	3D
+Load and place a build to watch its replay.	Загрузи и поставь постройку, чтобы посмотреть повтор.
+{0} / {1} blocks	{0} / {1} блоков
+Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	Для этой постройки ещё ничего не записано: показ по слоям. Строй с модом, и повтор будет как у тебя.
+{0} blocks in the order you placed them, the rest layer by layer	{0} блоков в твоём порядке, остальные по слоям
+{0} blocks in the order you placed them	{0} блоков в твоём порядке
 Search	Поиск
 Search...	Поиск...
 Get free builds	Бесплатные постройки

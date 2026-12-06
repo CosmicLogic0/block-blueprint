@@ -179,6 +179,7 @@ Home/End layer · PgUp menu	Home/End camada · PgUp menu
 Layer {0} from above	Camada {0} vista de cima
 {0} blocks  ·  {1}  ·  {2} a minute	{0} blocos  ·  {1}  ·  {2} por minuto
 {0} blocks  ·  {1}	{0} blocos  ·  {1}
+Page Up > Replay to watch it go up	Page Up > Replay para ver subir
 Page Up > Remove to clear it	Page Up > Remover para limpar
 Build	Construção
 Mirror	Espelhar
@@ -195,6 +196,8 @@ Co-op: gatherer	Cooperativo: coletor
 Co-op {0}/{1}	Co-op {0}/{1}
 Co-op	Co-op
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Construa com amigos: mande um código que coloca a construção neste mesmo lugar, e dividam para cada um fazer a sua parte.
+Replay	Replay
+Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	Veja sua construção subir bloco por bloco, na ordem em que você colocou. Grave a tela para compartilhar.
 Shopping list	Lista de compras
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	O que você ainda precisa conseguir, contando o que carrega e os baús que abriu por perto, em pilhas. Copie para colar ou imprimir.
 Remove	Remover
@@ -313,6 +316,20 @@ Couldn't make blocks from it.	Não foi possível gerar blocos a partir dela.
 {0} x {1} blocks, {2} high	{0} x {1} blocos, {2} de altura
 {0} blocks, {1} kinds	{0} blocos, {1} tipos
 {0} blocks, {1} colors	{0} blocos, {1} cores
+Restart	Recomeçar
+How long the whole replay takes.	Quanto tempo dura o replay inteiro.
+Pause	Pausar
+Play again	Ver de novo
+Play	Reproduzir
+{0} seconds	{0} segundos
+Top	Cima
+Front	Frente
+3D	3D
+Load and place a build to watch its replay.	Carregue e posicione uma construção para ver o replay.
+{0} / {1} blocks	{0} / {1} blocos
+Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	Nada gravado desta construção ainda: mostrado camada por camada. Construa com o mod e o replay segue você.
+{0} blocks in the order you placed them, the rest layer by layer	{0} blocos na ordem em que você colocou, o resto camada por camada
+{0} blocks in the order you placed them	{0} blocos na ordem em que você colocou
 Search	Pesquisar
 Search...	Pesquisar...
 Get free builds	Construções grátis

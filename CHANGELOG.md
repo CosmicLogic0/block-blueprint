@@ -1,3 +1,8 @@
+## 1.13.0
+- **Build replay:** the build menu has a new **Replay** button for a placed build. Watch it go up block by block, in the order you placed the blocks, like a timelapse. Turn it, pick 3D / top / front, and choose 10 to 80 seconds. Record your screen to share it. Blocks placed before this update (or far away) come last, layer by layer.
+- The "Build complete!" card now says where to find the replay.
+- Still listed for Quilt on the same Minecraft versions as 1.12.0 (1.15.2 to 1.16.5, 1.18.2 to 1.21.11, 26.1 to 26.3).
+
 ## 1.12.0
 - **Co-op roles:** in Build with friends, one player can be **the gatherer** instead of a builder: they see the whole build and everyone's shopping list, and fetch the blocks while the others build.
 - **Split by floors:** co-op builds can now be split bottom to top as well as side by side. Each builder gets some layers, with about the same number of blocks each. The co-op code carries the choice to your friends.

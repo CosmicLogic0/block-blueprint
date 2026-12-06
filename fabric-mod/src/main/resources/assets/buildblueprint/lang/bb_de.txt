@@ -179,6 +179,7 @@ Home/End layer · PgUp menu	Pos1/Ende Schicht · Bild auf Menü
 Layer {0} from above	Schicht {0} von oben
 {0} blocks  ·  {1}  ·  {2} a minute	{0} Blöcke  ·  {1}  ·  {2} pro Minute
 {0} blocks  ·  {1}	{0} Blöcke  ·  {1}
+Page Up > Replay to watch it go up	Page Up > Wiederholung, um sie wachsen zu sehen
 Page Up > Remove to clear it	Bild auf > Entfernen zum Löschen
 Build	Bau
 Mirror	Spiegeln
@@ -195,6 +196,8 @@ Co-op: gatherer	Koop: Sammler
 Co-op {0}/{1}	Koop {0}/{1}
 Co-op	Koop
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Bau das mit Freunden: schick ihnen einen Code, der ihn genau an diese Stelle setzt, und teilt ihn auf, damit jeder seinen Teil baut.
+Replay	Wiederholung
+Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	Sieh deinem Bau zu, wie er Block für Block wächst, in der Reihenfolge, in der du sie gesetzt hast. Nimm den Bildschirm auf, um ihn zu teilen.
 Shopping list	Einkaufsliste
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe, die du geöffnet hast, in Stapeln. Kopiere sie zum Einfügen oder Drucken.
 Remove	Entfernen
@@ -313,6 +316,20 @@ Couldn't make blocks from it.	Daraus ließen sich keine Blöcke machen.
 {0} x {1} blocks, {2} high	{0} x {1} Blöcke, {2} hoch
 {0} blocks, {1} kinds	{0} Blöcke, {1} Sorten
 {0} blocks, {1} colors	{0} Blöcke, {1} Farben
+Restart	Neu starten
+How long the whole replay takes.	Wie lange die ganze Wiederholung dauert.
+Pause	Pause
+Play again	Nochmal
+Play	Abspielen
+{0} seconds	{0} Sekunden
+Top	Oben
+Front	Vorne
+3D	3D
+Load and place a build to watch its replay.	Lade und setze einen Bau, um seine Wiederholung zu sehen.
+{0} / {1} blocks	{0} / {1} Blöcke
+Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	Für diesen Bau ist noch nichts aufgezeichnet: Schicht für Schicht gezeigt. Bau ihn mit dem Mod, dann folgt die Wiederholung dir.
+{0} blocks in the order you placed them, the rest layer by layer	{0} Blöcke in deiner Reihenfolge, der Rest Schicht für Schicht
+{0} blocks in the order you placed them	{0} Blöcke in deiner Reihenfolge
 Search	Suchen
 Search...	Suchen...
 Get free builds	Kostenlose Bauten
