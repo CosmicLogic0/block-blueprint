@@ -17,7 +17,8 @@ public final class Proto {
     private Proto() {}
 
     public static final String CHANNEL = "buildblueprint:sync";
-    public static final int VERSION = 1;
+    /** 2 (1.12.0): likes on server builds and the weekly challenge. Each side only sends those to a side that said 2. */
+    public static final int VERSION = 2;
     /** Bytes of build data per message: client-to-server packets are limited to 32767 bytes. */
     public static final int PART = 30000;
     /** The biggest build (compressed) a player can share, and how many at once. */
@@ -26,6 +27,12 @@ public final class Proto {
     public static final int HELLO = 1, PLAYERS_REQ = 2, PLAYERS = 3, SHARE = 4, UNSHARE = 5, BUILD = 6, REMOVED = 7, INVITE = 8, INVITED = 9;
     /** The server's build gallery (1.7.0): ask for the list, the list ("file|bytes" names; a = "1" when you may add), get one, one file, add one (ops), a note for the player. */
     public static final int GALLERY_REQ = 10, GALLERY = 11, GALLERY_GET = 12, GALLERY_FILE = 13, GALLERY_ADD = 14, NOTE = 15;
+    /**
+     * Version 2: like / unlike a server build (a = file); the likes ("file|count|1 when you liked it"); ask for the weekly
+     * challenge; the challenge (a = file or "", b = week, names = leaderboard "player|percent|1 when finished", part = your
+     * place or 0, total = your percent); your progress on the challenge build (a = file, part = blocks placed, total = all).
+     */
+    public static final int LIKE = 16, LIKES = 17, CHALLENGE_REQ = 18, CHALLENGE = 19, PROGRESS = 20;
 
     /** One decoded message. Fields not used by a type are left empty. */
     public static final class Msg {
@@ -52,6 +59,13 @@ public final class Proto {
     public static byte[] galleryFile(String file, int part, int total, byte[] data) { return enc(GALLERY_FILE, w -> { w.writeUTF(file); w.writeInt(part); w.writeInt(total); bytes(w, data); }); }
     public static byte[] galleryAdd(String name, int part, int total, byte[] data) { return enc(GALLERY_ADD, w -> { w.writeUTF(name); w.writeInt(part); w.writeInt(total); bytes(w, data); }); }
     public static byte[] note(String text) { return enc(NOTE, w -> w.writeUTF(text)); }
+    public static byte[] like(String file) { return enc(LIKE, w -> w.writeUTF(file)); }
+    public static byte[] likes(List<String> rows) { return enc(LIKES, w -> { w.writeInt(rows.size()); for (String n : rows) w.writeUTF(n); }); }
+    public static byte[] challengeReq() { return enc(CHALLENGE_REQ, w -> {}); }
+    public static byte[] challenge(String file, String week, List<String> board, int myPlace, int myPercent) {
+        return enc(CHALLENGE, w -> { w.writeUTF(file); w.writeUTF(week); w.writeInt(myPlace); w.writeInt(myPercent); w.writeInt(board.size()); for (String n : board) w.writeUTF(n); });
+    }
+    public static byte[] progress(String file, int placed, int all) { return enc(PROGRESS, w -> { w.writeUTF(file); w.writeInt(placed); w.writeInt(all); }); }
 
     public static Msg decode(byte[] raw) throws IOException {
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(raw));
@@ -69,6 +83,11 @@ public final class Proto {
             case GALLERY: { m.a = in.readUTF(); int n = in.readInt(); if (n < 0 || n > 10000) throw new IOException("bad list"); for (int i = 0; i < n; i++) m.names.add(in.readUTF()); break; }
             case GALLERY_GET: case NOTE: m.a = in.readUTF(); break;
             case GALLERY_FILE: case GALLERY_ADD: m.a = in.readUTF(); m.part = in.readInt(); m.total = in.readInt(); m.data = readBytes(in); break;
+            case LIKE: m.a = in.readUTF(); break;
+            case LIKES: { int n = in.readInt(); if (n < 0 || n > 10000) throw new IOException("bad list"); for (int i = 0; i < n; i++) m.names.add(in.readUTF()); break; }
+            case CHALLENGE_REQ: break;
+            case CHALLENGE: { m.a = in.readUTF(); m.b = in.readUTF(); m.part = in.readInt(); m.total = in.readInt(); int n = in.readInt(); if (n < 0 || n > 1000) throw new IOException("bad list"); for (int i = 0; i < n; i++) m.names.add(in.readUTF()); break; }
+            case PROGRESS: m.a = in.readUTF(); m.part = in.readInt(); m.total = in.readInt(); break;
             default: throw new IOException("unknown message " + m.type);
         }
         return m;

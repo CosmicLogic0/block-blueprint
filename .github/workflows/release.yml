@@ -330,6 +330,10 @@ jobs:
             for v in ${{ matrix.gv }}; do echo "$v"; done
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
+          # Quilt Loader runs Fabric files: Fabric files that passed the in-game test on Quilt (.github/quilt-ok.txt) are tagged Quilt too
+          L="${{ matrix.loader || 'fabric' }}"
+          if [ "$L" = fabric ] && [ -f .github/quilt-ok.txt ] && grep -v '^#' .github/quilt-ok.txt | tr ' ' '\n' | grep -qxF "${{ matrix.id || matrix.mc }}"; then L="fabric quilt"; fi
+          { echo "loaders<<EOF"; for l in $L; do echo "$l"; done; echo "EOF"; } >> "$GITHUB_OUTPUT"   # one per line, like game-versions
       - name: Upload to CurseForge
         if: needs.check.outputs.mronly == '' && (needs.check.outputs.only == '' || contains(needs.check.outputs.only, format(' {0} ', matrix.id || matrix.mc))) && contains(needs.check.outputs.cf, format(' {0} ', matrix.id || matrix.mc))
         uses: Kir-Antipov/mc-publish@v3.3
@@ -340,7 +344,7 @@ jobs:
           name: Build Blueprint ${{ needs.check.outputs.version }} for ${{ matrix.loader == 'forge' && 'Forge ' || matrix.loader == 'neoforge' && 'NeoForge ' || '' }}Minecraft ${{ matrix.mc }}${{ !contains(needs.check.outputs.ready, format(' {0} ', matrix.id || matrix.mc)) && matrix.type == 'beta' && ' (beta)' || '' }}
           version: ${{ needs.check.outputs.version }}+${{ matrix.id || matrix.mc }}
           version-type: ${{ contains(needs.check.outputs.ready, format(' {0} ', matrix.id || matrix.mc)) && 'release' || matrix.type }}
-          loaders: ${{ matrix.loader || 'fabric' }}
+          loaders: ${{ steps.gv.outputs.loaders || matrix.loader || 'fabric' }}
           game-versions: ${{ steps.gv.outputs.list }}
           java: ${{ matrix.target }}
           dependencies: ${{ (matrix.loader || 'fabric') == 'fabric' && 'fabric-api(required)' || '' }}
@@ -356,7 +360,7 @@ jobs:
           name: Build Blueprint ${{ needs.check.outputs.version }} for ${{ matrix.loader == 'forge' && 'Forge ' || matrix.loader == 'neoforge' && 'NeoForge ' || 'Fabric ' }}${{ matrix.mc }}
           version: ${{ needs.check.outputs.version }}+${{ matrix.id || matrix.mc }}
           version-type: ${{ contains(needs.check.outputs.ready, format(' {0} ', matrix.id || matrix.mc)) && 'release' || matrix.type }}
-          loaders: ${{ matrix.loader || 'fabric' }}
+          loaders: ${{ steps.gv.outputs.loaders || matrix.loader || 'fabric' }}
           game-versions: ${{ steps.gv.outputs.list }}
           java: ${{ matrix.target }}
           dependencies: ${{ (matrix.loader || 'fabric') == 'fabric' && 'fabric-api(required)' || '' }}

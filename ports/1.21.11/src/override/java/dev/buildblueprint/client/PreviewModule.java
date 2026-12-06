@@ -135,7 +135,7 @@ public final class PreviewModule {
         }
         wasShown = true;
         Blueprint bp = s.blueprint();
-        String build = System.identityHashCode(bp) + ":" + s.layer + ":" + Settings.range + ":" + Hide.version() + ":" + Coop.parts + "/" + Coop.me + ":" + Settings.nearLayers + ":" + Settings.blankWorld;
+        String build = System.identityHashCode(bp) + ":" + s.layer + ":" + Settings.range + ":" + Hide.version() + ":" + Coop.parts + "/" + Coop.me + "/" + Coop.split + ":" + Settings.nearLayers + ":" + Settings.blankWorld;
         double px = mc.player.getX(), py = mc.player.getY(), pz = mc.player.getZ();
         String near = Settings.nearLayers && s.layer < 0 ? "" + (int) Math.floor(py) : "";   // nearby layers only: which height you're at
         long now = System.currentTimeMillis(), t0 = System.nanoTime();
@@ -245,14 +245,14 @@ public final class PreviewModule {
 
         /** Drawn at all? A block on a layer that's shown, not hidden, in my part (co-op) and close enough. */
         boolean in(Session s, int c, int x, int y, int z) {
-            if (c == 0 || hid[c] || !shown(s, y) || !Coop.mine(bp, x, z)) return false;
+            if (c == 0 || hid[c] || !shown(s, y) || !Coop.mine(bp, x, y, z)) return false;
             double dx = ox + x + 0.5 - px, dy = oy + y + 0.5 - py, dz = oz + z + 0.5 - pz;
             return dx * dx + dy * dy + dz * dz <= r2;
         }
 
         /** Blank world: an empty spot of the build that's checked (shown layer, my part, close enough). */
         boolean inAir(Session s, int x, int y, int z) {
-            if (!blank || !shown(s, y) || !Coop.mine(bp, x, z)) return false;
+            if (!blank || !shown(s, y) || !Coop.mine(bp, x, y, z)) return false;
             double dx = ox + x + 0.5 - px, dy = oy + y + 0.5 - py, dz = oz + z + 0.5 - pz;
             return dx * dx + dy * dy + dz * dz <= r2;
         }

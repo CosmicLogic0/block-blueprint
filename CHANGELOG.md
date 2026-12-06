@@ -1,3 +1,11 @@
+## 1.12.0
+- **Co-op roles:** in Build with friends, one player can be **the gatherer** instead of a builder: they see the whole build and everyone's shopping list, and fetch the blocks while the others build.
+- **Split by floors:** co-op builds can now be split bottom to top as well as side by side. Each builder gets some layers, with about the same number of blocks each. The co-op code carries the choice to your friends.
+- **Likes on server builds:** on servers with the 1.12.0 server part, every server build has a like button. The most liked come first.
+- **Weekly challenge:** on those servers, one server build is this week's challenge (a new one every Monday). Get it, place it and build it: the leaderboard shows how far everyone got and who finished first, and the server tells everyone when someone finishes. Server owners can pick the build by writing its file name in challenge.txt next to the gallery folder.
+- **Quilt:** the Fabric files now work on Quilt too, and are listed for Quilt: Minecraft 1.15.2 to 1.16.5, 1.18.2 to 1.21.11 and 26.1 to 26.3 (with Fabric API). Every one was tested in the real game on the newest Quilt Loader. Not 1.17 to 1.18.1: there Quilt itself crashes when you join a server.
+- Needs the 1.12.0 server part (Paper plugin or this mod on the server) for likes and the challenge. Older server parts keep working for everything else.
+
 ## 1.11.0
 - **Map art helper:** after **Build here (map grid)**, the corner list says which map of the art you're standing on ("map 3 of 4") and how to make it: use an empty map there, and for zoomed-out art, how many times to zoom it out.
 - **Brightness and contrast** for pictures: Saved builds > From picture now has Brightness and Contrast buttons under the preview. Make a dark photo lighter, or a washed-out one sharper, before it turns into blocks. Works for map art too.

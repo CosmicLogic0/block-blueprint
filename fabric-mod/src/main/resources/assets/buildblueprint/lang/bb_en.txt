@@ -1,5 +1,19 @@
 # Every text Build Blueprint shows. Translations: bb_<language>.txt, "English<TAB>translation".
 grid {0} ms, picture {1} ms, {2} rectangles
+Weekly challenge
+Get the build
+Puts this week's build in your Saved builds. Load it, place it and build it: the blocks you place count.
+Back
+the weekly challenge
+No challenge this week: the server has no server builds yet.
+This week: {0}
+Build it in your world. The first to finish tops the board.
+Leaderboard
+Nobody has started yet. Be the first!
+finished!
+You're not on the board yet: place the build and start building.
+You: place {0}, {1}% done
+Saved
 chest highlight
 Build Blueprint: your build needs the block in green
 Build Blueprint: your build needs the blocks in green
@@ -11,15 +25,19 @@ Build with friends
 Copy co-op code
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.
 How many people build it. Everyone should pick the same number.
-Which builder you are. Each friend picks a different number.
+Which builder you are. Each friend picks a different number. Or be the gatherer: you see the whole build and fetch the blocks for everyone.
+Side by side: each builder gets a strip of the build. Floors: each builder gets some layers, bottom to top, with about the same number of blocks. Everyone should pick the same.
 Invite & join on this server ({0})
 Invite & join on this server
 Invite players on this server to your build, or join theirs - no code to send.
 Done
 Builders: {0}
 just me
-I'm builder {0}
 I'm builder -
+I'm the gatherer
+I'm builder {0}
+Split: floors (bottom to top)
+Split: side by side
 Load a build first.
 Place the build first (Delete), so friends get it in the same spot.
 Copied! Send it to your friends.
@@ -30,6 +48,7 @@ the co-op screen
 1. Send them the build. It appears in this exact spot.
 2. Split the work. Everyone picks the same number of
    builders, and a different builder number.
+You're the gatherer: you see the whole build and everyone's shopping list.
 You build {0}. You only see your part.
 Everyone sees the whole build.
 Copied
@@ -188,6 +207,7 @@ Creative only: places just the layer you're on.
 autoLayer
 Undo build
 Puts back what was there before the last auto-build.
+Co-op: gatherer
 Co-op {0}/{1}
 Co-op
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.
@@ -281,7 +301,6 @@ Flat is easy to build. Staircase steps the blocks up and down so the map shows 3
 Saves it in Saved builds. Load it into the world from there.
 Build here (map grid)
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.
-Back
 Brightness {0}
 Contrast {0}
 Lying flat (floor)
@@ -404,6 +423,9 @@ Join {0}'s {1}
 Puts {0}'s build in their spot, placed, so you can build it together.
 Get {0}
 Puts this server build in your Saved builds.
+You like this build. Click to take your like back.
+Like this build. The most liked server builds come first.
+This week's build to race the other players on this server.
 + Add my build
 Ops: adds the build you have loaded to the server builds, for everyone with the mod. Server owners can also put build files in the server's gallery folder.
 the server screen
@@ -414,7 +436,6 @@ None yet.
 Nobody else here has the mod yet.
 No shared builds yet.
 Invited
-Saved
 Added
 Build Blueprint settings
 ON
@@ -597,6 +618,7 @@ Invited {0}!
 a build
 [Build Blueprint] couldn't read {0}'s build: {1}
 Saved "{0}" in Saved builds.
+Saved "{0}": load it and build it. Your progress counts once it's placed.
 Couldn't read {0}: {1}
 {0} invited you to build together! Open the menu > Build with friends to join.
 Alex
@@ -609,6 +631,7 @@ Treehouse
 Spawn_Castle.schem
 Market Stall.bbp
 Lighthouse.litematic
+2026-W49
 Search by name or creator...
 Show one kind of build: houses, towers, ships...
 Show only small, medium or big builds (by how many blocks they have).
@@ -760,12 +783,15 @@ Auto-build finished! {0} blocks placed. Use Undo in the Page Up menu (or /buildb
 update check
 Build Blueprint {0} is out (you have {1}).
 Update it in the CurseForge app, or get it from curseforge.com/minecraft/mc-mods/build-blueprint
+the gatherer - everyone's blocks
+no layers
+layers {0}-{1}
+part {0} of {1} ({2})
 the west end
 the north end
 the east end
 the south end
 the middle
-part {0} of {1} ({2})
 {0} ahead
 {0} behind
 {0} right

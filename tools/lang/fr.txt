@@ -1,18 +1,34 @@
+Défi de la semaine
+Obtenir la construction
+Met la construction de la semaine dans tes constructions enregistrées. Charge-la, place-la et construis-la : les blocs que tu poses comptent.
+Retour
+Pas de défi cette semaine : le serveur n'a pas encore de constructions.
+Cette semaine : {0}
+Construis-la dans ton monde. Le premier à finir est en tête du classement.
+Classement
+Personne n'a encore commencé. Sois le premier !
+fini !
+Tu n'es pas encore au classement : place la construction et commence à construire.
+Toi : {0}e place, {1}% fait
 Build Blueprint : ta construction a besoin du bloc en vert
 Build Blueprint : ta construction a besoin des blocs en vert
 Construire entre amis
 Copier le code coop
 Envoie ce code à tes amis. Ils le collent dans Constructions sauvegardées > Coller, et la construction apparaît au même endroit chez eux aussi.
 Combien de personnes la construisent. Tout le monde doit choisir le même nombre.
-Quel constructeur tu es. Chaque ami choisit un numéro différent.
+Quel bâtisseur tu es. Chaque ami choisit un numéro différent. Ou sois le récolteur : tu vois toute la construction et tu ramènes les blocs pour tout le monde.
+Côte à côte : chaque bâtisseur a une bande de la construction. Étages : chacun a quelques couches, de bas en haut, avec à peu près le même nombre de blocs. Tout le monde doit choisir pareil.
 Inviter et rejoindre sur ce serveur ({0})
 Inviter et rejoindre sur ce serveur
 Invite des joueurs de ce serveur à ta construction ou rejoins les leurs - sans code à envoyer.
 Terminé
 Constructeurs : {0}
 juste moi
-Je suis le constructeur {0}
 Je suis le constructeur -
+Je suis le récolteur
+Je suis le constructeur {0}
+Partage : étages (de bas en haut)
+Partage : côte à côte
 Charge d'abord une construction.
 Place d'abord la construction (Suppr), pour que tes amis l'aient au même endroit.
 Copié ! Envoie-le à tes amis.
@@ -21,6 +37,7 @@ Impossible de charger cette construction : {0}
 1. Envoie-leur la construction. Elle apparaît exactement ici.
 2. Partagez le travail. Tout le monde choisit le même nombre de
    constructeurs, et un numéro de constructeur différent.
+Tu es le récolteur : tu vois toute la construction et la liste de courses de tout le monde.
 Tu construis {0}. Tu ne vois que ta partie.
 Tout le monde voit la construction entière.
 Copié
@@ -173,6 +190,7 @@ Créatif uniquement : pose toute la construction pour toi, couche du bas d'abord
 Créatif uniquement : pose seulement la couche où tu es.
 Annuler
 Remet ce qu'il y avait avant la dernière construction auto.
+Coop : récolteur
 Coop {0}/{1}
 Coop
 Construis-la entre amis : envoie-leur un code qui la place exactement ici, et partagez-la pour que chacun construise sa partie.
@@ -257,7 +275,6 @@ Plat est facile à construire. Escalier monte et descend les blocs pour que la c
 L'enregistre dans Constructions enregistrées. Chargez-la dans le monde depuis là.
 Construire ici (grille de carte)
 L'enregistre et la place dans le monde là où vous êtes, alignée sur la grille des cartes, pour qu'une carte faite ici montre toute l'image.
-Retour
 Luminosité {0}
 Contraste {0}
 À plat (sol)
@@ -369,6 +386,9 @@ Rejoindre {1} de {0}
 Place la construction de {0} à son endroit, posée, pour la construire ensemble.
 Prendre {0}
 Met cette construction du serveur dans vos Constructions enregistrées.
+Tu aimes cette construction. Clique pour retirer ton j'aime.
+J'aime cette construction. Les plus aimées apparaissent en premier.
+La construction de la semaine pour faire la course avec les autres joueurs du serveur.
 + Ajouter ma construction
 Ops : ajoute la construction chargée aux constructions du serveur, pour tous ceux qui ont le mod. Les propriétaires du serveur peuvent aussi mettre des fichiers dans le dossier gallery du serveur.
 Joueurs avec Build Blueprint
@@ -547,6 +567,7 @@ Impossible de partager ta construction.
 {0} invité !
 une construction
 « {0} » enregistrée dans Constructions enregistrées.
+"{0}" enregistré : charge-le et construis-le. Ta progression compte une fois placé.
 Impossible de lire {0} : {1}
 {0} t'invite à construire ensemble ! Ouvre le menu > Construire avec des amis pour rejoindre.
 Cherche par nom ou par créateur...
@@ -684,12 +705,15 @@ Annulation terminée.
 Construction auto terminée ! {0} blocs posés. Utilise Annuler dans le menu Pg préc (ou /buildblueprint autobuild undo) pour la retirer.
 Build Blueprint {0} est sorti (tu as la {1}).
 Mets-le à jour dans l'appli CurseForge, ou récupère-le sur curseforge.com/minecraft/mc-mods/build-blueprint
+le récolteur - les blocs de tout le monde
+aucune couche
+couches {0}-{1}
+partie {0} sur {1} ({2})
 le bout ouest
 le bout nord
 le bout est
 le bout sud
 le milieu
-partie {0} sur {1} ({2})
 {0} devant
 {0} derrière
 {0} à droite

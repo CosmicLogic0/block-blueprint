@@ -46,6 +46,14 @@ public final class SyncClient {
     private static volatile String note = "";
     static volatile String lastSaved = "";   // the last server build saved (for the test)
     private static int tick;
+    // version 2 servers (1.12.0): likes on server builds and the weekly challenge
+    private static int serverVersion;
+    private static final Map<String, int[]> LIKES = new HashMap<>();   // file -> {count, 1 when I liked it}
+    private static String chFile = "", chWeek = "";                   // this week's challenge ("" = none)
+    private static List<String[]> chBoard = new ArrayList<>();         // {name, percent, finished 0/1}
+    private static int chPlace, chPercent;
+    private static String chWanted = "";                               // the challenge file we asked to download
+    private static int lastSentPlaced = -1;
 
     public static boolean available() { return available; }
     public static String serverKind() { return kind; }
@@ -54,6 +62,40 @@ public final class SyncClient {
     public static List<String[]> invites() { return INVITES; }
     public static List<String[]> gallery() { return gallery; }
     public static boolean canAddToGallery() { return galleryCanAdd; }
+    /** The server has likes and the weekly challenge (its server part is 1.12.0 or newer). */
+    public static boolean social() { return available && serverVersion >= 2; }
+    public static int likes(String file) { int[] l = LIKES.get(file); return l == null ? 0 : l[0]; }
+    public static boolean liked(String file) { int[] l = LIKES.get(file); return l != null && l[1] == 1; }
+    public static void like(String file) { if (social() && !"demo".equals(kind)) send(Proto.like(file)); }
+    public static String challengeFile() { return chFile; }
+    public static String challengeWeek() { return chWeek; }
+    public static List<String[]> challengeBoard() { return chBoard; }
+    public static int challengePlace() { return chPlace; }
+    public static int challengePercent() { return chPercent; }
+    public static void askChallenge() { if (social() && !"demo".equals(kind)) send(Proto.challengeReq()); }
+    /** Gets this week's challenge build into Saved builds; building it then counts for the leaderboard. */
+    public static String getChallenge() {
+        if (chFile.isEmpty()) return "";
+        chWanted = chFile;
+        return getFromGallery(chFile);
+    }
+    /** Is this the challenge build (the one saved from it, or one named like it)? */
+    static boolean isChallenge(Blueprint bp) {
+        if (chFile.isEmpty() || bp == null || bp.name == null) return false;
+        String n = bp.name.trim();
+        String[] saved = Settings.challengeBuild.split("\\|", 3);   // week|file|saved name
+        if (saved.length == 3 && saved[0].equals(chWeek) && saved[1].equals(chFile) && saved[2].equalsIgnoreCase(n)) return true;
+        return n.equalsIgnoreCase(galleryName(chFile));
+    }
+    /** Now and then: tell the server how much of the challenge build is placed (when it changed). */
+    private static void reportProgress() {
+        var s = BuildBlueprintClient.SESSION;
+        if (!social() || chFile.isEmpty() || !s.loaded() || !s.locked || !isChallenge(s.blueprint())) return;
+        int all = Materials.wholeTotal(), placed = Materials.wholePlaced();
+        if (all <= 0 || placed == lastSentPlaced) return;
+        lastSentPlaced = placed;
+        send(Proto.progress(chFile, placed, all));
+    }
     /** The last message about the server builds (once), or "". */
     public static String takeNote() { String n = note; note = ""; return n; }
 
@@ -73,9 +115,10 @@ public final class SyncClient {
             return;
         }
         if (tick % 20 == 0) shareNow();
+        if (tick % 600 == 300) { if (chFile.isEmpty() ? tick < 1300 : tick % 12000 == 300) askChallenge(); reportProgress(); }   // every 30 seconds
     }
 
-    private static void reset() { conn = null; available = false; kind = ""; OTHERS.clear(); INCOMING.clear(); INVITES.clear(); players = new ArrayList<>(); sharedKey = null; sharedId = null; gallery = new ArrayList<>(); galleryCanAdd = false; GALLERY_IN.clear(); }
+    private static void reset() { serverVersion = 0; LIKES.clear(); chFile = ""; chWeek = ""; chBoard = new ArrayList<>(); chPlace = chPercent = 0; chWanted = ""; lastSentPlaced = -1; conn = null; available = false; kind = ""; OTHERS.clear(); INCOMING.clear(); INVITES.clear(); players = new ArrayList<>(); sharedKey = null; sharedId = null; gallery = new ArrayList<>(); galleryCanAdd = false; GALLERY_IN.clear(); }
 
     private static void send(byte[] d) { try { if (sender != null) sender.accept(d); } catch (Exception e) { System.out.println("[Build Blueprint] couldn't send to the server: " + e); } }
 
@@ -88,7 +131,7 @@ public final class SyncClient {
         sharedKey = key; sharedId = null;
         if (key == null) return;
         sharedId = Long.toString(System.nanoTime() & 0xFFFFFFFFL, 36);
-        String code = "BBCOOP:" + s.ox + "," + s.oy + "," + s.oz + "," + Math.max(1, Coop.parts) + " " + Copier.appCode(s.blueprint());
+        String code = "BBCOOP:" + s.ox + "," + s.oy + "," + s.oz + "," + Math.max(1, Coop.parts) + "," + Coop.split + " " + Copier.appCode(s.blueprint());
         List<byte[]> parts = Proto.split(Proto.gzip(code));
         for (int i = 0; i < parts.size(); i++) send(Proto.share(sharedId, i, parts.size(), parts.get(i)));
     }
@@ -151,7 +194,7 @@ public final class SyncClient {
         try { m = Proto.decode(raw); } catch (Exception e) { return; }
         switch (m.type) {
             case Proto.HELLO:
-                available = true; kind = m.a;
+                available = true; kind = m.a; serverVersion = m.version;
                 System.out.println("[Build Blueprint] this server has the Build Blueprint server part (" + m.a + ")");
                 break;
             case Proto.PLAYERS: if (!"demo".equals(kind)) players = m.names; break;
@@ -199,12 +242,31 @@ public final class SyncClient {
                         saved = SavedBuilds.save(name, data).name();
                     } else saved = SavedBuilds.importFile(m.a, all);
                     note = "Saved \"" + saved + "\" in Saved builds.";
+                    if (m.a.equals(chWanted)) { Settings.challengeBuild = chWeek + "|" + chFile + "|" + saved; Settings.save(); chWanted = ""; note = "Saved \"" + saved + "\": load it and build it. Your progress counts once it's placed."; }
                     lastSaved = saved;
                     Chat.ok(note);
                 } catch (Exception e) { GALLERY_IN.remove(m.a); note = "Couldn't read " + m.a + ": " + e.getMessage(); }
                 break;
             }
             case Proto.NOTE: note = m.a; Chat.say(m.a); break;
+            case Proto.LIKES: {
+                if ("demo".equals(kind)) break;
+                for (String r : m.names) {
+                    String[] p = r.split("\\|");
+                    if (p.length < 3) continue;
+                    String file = r.substring(0, r.length() - p[p.length - 1].length() - p[p.length - 2].length() - 2);
+                    try { LIKES.put(file, new int[]{Integer.parseInt(p[p.length - 2]), Integer.parseInt(p[p.length - 1])}); } catch (NumberFormatException ignored) {}
+                }
+                break;
+            }
+            case Proto.CHALLENGE: {
+                if ("demo".equals(kind)) break;
+                chFile = m.a; chWeek = m.b; chPlace = m.part; chPercent = m.total;
+                List<String[]> b = new ArrayList<>();
+                for (String r : m.names) { String[] p = r.split("\\|"); if (p.length >= 3) b.add(p); }
+                chBoard = b;
+                break;
+            }
             case Proto.INVITED: {
                 INVITES.removeIf(i -> i[0].equals(m.a));
                 INVITES.add(new String[]{m.a, m.b});
@@ -228,6 +290,10 @@ public final class SyncClient {
         INVITES.add(new String[]{"Alex", "a"});
         gallery = new ArrayList<>(java.util.Arrays.asList(new String[]{"Spawn_Castle.schem", "52114"}, new String[]{"Market Stall.bbp", "3120"}, new String[]{"Lighthouse.litematic", "18760"}));
         galleryCanAdd = true;
+        serverVersion = 2;
+        LIKES.clear(); LIKES.put("Spawn_Castle.schem", new int[]{7, 1}); LIKES.put("Lighthouse.litematic", new int[]{3, 0});
+        chFile = "Lighthouse.litematic"; chWeek = "2026-W49"; chPlace = 3; chPercent = 64;
+        chBoard = new ArrayList<>(java.util.Arrays.asList(new String[]{"Alex", "100", "1"}, new String[]{"Sam", "82", "0"}, new String[]{"Steve", "64", "0"}));
     }
 
     /** The other players' builds you're standing in or next to (for the corner list). */

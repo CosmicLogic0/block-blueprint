@@ -1,19 +1,35 @@
 # Build Blueprint - ru
+Weekly challenge	Испытание недели
+Get the build	Получить постройку
+Puts this week's build in your Saved builds. Load it, place it and build it: the blocks you place count.	Кладёт постройку этой недели в сохранённые постройки. Загрузи, поставь и строй: считаются поставленные блоки.
+Back	Назад
+No challenge this week: the server has no server builds yet.	На этой неделе испытания нет: на сервере ещё нет построек.
+This week: {0}	На этой неделе: {0}
+Build it in your world. The first to finish tops the board.	Построй её в своём мире. Кто закончит первым - на вершине таблицы.
+Leaderboard	Таблица лидеров
+Nobody has started yet. Be the first!	Никто ещё не начал. Будь первым!
+finished!	готово!
+You're not on the board yet: place the build and start building.	Тебя ещё нет в таблице: поставь постройку и начни строить.
+You: place {0}, {1}% done	Ты: место {0}, готово {1}%
 Build Blueprint: your build needs the block in green	Build Blueprint: твоей постройке нужен блок, выделенный зелёным
 Build Blueprint: your build needs the blocks in green	Build Blueprint: твоей постройке нужны блоки, выделенные зелёным
 Build with friends	Строить с друзьями
 Copy co-op code	Скопировать код совместной стройки
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.	Отправь этот код друзьям. Они вставят его в Сохранённые постройки > Вставить, и постройка появится у них на этом же месте.
 How many people build it. Everyone should pick the same number.	Сколько человек строит. Все должны выбрать одно и то же число.
-Which builder you are. Each friend picks a different number.	Какой ты строитель. Каждый друг выбирает свой номер.
+Which builder you are. Each friend picks a different number. Or be the gatherer: you see the whole build and fetch the blocks for everyone.	Какой ты строитель. Каждый друг выбирает свой номер. Или будь сборщиком: ты видишь всю постройку и приносишь блоки для всех.
+Side by side: each builder gets a strip of the build. Floors: each builder gets some layers, bottom to top, with about the same number of blocks. Everyone should pick the same.	Рядом: каждому достаётся полоса постройки. Этажи: каждому достаются слои снизу вверх, с примерно равным числом блоков. Все должны выбрать одно и то же.
 Invite & join on this server ({0})	Пригласить и присоединиться на сервере ({0})
 Invite & join on this server	Пригласить и присоединиться на сервере
 Invite players on this server to your build, or join theirs - no code to send.	Приглашай игроков на этом сервере к своей постройке или присоединяйся к их - без кодов.
 Done	Готово
 Builders: {0}	Строителей: {0}
 just me	только я
-I'm builder {0}	Я строитель {0}
 I'm builder -	Я строитель -
+I'm the gatherer	Я сборщик
+I'm builder {0}	Я строитель {0}
+Split: floors (bottom to top)	Деление: этажи (снизу вверх)
+Split: side by side	Деление: рядом
 Load a build first.	Сначала загрузи постройку.
 Place the build first (Delete), so friends get it in the same spot.	Сначала закрепи постройку (Delete), чтобы у друзей она была на том же месте.
 Copied! Send it to your friends.	Скопировано! Отправь друзьям.
@@ -22,6 +38,7 @@ Couldn't load that build: {0}	Не удалось загрузить постр�
 1. Send them the build. It appears in this exact spot.	1. Отправь им постройку. Она появится на этом же месте.
 2. Split the work. Everyone picks the same number of	2. Поделите работу. Все выбирают одинаковое число
    builders, and a different builder number.	   строителей и разные номера строителя.
+You're the gatherer: you see the whole build and everyone's shopping list.	Ты сборщик: видишь всю постройку и общий список покупок.
 You build {0}. You only see your part.	Ты строишь {0}. Ты видишь только свою часть.
 Everyone sees the whole build.	Все видят всю постройку.
 Copied	Скопировано
@@ -174,6 +191,7 @@ Build layer	1 слой
 Creative only: places just the layer you're on.	Только в творческом: ставит только слой, на котором ты сейчас.
 Undo build	Отменить
 Puts back what was there before the last auto-build.	Возвращает то, что было до последней автостройки.
+Co-op: gatherer	Кооп: сборщик
 Co-op {0}/{1}	Совместно {0}/{1}
 Co-op	Совместно
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Строй с друзьями: отправь им код, который ставит постройку точно на это место, и разделите её, чтобы каждый строил свою часть.
@@ -258,7 +276,6 @@ Flat is easy to build. Staircase steps the blocks up and down so the map shows 3
 Saves it in Saved builds. Load it into the world from there.	Сохраняет в Сохранённые постройки. Оттуда загрузите в мир.
 Build here (map grid)	Строить здесь (сетка карты)
 Saves it and puts it in the world where you stand, lined up with the map grid, so a map made here shows the whole picture.	Сохраняет и ставит в мир там, где вы стоите, по сетке карт, чтобы сделанная здесь карта показала всю картинку.
-Back	Назад
 Brightness {0}	Яркость {0}
 Contrast {0}	Контраст {0}
 Lying flat (floor)	Лёжа (пол)
@@ -370,6 +387,9 @@ Join {0}'s {1}	Присоединиться: {1} ({0})
 Puts {0}'s build in their spot, placed, so you can build it together.	Ставит постройку {0} на её место, чтобы строить вместе.
 Get {0}	Взять {0}
 Puts this server build in your Saved builds.	Кладёт эту постройку сервера в ваши Сохранённые постройки.
+You like this build. Click to take your like back.	Тебе нравится эта постройка. Нажми, чтобы убрать лайк.
+Like this build. The most liked server builds come first.	Лайкнуть постройку. Самые популярные идут первыми.
+This week's build to race the other players on this server.	Постройка недели: соревнуйся с другими игроками сервера.
 + Add my build	+ Добавить мою постройку
 Ops: adds the build you have loaded to the server builds, for everyone with the mod. Server owners can also put build files in the server's gallery folder.	Операторы: добавляет загруженную постройку в постройки сервера для всех, у кого есть мод. Владельцы сервера могут класть файлы в папку gallery сервера.
 Players with Build Blueprint	Игроки с Build Blueprint
@@ -548,6 +568,7 @@ Couldn't share your build.	Не удалось поделиться постро
 Invited {0}!	{0} приглашён!
 a build	постройку
 Saved "{0}" in Saved builds.	«{0}» сохранена в Сохранённые постройки.
+Saved "{0}": load it and build it. Your progress counts once it's placed.	Сохранено "{0}": загрузи и строй. Прогресс считается, когда постройка поставлена.
 Couldn't read {0}: {1}	Не удалось прочитать {0}: {1}
 {0} invited you to build together! Open the menu > Build with friends to join.	{0} приглашает тебя строить вместе! Открой меню > Строить с друзьями, чтобы присоединиться.
 Search by name or creator...	Поиск по названию или автору...
@@ -685,12 +706,15 @@ Undo finished.	Отмена завершена.
 Auto-build finished! {0} blocks placed. Use Undo in the Page Up menu (or /buildblueprint autobuild undo) to take it back.	Автостройка готова! Поставлено блоков: {0}. Используй Отменить в меню Page Up (или /buildblueprint autobuild undo), чтобы убрать.
 Build Blueprint {0} is out (you have {1}).	Вышел Build Blueprint {0} (у тебя {1}).
 Update it in the CurseForge app, or get it from curseforge.com/minecraft/mc-mods/build-blueprint	Обнови его в приложении CurseForge или скачай на curseforge.com/minecraft/mc-mods/build-blueprint
+the gatherer - everyone's blocks	сборщик - блоки для всех
+no layers	нет слоёв
+layers {0}-{1}	слои {0}-{1}
+part {0} of {1} ({2})	часть {0} из {1} ({2})
 the west end	западный край
 the north end	северный край
 the east end	восточный край
 the south end	южный край
 the middle	середина
-part {0} of {1} ({2})	часть {0} из {1} ({2})
 {0} ahead	{0} впереди
 {0} behind	{0} позади
 {0} right	{0} справа
