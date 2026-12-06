@@ -38,8 +38,8 @@ jobs:
               for gv in str(r['gv']).split():
                   base = {'rid': rid, 'gv': gv, 'loader': r.get('loader', 'fabric'), 'name': f"{r.get('loader', 'fabric')}-{gv}" + ('' if gv == str(r['mc']) else f"-from-{rid}"), 'server': ''}
                   launches.append(base)
-                  if rid in quilt and gv == str(r['mc']) and r.get('loader', 'fabric') == 'fabric':
-                      launches.append({**base, 'loader': 'quilt', 'name': f"quilt-{gv}"})
+                  if rid in quilt and r.get('loader', 'fabric') == 'fabric':   # every game version the file is for
+                      launches.append({**base, 'loader': 'quilt', 'name': f"quilt-{gv}" + ('' if gv == str(r['mc']) else f"-from-{rid}")})
                   if rid in servers and gv == str(r['mc']):
                       launches.append({**base, 'server': 'paper', 'name': base['name'] + '-paper'})
                       if r.get('loader', 'fabric') == 'fabric': launches.append({**base, 'server': 'fabric', 'name': base['name'] + '-fabricserver'})
