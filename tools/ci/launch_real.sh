@@ -3,7 +3,7 @@
 # with the built mod jar in the mods folder, runs the mod's screenshot tour and writes a PASS/FAIL result.
 # It also starts a plain Minecraft server on this machine and the game joins it, so the mod is tested IN a world:
 # ghost blocks, placing, the corner list, the build menu with real counts and a copy box (UiTest "world" tour).
-# usage: launch_real.sh <jar> <game version> <loader: fabric|forge|neoforge> <result dir> <name>
+# usage: launch_real.sh <jar> <game version> <loader: fabric|quilt|forge|neoforge> <result dir> <name>
 set -u
 jar="$1"; gv="$2"; loader="$3"; out="$4"; name="$5"
 mkdir -p "$out"; R="$out/$name.txt"
@@ -19,6 +19,12 @@ case "$loader" in
   fabric)
     spec="fabric:$gv"
     # the newest Fabric API Modrinth lists for this exact game version (what a player downloads)
+    url=$(curl -s "https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%22$gv%22%5D&loaders=%5B%22fabric%22%5D" -H "User-Agent: block-blueprint-ci" | python3 -c 'import json,sys; v=json.load(sys.stdin); print(next((f["url"] for f in v[0]["files"] if f["primary"]), v[0]["files"][0]["url"]) if v else "")')
+    [ -z "$url" ] && fail "no Fabric API on Modrinth for $gv"
+    curl -sL "$url" -o "$G/mods/$(basename "$url")"; echo "Fabric API: $(basename "$url")" ;;
+  quilt)
+    # Quilt Loader runs Fabric mods: the same Fabric file and the same Fabric API a Quilt player would add
+    spec="quilt:$gv"
     url=$(curl -s "https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%22$gv%22%5D&loaders=%5B%22fabric%22%5D" -H "User-Agent: block-blueprint-ci" | python3 -c 'import json,sys; v=json.load(sys.stdin); print(next((f["url"] for f in v[0]["files"] if f["primary"]), v[0]["files"][0]["url"]) if v else "")')
     [ -z "$url" ] && fail "no Fabric API on Modrinth for $gv"
     curl -sL "$url" -o "$G/mods/$(basename "$url")"; echo "Fabric API: $(basename "$url")" ;;

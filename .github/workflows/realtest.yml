@@ -28,6 +28,8 @@ jobs:
           # .github/realtest-servers.txt: release ids that also get runs against a server WITH the Build Blueprint
           # server part (Paper plugin; and the Fabric server mod for Fabric files) - the in-game invite test
           servers = open('.github/realtest-servers.txt').read().split() if os.path.exists('.github/realtest-servers.txt') else []
+          # .github/realtest-quilt.txt: release ids whose Fabric file also gets a run on Quilt Loader (Quilt loads Fabric mods)
+          quilt = open('.github/realtest-quilt.txt').read().split() if os.path.exists('.github/realtest-quilt.txt') else []
           builds, launches = [], []
           for r in rows:
               rid = r.get('id') or r['mc']
@@ -36,6 +38,8 @@ jobs:
               for gv in str(r['gv']).split():
                   base = {'rid': rid, 'gv': gv, 'loader': r.get('loader', 'fabric'), 'name': f"{r.get('loader', 'fabric')}-{gv}" + ('' if gv == str(r['mc']) else f"-from-{rid}"), 'server': ''}
                   launches.append(base)
+                  if rid in quilt and gv == str(r['mc']) and r.get('loader', 'fabric') == 'fabric':
+                      launches.append({**base, 'loader': 'quilt', 'name': f"quilt-{gv}"})
                   if rid in servers and gv == str(r['mc']):
                       launches.append({**base, 'server': 'paper', 'name': base['name'] + '-paper'})
                       if r.get('loader', 'fabric') == 'fabric': launches.append({**base, 'server': 'fabric', 'name': base['name'] + '-fabricserver'})
