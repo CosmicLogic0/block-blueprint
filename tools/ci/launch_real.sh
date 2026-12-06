@@ -24,7 +24,10 @@ case "$loader" in
     curl -sL "$url" -o "$G/mods/$(basename "$url")"; echo "Fabric API: $(basename "$url")" ;;
   quilt)
     # Quilt Loader runs Fabric mods: the same Fabric file and the same Fabric API a Quilt player would add
-    spec="quilt:$gv"
+    # the newest Quilt Loader (what the Quilt installer picks); older ones say they are an older Fabric Loader
+    QL=$(curl -s https://meta.quiltmc.org/v3/versions/loader | python3 -c 'import json,sys; print(next(v["version"] for v in json.load(sys.stdin) if "-" not in v["version"]))')
+    [ -z "$QL" ] && fail "no Quilt Loader version"
+    spec="quilt:$gv:$QL"; echo "Quilt Loader $QL"
     url=$(curl -s "https://api.modrinth.com/v2/project/fabric-api/version?game_versions=%5B%22$gv%22%5D&loaders=%5B%22fabric%22%5D" -H "User-Agent: block-blueprint-ci" | python3 -c 'import json,sys; v=json.load(sys.stdin); print(next((f["url"] for f in v[0]["files"] if f["primary"]), v[0]["files"][0]["url"]) if v else "")')
     [ -z "$url" ] && fail "no Fabric API on Modrinth for $gv"
     curl -sL "$url" -o "$G/mods/$(basename "$url")"; echo "Fabric API: $(basename "$url")" ;;
