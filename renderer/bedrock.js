@@ -53,7 +53,7 @@ function writeStates(w, states) {
 }
 
 /** build = { blocks: [[x, y, z, id, label], ...] } -> { bytes, missing: [java ids Bedrock doesn't have], size } */
-export function buildToMcstructure(build, map) {
+export function buildToMcstructure(build, map, opts = {}) {   // opts.down(name, states) -> [name, states] | null (an older game's names), opts.version
   const bs = build.blocks || [];
   if (!bs.length) throw new Error('This build is empty');
   const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
@@ -69,7 +69,11 @@ export function buildToMcstructure(build, map) {
   for (const [x, y, z, id, label] of bs) {
     const ck = id + '|' + (label || '');
     let r = cache.get(ck);
-    if (r === undefined) { r = toBedrock(map, id, label); cache.set(ck, r); if (!r) missing.add(String(id)); }
+    if (r === undefined) {
+      r = toBedrock(map, id, label);
+      if (r && opts.down) { const d = opts.down(r.name, r.states); r = d ? { name: d[0], states: d[1], water: r.water } : null; }
+      cache.set(ck, r); if (!r) missing.add(String(id));
+    }
     if (!r) continue;
     const i = ((Math.round(x) - mn[0]) * sy + (Math.round(y) - mn[1])) * sz + (Math.round(z) - mn[2]);   // x, then y, then z
     l0[i] = add(r.name, r.states);
@@ -88,7 +92,7 @@ export function buildToMcstructure(build, map) {
   for (const p of palette) {
     w.tag(T.STRING, 'name'); w.str(p.name);
     w.tag(T.COMPOUND, 'states'); writeStates(w, p.states);
-    w.tag(T.INT, 'version'); w.i32(BLOCK_VERSION);
+    w.tag(T.INT, 'version'); w.i32(opts.version || BLOCK_VERSION);
     w.u8(T.END);
   }
   w.tag(T.COMPOUND, 'block_position_data'); w.u8(T.END);
@@ -97,7 +101,8 @@ export function buildToMcstructure(build, map) {
   w.u8(T.END);   // structure
   w.tag(T.LIST, 'structure_world_origin'); w.u8(T.INT); w.i32(3); w.i32(0); w.i32(0); w.i32(0);
   w.u8(T.END);
-  return { bytes: w.out(), missing: [...missing], size: [sx, sy, sz] };
+  let lost = 0; if (missing.size) for (const [, , , id] of bs) if (missing.has(String(id))) lost++;
+  return { bytes: w.out(), missing: [...missing], size: [sx, sy, sz], lost, count: bs.length, palette };
 }
 
 // ---- a tiny behavior pack (.mcpack = zip) holding the structure: double-click it and Bedrock imports it

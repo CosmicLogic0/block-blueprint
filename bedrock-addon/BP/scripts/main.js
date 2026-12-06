@@ -1,13 +1,23 @@
 // Build Blueprint for Minecraft Bedrock.
-// Pick a build (any structure in a behavior pack or saved in the world), put it where you want it, then build it
-// layer by layer: colored markers show where the blocks of the layer you're on go, a big yellow marker shows the
-// next one, red shows a wrong block, and the line above the hotbar says what to place and where.
-// Open the menu with the Blueprint item (paper + blue dye) or /bb:menu.
-import { world, system, BlockPermutation, MolangVariableMap, GameMode, CommandPermissionLevel, CustomCommandStatus, ItemStack } from '@minecraft/server';
+// Pick a build (the 1,300+ builds that come with it, or any structure saved in the world), put it where you want it,
+// then build it layer by layer: colored markers (and ghost blocks on newer versions) show where the blocks of the
+// layer you're on go, a big yellow marker shows the next one, red shows a wrong or broken block, and the line above
+// the hotbar says what to place, where, and how far along you are.
+// Open the menu with the Blueprint item (paper + blue dye) or /bb:menu (Bedrock 1.21.100 and newer).
+//
+// One script for every Bedrock version from 1.20.80: features newer versions have are used when they're there.
+import * as mc from '@minecraft/server';
 import { ActionFormData, ModalFormData, FormCancelationReason } from '@minecraft/server-ui';
 import { colorOf } from './colors.js';
 import { rotateStates, rotatePos } from './rotate.js';
 import { GHOSTS } from './ghosts.js';
+import { BUILDS } from './builds.js';
+
+const { world, system, BlockPermutation, MolangVariableMap, ItemStack } = mc;
+const GameMode = mc.GameMode || {};
+const V2 = !!(system.beforeEvents && system.beforeEvents.startup);   // script API 2 (Bedrock 1.21.90+): some form calls changed
+const toggle = (f, text, on) => (V2 ? f.toggle(text, { defaultValue: on }) : f.toggle(text, on));
+const textField = (f, text, hint, value) => (V2 ? f.textField(text, hint, value === undefined ? undefined : { defaultValue: value }) : f.textField(text, hint, value));
 
 const TICKS = 10;          // markers and the hint line every half second
 const RANGE = 32;          // markers this far from the player
@@ -17,31 +27,65 @@ const CHECK = ['minecraft:cardinal_direction', 'minecraft:facing_direction', 'fa
   'head_piece_bit', 'minecraft:block_face', 'top_slot_bit', 'hanging', 'attached_bit', 'torch_facing_direction', 'lever_direction'];
 const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:light_block_0']);
 
-// ---------------------------------------------------------------- builds (read from structures, kept in memory)
-const builds = new Map();    // id -> { id, name, sx, sy, sz, cells: [{x, y, z, name, states}] by layer }
-const loading = new Map();   // id -> [callbacks]
+// ---------------------------------------------------------------- small helpers that work on every version
+/** system.runJob where the game has it (1.21.20+), otherwise the same thing a few steps per tick. */
+function runJob(gen) {
+  if (typeof system.runJob === 'function') return system.runJob(gen);
+  const id = system.runInterval(() => {
+    for (let i = 0; i < 4; i++) { let r; try { r = gen.next(); } catch (e) { r = { done: true }; } if (r.done) { system.clearRun(id); return; } }
+  }, 1);
+  return id;
+}
+function isCreative(player) {
+  try { if (typeof player.getGameMode === 'function') return String(player.getGameMode()).toLowerCase() === 'creative'; } catch {}
+  try { return player.matches({ gameMode: GameMode.creative ?? GameMode.Creative ?? 'creative' }); } catch { return false; }
+}
+/** Particles just for this player where the game can (newer versions), otherwise for everyone nearby. */
+function particle(player, name, loc, vars) {
+  try { if (typeof player.spawnParticle === 'function') player.spawnParticle(name, loc, vars); else player.dimension.spawnParticle(name, loc, vars); } catch {}
+}
+const bar = (player, text) => { try { player.onScreenDisplay.setActionBar(text); } catch {} };
+const sound = (player, id) => { try { player.playSound(id); } catch {} };
 
+// ---------------------------------------------------------------- the build list
+const INFO = new Map(BUILDS.map((b) => [b.id, b]));
 function niceName(id) {
+  if (INFO.has(id)) return INFO.get(id).name;
   const p = id.includes(':') ? id.slice(id.indexOf(':') + 1) : id;
   return p.split('/').pop().replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim() || id;
 }
-function buildIds() {
+/** Structures saved in this world (structure blocks, /structure save) - the player's own builds. */
+function worldIds() {
   const m = world.structureManager, ids = new Set();
-  try { for (const id of m.getPackStructureIds()) ids.add(id); } catch {}
-  try { for (const id of m.getWorldStructureIds()) ids.add(id); } catch {}
-  // ours and the player's (namespace:name); Minecraft's own structure pieces have no namespace
-  return [...ids].filter((id) => id.includes(':') && !id.startsWith('minecraft:')).sort((a, b) => niceName(a).localeCompare(niceName(b)));
+  try { if (typeof m.getWorldStructureIds === 'function') for (const id of m.getWorldStructureIds()) ids.add(id); } catch {}
+  return [...ids].filter((id) => id.includes(':') && !id.startsWith('minecraft:') && !INFO.has(id)).sort((a, b) => niceName(a).localeCompare(niceName(b)));
 }
+
+// ---------------------------------------------------------------- builds (read from structures, kept in memory)
+let hasType;   // can scripts read a block's type? (not on Bedrock 1.20.80) - found out on first use
+const HAS_TYPE_NOW = () => { if (hasType === undefined) { try { hasType = 'type' in BlockPermutation.resolve('minecraft:stone'); } catch { hasType = true; } } return hasType; };
+/** A structure block's name: its type on Bedrock 1.21+, on 1.20.80 found by testing the build's own block list. */
+function permName(p, pal) {
+  try { if (p.type) return p.type.id; } catch {}
+  if (!pal) return undefined;
+  for (const [name, states] of pal) { try { if (p.matches(name, states)) return name; } catch {} }
+  for (const [name] of pal) { try { if (p.matches(name)) return name; } catch {} }
+  try { if (p.matches('minecraft:air')) return 'minecraft:air'; } catch {}
+  return undefined;
+}
+const builds = new Map();    // id -> { id, name, sx, sy, sz, layers: [[{x, y, z, name, states}]], total }
+const loading = new Map();   // id -> [callbacks]
 
 /** Reads a structure into a build, a bit every tick so the game doesn't stall. */
 function loadBuild(id, done) {
   if (builds.has(id)) { done(builds.get(id)); return; }
   if (loading.has(id)) { loading.get(id).push(done); return; }
   loading.set(id, [done]);
-  system.runJob((function* () {
+  runJob((function* () {
     let b = null;
     try {
       const s = world.structureManager.get(id);
+      const info = INFO.get(id), pal = info && info.p;
       if (s) {
         const { x: sx, y: sy, z: sz } = s.size;
         const layers = [];
@@ -50,8 +94,9 @@ function loadBuild(id, done) {
           const layer = [];
           for (let x = 0; x < sx; x++) for (let z = 0; z < sz; z++) {
             const p = s.getBlockPermutation({ x, y, z });
-            if (p && !SKIP.has(p.type.id)) layer.push({ x, y, z, name: p.type.id, states: p.getAllStates() });
-            if (++n % 1500 === 0) yield;
+            const name = p && permName(p, pal);
+            if (name && !SKIP.has(name)) layer.push({ x, y, z, name, states: p.getAllStates() });
+            if (++n % (HAS_TYPE_NOW() ? 1500 : 200) === 0) yield;
           }
           layers.push(layer);
         }
@@ -65,10 +110,12 @@ function loadBuild(id, done) {
 }
 
 // ---------------------------------------------------------------- the player's session (saved on the player)
-const sessions = new Map();  // player id -> { id, ox, oy, oz, turns, locked, layer }
+// { id, ox, oy, oz, turns, locked, layer, done, part: { i, n } (co-op: floors i of n) }
+const sessions = new Map();
+const live = new Map();      // player id -> { placed, broken: [cells], brokenSaid, progressAt } (not saved)
 function save(player) {
   const s = sessions.get(player.id);
-  try { player.setDynamicProperty('bb:session', s ? JSON.stringify(s) : undefined); } catch {}
+  try { player.setDynamicProperty('bb:session', s ? JSON.stringify({ ...s, gl: undefined }) : undefined); } catch {}
 }
 function restore(player) {
   try {
@@ -101,19 +148,52 @@ function placeInFront(player, s, b) {
   s.oy = py;
 }
 
+/** Co-op "split by floors": which layers this player builds (about the same number of blocks each). */
+function partLayers(b, part) {
+  if (!part || part.n <= 1) return [0, b.sy - 1];
+  const per = b.total / part.n;
+  let acc = 0, start = 0, i = 0;
+  const bounds = [];
+  for (let y = 0; y < b.sy; y++) {
+    acc += (b.layers[y] || []).length;
+    if (acc >= per * (i + 1) && i < part.n - 1) { bounds.push([start, y]); start = y + 1; i++; }
+  }
+  bounds.push([start, b.sy - 1]);
+  while (bounds.length < part.n) bounds.push([b.sy, b.sy - 1]);   // more builders than floors: nothing left
+  return bounds[Math.min(part.i, bounds.length - 1)];
+}
+function firstLayer(b, s) {
+  const [lo, hi] = partLayers(b, s.part);
+  let y = lo;
+  while (y < hi && !(b.layers[y] || []).length) y++;
+  return y;
+}
+
 const base = (n) => n.replace('minecraft:flowing_', 'minecraft:');   // flowing water / lava turn into still ones
+const flowing = (n) => n.replace('minecraft:', 'minecraft:flowing_');
+/** The block's name. Bedrock 1.20.80 scripts can't read it, so there it's looked up by testing names. */
+function blockName(block) {
+  if (!block) return undefined;
+  if (block.typeId !== undefined) return block.typeId;
+  return undefined;
+}
+function sameBlock(block, name) {
+  const id = blockName(block);
+  if (id !== undefined) return base(id) === base(name);
+  try { const p = block.permutation; return p.matches(name) || (/(water|lava)$/.test(name) && p.matches(flowing(name))); } catch { return false; }
+}
 function matches(block, cell) {
-  if (!block || base(block.typeId) !== base(cell.name)) return false;
+  if (!block || !sameBlock(block, cell.name)) return false;
   const have = block.permutation.getAllStates();
   for (const k of CHECK) if (k in cell.states && k in have && have[k] !== cell.states[k]) return false;
   return true;
 }
-const isGhost = (block) => !!block && block.typeId.startsWith('bb:g_');
+const isGhost = (block) => GHOSTS.size > 0 && !!block && String(blockName(block) || '').startsWith('bb:g_');
 function isEmpty(block) { return !block || block.isAir || block.isLiquid || isGhost(block); }
 
-// ---------------------------------------------------------------- ghost blocks: a small, see-past copy of each block
-// that goes in an empty spot of the layer you're on (bb:g_<name>, drawn with the block's own textures). They can't be
-// touched or walked into, and placing the real block simply replaces them.
+// ---------------------------------------------------------------- ghost blocks (Bedrock 1.21.100+): a small, see-past
+// copy of each block that goes in an empty spot of the layer you're on (bb:g_<name>, drawn with the block's own
+// textures). They can't be touched or walked into, and placing the real block simply replaces them.
 const ghostPerms = new Map();
 function ghostFor(name) {
   const short = name.replace('minecraft:', '');
@@ -122,13 +202,13 @@ function ghostFor(name) {
   if (p === undefined) { try { p = BlockPermutation.resolve('bb:g_' + short); } catch { p = null; } ghostPerms.set(short, p); }
   return p;
 }
-const ghostsOn = (player) => player.getDynamicProperty('bb:ghosts') !== false;
+const ghostsOn = (player) => GHOSTS.size > 0 && player.getDynamicProperty('bb:ghosts') !== false;
 /** Takes the ghost blocks of one layer away (when you change layer, move or remove the build). */
 function clearGhosts(dim, s, b, layerIdx) {
-  if (!b || layerIdx === undefined || layerIdx < 0) return;
+  if (!b || layerIdx === undefined || layerIdx < 0 || !GHOSTS.size) return;
   const cells = (b.layers[layerIdx] || []).map((c) => worldCell(s, b, c));
   const air = BlockPermutation.resolve('minecraft:air');
-  system.runJob((function* () {
+  runJob((function* () {
     let n = 0;
     for (const wc of cells) { try { const blk = dim.getBlock(wc); if (isGhost(blk)) blk.setPermutation(air); } catch {} if (++n % 200 === 0) yield; }
   })());
@@ -137,6 +217,7 @@ function clearGhosts(dim, s, b, layerIdx) {
 function beforeChange(player, s) {
   const b = s && builds.get(s.id);
   if (b && s.gl !== undefined) { clearGhosts(player.dimension, { ...s }, b, s.gl); s.gl = undefined; }
+  live.delete(player.id);
 }
 
 // ---------------------------------------------------------------- markers + hint line, every half second
@@ -167,6 +248,36 @@ function dirWords(player, x, y, z) {
 }
 const label = (id) => niceName(id);
 
+/** Every few seconds: how much of the whole build (your part of it) is placed, and which finished blocks got broken. */
+function progressScan(player, s, b) {
+  const st = live.get(player.id) || {};
+  live.set(player.id, st);
+  if (st.scanning || (st.at && Date.now() - st.at < 4000)) return;
+  st.scanning = true;
+  const dim = player.dimension, [lo, hi] = partLayers(b, s.part);
+  runJob((function* () {
+    let placed = 0, all = 0, n = 0;
+    const broken = [];
+    for (let y = lo; y <= hi; y++) for (const c of b.layers[y] || []) {
+      all++;
+      const wc = worldCell(s, b, c);
+      let blk; try { blk = dim.getBlock(wc); } catch {}
+      if (matches(blk, wc)) placed++;
+      else if (y < s.layer && blk) broken.push(wc);   // a layer you already finished
+      if (++n % 400 === 0) yield;
+    }
+    st.placed = placed; st.all = all; st.at = Date.now(); st.scanning = false;
+    const before = st.broken ? st.broken.length : 0;
+    st.broken = broken.slice(0, 50);
+    if (broken.length > before && player.getDynamicProperty('bb:brokenWarn') !== false) {
+      sound(player, 'note.bell');
+      player.sendMessage(broken.length === 1
+        ? `§cYou broke part of your build:§r ${label(broken[0].name)}. The red marker shows where it goes back.`
+        : `§c${broken.length} blocks of your build were broken.§r The red markers show where they go back.`);
+    }
+  })());
+}
+
 function tick(player) {
   fixed();
   const s = sessions.get(player.id);
@@ -178,13 +289,17 @@ function tick(player) {
   if (!s.locked) {   // not placed yet: outline of the box + the bottom layer
     const { w, d } = footprint(b, s.turns);
     let n = 0;
-    for (let i = 0; i <= w; i += 2) for (const z of [0, d]) for (const y of [0, b.sy]) { if (n++ > MAX_MARKERS) break; player.spawnParticle('bb:ghost', { x: s.ox + i, y: s.oy + y, z: s.oz + z }, YELLOW); }
-    for (let i = 0; i <= d; i += 2) for (const x of [0, w]) for (const y of [0, b.sy]) { if (n++ > MAX_MARKERS) break; player.spawnParticle('bb:ghost', { x: s.ox + x, y: s.oy + y, z: s.oz + i }, YELLOW); }
-    for (let i = 0; i <= b.sy; i += 2) for (const x of [0, w]) for (const z of [0, d]) { if (n++ > MAX_MARKERS) break; player.spawnParticle('bb:ghost', { x: s.ox + x, y: s.oy + i, z: s.oz + z }, YELLOW); }
-    for (const c of b.layers[0] || []) { if (n++ > MAX_MARKERS) break; const wc = worldCell(s, b, c); player.spawnParticle('bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, colorVars(c.name, 0.75)); }
-    player.onScreenDisplay.setActionBar(`§e${b.name}§r  ·  not placed yet  ·  use the Blueprint to move, turn or place it`);
+    for (let i = 0; i <= w; i += 2) for (const z of [0, d]) for (const y of [0, b.sy]) { if (n++ > MAX_MARKERS) break; particle(player, 'bb:ghost', { x: s.ox + i, y: s.oy + y, z: s.oz + z }, YELLOW); }
+    for (let i = 0; i <= d; i += 2) for (const x of [0, w]) for (const y of [0, b.sy]) { if (n++ > MAX_MARKERS) break; particle(player, 'bb:ghost', { x: s.ox + x, y: s.oy + y, z: s.oz + i }, YELLOW); }
+    for (let i = 0; i <= b.sy; i += 2) for (const x of [0, w]) for (const z of [0, d]) { if (n++ > MAX_MARKERS) break; particle(player, 'bb:ghost', { x: s.ox + x, y: s.oy + i, z: s.oz + z }, YELLOW); }
+    for (const c of b.layers[0] || []) { if (n++ > MAX_MARKERS) break; const wc = worldCell(s, b, c); particle(player, 'bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, colorVars(c.name, 0.75)); }
+    bar(player, `§e${b.name}§r  ·  not placed yet  ·  use the Blueprint to move, turn or place it`);
     return;
   }
+  progressScan(player, s, b);
+  const st = live.get(player.id) || {};
+  for (const wc of st.broken || []) particle(player, 'bb:wrong', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, RED);
+  const [, hi] = partLayers(b, s.part);
   // building: the layer you're on
   const layer = b.layers[s.layer] || [];
   const ghosts = ghostsOn(player);
@@ -202,24 +317,27 @@ function tick(player) {
     let ghost = isGhost(blk);
     if (ghosts && blk && blk.isAir && budget > 0) { const g = ghostFor(c.name); if (g) { try { blk.setPermutation(g); ghost = true; budget--; } catch {} } }
     if (ghost && !ghosts) { try { blk.setPermutation(BlockPermutation.resolve('minecraft:air')); } catch {} ghost = false; }
-    if (!ghost && shown < MAX_MARKERS && near(wc)) { shown++; player.spawnParticle(bad ? 'bb:wrong' : 'bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, bad ? RED : colorVars(c.name, 0.8)); }
+    if (!ghost && shown < MAX_MARKERS && near(wc)) { shown++; particle(player, bad ? 'bb:wrong' : 'bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, bad ? RED : colorVars(c.name, 0.8)); }
   }
-  if (left === 0) {   // layer done: next one, or the whole build is done
-    if (s.layer < b.sy - 1) {
-      s.layer++; save(player);
-      while (s.layer < b.sy - 1 && !(b.layers[s.layer] || []).length) s.layer++;
-      player.playSound('random.orb');
-      player.onScreenDisplay.setActionBar(`§aLayer done!§r Now layer ${s.layer + 1} of ${b.sy}`);
+  if (left === 0) {   // layer done: next one, or the whole build (your part) is done
+    if (s.layer < hi) {
+      s.layer++;
+      while (s.layer < hi && !(b.layers[s.layer] || []).length) s.layer++;
+      save(player);
+      sound(player, 'random.orb');
+      bar(player, `§aLayer done!§r Now layer ${s.layer + 1} of ${b.sy}`);
     } else if (!s.done) {
       s.done = true; save(player);
-      player.playSound('random.levelup');
-      player.onScreenDisplay.setTitle('§aBuild complete!', { subtitle: `${b.total} blocks`, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 });
+      sound(player, 'random.levelup');
+      const part = s.part && s.part.n > 1 ? `Your part (${s.part.i + 1} of ${s.part.n}) is done` : `${b.total} blocks`;
+      try { player.onScreenDisplay.setTitle('§aBuild complete!', { subtitle: part, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 }); } catch {}
     }
     return;
   }
-  if (best) player.spawnParticle('bb:next', { x: best.x + 0.5, y: best.y + 0.5, z: best.z + 0.5 }, YELLOW);
+  if (best) particle(player, 'bb:next', { x: best.x + 0.5, y: best.y + 0.5, z: best.z + 0.5 }, YELLOW);
   const placed = layer.length - left;
-  player.onScreenDisplay.setActionBar(`Layer ${s.layer + 1}/${b.sy}  ·  ${placed}/${layer.length}` + (best ? `  ·  Next: §e${label(best.name)}§r ${dirWords(player, best.x, best.y, best.z)}` : '') + (wrong ? `  ·  §c${wrong} wrong (red)§r` : ''));
+  const pct = st.all ? `  ·  ${Math.floor((st.placed * 100) / st.all)}% done` : '';
+  bar(player, `Layer ${s.layer + 1}/${b.sy}  ·  ${placed}/${layer.length}${pct}` + (best ? `  ·  Next: §e${label(best.name)}§r ${dirWords(player, best.x, best.y, best.z)}` : '') + (wrong ? `  ·  §c${wrong} wrong (red)§r` : ''));
 }
 
 system.runInterval(() => {
@@ -227,31 +345,49 @@ system.runInterval(() => {
 }, TICKS);
 
 // ---------------------------------------------------------------- what the build needs
+function itemFor(c) {
+  try { const st = BlockPermutation.resolve(c.name, c.states).getItemStack(1); if (st) return { id: st.typeId, max: st.maxAmount || 64 }; } catch {}
+  return { id: c.name, max: 64 };
+}
 function needs(player, s, b, onlyLayer) {
   const want = new Map();
   const dim = player.dimension;
-  const layers = onlyLayer ? [b.layers[s.layer] || []] : b.layers;
+  const [lo, hi] = partLayers(b, s.part);
+  const layers = onlyLayer ? [b.layers[s.layer] || []] : b.layers.slice(lo, hi + 1);
+  const items = new Map();
   for (const layer of layers) for (const c of layer) {
     const wc = worldCell(s, b, c);
     let blk; try { blk = dim.getBlock(wc); } catch {}
     if (s.locked && blk && matches(blk, wc)) continue;
-    let item = c.name;
-    try { const st = BlockPermutation.resolve(c.name, c.states).getItemStack(1); if (st) item = st.typeId; } catch {}
-    want.set(item, (want.get(item) || 0) + 1);
+    const k = c.name + JSON.stringify(c.states);
+    let it = items.get(k); if (!it) { it = itemFor(c); items.set(k, it); }
+    const w = want.get(it.id) || { need: 0, max: it.max };
+    w.need++; want.set(it.id, w);
   }
   const have = new Map();
   try {
     const inv = player.getComponent('minecraft:inventory').container;
     for (let i = 0; i < inv.size; i++) { const it = inv.getItem(i); if (it) have.set(it.typeId, (have.get(it.typeId) || 0) + it.amount); }
   } catch {}
-  return [...want.entries()].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, need: n, have: have.get(id) || 0 }));
+  return [...want.entries()].sort((a, b) => b[1].need - a[1].need).map(([id, w]) => ({ id, need: w.need, max: w.max, have: have.get(id) || 0 }));
+}
+/** "3 stacks + 12" / "12" */
+const stacks = (n, max) => (max < 16 || n < max ? String(n) : `${Math.floor(n / max)} stack${n >= 2 * max ? 's' : ''}${n % max ? ' + ' + (n % max) : ''}`);
+/** How much to carry for a gather run, like the mod's checklist. */
+function carry(rows, packed) {
+  let slots = 0;
+  for (const r of rows) if (!packed.has(r.id)) slots += Math.ceil(Math.max(0, r.need - r.have) / r.max);
+  if (!slots) return 'Everything is packed!';
+  if (slots <= 27) return `To carry: ${slots} stack${slots === 1 ? '' : 's'} - fits in your inventory`;
+  const boxes = Math.ceil(slots / 27);
+  return `To carry: ${slots} stacks - ${boxes} shulker box${boxes === 1 ? '' : 'es'}`;
 }
 
 // ---------------------------------------------------------------- auto-build (Creative)
 const undo = new Map();   // player id -> [{x, y, z, perm}]
 
 /** Places the cells (bottom first), then once more for any that fell off (a door's bottom half, a hanging lantern
- *  placed before the block it hangs from...). Calls back with how many were placed. Yields so the game keeps running. */
+ *  placed before the block it hangs from...). Returns how many were placed. Yields so the game keeps running. */
 function* placeCells(dim, cells, before, keepChests) {
   let count = 0, n = 0;
   for (let pass = 0; pass < 2; pass++) {
@@ -270,13 +406,14 @@ function* placeCells(dim, cells, before, keepChests) {
   return count;
 }
 function autoBuild(player, s, b, onlyLayer) {
-  if (player.getGameMode() !== GameMode.Creative) { player.sendMessage('§cAuto-build only works in Creative mode.'); return; }
+  if (!isCreative(player)) { player.sendMessage('§cAuto-build only works in Creative mode.'); return; }
   const dim = player.dimension, before = [];
-  const layers = onlyLayer ? [b.layers[s.layer] || []] : b.layers;
+  const [lo, hi] = partLayers(b, s.part);
+  const layers = onlyLayer ? [b.layers[s.layer] || []] : b.layers.slice(lo, hi + 1);
   undo.set(player.id, before);
   const cells = [];
   for (const layer of layers) for (const c of layer) cells.push(worldCell(s, b, c));
-  system.runJob((function* () {
+  runJob((function* () {
     const count = yield* placeCells(dim, cells, before, true);
     player.sendMessage(`§aAuto-build finished: ${count} blocks placed.§r Blueprint > Undo auto-build takes it back.`);
   })());
@@ -286,9 +423,9 @@ function undoAuto(player) {
   if (!list || !list.length) { player.sendMessage('Nothing to undo.'); return; }
   undo.delete(player.id);
   const dim = player.dimension;
-  system.runJob((function* () {
+  runJob((function* () {
     let n = 0;
-    for (const u of list.reverse()) { try { dim.getBlock(u)?.setPermutation(u.perm); } catch {} if (++n % 150 === 0) yield; }
+    for (const u of list.reverse()) { try { const blk = dim.getBlock(u); if (blk) blk.setPermutation(u.perm); } catch {} if (++n % 150 === 0) yield; }
     player.sendMessage('Undone.');
   })());
 }
@@ -298,7 +435,7 @@ function undoAuto(player) {
 async function show(form, player) {
   for (let i = 0; i < 40; i++) {
     const r = await form.show(player);
-    if (r.cancelationReason !== FormCancelationReason.UserBusy) return r;
+    if (!FormCancelationReason || r.cancelationReason !== FormCancelationReason.UserBusy) return r;
     await new Promise((res) => system.runTimeout(res, 5));
   }
   return { canceled: true };
@@ -309,63 +446,99 @@ async function openMenu(player) {
   const acts = [];
   const add = (text, fn) => { f.button(text); acts.push(fn); };
   if (!s) {
-    f.body('Pick a build to make. It shows up in front of you as markers, then you build it layer by layer.');
+    f.body(`Pick a build to make (${BUILDS.length} come with Build Blueprint). It shows up in front of you as markers, then you build it layer by layer.`);
     add('Pick a build', () => pickBuild(player));
+    add('Build together with a friend', () => joinFriend(player));
   } else if (!b) {
     f.body('Loading the build...');
     add('OK', () => {});
   } else {
-    const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}` : 'Not placed yet: move or turn it, then Place it';
-    f.body(`§e${b.name}§r  (${b.sx} x ${b.sy} x ${b.sz}, ${b.total} blocks)\n${where}`);
+    const st = live.get(player.id) || {};
+    const pct = s.locked && st.all ? `, ${Math.floor((st.placed * 100) / st.all)}% done` : '';
+    const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}${pct}` : 'Not placed yet: move or turn it, then Place it';
+    const co = s.part && s.part.n > 1 ? `\nTogether: you build part ${s.part.i + 1} of ${s.part.n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1})` : '';
+    const info = INFO.get(s.id);
+    f.body(`§e${b.name}§r  (${b.sx} x ${b.sy} x ${b.sz}, ${b.total} blocks)${info && info.by ? '\nby ' + info.by : ''}\n${where}${co}`);
     if (!s.locked) {
-      add('Place it (start building)', () => { s.locked = true; s.layer = 0; s.done = false; while (s.layer < b.sy - 1 && !(b.layers[s.layer] || []).length) s.layer++; save(player); player.sendMessage('Placed! Build the layer the markers show; the next layer comes by itself.'); });
+      add('Place it (start building)', () => { s.locked = true; s.done = false; s.layer = firstLayer(b, s); save(player); player.sendMessage('Placed! Build the layer the markers show; the next layer comes by itself.'); });
       add('Move it in front of me', () => { placeInFront(player, s, b); save(player); });
       add('Turn it', () => { const { w, d } = footprint(b, s.turns); s.ox += Math.floor((w - d) / 2); s.oz += Math.floor((d - w) / 2); s.turns = (s.turns + 1) % 4; save(player); reopen(player); });
       add('Up 1', () => { s.oy++; save(player); reopen(player); });
       add('Down 1', () => { s.oy--; save(player); reopen(player); });
     } else {
       add('Blocks this layer needs', () => showNeeds(player, s, b, true));
-      add('Blocks the whole build needs', () => showNeeds(player, s, b, false));
-      add('Layer up', () => { beforeChange(player, s); s.layer = Math.min(b.sy - 1, s.layer + 1); s.done = false; save(player); });
-      add('Layer down', () => { beforeChange(player, s); s.layer = Math.max(0, s.layer - 1); s.done = false; save(player); });
+      add('Gather run (whole build checklist)', () => gatherRun(player, s, b));
+      add('Layer up', () => { beforeChange(player, s); s.layer = Math.min(partLayers(b, s.part)[1], s.layer + 1); s.done = false; save(player); });
+      add('Layer down', () => { beforeChange(player, s); s.layer = Math.max(partLayers(b, s.part)[0], s.layer - 1); s.done = false; save(player); });
+      add('Go to layer...', () => goToLayer(player, s, b));
       add('Unlock (move it again)', () => { beforeChange(player, s); s.locked = false; save(player); });
-      add(ghostsOn(player) ? 'Ghost blocks: ON' : 'Ghost blocks: OFF', () => { const on = !ghostsOn(player); player.setDynamicProperty('bb:ghosts', on); if (!on) beforeChange(player, s); reopen(player); });
-      if (player.getGameMode() === GameMode.Creative) {
+      if (GHOSTS.size) add(ghostsOn(player) ? 'Ghost blocks: ON' : 'Ghost blocks: OFF', () => { const on = !ghostsOn(player); player.setDynamicProperty('bb:ghosts', on); if (!on) beforeChange(player, s); reopen(player); });
+      add(player.getDynamicProperty('bb:brokenWarn') !== false ? 'Broken block alert: ON' : 'Broken block alert: OFF', () => { player.setDynamicProperty('bb:brokenWarn', player.getDynamicProperty('bb:brokenWarn') === false); reopen(player); });
+      if (isCreative(player)) {
         add('Auto-build this layer (Creative)', () => autoBuild(player, s, b, true));
         add('Auto-build everything (Creative)', () => autoBuild(player, s, b, false));
         if ((undo.get(player.id) || []).length) add('Undo auto-build', () => undoAuto(player));
       }
     }
+    add('Build together with a friend', () => joinFriend(player));
     add('Pick another build', () => { beforeChange(player, s); pickBuild(player); });
     add('Remove this build', () => { beforeChange(player, s); sessions.delete(player.id); save(player); player.sendMessage('Build removed. Pick one again any time.'); });
   }
   const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
-  acts[r.selection]?.();
+  const fn = acts[r.selection];
+  if (fn) fn();
 }
 function reopen(player) { system.runTimeout(() => openMenu(player), 2); }
 
 async function pickBuild(player) {
-  const ids = buildIds();
-  if (!ids.length) {
-    const f = new ActionFormData().title('No builds yet').body('Builds come from:\n- the Block Blueprint app on PC: open a build, press "Save for Bedrock" and open the file\n- structures you save in this world with a structure block\nThen use the Blueprint again.').button('OK');
-    await show(f, player); return;
-  }
-  let list = ids;
-  if (ids.length > 20) {
-    const q = await show(new ModalFormData().title('Find a build').textField(`${ids.length} builds. Type part of a name (or leave empty for all):`, 'house, tower, ship...'), player);
-    if (q.canceled) return;
-    const t = String(q.formValues?.[0] || '').toLowerCase().trim();
-    if (t) list = ids.filter((id) => niceName(id).toLowerCase().includes(t) || id.toLowerCase().includes(t));
-    if (!list.length) { player.sendMessage('No build matches "' + t + '".'); return; }
-  }
-  list = list.slice(0, 100);
-  const f = new ActionFormData().title('Pick a build');
-  for (const id of list) f.button(niceName(id) + '\n§8' + id);
+  // 1. a category (or search, or the world's own structures)
+  const cats = [...new Set(BUILDS.map((b) => b.cat))].sort();
+  const mine = worldIds();
+  const f = new ActionFormData().title('Pick a build').body(`${BUILDS.length} builds. Pick a group, or search by name.`);
+  const acts = [];
+  f.button('Search by name'); acts.push(['search']);
+  for (const c of cats) { f.button(`${c}\n§8${BUILDS.filter((b) => b.cat === c).length} builds`); acts.push(['cat', c]); }
+  if (mine.length) { f.button(`Saved in this world\n§8${mine.length} structures`); acts.push(['mine']); }
   const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
-  const id = list[r.selection];
-  player.onScreenDisplay.setActionBar('Loading ' + niceName(id) + '...');
+  const [kind, cat] = acts[r.selection];
+  let list;
+  if (kind === 'search') {
+    const q = await show(textField(new ModalFormData().title('Find a build'), 'Type part of a name (or a builder):', 'house, tower, ship...'), player);
+    if (q.canceled) return;
+    const t = String((q.formValues && q.formValues[0]) || '').toLowerCase().trim();
+    list = BUILDS.filter((b) => !t || b.name.toLowerCase().includes(t) || (b.by || '').toLowerCase().includes(t)).map((b) => b.id);
+    if (!list.length) { player.sendMessage('No build matches "' + t + '".'); return; }
+  } else if (kind === 'mine') list = mine;
+  else list = BUILDS.filter((b) => b.cat === cat).sort((a, b) => a.name.localeCompare(b.name)).map((b) => b.id);
+  await pickFrom(player, list, 0);
+}
+/** A page of builds (60 at a time). */
+async function pickFrom(player, list, page) {
+  const PER = 60, from = page * PER, part = list.slice(from, from + PER);
+  const f = new ActionFormData().title(`Pick a build (${from + 1}-${from + part.length} of ${list.length})`);
+  const acts = [];
+  if (page > 0) { f.button('< Back a page'); acts.push(() => pickFrom(player, list, page - 1)); }
+  for (const id of part) {
+    const i = INFO.get(id);
+    f.button(niceName(id) + '\n§8' + (i ? `${i.size.join('x')} · ${i.n} blocks${i.by ? ' · ' + i.by : ''}` : id));
+    acts.push(() => confirmBuild(player, id));
+  }
+  if (from + PER < list.length) { f.button('More >'); acts.push(() => pickFrom(player, list, page + 1)); }
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  const fn = acts[r.selection];
+  if (fn) fn();
+}
+async function confirmBuild(player, id) {
+  const i = INFO.get(id);
+  if (i) {
+    const body = `§e${i.name}§r\n${i.size.join(' x ')} (wide x high x deep), ${i.n} blocks\n${i.by ? 'by ' + i.by + '\n' : ''}${i.desc ? '\n' + i.desc + '\n' : ''}`;
+    const r = await show(new ActionFormData().title('Build this?').body(body).button('Put it in front of me').button('Back'), player);
+    if (r.canceled || r.selection !== 0) return;
+  }
+  bar(player, 'Loading ' + niceName(id) + '...');
   loadBuild(id, (b) => {
     if (!b) { player.sendMessage('§cCould not read that build.'); return; }
     beforeChange(player, sessions.get(player.id));
@@ -376,25 +549,93 @@ async function pickBuild(player) {
   });
 }
 
+async function goToLayer(player, s, b) {
+  const [lo, hi] = partLayers(b, s.part);
+  const r = await show(textField(new ModalFormData().title('Go to layer'), `Layer (${lo + 1}-${hi + 1}):`, String(s.layer + 1)), player);
+  if (r.canceled) return;
+  const n = parseInt(String((r.formValues && r.formValues[0]) || ''), 10);
+  if (!(n >= lo + 1 && n <= hi + 1)) { player.sendMessage(`Pick a layer from ${lo + 1} to ${hi + 1}.`); return; }
+  beforeChange(player, s); s.layer = n - 1; s.done = false; save(player);
+}
+
 async function showNeeds(player, s, b, onlyLayer) {
   const rows = needs(player, s, b, onlyLayer);
-  const lines = rows.length ? rows.map((r) => `${r.have >= r.need ? '§a' : '§c'}${label(r.id)}§r  ${r.have}/${r.need}`) : ['§aNothing left - you have placed it all!'];
+  const lines = rows.length ? rows.map((r) => `${r.have >= r.need ? '§a' : '§c'}${label(r.id)}§r  ${r.have}/${stacks(r.need, r.max)}`) : ['§aNothing left - you have placed it all!'];
   await show(new ActionFormData().title(onlyLayer ? `Layer ${s.layer + 1} needs` : 'The whole build needs').body('have / need\n\n' + lines.join('\n')).button('OK'), player);
 }
 
+/** The whole build's shopping list as a checklist: tick what's packed; the top line says how much there is to carry. */
+async function gatherRun(player, s, b) {
+  const rows = needs(player, s, b, false);
+  if (!rows.length) { player.sendMessage('§aNothing left to gather - you have placed it all!'); return; }
+  let packed;
+  try { packed = new Set(JSON.parse(String(player.getDynamicProperty('bb:packed') || '[]'))); } catch { packed = new Set(); }
+  const shown = rows.slice(0, 60);
+  const f = new ModalFormData().title('Gather run');
+  for (const r of shown) {
+    const text = `${label(r.id)}: ${stacks(Math.max(0, r.need - r.have), r.max)}` + (r.have ? ` §8(have ${r.have})` : '');
+    toggle(f, text, packed.has(r.id));
+  }
+  player.sendMessage('§e' + carry(rows, packed) + '§r - tick what you have packed.');
+  const r = await show(f, player);
+  if (r.canceled || !r.formValues) return;
+  shown.forEach((row, i) => { if (r.formValues[i]) packed.add(row.id); else packed.delete(row.id); });
+  try { player.setDynamicProperty('bb:packed', JSON.stringify([...packed])); } catch {}
+  player.sendMessage('§e' + carry(rows, packed));
+}
+
+/** Build together: copy a friend's build (same spot), and split it by floors so each of you builds part of it. */
+async function joinFriend(player) {
+  const others = world.getAllPlayers().filter((p) => p.id !== player.id && sessions.get(p.id));
+  if (!others.length) {
+    await show(new ActionFormData().title('Build together').body('Nobody else here has a build yet. One player picks a build and places it, then the others use "Build together" to join it.').button('OK'), player);
+    return;
+  }
+  const f = new ActionFormData().title('Build together').body('Join a friend\'s build: you get the same build in the same spot.');
+  for (const p of others) f.button(`${p.name}\n§8${niceName(sessions.get(p.id).id)}`);
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  const friend = others[r.selection], fs = sessions.get(friend.id);
+  if (!fs) return;
+  const parts = await show(textField(new ModalFormData().title('Split the work?'), 'How many builders? (1 = everyone builds everything; 2 or more = split by floors)', '2', '1'), player);
+  if (parts.canceled) return;
+  const n = Math.max(1, Math.min(8, parseInt(String((parts.formValues && parts.formValues[0]) || '1'), 10) || 1));
+  let mineI = 0;
+  if (n > 1) {
+    const pick = new ActionFormData().title('Which part is yours?').body('Part 1 is the bottom floors, the last part the top.');
+    for (let i = 0; i < n; i++) pick.button(`Part ${i + 1} of ${n}`);
+    const pr = await show(pick, player);
+    if (pr.canceled || pr.selection === undefined) return;
+    mineI = pr.selection;
+    if (!fs.part || fs.part.n !== n) { fs.part = { i: mineI === 0 ? 1 : 0, n }; save(friend); friend.sendMessage(`§e${player.name}§r joined your build. You build part ${fs.part.i + 1} of ${n}.`); }
+  }
+  loadBuild(fs.id, (b) => {
+    if (!b) return;
+    beforeChange(player, sessions.get(player.id));
+    const s = { id: fs.id, ox: fs.ox, oy: fs.oy, oz: fs.oz, turns: fs.turns, locked: true, done: false, part: n > 1 ? { i: mineI, n } : undefined, layer: 0 };
+    s.layer = firstLayer(b, s);
+    sessions.set(player.id, s); save(player);
+    player.sendMessage(`You joined §e${friend.name}§r's build` + (n > 1 ? ` - you build part ${mineI + 1} of ${n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1}).` : '.'));
+  });
+}
+
 // ---------------------------------------------------------------- ways in: the Blueprint item, /bb:menu
-world.afterEvents.itemUse.subscribe((e) => { if (e.itemStack?.typeId === 'bb:blueprint') openMenu(e.source); });
-system.beforeEvents.startup.subscribe((init) => {
-  init.customCommandRegistry.registerCommand(
-    { name: 'bb:menu', description: 'Open the Build Blueprint menu', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false },
-    (origin) => { const p = origin.sourceEntity; if (p && p.typeId === 'minecraft:player') system.run(() => openMenu(p)); return { status: CustomCommandStatus.Success }; });
-});
+world.afterEvents.itemUse.subscribe((e) => { if (e.itemStack && e.itemStack.typeId === 'bb:blueprint') openMenu(e.source); });
+try {   // custom commands: Bedrock 1.21.100+ (script API 2.1)
+  if (system.beforeEvents && system.beforeEvents.startup && mc.CommandPermissionLevel) {
+    system.beforeEvents.startup.subscribe((init) => {
+      init.customCommandRegistry.registerCommand(
+        { name: 'bb:menu', description: 'Open the Build Blueprint menu', permissionLevel: mc.CommandPermissionLevel.Any, cheatsRequired: false },
+        (origin) => { const p = origin.sourceEntity; if (p && p.typeId === 'minecraft:player') system.run(() => openMenu(p)); return { status: mc.CustomCommandStatus.Success }; });
+    });
+  }
+} catch {}
 world.afterEvents.playerSpawn.subscribe((e) => {
   const p = e.player;
   restore(p);
   if (e.initialSpawn && !p.getDynamicProperty('bb:gotItem')) {   // a Blueprint for everyone, once
     try { p.getComponent('minecraft:inventory').container.addItem(new ItemStack('bb:blueprint', 1)); p.setDynamicProperty('bb:gotItem', true); } catch {}
-    p.sendMessage('§eBuild Blueprint:§r use the §eBlueprint§r item (or type /bb:menu) to pick a build.');
+    p.sendMessage('§eBuild Blueprint:§r use the §eBlueprint§r item' + (GHOSTS.size ? ' (or type /bb:menu)' : '') + ' to pick a build.');
   }
 });
 
@@ -402,42 +643,63 @@ world.afterEvents.playerSpawn.subscribe((e) => {
 system.afterEvents.scriptEventReceive.subscribe((e) => {
   if (e.id !== 'bb:selftest') return;
   const dim = world.getDimension('overworld');
-  const ids = buildIds();
-  console.warn('BBTEST builds ' + ids.length + ': ' + ids.join(', '));
-  {   // every ghost block exists and can be put in the world
+  console.warn('BBTEST builds ' + BUILDS.length + ', runJob ' + (typeof system.runJob === 'function') + ', ghosts ' + GHOSTS.size + ', commands ' + !!(system.beforeEvents && system.beforeEvents.startup));
+  if (GHOSTS.size) {   // every ghost block exists and can be put in the world
     let ok = 0; const bad = [];
-    for (const g of GHOSTS) { try { BlockPermutation.resolve('bb:g_' + g); ok++; } catch (e) { if (bad.length < 8) bad.push(g); } }
-    try { const blk = dim.getBlock({ x: 0, y: 150, z: 0 }); blk.setPermutation(ghostFor('minecraft:oak_planks')); console.warn('BBTEST ghost in world: ' + blk.typeId); blk.setPermutation(BlockPermutation.resolve('minecraft:air')); } catch (e) { console.warn('BBTEST ghost in world FAIL ' + e); }
+    for (const g of GHOSTS) { try { BlockPermutation.resolve('bb:g_' + g); ok++; } catch (err) { if (bad.length < 8) bad.push(g); } }
+    try { const blk = dim.getBlock({ x: 0, y: 150, z: 0 }); blk.setPermutation(ghostFor('minecraft:oak_planks')); console.warn('BBTEST ghost in world: ' + blockName(blk)); blk.setPermutation(BlockPermutation.resolve('minecraft:air')); } catch (err) { console.warn('BBTEST ghost in world FAIL ' + err); }
     console.warn(`BBTEST ghosts ${ok}/${GHOSTS.size}` + (bad.length ? ' FAIL ' + bad.join(', ') : ''));
   }
-  // 16 spots, 40 apart (one ticking area of 160 x 160): every build straight, the first two also turned
-  const jobs = ids.map((id) => [id, 0]).concat(ids.slice(0, 2).map((id) => [id, 1])).slice(0, 16);
-  let pending = 0, slot = 0;
-  for (const [id, turns] of jobs) {
-    {
-      pending++;
+  // every build: the structure is there and its blocks are ones this game knows
+  runJob((function* () {
+    let ok = 0, missing = 0, unknown = 0, cells = 0, n = 0;
+    const bad = [];
+    for (const info of BUILDS) {
+      let st; try { st = world.structureManager.get(info.id); } catch {}
+      if (!st) { missing++; if (bad.length < 5) bad.push('missing ' + info.id); continue; }
+      ok++;
+      const { x: sx, y: sy, z: sz } = st.size;
+      const step = Math.max(1, Math.floor((sx * sy * sz) / 400));   // 400 cells of each build
+      for (let i = 0; i < sx * sy * sz; i += step) {
+        const x = Math.floor(i / (sy * sz)), y = Math.floor(i / sz) % sy, z = i % sz;
+        let p; try { p = st.getBlockPermutation({ x, y, z }); } catch {}
+        cells++;
+        const nm = p && permName(p, info.p);
+        if (p && (nm === undefined || nm === 'minecraft:unknown' || nm === 'minecraft:info_update')) { unknown++; if (bad.length < 5) bad.push('unknown block ' + (nm || '?') + ' in ' + info.id); }
+        if (++n % 2000 === 0) yield;
+      }
+    }
+    console.warn(`BBTEST structures ${ok}/${BUILDS.length} found, ${missing} missing, ${unknown} unknown blocks in ${cells} checked` + (bad.length ? ' | ' + bad.join(' | ') : ''));
+    // 16 spots, 40 apart (one ticking area of 160 x 160): small builds of different kinds, straight and turned
+    const picks = [];
+    for (const cat of [...new Set(BUILDS.map((b) => b.cat))]) { const c = BUILDS.filter((b) => b.cat === cat && b.size[0] <= 38 && b.size[2] <= 38 && b.size[1] <= 50); if (c.length) picks.push(c[0].id, c[Math.floor(c.length / 2)].id); }
+    const jobs = picks.slice(0, 14).map((id) => [id, 0]).concat(picks.slice(0, 2).map((id) => [id, 1])).slice(0, 16);
+    let pending = jobs.length, slot = 0;
+    for (const [id, turns] of jobs) {
       const ox = (slot % 4) * 40, oz = Math.floor(slot / 4) * 40; slot++;
       loadBuild(id, (b) => {
         if (!b) { console.warn('BBTEST ' + id + ' FAIL could not read'); if (--pending === 0) console.warn('BBTEST done'); return; }
         const s = { id, ox, oy: 100, oz, turns, locked: true, layer: 0 };
-        system.runJob((function* () {
-          let n = 0;
+        runJob((function* () {
+          let k = 0;
           const stone = BlockPermutation.resolve('minecraft:stone');   // a floor under it, so sand and gravel stay put
           for (let x = 0; x < 40; x++) for (let z = 0; z < 40; z++) { try { dim.getBlock({ x: ox + x, y: 99, z: oz + z }).setPermutation(stone); } catch {} }
-          const cells = []; for (const layer of b.layers) for (const c of layer) cells.push(worldCell(s, b, c));
-          const placed = yield* placeCells(dim, cells, null, false), bad = 0;
-          let ok = 0, miss = 0; const missEx = [];
+          const cellsW = []; for (const layer of b.layers) for (const c of layer) cellsW.push(worldCell(s, b, c));
+          const placed = yield* placeCells(dim, cellsW, null, false);
+          let good = 0, miss = 0; const missEx = [];
           for (const layer of b.layers) for (const c of layer) {
             const wc = worldCell(s, b, c);
             let blk; try { blk = dim.getBlock(wc); } catch {}
-            if (matches(blk, wc)) ok++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? blk.typeId + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
-            if (++n % 300 === 0) yield;
+            if (matches(blk, wc)) good++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
+            if (++k % 300 === 0) yield;
           }
-          const r = needs({ dimension: dim, getComponent: () => undefined }, { ...s, locked: false }, b, false);
-          console.warn(`BBTEST ${id} turn ${turns}: ${b.sx}x${b.sy}x${b.sz} ${b.total} blocks, placed ${placed} (failed ${bad}), match ${ok}/${b.total}${miss ? ' MISS ' + missEx.join(' | ') : ''}, item kinds ${r.length}`);
+          const fake = { dimension: dim, getComponent: () => undefined };
+          const r = needs(fake, { ...s, locked: false }, b, false);
+          const two = partLayers(b, { i: 0, n: 2 }), two2 = partLayers(b, { i: 1, n: 2 });
+          console.warn(`BBTEST ${id} turn ${turns}: ${b.sx}x${b.sy}x${b.sz} ${b.total} blocks, placed ${placed}, match ${good}/${b.total}${miss ? ' MISS ' + missEx.join(' | ') : ''}, item kinds ${r.length}, ${carry(r, new Set())}, floors ${two.join('-')} + ${two2.join('-')}`);
           if (--pending === 0) console.warn('BBTEST done');
         })());
       });
     }
-  }
+  })());
 }, { namespaces: ['bb'] });
