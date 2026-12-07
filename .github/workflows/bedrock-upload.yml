@@ -1,0 +1,78 @@
+# Uploads the Bedrock add-on (both files) to its CurseForge project (Minecraft Bedrock > Addons, id 1857358).
+# Runs when branch "bedrock-upload" is pushed. .github/bedrock-upload.txt: the version, then "dry-run" to only
+# list the Bedrock game versions CurseForge has (nothing uploaded). Log: branch "bedrock-upload-log".
+name: Bedrock add-on upload
+
+on:
+  push:
+    branches: [bedrock-upload]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Block name data
+        run: |
+          git clone -q --depth 1 https://github.com/pmmp/BedrockBlockUpgradeSchema bbus
+          git init -q mcs && cd mcs && git remote add o https://github.com/Mojang/bedrock-samples
+          for t in v1.20.80.5 v1.21.100.6; do git fetch -q --depth 1 --filter=blob:none o tag $t; git show $t:metadata/vanilladata_modules/mojang-blocks.json > ../blocks-$t.json; done
+          git fetch -q --depth 1 --filter=blob:none o main && git checkout -q FETCH_HEAD -- resource_pack/blocks.json resource_pack/textures/terrain_texture.json
+      - name: Build both add-on files
+        run: |
+          python3 tools/bedrock/downgrade.py bbus blocks-v1.20.80.5.json 1.20.80 renderer/bedrock-blocks.json down-classic.json
+          python3 tools/bedrock/downgrade.py bbus blocks-v1.21.100.6.json 1.21.100 renderer/bedrock-blocks.json down-modern.json
+          node tools/bedrock/build_addon.mjs classic down-classic.json
+          python3 tools/bedrock/make_ghosts.py mcs/resource_pack bedrock-addon
+          node tools/bedrock/build_addon.mjs modern down-modern.json
+          ls -la dist
+      - name: Upload
+        env: { CF_TOKEN: "${{ secrets.CURSEFORGE_TOKEN }}" }
+        run: |
+          H=https://minecraft-bedrock.curseforge.com
+          : > log.txt
+          code=$(curl -s -o versions.json -w '%{http_code}' -H "X-Api-Token: $CF_TOKEN" $H/api/game/versions); echo "versions: HTTP $code" >> log.txt
+          python3 - <<'PY' >> log.txt
+          import json
+          try:
+              v = json.load(open('versions.json'))
+              print(len(v), 'versions'); [print(x.get('id'), x.get('gameVersionTypeID'), x.get('name'), x.get('slug')) for x in v]
+          except Exception as e: print('could not read versions', e, open('versions.json').read()[:500])
+          PY
+          V=$(grep -v '^#' .github/bedrock-upload.txt | head -1 | awk '{print $1}')
+          if grep -v '^#' .github/bedrock-upload.txt | grep -q dry-run; then echo "dry run: not uploading" >> log.txt; cat log.txt; exit 0; fi
+          for f in dist/*.mcaddon; do
+            python3 - "$f" "$V" <<'PY' > meta.json
+          import json, re, sys
+          f, ver = sys.argv[1], sys.argv[2]
+          classic = '1.20.80' in f
+          def key(n):
+              p = [int(x) for x in re.findall(r'\d+', n)]
+              if p and p[0] >= 26: p = [1] + p   # "26.60" = 1.26.60
+              return (p + [0, 0, 0])[:3]
+          want = []
+          for x in json.load(open('versions.json')):
+              n = str(x.get('name', ''))
+              if not re.match(r'^\d+(\.\d+)+$', n): continue
+              k = key(n)
+              if classic and [1, 20, 80] <= k <= [1, 21, 99]: want.append(x['id'])
+              if not classic and k >= [1, 21, 100]: want.append(x['id'])
+          label = '1.20.80 - 1.21.94' if classic else '1.21.100 - 26.x'
+          print(json.dumps({'changelog': open('CHANGELOG-bedrock.md').read().split('\n## ')[0][:4000], 'changelogType': 'markdown',
+                            'displayName': f'Build Blueprint {ver} (Bedrock {label})', 'gameVersions': want, 'releaseType': 'release'}))
+          PY
+            echo "$f: $(python3 -c "import json; print(len(json.load(open('meta.json'))['gameVersions']))") game versions" >> log.txt
+            code=$(curl -s -o r.txt -w '%{http_code}' -H "X-Api-Token: $CF_TOKEN" -F "metadata=<meta.json" -F "file=@$f" $H/api/projects/1857358/upload-file)
+            { echo "upload $f: HTTP $code"; cat r.txt; echo; } >> log.txt
+          done
+          cat log.txt
+      - name: Keep the log
+        if: always()
+        run: |
+          mkdir -p out && cp log.txt out/ 2>/dev/null; cp dist/*.mcaddon out/ 2>/dev/null; cd out && git init -q -b bedrock-upload-log && git config user.name ci && git config user.email ci@example.com
+          git add -A && git commit -qm "bedrock upload ${GITHUB_SHA}" && git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" bedrock-upload-log
