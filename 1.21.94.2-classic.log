@@ -1,0 +1,71 @@
+NO LOG FILE! - setting up server logging...
+[2026-12-07 01:52:25:097 INFO] Starting Server
+[2026-12-07 01:52:25:097 INFO] Version: 1.21.94.2
+[2026-12-07 01:52:25:097 INFO] Session ID: c4da2efc-39fd-4a47-82f0-2592fd78dddb
+[2026-12-07 01:52:25:097 INFO] Build ID: 34925123
+[2026-12-07 01:52:25:097 INFO] Branch: r/21_u9
+[2026-12-07 01:52:25:097 INFO] Commit ID: 0ac69f5886b741d4f3337cc000ea9c29342541f1
+[2026-12-07 01:52:25:097 INFO] Configuration: Publish
+[2026-12-07 01:52:25:098 INFO] Level Name: Bedrock level
+[2026-12-07 01:52:25:099 INFO] No CDN config file found for dedicated server
+[2026-12-07 01:52:25:099 INFO] Game mode: 1 Creative
+[2026-12-07 01:52:25:099 INFO] Difficulty: 1 EASY
+[2026-12-07 01:52:25:099 INFO] Content logging to console is enabled.
+[2026-12-07 01:52:25:100 INFO] AuthHelper loading cert AppCertificate.pfx
+[2026-12-07 01:52:25:100 WARN] AuthHelper could not find cert
+[2026-12-07 01:52:25:500 INFO] Opening level 'worlds/Bedrock level/db'
+[2026-12-07 01:52:25:512 INFO] [SERVER] Pack Stack - [00][Build Blueprint] [packid_ver][091ec75c-2c9e-423a-a736-e5fc8db21709_1.0.1] [path][behavior_packs/build_blueprint]
+[2026-12-07 01:52:26:171 INFO] IPv4 supported, port: 19132: Used for gameplay and LAN discovery
+[2026-12-07 01:52:26:171 INFO] IPv6 supported, port: 19133: Used for gameplay
+[2026-12-07 01:52:26:194 INFO] Server started.
+[2026-12-07 01:52:26:194 INFO] ================ TELEMETRY MESSAGE ===================
+[2026-12-07 01:52:26:194 INFO] Server Telemetry is currently not enabled. 
+[2026-12-07 01:52:26:194 INFO] Enabling this telemetry helps us improve the game.
+[2026-12-07 01:52:26:194 INFO] 
+[2026-12-07 01:52:26:194 INFO] To enable this feature, add the line 'emit-server-telemetry=true'
+[2026-12-07 01:52:26:194 INFO] to the server.properties file in the handheld/src-server directory
+[2026-12-07 01:52:26:194 INFO] ======================================================
+[2026-12-07 01:52:30:259 INFO] Added ticking area from 0, 0, 0 to 159, 0, 159.
+1/10 ticking areas in use.
+[2026-12-07 01:52:40:116 INFO] Script event bb:selftest has been sent
+[2026-12-07 01:52:40:127 WARN] [Scripting] BBTEST builds 1370, runJob true, ghosts 0, commands false
+
+[2026-12-07 01:52:48:579 WARN] [Scripting] BBTEST structures 1370/1370 found, 0 missing, 0 unknown blocks in 631084 checked
+
+[2026-12-07 01:52:48:997 WARN] [Scripting] BBTEST bb:m_archaeology_ruins_adobe_building_5 turn 0: 6x8x12 169 blocks, placed 169, match 169/169, item kinds 9, To carry: 10 stacks - fits in your inventory, floors 0-1 + 2-7
+
+[2026-12-07 01:52:49:008 WARN] [Scripting] BBTEST bb:m_timeworn_datapack_ruin_well_0 turn 0: 11x12x11 176 blocks, placed 176, match 176/176, item kinds 13, To carry: 13 stacks - fits in your inventory, floors 0-4 + 5-11
+
+[2026-12-07 01:52:49:306 WARN] [Scripting] BBTEST bb:m_more_more_and_even_more_1_20_cherrystarter turn 0: 9x12x11 397 blocks, placed 397, match 397/397, item kinds 26, To carry: 28 stacks - 2 shulker boxes, floors 0-4 + 5-11
+
+[2026-12-07 01:52:49:319 WARN] [Scripting] BBTEST bb:m_more_more_and_even_more_1_20_cherrystarter turn 1: 9x12x11 397 blocks, placed 397, match 397/397, item kinds 26, To carry: 28 stacks - 2 shulker boxes, floors 0-4 + 5-11
+
+[2026-12-07 01:52:49:450 WARN] [Scripting] BBTEST bb:m_bygone_fortress_fortress_4_way_inside turn 0: 7x14x7 498 blocks, placed 498, match 498/498, item kinds 9, To carry: 14 stacks - fits in your inventory, floors 0-5 + 6-13
+
+[2026-12-07 01:52:49:470 WARN] [Scripting] BBTEST bb:m_overworld_biome_additions_jungle_house turn 0: 14x6x14 565 blocks, placed 565, match 565/565, item kinds 27, To carry: 30 stacks - 2 shulker boxes, floors 0-1 + 2-5
+
+[2026-12-07 01:52:49:582 WARN] [Scripting] BBTEST bb:m_flying_castles_9x14_knighttower_3 turn 0: 14x16x9 567 blocks, placed 567, match 567/567, item kinds 15, To carry: 31 stacks - 2 shulker boxes, floors 0-5 + 6-15
+
+[2026-12-07 01:52:49:627 WARN] [Scripting] BBTEST bb:m_trial_airship_airship_ext_rc_2 turn 0: 5x47x7 514 blocks, placed 514, match 514/514, item kinds 20, To carry: 25 stacks - fits in your inventory, floors 0-22 + 23-46
+
+[2026-12-07 01:52:49:639 WARN] [Scripting] BBTEST bb:m_it_takes_a_pillage_continuation_pillager_camp_archer_well turn 0: 18x18x9 460 blocks, placed 460, match 460/460, item kinds 22, To carry: 24 stacks - fits in your inventory, floors 0-4 + 5-17
+
+[2026-12-07 01:52:49:761 WARN] [Scripting] BBTEST bb:m_combat_structures_acacia_traveling_trade_boat turn 0: 10x10x17 664 blocks, placed 664, match 664/664, item kinds 12, To carry: 18 stacks - fits in your inventory, floors 0-2 + 3-9
+
+[2026-12-07 01:52:49:800 WARN] [Scripting] BBTEST bb:m_cinchs_abandoned_houses_abandoned_houses_abandoned_birch_f turn 0: 14x13x14 777 blocks, placed 774, match 777/777, item kinds 26, To carry: 34 stacks - 2 shulker boxes, floors 0-5 + 6-12
+
+[2026-12-07 01:52:49:951 WARN] [Scripting] BBTEST bb:m_stonevault_dungeons_towers_dungeon_rooms_nether_portal turn 0: 16x8x13 997 blocks, placed 997, match 997/997, item kinds 10, To carry: 23 stacks - fits in your inventory, floors 0-4 + 5-7
+
+[2026-12-07 01:52:50:089 WARN] [Scripting] BBTEST bb:m_survivalmod_end_castle turn 0: 18x15x17 1143 blocks, placed 1143, match 1143/1143, item kinds 13, To carry: 39 stacks - 2 shulker boxes, floors 0-4 + 5-14
+
+[2026-12-07 01:52:51:218 WARN] [Scripting] BBTEST bb:m_townfall_dungeon_data_hallway_t_hallway_pipes turn 0: 20x31x20 4525 blocks, placed 4521, match 4519/4525 (6 plants fell off the test floor), item kinds 96, To carry: 154 stacks - 6 shulker boxes, floors 0-14 + 15-30
+
+[2026-12-07 01:52:51:339 WARN] [Scripting] BBTEST bb:m_townfall_dungeon_data_hallway_t_hallway_pipes turn 1: 20x31x20 4525 blocks, placed 4521, match 4519/4525 (6 plants fell off the test floor), item kinds 96, To carry: 154 stacks - 6 shulker boxes, floors 0-14 + 15-30
+
+[2026-12-07 01:52:52:079 WARN] [Scripting] BBTEST bb:m_it_takes_a_pillage_continuation_bastille_corner_inside_cag turn 0: 36x34x36 7145 blocks, placed 7145, match 7145/7145, item kinds 37, To carry: 135 stacks - 5 shulker boxes, floors 0-7 + 8-33
+
+[2026-12-07 01:52:52:079 WARN] [Scripting] BBTEST done
+
+[2026-12-07 01:52:54:188 INFO] Server stop requested.
+[2026-12-07 01:52:54:234 INFO] Stopping server...
+Quit correctly
