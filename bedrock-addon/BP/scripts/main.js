@@ -25,7 +25,8 @@ const MAX_MARKERS = 300;   // per player, per half second
 const CHECK = ['minecraft:cardinal_direction', 'minecraft:facing_direction', 'facing_direction', 'weirdo_direction', 'upside_down_bit',
   'pillar_axis', 'minecraft:vertical_half', 'direction', 'ground_sign_direction', 'door_hinge_bit', 'upper_block_bit',
   'head_piece_bit', 'minecraft:block_face', 'top_slot_bit', 'hanging', 'attached_bit', 'torch_facing_direction', 'lever_direction'];
-const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:light_block_0']);
+const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:light_block_0', 'minecraft:piston_arm_collision',
+  'minecraft:sticky_piston_arm_collision', 'minecraft:moving_block']);   // piston heads come with the piston
 
 // ---------------------------------------------------------------- small helpers that work on every version
 /** system.runJob where the game has it (1.21.20+), otherwise the same thing a few steps per tick. */
@@ -686,17 +687,18 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
           for (let x = 0; x < 40; x++) for (let z = 0; z < 40; z++) { try { dim.getBlock({ x: ox + x, y: 99, z: oz + z }).setPermutation(stone); } catch {} }
           const cellsW = []; for (const layer of b.layers) for (const c of layer) cellsW.push(worldCell(s, b, c));
           const placed = yield* placeCells(dim, cellsW, null, false);
-          let good = 0, miss = 0; const missEx = [];
+          let good = 0, miss = 0, plants = 0; const missEx = [];
+          const PLANT = /(fern|grass|flower|sapling|tulip|daisy|bluet|orchid|allium|poppy|dandelion|bush|mushroom|roots|sprouts|vine|lily|petals|cornflower)/;   // pop off without soil under them
           for (const layer of b.layers) for (const c of layer) {
             const wc = worldCell(s, b, c);
             let blk; try { blk = dim.getBlock(wc); } catch {}
-            if (matches(blk, wc)) good++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
+            if (matches(blk, wc)) good++; else if (PLANT.test(wc.name) && blk && blk.isAir) plants++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
             if (++k % 300 === 0) yield;
           }
           const fake = { dimension: dim, getComponent: () => undefined };
           const r = needs(fake, { ...s, locked: false }, b, false);
           const two = partLayers(b, { i: 0, n: 2 }), two2 = partLayers(b, { i: 1, n: 2 });
-          console.warn(`BBTEST ${id} turn ${turns}: ${b.sx}x${b.sy}x${b.sz} ${b.total} blocks, placed ${placed}, match ${good}/${b.total}${miss ? ' MISS ' + missEx.join(' | ') : ''}, item kinds ${r.length}, ${carry(r, new Set())}, floors ${two.join('-')} + ${two2.join('-')}`);
+          console.warn(`BBTEST ${id} turn ${turns}: ${b.sx}x${b.sy}x${b.sz} ${b.total} blocks, placed ${placed}, match ${good}/${b.total}${plants ? ` (${plants} plants fell off the test floor)` : ''}${miss ? ' MISS ' + missEx.join(' | ') : ''}, item kinds ${r.length}, ${carry(r, new Set())}, floors ${two.join('-')} + ${two2.join('-')}`);
           if (--pending === 0) console.warn('BBTEST done');
         })());
       });

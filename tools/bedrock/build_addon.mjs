@@ -15,7 +15,7 @@ const [variant, tableFile] = process.argv.slice(2);
 const VARIANTS = {
   // min game, block version of the names written (1.x.y.24 = that version's last beta: everything after it gets upgraded),
   // script modules, label for the file name
-  classic: { engine: [1, 20, 80], blockVersion: (1 << 24) | (20 << 16) | (80 << 8) | 24, server: '1.10.0', ui: '1.2.0', label: '1.20.80-1.21.94', itemFormat: '1.20.50' },
+  classic: { engine: [1, 20, 80], blockVersion: (1 << 24) | (20 << 16) | (80 << 8) | 24, server: '1.10.0', ui: '1.1.0', label: '1.20.80-1.21.94', itemFormat: '1.20.50' },
   modern: { engine: [1, 21, 100], blockVersion: (1 << 24) | (21 << 16) | (100 << 8) | 24, server: '2.1.0', ui: '2.0.0', label: '1.21.100-26.x', itemFormat: '1.21.60' },
 };
 const V = VARIANTS[variant];
