@@ -690,7 +690,7 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
           const cellsW = []; for (const layer of b.layers) for (const c of layer) cellsW.push(worldCell(s, b, c));
           const placed = yield* placeCells(dim, cellsW, null, false);
           let good = 0, miss = 0, plants = 0; const missEx = [];
-          const PLANT = /(fern|grass|flower|sapling|tulip|daisy|bluet|orchid|allium|poppy|dandelion|bush|mushroom|roots|sprouts|vine|lily|petals|cornflower|snow_layer|carpet|_path)/;   // pop off (or turn to dirt) without the right block under/over them
+          const PLANT = /(fern|grass|flower|sapling|tulip|daisy|bluet|orchid|allium|poppy|dandelion|bush|mushroom|roots|sprouts|vine|lily|petals|cornflower|snow_layer|carpet|_path|button|torch|lever|ladder)/;   // pop off (or turn to dirt) without the right block under/over them
           for (const layer of b.layers) for (const c of layer) {
             const wc = worldCell(s, b, c);
             let blk; try { blk = dim.getBlock(wc); } catch {}
