@@ -32,8 +32,9 @@ const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:li
 /** system.runJob where the game has it (1.21.20+), otherwise the same thing a few steps per tick. */
 function runJob(gen) {
   if (typeof system.runJob === 'function') return system.runJob(gen);
-  const id = system.runInterval(() => {
-    for (let i = 0; i < 4; i++) { let r; try { r = gen.next(); } catch (e) { r = { done: true }; } if (r.done) { system.clearRun(id); return; } }
+  const id = system.runInterval(() => {   // a few milliseconds of work per tick, so the game never stalls
+    const end = Date.now() + 6;
+    do { let r; try { r = gen.next(); } catch (e) { r = { done: true }; } if (r.done) { system.clearRun(id); return; } } while (Date.now() < end);
   }, 1);
   return id;
 }
@@ -97,7 +98,7 @@ function loadBuild(id, done) {
             const p = s.getBlockPermutation({ x, y, z });
             const name = p && permName(p, pal);
             if (name && !SKIP.has(name)) layer.push({ x, y, z, name, states: p.getAllStates() });
-            if (++n % (HAS_TYPE_NOW() ? 1500 : 200) === 0) yield;
+            if (++n % (HAS_TYPE_NOW() ? 1500 : 25) === 0) yield;
           }
           layers.push(layer);
         }
@@ -667,7 +668,7 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
         cells++;
         const nm = p && permName(p, info.p);
         if (p && (nm === undefined || nm === 'minecraft:unknown' || nm === 'minecraft:info_update')) { unknown++; if (bad.length < 5) bad.push('unknown block ' + (nm || '?') + ' in ' + info.id); }
-        if (++n % 2000 === 0) yield;
+        if (++n % (HAS_TYPE_NOW() ? 2000 : 20) === 0) yield;
       }
     }
     console.warn(`BBTEST structures ${ok}/${BUILDS.length} found, ${missing} missing, ${unknown} unknown blocks in ${cells} checked` + (bad.length ? ' | ' + bad.join(' | ') : ''));
@@ -688,11 +689,11 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
           const cellsW = []; for (const layer of b.layers) for (const c of layer) cellsW.push(worldCell(s, b, c));
           const placed = yield* placeCells(dim, cellsW, null, false);
           let good = 0, miss = 0, plants = 0; const missEx = [];
-          const PLANT = /(fern|grass|flower|sapling|tulip|daisy|bluet|orchid|allium|poppy|dandelion|bush|mushroom|roots|sprouts|vine|lily|petals|cornflower)/;   // pop off without soil under them
+          const PLANT = /(fern|grass|flower|sapling|tulip|daisy|bluet|orchid|allium|poppy|dandelion|bush|mushroom|roots|sprouts|vine|lily|petals|cornflower|snow_layer|carpet|_path)/;   // pop off (or turn to dirt) without the right block under/over them
           for (const layer of b.layers) for (const c of layer) {
             const wc = worldCell(s, b, c);
             let blk; try { blk = dim.getBlock(wc); } catch {}
-            if (matches(blk, wc)) good++; else if (PLANT.test(wc.name) && blk && blk.isAir) plants++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
+            if (matches(blk, wc)) good++; else if (PLANT.test(wc.name) && blk && (blk.isAir || /_path$/.test(wc.name))) plants++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
             if (++k % 300 === 0) yield;
           }
           const fake = { dimension: dim, getComponent: () => undefined };
