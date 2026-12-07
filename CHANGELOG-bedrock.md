@@ -1,3 +1,7 @@
+## 1.0.1
+- Ghost blocks now show as smaller see-past copies of the real blocks (on 1.21.100+ they showed as dirt).
+- The build menu shows "% done" correctly.
+
 ## 1.0.0
 - First release of Build Blueprint for Minecraft Bedrock.
 - 1,300+ builds included (houses, towers, ships, castles, ruins and more), each by its creator under an open license, in groups with search.
