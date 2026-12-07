@@ -178,6 +178,7 @@ Pos1/Ende Schicht · Bild auf Menü
 Schicht {0} von oben
 {0} Blöcke  ·  {1}  ·  {2} pro Minute
 {0} Blöcke  ·  {1}
+Page Up > Wiederholung, um sie wachsen zu sehen
 Bild auf > Entfernen zum Löschen
 Bau
 Spiegeln
@@ -194,6 +195,8 @@ Koop: Sammler
 Koop {0}/{1}
 Koop
 Bau das mit Freunden: schick ihnen einen Code, der ihn genau an diese Stelle setzt, und teilt ihn auf, damit jeder seinen Teil baut.
+Wiederholung
+Sieh deinem Bau zu, wie er Block für Block wächst, in der Reihenfolge, in der du sie gesetzt hast. Nimm den Bildschirm auf, um ihn zu teilen.
 Einkaufsliste
 Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe, die du geöffnet hast, in Stapeln. Kopiere sie zum Einfügen oder Drucken.
 Entfernen
@@ -312,6 +315,20 @@ Daraus ließen sich keine Blöcke machen.
 {0} x {1} Blöcke, {2} hoch
 {0} Blöcke, {1} Sorten
 {0} Blöcke, {1} Farben
+Neu starten
+Wie lange die ganze Wiederholung dauert.
+Pause
+Nochmal
+Abspielen
+{0} Sekunden
+Oben
+Vorne
+3D
+Lade und setze einen Bau, um seine Wiederholung zu sehen.
+{0} / {1} Blöcke
+Für diesen Bau ist noch nichts aufgezeichnet: Schicht für Schicht gezeigt. Bau ihn mit dem Mod, dann folgt die Wiederholung dir.
+{0} Blöcke in deiner Reihenfolge, der Rest Schicht für Schicht
+{0} Blöcke in deiner Reihenfolge
 Suchen
 Suchen...
 Kostenlose Bauten

@@ -178,6 +178,7 @@ Inicio/Fin capa · RePág menú
 Capa {0} vista desde arriba
 {0} bloques  ·  {1}  ·  {2} por minuto
 {0} bloques  ·  {1}
+Page Up > Repetición para verla crecer
 Re Pág > Quitar para limpiarla
 Construcción
 Espejo
@@ -194,6 +195,8 @@ Cooperativo: recolector
 Co-op {0}/{1}
 Co-op
 Constrúyela con amigos: envíales un código que la pone en este mismo sitio y repartidla para que cada uno haga su parte.
+Repetición
+Mira tu construcción crecer bloque a bloque, en el orden en que los pusiste. Graba tu pantalla para compartirla.
 Lista de compras
 Lo que aún tienes que conseguir, contando lo que llevas y los cofres que has abierto cerca, en stacks. Cópiala para pegarla o imprimirla.
 Quitar
@@ -312,6 +315,20 @@ No se pudieron sacar bloques de ella.
 {0} x {1} bloques, {2} de alto
 {0} bloques, {1} tipos
 {0} bloques, {1} colores
+Reiniciar
+Cuánto dura toda la repetición.
+Pausa
+Ver otra vez
+Reproducir
+{0} segundos
+Arriba
+Frente
+3D
+Carga y coloca una construcción para ver su repetición.
+{0} / {1} bloques
+Aún no hay nada grabado de esta construcción: se muestra capa por capa. Constrúyela con el mod y la repetición te seguirá.
+{0} bloques en el orden en que los pusiste, el resto capa por capa
+{0} bloques en el orden en que los pusiste
 Buscar
 Buscar...
 Construcciones gratis

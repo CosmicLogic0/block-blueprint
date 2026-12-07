@@ -178,6 +178,7 @@ Home/End camada · PgUp menu
 Camada {0} vista de cima
 {0} blocos  ·  {1}  ·  {2} por minuto
 {0} blocos  ·  {1}
+Page Up > Replay para ver subir
 Page Up > Remover para limpar
 Construção
 Espelhar
@@ -194,6 +195,8 @@ Cooperativo: coletor
 Co-op {0}/{1}
 Co-op
 Construa com amigos: mande um código que coloca a construção neste mesmo lugar, e dividam para cada um fazer a sua parte.
+Replay
+Veja sua construção subir bloco por bloco, na ordem em que você colocou. Grave a tela para compartilhar.
 Lista de compras
 O que você ainda precisa conseguir, contando o que carrega e os baús que abriu por perto, em pilhas. Copie para colar ou imprimir.
 Remover
@@ -312,6 +315,20 @@ Não foi possível gerar blocos a partir dela.
 {0} x {1} blocos, {2} de altura
 {0} blocos, {1} tipos
 {0} blocos, {1} cores
+Recomeçar
+Quanto tempo dura o replay inteiro.
+Pausar
+Ver de novo
+Reproduzir
+{0} segundos
+Cima
+Frente
+3D
+Carregue e posicione uma construção para ver o replay.
+{0} / {1} blocos
+Nada gravado desta construção ainda: mostrado camada por camada. Construa com o mod e o replay segue você.
+{0} blocos na ordem em que você colocou, o resto camada por camada
+{0} blocos na ordem em que você colocou
 Pesquisar
 Pesquisar...
 Construções grátis

@@ -54,6 +54,7 @@ public class MaterialsScreen extends BBScreen {
             if (AutoBuild.canUndo()) t.add(new String[]{"Undo build", "Puts back what was there before the last auto-build.", "undo"});
         }
         if (s.locked) t.add(new String[]{Coop.gatherer() ? "Co-op: gatherer" : Coop.on() ? "Co-op " + Coop.me + "/" + Coop.parts : "Co-op", "Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.", "coop"});
+        if (s.locked) t.add(new String[]{"Replay", "Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.", "replay"});
         if (!creative()) t.add(new String[]{"Shopping list", "What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.", "shop"});
         t.add(new String[]{"Remove", "Take this build out of your world view. It stays in Saved builds, so you can load it again.", "remove"});
         return t;
@@ -106,6 +107,7 @@ public class MaterialsScreen extends BBScreen {
     private void tool(String id) {
         switch (id) {
             case "mirror" -> { BuildBlueprintClient.mirror(); Materials.refresh(); }
+            case "replay" -> Mc.setScreen(new ReplayScreen(this));
             case "ground" -> { BuildBlueprintClient.snapToGround(); Materials.refresh(); }
             case "auto" -> { AutoBuild.start(-1); onClose(); }
             case "autoLayer" -> { AutoBuild.start(Materials.layer()); onClose(); }
