@@ -85,9 +85,8 @@ for name in sorted(names):
     block = {'format_version': '1.21.80', 'minecraft:block': {
         'description': {'identifier': 'bb:g_' + name, 'menu_category': {'category': 'none', 'is_hidden_in_commands': True}},
         'components': {
-            'minecraft:geometry': 'minecraft:geometry.full_block',
+            'minecraft:geometry': 'geometry.bb_ghost',   # a smaller cube (full_block can't be scaled)
             'minecraft:material_instances': mats,
-            'minecraft:transformation': {'scale': [SCALE, SCALE, SCALE]},
             'minecraft:collision_box': False,
             'minecraft:selection_box': False,
             'minecraft:light_dampening': 0,
@@ -99,9 +98,20 @@ for name in sorted(names):
     json.dump(block, open(os.path.join(bdir, name + '.json'), 'w'), separators=(',', ':'))
     made.append(name)
 
+# the ghost's shape: a cube SCALE as big as a block, in the middle of the block, each face its own material
+size = round(16 * SCALE, 3); lo = round((16 - size) / 2, 3)
+face = lambda f: {'uv': [0, 0], 'uv_size': [16, 16], 'material_instance': f}
+geo = {'format_version': '1.12.0', 'minecraft:geometry': [{
+    'description': {'identifier': 'geometry.bb_ghost', 'texture_width': 16, 'texture_height': 16},
+    'bones': [{'name': 'ghost', 'pivot': [0, 0, 0], 'cubes': [{
+        'origin': [-size / 2, lo, -size / 2], 'size': [size, size, size],
+        'uv': {f: face(f) for f in ('north', 'south', 'east', 'west', 'up', 'down')}}]}]}]}
+os.makedirs(os.path.join(addon, 'RP/models/blocks'), exist_ok=True)
+json.dump(geo, open(os.path.join(addon, 'RP/models/blocks/bb_ghost.geo.json'), 'w'), indent=1)
+
 os.makedirs(os.path.join(addon, 'BP/loot_tables'), exist_ok=True)
 json.dump({'pools': []}, open(os.path.join(addon, 'BP/loot_tables/empty.json'), 'w'))
-json.dump({'resource_pack_name': 'build_blueprint', 'texture_name': 'atlas.terrain', 'padding': 8, 'num_mip_levels': 4, 'texture_data': out_tex},
+json.dump({'resource_pack_name': 'build_blueprint', 'texture_name': 'atlas.terrain', 'texture_data': out_tex},
           open(os.path.join(addon, 'RP/textures/terrain_texture.json'), 'w'), indent=1)
 open(os.path.join(addon, 'BP/scripts/ghosts.js'), 'w').write(
     '// Blocks that have a ghost block (bb:g_<name>). Made by tools/bedrock/make_ghosts.py.\n'

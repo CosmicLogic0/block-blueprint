@@ -417,7 +417,7 @@ function autoBuild(player, s, b, onlyLayer) {
   for (const layer of layers) for (const c of layer) cells.push(worldCell(s, b, c));
   runJob((function* () {
     const count = yield* placeCells(dim, cells, before, true);
-    player.sendMessage(`§aAuto-build finished: ${count} blocks placed.§r Blueprint > Undo auto-build takes it back.`);
+    player.sendMessage(`§aAuto-build finished: ${count} block${count === 1 ? '' : 's'} placed.§r Blueprint > Undo auto-build takes it back.`);
   })());
 }
 function undoAuto(player) {
@@ -456,7 +456,7 @@ async function openMenu(player) {
     add('OK', () => {});
   } else {
     const st = live.get(player.id) || {};
-    const pct = s.locked && st.all ? `, ${Math.floor((st.placed * 100) / st.all)}% done` : '';
+    const pct = s.locked && st.all ? `, ${Math.floor((st.placed * 100) / st.all)}%% done` : '';   // %% shows as % in forms
     const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}${pct}` : 'Not placed yet: move or turn it, then Place it';
     const co = s.part && s.part.n > 1 ? `\nTogether: you build part ${s.part.i + 1} of ${s.part.n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1})` : '';
     const info = INFO.get(s.id);
