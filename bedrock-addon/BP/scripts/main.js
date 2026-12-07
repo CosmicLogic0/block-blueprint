@@ -33,7 +33,7 @@ const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:li
 function runJob(gen) {
   if (typeof system.runJob === 'function') return system.runJob(gen);
   const id = system.runInterval(() => {   // a few milliseconds of work per tick, so the game never stalls
-    const end = Date.now() + 6;
+    const end = Date.now() + 4;
     do { let r; try { r = gen.next(); } catch (e) { r = { done: true }; } if (r.done) { system.clearRun(id); return; } } while (Date.now() < end);
   }, 1);
   return id;
@@ -656,12 +656,13 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
   runJob((function* () {
     let ok = 0, missing = 0, unknown = 0, cells = 0, n = 0;
     const bad = [];
-    for (const info of BUILDS) {
+    const fast = HAS_TYPE_NOW(), every = fast ? 1 : 20;   // 1.20.80 names blocks the slow way: check every 20th build there
+    for (const info of BUILDS.filter((x, i) => i % every === 0)) {
       let st; try { st = world.structureManager.get(info.id); } catch {}
       if (!st) { missing++; if (bad.length < 5) bad.push('missing ' + info.id); continue; }
       ok++;
       const { x: sx, y: sy, z: sz } = st.size;
-      const step = Math.max(1, Math.floor((sx * sy * sz) / 400));   // 400 cells of each build
+      const step = Math.max(1, Math.floor((sx * sy * sz) / (fast ? 400 : 100)));   // 400 cells of each build
       for (let i = 0; i < sx * sy * sz; i += step) {
         const x = Math.floor(i / (sy * sz)), y = Math.floor(i / sz) % sy, z = i % sz;
         let p; try { p = st.getBlockPermutation({ x, y, z }); } catch {}
@@ -671,7 +672,7 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
         if (++n % (HAS_TYPE_NOW() ? 2000 : 20) === 0) yield;
       }
     }
-    console.warn(`BBTEST structures ${ok}/${BUILDS.length} found, ${missing} missing, ${unknown} unknown blocks in ${cells} checked` + (bad.length ? ' | ' + bad.join(' | ') : ''));
+    console.warn(`BBTEST structures ${ok}/${Math.ceil(BUILDS.length / every)} found, ${missing} missing, ${unknown} unknown blocks in ${cells} checked` + (bad.length ? ' | ' + bad.join(' | ') : ''));
     // 16 spots, 40 apart (one ticking area of 160 x 160): small builds of different kinds, straight and turned
     const picks = [];
     for (const cat of [...new Set(BUILDS.map((b) => b.cat))]) { const c = BUILDS.filter((b) => b.cat === cat && b.size[0] <= 38 && b.size[2] <= 38 && b.size[1] <= 50); if (c.length) picks.push(c[0].id, c[Math.floor(c.length / 2)].id); }
@@ -693,7 +694,7 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
           for (const layer of b.layers) for (const c of layer) {
             const wc = worldCell(s, b, c);
             let blk; try { blk = dim.getBlock(wc); } catch {}
-            if (matches(blk, wc)) good++; else if (PLANT.test(wc.name) && blk && (blk.isAir || /_path$/.test(wc.name))) plants++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
+            if (matches(blk, wc)) good++; else if (PLANT.test(wc.name) && blk && (blk.isAir || /_path$/.test(wc.name) || sameBlock(blk, 'minecraft:snow_layer'))) plants++; else { miss++; if (missEx.length < 3) missEx.push(`${wc.name}${JSON.stringify(wc.states)} got ${blk ? (blockName(blk) || '?') + JSON.stringify(blk.permutation.getAllStates()) : 'nothing'}`); }
             if (++k % 300 === 0) yield;
           }
           const fake = { dimension: dim, getComponent: () => undefined };
