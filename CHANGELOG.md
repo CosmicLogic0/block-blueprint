@@ -1,9 +1,9 @@
 ## 1.14.0
-- **Minecraft 26.4:** Build Blueprint now runs on 26.4 (Fabric, Quilt, Forge and NeoForge). 26.4 is the main file; 26.1 to 26.3 and the older versions keep getting updates too.
+- **Minecraft 26.4:** Build Blueprint now runs on 26.4 (Fabric, Forge and NeoForge; Quilt doesn't support 26.4 yet). 26.4 is the main file; 26.1 to 26.3 and the older versions keep getting updates too.
 - **Item frames, paintings and armor stands:** .litematic, .schem and .nbt files now keep their item frames (and the item in each frame), glow item frames, paintings and armor stands. They are in the materials list, and on 26.x a purple box shows where each one goes until it's up. Mobs and other entities are still left out.
 - **Schematics in subfolders:** schematics in subfolders of your schematics folders (.minecraft/schematics and WorldEdit's) now show up in Saved builds too.
 - **Build descriptions:** builds shared on the Discord can now come with a short description from the builder (up to 200 letters). It shows when you point at the build in Get free builds, and in the app.
-- Still listed for Quilt: 1.15.2 to 1.16.5, 1.18.2 to 1.21.11 and 26.1 to 26.4.
+- Still listed for Quilt: 1.15.2 to 1.16.5, 1.18.2 to 1.21.11 and 26.1 to 26.3.
 
 ## 1.13.0
 - **Build replay:** the build menu has a new **Replay** button for a placed build. Watch it go up block by block, in the order you placed the blocks, like a timelapse. Turn it, pick 3D / top / front, and choose 10 to 80 seconds. Record your screen to share it. Blocks placed before this update (or far away) come last, layer by layer.
