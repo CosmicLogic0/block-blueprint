@@ -27,6 +27,10 @@ public final class Mc {
     public static void hud(net.minecraft.resources.Identifier id, java.util.function.Consumer<net.minecraft.client.gui.GuiGraphicsExtractor> draw) {
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, id, g -> draw.accept(g));
     }
+    /** Draws on top of a screen after it is drawn (26.4's screen event lost the mouse and delta arguments). */
+    public static void afterScreenDraw(net.minecraft.client.gui.screens.Screen screen, java.util.function.BiConsumer<net.minecraft.client.gui.screens.Screen, net.minecraft.client.gui.GuiGraphicsExtractor> draw) {
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterExtract(screen).register((sc, g) -> draw.accept(sc, g));
+    }
     /** Blocks inside a shulker box (or another box item) you carry: they count as yours. */
     public static void containerItems(net.minecraft.world.item.ItemStack st, java.util.function.BiConsumer<String, Integer> out) {
         net.minecraft.world.item.component.ItemContainerContents c = st.get(net.minecraft.core.component.DataComponents.CONTAINER);

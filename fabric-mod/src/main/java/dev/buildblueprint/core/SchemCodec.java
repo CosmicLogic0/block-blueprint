@@ -100,8 +100,8 @@ public final class SchemCodec {
         if (s.get("Entities") instanceof List) for (Object o : (List<Object>) s.get("Entities")) if (o instanceof Map) {
             Map<String, Object> e = (Map<String, Object>) o;
             Object id = e.get("Id") != null ? e.get("Id") : e.get("id");
-            Map<String, Object> data = e.get("Data") instanceof Map ? (Map<String, Object>) e.get("Data") : e;   // v3 keeps the entity in "Data"
-            entity(ents, id, e.get("Pos"), data, 0, 0, 0, w, h, l);
+            Map<String, Object> ed = e.get("Data") instanceof Map ? (Map<String, Object>) e.get("Data") : e;   // v3 keeps the entity in "Data"
+            entity(ents, id, e.get("Pos"), ed, 0, 0, 0, w, h, l);
         }
         return new Blueprint(clean(name, fallbackName), w, h, l, pal.toArray(), cells, ents);
     }
@@ -442,7 +442,6 @@ public final class SchemCodec {
         return sb.append(']').toString();
     }
 
-    @SuppressWarnings("unchecked")
     /** Keeps an item frame, glow item frame, painting or armor stand that sits inside the build box. */
     @SuppressWarnings("unchecked")
     private static void entity(List<Blueprint.Ent> out, Object id, Object pos, Map<String, Object> data, int ox, int oy, int oz, int sx, int sy, int sz) {
@@ -465,6 +464,7 @@ public final class SchemCodec {
         out.add(new Blueprint.Ent(type, x, y, z, yaw, item));
     }
 
+    @SuppressWarnings("unchecked")
     private static int[] xyz(Object o) throws BlueprintException {
         if (!(o instanceof Map)) throw new BlueprintException("That .litematic file is broken (no position or size).");
         Map<String, Object> m = (Map<String, Object>) o;

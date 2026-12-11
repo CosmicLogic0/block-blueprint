@@ -23,7 +23,7 @@ public final class ChestHighlight {
     private static boolean said;
 
     public static void init() {
-        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> ScreenEvents.afterExtract(screen).register((s, g, mx, my, d) -> Safe.run("chest highlight", () -> draw(s, g))));
+        ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> Mc.afterScreenDraw(screen, (s, g) -> Safe.run("chest highlight", () -> draw(s, g))));
     }
 
     /** Item ids the build still needs more of than you carry. */
