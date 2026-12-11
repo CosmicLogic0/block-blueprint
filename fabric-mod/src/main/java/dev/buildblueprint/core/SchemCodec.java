@@ -96,7 +96,14 @@ public final class SchemCodec {
         String name = fallbackName;
         Object meta = s.get("Metadata");
         if (meta instanceof Map && ((Map<String, Object>) meta).get("Name") instanceof String) name = (String) ((Map<String, Object>) meta).get("Name");
-        return new Blueprint(clean(name, fallbackName), w, h, l, pal.toArray(), cells);
+        List<Blueprint.Ent> ents = new ArrayList<>();
+        if (s.get("Entities") instanceof List) for (Object o : (List<Object>) s.get("Entities")) if (o instanceof Map) {
+            Map<String, Object> e = (Map<String, Object>) o;
+            Object id = e.get("Id") != null ? e.get("Id") : e.get("id");
+            Map<String, Object> data = e.get("Data") instanceof Map ? (Map<String, Object>) e.get("Data") : e;   // v3 keeps the entity in "Data"
+            entity(ents, id, e.get("Pos"), data, 0, 0, 0, w, h, l);
+        }
+        return new Blueprint(clean(name, fallbackName), w, h, l, pal.toArray(), cells, ents);
     }
 
     @SuppressWarnings("unchecked")
@@ -118,6 +125,7 @@ public final class SchemCodec {
         checkSize(sx, sy, sz);
         Pal pal = new Pal();
         int[] cells = new int[sx * sy * sz];
+        List<Blueprint.Ent> ents = new ArrayList<>();
         for (Object o : regions.values()) {
             Map<String, Object> r = (Map<String, Object>) o;
             int[] pos = xyz(r.get("Position")), size = xyz(r.get("Size"));
@@ -125,6 +133,10 @@ public final class SchemCodec {
             int ox = (size[0] < 0 ? pos[0] + size[0] + 1 : pos[0]) - mn[0];
             int oy = (size[1] < 0 ? pos[1] + size[1] + 1 : pos[1]) - mn[1];
             int oz = (size[2] < 0 ? pos[2] + size[2] + 1 : pos[2]) - mn[2];
+            if (r.get("Entities") instanceof List) for (Object eo : (List<Object>) r.get("Entities")) if (eo instanceof Map) {   // positions are from the region's corner
+                Map<String, Object> e = (Map<String, Object>) eo;
+                entity(ents, e.get("id"), e.get("Pos"), e, ox, oy, oz, sx, sy, sz);
+            }
             List<Object> plist = (List<Object>) r.get("BlockStatePalette");
             long[] bits = (long[]) r.get("BlockStates");
             if (plist == null || bits == null || plist.isEmpty()) continue;
@@ -146,7 +158,7 @@ public final class SchemCodec {
         String name = fallbackName;
         Object meta = root.get("Metadata");
         if (meta instanceof Map && ((Map<String, Object>) meta).get("Name") instanceof String) name = (String) ((Map<String, Object>) meta).get("Name");
-        return new Blueprint(clean(name, fallbackName), sx, sy, sz, pal.toArray(), cells);
+        return new Blueprint(clean(name, fallbackName), sx, sy, sz, pal.toArray(), cells, ents);
     }
 
     @SuppressWarnings("unchecked")
@@ -167,7 +179,13 @@ public final class SchemCodec {
             if (x < 0 || y < 0 || z < 0 || x >= sx || y >= sy || z >= sz || st < 0 || st >= map.length) continue;
             cells[(y * sz + z) * sx + x] = map[st];
         }
-        return new Blueprint(clean(fallbackName, "Structure"), sx, sy, sz, pal.toArray(), cells);
+        List<Blueprint.Ent> ents = new ArrayList<>();
+        if (root.get("entities") instanceof List) for (Object o : (List<Object>) root.get("entities")) if (o instanceof Map) {
+            Map<String, Object> e = (Map<String, Object>) o;
+            Map<String, Object> nbt = e.get("nbt") instanceof Map ? (Map<String, Object>) e.get("nbt") : new HashMap<String, Object>();
+            entity(ents, nbt.get("id"), e.get("pos"), nbt, 0, 0, 0, sx, sy, sz);
+        }
+        return new Blueprint(clean(fallbackName, "Structure"), sx, sy, sz, pal.toArray(), cells, ents);
     }
 
     // ------------------------------------------------------------------ old MCEdit .schematic
@@ -425,6 +443,28 @@ public final class SchemCodec {
     }
 
     @SuppressWarnings("unchecked")
+    /** Keeps an item frame, glow item frame, painting or armor stand that sits inside the build box. */
+    @SuppressWarnings("unchecked")
+    private static void entity(List<Blueprint.Ent> out, Object id, Object pos, Map<String, Object> data, int ox, int oy, int oz, int sx, int sy, int sz) {
+        if (!(id instanceof String) || !(pos instanceof List) || ((List<Object>) pos).size() < 3 || out.size() >= 4096) return;
+        String type = ((String) id).indexOf(':') < 0 ? "minecraft:" + id : (String) id;
+        if (!Blueprint.keptEntity(type)) return;
+        List<Object> p = (List<Object>) pos;
+        if (!(p.get(0) instanceof Number) || !(p.get(1) instanceof Number) || !(p.get(2) instanceof Number)) return;
+        double x = ((Number) p.get(0)).doubleValue() + ox, y = ((Number) p.get(1)).doubleValue() + oy, z = ((Number) p.get(2)).doubleValue() + oz;
+        if (x < -0.5 || y < -0.5 || z < -0.5 || x > sx + 0.5 || y > sy + 0.5 || z > sz + 0.5) return;   // not inside the build (absolute world spots and the like)
+        float yaw = 0;
+        if (data.get("Rotation") instanceof List && !((List<Object>) data.get("Rotation")).isEmpty() && ((List<Object>) data.get("Rotation")).get(0) instanceof Number)
+            yaw = ((Number) ((List<Object>) data.get("Rotation")).get(0)).floatValue();
+        String item = null;
+        if (data.get("Item") instanceof Map && ((Map<String, Object>) data.get("Item")).get("id") instanceof String) {
+            item = (String) ((Map<String, Object>) data.get("Item")).get("id");
+            if (item.indexOf(':') < 0) item = "minecraft:" + item;
+            if (item.equals("minecraft:air")) item = null;
+        }
+        out.add(new Blueprint.Ent(type, x, y, z, yaw, item));
+    }
+
     private static int[] xyz(Object o) throws BlueprintException {
         if (!(o instanceof Map)) throw new BlueprintException("That .litematic file is broken (no position or size).");
         Map<String, Object> m = (Map<String, Object>) o;

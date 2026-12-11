@@ -1,0 +1,43 @@
+package dev.buildblueprint.client;
+
+import dev.buildblueprint.core.Blueprint;
+import dev.buildblueprint.core.Session;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Item frames, glow item frames, paintings and armor stands from a schematic. They are entities, not blocks, so they are
+ * checked on their own: is there one of the right kind at its spot (and, for a frame, holding the right item)?
+ */
+public final class EntitySpots {
+    private EntitySpots() {}
+    private static List<AABB> left = new ArrayList<>();
+    /** Where decorations still have to go (drawn as outlines). */
+    public static List<AABB> left() { return left; }
+
+    /** Adds the decorations to the materials: item id -> {still to place, total}. */
+    public static void count(Blueprint bp, Session s, Minecraft mc, Map<String, int[]> per) {
+        List<AABB> out = new ArrayList<>();
+        for (Blueprint.Ent e : bp.entities) {
+            double x = s.ox + e.x, y = s.oy + e.y, z = s.oz + e.z;
+            boolean stand = e.type.endsWith("armor_stand");
+            AABB box = stand ? new AABB(x - 0.4, y, z - 0.4, x + 0.4, y + 1.98, z + 0.4) : new AABB(x - 0.55, y - 0.55, z - 0.55, x + 0.55, y + 0.55, z + 0.55);
+            boolean have = false, itemOk = e.item == null;
+            for (Entity en : mc.level.getEntities((Entity) null, box.inflate(0.2), q -> true)) {
+                if (!String.valueOf(net.minecraft.world.entity.EntityType.getKey(en.getType())).equals(e.type)) continue;
+                have = true;
+                if (e.item != null && en instanceof net.minecraft.world.entity.decoration.ItemFrame
+                        && V.itemId(((net.minecraft.world.entity.decoration.ItemFrame) en).getItem().getItem()).equals(e.item)) itemOk = true;
+            }
+            int[] r = per.computeIfAbsent(e.itemId(), (String k) -> new int[2]);
+            r[1]++; if (!have) r[0]++;
+            if (e.item != null) { int[] ri = per.computeIfAbsent(e.item, (String k) -> new int[2]); ri[1]++; if (!itemOk) ri[0]++; }
+            if (!have || !itemOk) out.add(box);
+        }
+        left = out;
+    }
+}
