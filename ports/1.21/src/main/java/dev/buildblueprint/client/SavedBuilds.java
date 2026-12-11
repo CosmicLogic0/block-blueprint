@@ -74,15 +74,15 @@ public final class SavedBuilds {
             } catch (IOException ignored) {}
         }
         for (Path folder : schematicFolders()) {
-            try (java.util.stream.Stream<Path> s = Files.list(folder)) {
-                for (Path p : (Iterable<Path>) s::iterator) if (SchemCodec.isSchematicFile(p.getFileName().toString())) addSchematic(out, seen, p);
+            try (java.util.stream.Stream<Path> s = Files.walk(folder, 4)) {   // subfolders too (a few levels deep)
+                for (Path p : (Iterable<Path>) s::iterator) if (Files.isRegularFile(p) && SchemCodec.isSchematicFile(p.getFileName().toString())) addSchematic(out, seen, p);
             } catch (IOException ignored) {}
         }
         out.sort((a, b) -> Long.compare(b.modified(), a.modified()));
         return out;
     }
 
-    /** Where other tools keep schematics for this game folder: WorldEdit and Litematica. Their files are listed too. */
+    /** Where other tools keep schematics for this game folder: WorldEdit and Litematica. Their files are listed too, subfolders included. */
     private static List<Path> schematicFolders() {
         List<Path> out = new ArrayList<>();
         Path cfg = FabricLoader.getInstance().getConfigDir(), game = cfg.getParent();
