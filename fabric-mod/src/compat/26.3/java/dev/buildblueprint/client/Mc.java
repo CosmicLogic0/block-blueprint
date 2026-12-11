@@ -21,6 +21,10 @@ public final class Mc {
         net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(s, pitch, vol));
     }
 
+    /** Adds a corner panel to the HUD, drawn just under the chat (26.4's HUD elements lost the delta argument). */
+    public static void hud(net.minecraft.resources.Identifier id, java.util.function.Consumer<net.minecraft.client.gui.GuiGraphicsExtractor> draw) {
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, id, (g, delta) -> draw.accept(g));
+    }
     /** Blocks inside a shulker box (or another box item) you carry: they count as yours. */
     public static void containerItems(net.minecraft.world.item.ItemStack st, java.util.function.BiConsumer<String, Integer> out) {
         net.minecraft.world.item.component.ItemContainerContents c = st.get(net.minecraft.core.component.DataComponents.CONTAINER);

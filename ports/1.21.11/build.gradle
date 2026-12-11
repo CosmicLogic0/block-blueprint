@@ -26,6 +26,7 @@ def oldIds = mcv != '1.21.11'                                          // Identi
 def overrides = file("${ov}/java/dev/buildblueprint/client").list() as List
 tasks.register('bbMakeSources', Sync) {
     ['main', 'menu', 'preview', 'keys', 'net', 'netfabric'].each { from("${mod}/${it}/java") { exclude overrides.collect { "**/client/" + it } } }
+    from('src/compat/java')   // this port's Mc/BbScreen: through the same name swaps (Identifier -> ResourceLocation before 1.21.11)
     into gen
     inputs.file('build.gradle')
     filter { String l -> l
@@ -46,7 +47,7 @@ tasks.register('bbMakeSources', Sync) {
     if (oldIds) filter { String l -> l.replace('net.minecraft.resources.Identifier', 'net.minecraft.resources.ResourceLocation').replaceAll(/\bIdentifier\b/, 'ResourceLocation') }
 }
 sourceSets.main {
-    java { srcDir gen; srcDir "${ov}/java"; srcDir 'src/compat/java' }
+    java { srcDir gen; srcDir "${ov}/java" }
     resources { srcDir "${mod}/main/resources"; if (file("${ov}/res").exists()) srcDir "${ov}/res" }
 }
 compileJava.dependsOn bbMakeSources
