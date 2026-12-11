@@ -25,7 +25,7 @@ import net.minecraft.network.chat.Component;
  * Free builds to download (the same open-license community builds as in the Block Blueprint app), straight from the game:
  * search, pick one to see a picture of it, press Get it, and it's in Saved builds. Every build shows who made it and its license.
  */
-public class TemplatesScreen extends Screen {
+public class TemplatesScreen extends BbScreen {
     private static final String BASE = "https://raw.githubusercontent.com/CosmicLogic0/block-blueprint/main/renderer/templates/";
 
     /** One build: file, name, kind, size, blocks, creator, license, link. */
@@ -246,7 +246,7 @@ public class TemplatesScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the templates screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the templates screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         if (all != null && shown.isEmpty() && search.getValue().isEmpty() && kind.isEmpty()) refill();
@@ -289,7 +289,7 @@ public class TemplatesScreen extends Screen {
         kindBtn.active = all != null;
         sizeBtn.active = sortBtn.active = all != null;
         randBtn.active = !shown.isEmpty();
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (hover != null) {
             List<Component> tip = new ArrayList<>();
             tip.add(Component.literal(Tr.t(hover.name)));

@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
  * players share and the invites you got - click one to join it (it appears in their spot, as a co-op build); and the
  * server's own builds (its gallery) - click one to get it into Saved builds. Ops can add the build they have loaded.
  */
-public class ServerScreen extends Screen {
+public class ServerScreen extends BbScreen {
     private final Screen parent;
     private String msg = "";
     private int shownPlayers = -1, shownBuilds = -1, shownGallery = -1, wait;
@@ -93,7 +93,7 @@ public class ServerScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the server screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the server screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw(), col = col();
@@ -106,6 +106,6 @@ public class ServerScreen extends Screen {
         if (SyncClient.players().isEmpty()) g.text(font, Tr.t(UiKit.fit(font, "Nobody else here has the mod yet.", col)), x, 62, UiKit.MUTED, false);
         if (shownBuilds == 0) g.text(font, Tr.t(UiKit.fit(font, "No shared builds yet.", col)), x + col + 10, 62, UiKit.MUTED, false);
         if (!msg.isEmpty()) UiKit.center(g, font, msg, width / 2, height - 44, msg.startsWith("Invited") || msg.startsWith("Saved") || msg.startsWith("Added") ? UiKit.GREEN : UiKit.ORANGE);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
     }
 }

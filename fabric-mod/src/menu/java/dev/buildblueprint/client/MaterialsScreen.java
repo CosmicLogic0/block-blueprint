@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
  * to place. Click a block to swap it. Bottom: the few things you do most (place, turn, saved builds, settings) and a
  * row of tools that only shows what makes sense right now (moving tools while it isn't placed, auto-build in Creative).
  */
-public class MaterialsScreen extends Screen {
+public class MaterialsScreen extends BbScreen {
     private static boolean layerTab = false;   // remembered while the game runs
     private static boolean raw = false;        // "Raw materials" view (Settings > Extras)
     private final List<Object[]> links = new ArrayList<>();   // clickable text: {int[] x0,y0,x1,y1, Runnable}
@@ -213,7 +213,7 @@ public class MaterialsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the build menu", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the build menu", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         var s = BuildBlueprintClient.SESSION;
@@ -250,7 +250,7 @@ public class MaterialsScreen extends Screen {
             lx += link(g, "Copy", lx, t + 2, UiKit.BLUE, mouseX, mouseY, this::copyList) + 10;
             if (Settings.rawMats) link(g, rawView ? "Blocks" : "Raw materials", lx, t + 2, UiKit.BLUE, mouseX, mouseY, () -> { raw = !raw; scroll = 0; });
         }
-        if (rawView) { drawRaw(g, x, w, t, rowsFit(), h, mouseX, mouseY); super.extractRenderState(g, mouseX, mouseY, delta); hoveredRow = null; hoveredEye = null; eyeAll = null; return; }
+        if (rawView) { drawRaw(g, x, w, t, rowsFit(), h, mouseX, mouseY); drawWidgets(g, mouseX, mouseY, delta); hoveredRow = null; hoveredEye = null; eyeAll = null; return; }
         int ex = x + w - 150;   // the eye column
         boolean eyeAllHov = Hide.any() && mouseX >= ex - 2 && mouseX < ex + 15 && mouseY >= t && mouseY < t + 12;
         UiKit.eye(g, ex, t + 1, !Hide.any(), eyeAllHov ? UiKit.WHITE : Hide.any() ? UiKit.ORANGE : UiKit.MUTED);
@@ -321,7 +321,7 @@ public class MaterialsScreen extends Screen {
             }
         }
 
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
 
         hoveredRow = hovered; hoveredEye = eyeHov;
         if (eyeHov != null) {

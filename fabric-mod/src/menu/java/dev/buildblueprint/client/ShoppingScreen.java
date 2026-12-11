@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
  * Gather run: click a line to tick it off once it's packed; the top line says how many inventory slots / shulker
  * boxes the rest takes.
  */
-public class ShoppingScreen extends Screen {
+public class ShoppingScreen extends BbScreen {
     private final Screen parent;
     private final boolean layer;
     private int scroll;
@@ -132,7 +132,7 @@ public class ShoppingScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the shopping list", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the shopping list", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw(), t = top(), rows = rowsFit();
@@ -177,7 +177,7 @@ public class ShoppingScreen extends Screen {
         }
         UiKit.center(g, font, msg.isEmpty() ? (Chests.remembered() == 0 ? "Open your chests once so their blocks are counted." : "Chests within 48 blocks are counted.") : msg,
                 x + w / 2, height - 38, msg.isEmpty() ? UiKit.DIM : UiKit.GREEN);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (tip != null) g.setComponentTooltipForNextFrame(font, java.util.Collections.singletonList(Component.literal(Tr.t(tip))), mouseX, mouseY);
     }
 

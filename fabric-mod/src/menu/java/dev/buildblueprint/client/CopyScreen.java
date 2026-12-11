@@ -10,7 +10,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 /** Opens when you press Insert the second time: name the copied build, choose what to leave out, and save it. */
-public class CopyScreen extends Screen {
+public class CopyScreen extends BbScreen {
     private EditBox name;
     private int blocks = -1;
     private Button groundBtn, treesBtn;
@@ -57,7 +57,7 @@ public class CopyScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the copy screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the copy screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int cx = width / 2, y = height / 2 - 40;
@@ -67,7 +67,7 @@ public class CopyScreen extends Screen {
         String info = s[0] + " x " + s[1] + " x " + s[2] + " box  ·  " + (blocks < 0 ? "?" : blocks) + " blocks";
         g.text(font, Tr.t(info), cx - font.width(Tr.t(info)) / 2, y - 30, blocks == 0 ? 0xFFFF6060 : 0xFFDDDDDD, true);
         g.text(font, Tr.t("Name:"), cx - 110, y - 12, 0xFFAAAAAA, false);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         String h = blocks == 0 ? "Nothing left in the box - adjust it or keep the ground." : "Saves to Saved builds and copies its code to your clipboard.";
         g.text(font, Tr.t(h), cx - font.width(Tr.t(h)) / 2, y + 112, 0xFF999999, true);
     }

@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
  * Co-op: build one blueprint together. Copy a code for your friends (it puts the build in this exact spot for them),
  * then everyone picks how many builders there are and which one they are. Each player only sees and counts their own part.
  */
-public class CoopScreen extends Screen {
+public class CoopScreen extends BbScreen {
     private final Screen parent;
     private String msg = "";
     private Button builders, me, splitBtn;
@@ -89,7 +89,7 @@ public class CoopScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the co-op screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the co-op screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw(), y = 50;
@@ -102,6 +102,6 @@ public class CoopScreen extends Screen {
         String part = Coop.gatherer() ? "You're the gatherer: you see the whole build and everyone's shopping list." : Coop.on() && s.loaded() ? "You build " + Coop.where(s.blueprint()) + ". You only see your part." : "Everyone sees the whole build.";
         g.text(font, Tr.t(UiKit.fit(font, part, w)), x, y + 134, UiKit.CYAN, false);
         if (!msg.isEmpty()) UiKit.center(g, font, msg, width / 2, y + 150, msg.startsWith("Copied") ? UiKit.GREEN : UiKit.ORANGE);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
     }
 }

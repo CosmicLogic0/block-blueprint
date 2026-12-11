@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
  * the server builds is this week's challenge. Get it, place it and build it: the leaderboard shows how far everyone
  * got, and who finished first. A new build every Monday.
  */
-public class ChallengeScreen extends Screen {
+public class ChallengeScreen extends BbScreen {
     private final Screen parent;
     private String msg = "";
     private int wait;
@@ -41,7 +41,7 @@ public class ChallengeScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the weekly challenge", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the weekly challenge", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw();
@@ -49,7 +49,7 @@ public class ChallengeScreen extends Screen {
         String file = SyncClient.challengeFile();
         g.text(font, Tr.t("Weekly challenge"), x, 22, UiKit.GOLD, true);
         g.text(font, Tr.t(UiKit.fit(font, SyncClient.challengeWeek(), 80)), x + w - font.width(Tr.t(UiKit.fit(font, SyncClient.challengeWeek(), 80))), 22, UiKit.MUTED, false);
-        if (file.isEmpty()) { UiKit.center(g, font, "No challenge this week: the server has no server builds yet.", width / 2, 60, UiKit.MUTED); super.extractRenderState(g, mouseX, mouseY, delta); return; }
+        if (file.isEmpty()) { UiKit.center(g, font, "No challenge this week: the server has no server builds yet.", width / 2, 60, UiKit.MUTED); drawWidgets(g, mouseX, mouseY, delta); return; }
         g.text(font, Tr.t(UiKit.fit(font, "This week: " + SyncClient.galleryName(file), w)), x, 40, UiKit.WHITE, true);
         g.text(font, Tr.t(UiKit.fit(font, "Build it in your world. The first to finish tops the board.", w)), x, 54, UiKit.TEXT, false);
         int y = 106;
@@ -74,7 +74,7 @@ public class ChallengeScreen extends Screen {
         String me = place == 0 ? "You're not on the board yet: place the build and start building." : "You: place " + place + ", " + SyncClient.challengePercent() + "% done";
         g.text(font, Tr.t(UiKit.fit(font, me, w)), x, height - 58, UiKit.CYAN, false);
         if (!msg.isEmpty()) UiKit.center(g, font, msg, width / 2, height - 44, msg.startsWith("Saved") ? UiKit.GREEN : UiKit.ORANGE);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
     }
 
     private static int parse(String s) { try { return Integer.parseInt(s); } catch (NumberFormatException e) { return 0; } }

@@ -5,6 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
 /** The few Minecraft calls that changed between versions. One copy of this file per version (src/compat/<version>). */
+@SuppressWarnings("unchecked")
 public final class Mc {
     private Mc() {}
     public static Screen screen() { return Minecraft.getInstance().gui.screen(); }
@@ -12,6 +13,15 @@ public final class Mc {
     public static InputConstants.Type keyboard() { return InputConstants.Type.KEYBOARD; }
     /** Is this keyboard key held down right now? (26.3 asks with just the key.) */
     public static boolean keyDown(int key) { return InputConstants.isKeyDown(key); }
+
+    /** Shows or hides a button or text box (the field became protected in 26.4). */
+    public static void show(net.minecraft.client.gui.components.AbstractWidget w, boolean on) { w.setVisible(on); }
+    /** Plays a menu sound; 26.4 wants a Holder. */
+    public static void uiSound(Object ev, float pitch, float vol) {
+        net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> h = ev instanceof net.minecraft.core.Holder<?> x ? (net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>) x
+            : net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder((net.minecraft.sounds.SoundEvent) ev);
+        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(h, pitch, vol));
+    }
 
     /** Blocks inside a shulker box (or another box item) you carry: they count as yours. */
     public static void containerItems(net.minecraft.world.item.ItemStack st, java.util.function.BiConsumer<String, Integer> out) {

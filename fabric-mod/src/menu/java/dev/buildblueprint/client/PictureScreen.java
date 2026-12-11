@@ -20,7 +20,7 @@ import net.minecraft.network.chat.Component;
  * Map art: the picture made so a map of the spot shows it - 1x1 up to 4x4 maps, every zoom, flat or staircase, carpets
  * or every map color - and "Build here" puts it in the world lined up with the map grid.
  */
-public class PictureScreen extends Screen {
+public class PictureScreen extends BbScreen {
     private final Screen parent;
     private PictureBuild.Picture pic;
     private String picName = "My picture";
@@ -317,7 +317,7 @@ public class PictureScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the picture screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the picture screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw();
@@ -356,7 +356,7 @@ public class PictureScreen extends Screen {
                 : count + " blocks, " + kinds + " kinds";
         g.text(font, Tr.t(UiKit.fit(font, info, cw())), cx(), mode == 2 ? 30 + 186 + 22 : 30 + 138, 0xFFDDDDDD, false);
         if (mode == 2 && mapBuild != null) g.text(font, Tr.t(UiKit.fit(font, count + " blocks, " + kinds + " colors", cw())), cx(), 30 + 186 + 33, 0xFFAAAAAA, false);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         String line = !err.isEmpty() ? err : msg;
         if (!line.isEmpty()) g.text(font, Tr.t(UiKit.fit(font, line, w - cw() - 14)), x, height - 46, err.isEmpty() ? UiKit.GREEN : 0xFFFF6060, true);
     }
