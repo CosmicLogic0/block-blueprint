@@ -1,7 +1,10 @@
 # Versions to upload to CurseForge with the next release (ids from release.yml: "1.20.1", "forge-1.20.1", ...).
 # Only list NEW versions or versions with real changes: CurseForge rejects re-uploads without changes.
 # This list is only used when this file is changed in the same push as the version bump.
-# 1.13.0 release: build replay, still listed for Quilt - every file
+# 1.14.0 release: Minecraft 26.4, item frames/paintings/armor stands, subfolders, build descriptions - every file
+26.4
+forge-26.4
+neoforge-26.4
 26.3
 26.2
 26.1
