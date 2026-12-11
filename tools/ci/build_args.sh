@@ -2,7 +2,7 @@
 # Prints the Gradle arguments that build the mod for one release row (same logic as release.yml).
 # usage: build_args.sh <mc> <loader or ""> <kind or ""> <java target> <fabric-api mc or ""> [extra gradle args]
 mc="$1"; loader="$2"; kind="$3"; target="$4"; fapi="${5:-$1}"; extra="$6"
-if [ "$mc" = "26.3" ] && [ -z "$loader" ]; then echo ""; exit 0; fi     # 26.3 Fabric uses gradle.properties
+if [ "$mc" = "26.4" ] && [ -z "$loader" ]; then echo ""; exit 0; fi     # 26.4 Fabric uses gradle.properties
 if [ "$kind" = "neo26" ]; then
   P="$mc"; case "$P" in *.*.*) ;; *) P="$P.0" ;; esac
   F=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>$P\.[0-9]+(-beta)?</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)

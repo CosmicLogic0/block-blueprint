@@ -180,7 +180,7 @@ jobs:
             dist/*.deb
             dist/latest-linux.yml
 
-  # One build per Minecraft version. 26.3 is the main release; the others are marked Beta on CurseForge.
+  # One build per Minecraft version. 26.4 is the main release; the others are marked Beta on CurseForge.
   mod:
     runs-on: ubuntu-latest
     needs: [check, app]
@@ -191,7 +191,8 @@ jobs:
       max-parallel: 8
       matrix:
         include:
-          - { mc: "26.3",    dir: fabric-mod,    run: 25, target: 25, type: release, gv: "26.3" }
+          - { mc: "26.4",    dir: fabric-mod,    run: 25, target: 25, type: release, gv: "26.4" }
+          - { mc: "26.3",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.3" }
           - { mc: "26.2",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.2" }
           - { mc: "26.1",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.1 26.1.1 26.1.2" }
           - { mc: "1.21.11", dir: ports/1.21.11, run: 21, target: 21, type: beta,    gv: "1.21.11" }
@@ -255,6 +256,8 @@ jobs:
           - { mc: "1.21.11", id: forge-1.21.11, loader: forge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.11" }
           - { mc: "1.21.10", id: neoforge-1.21.10, loader: neoforge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.10" }
           - { mc: "1.21.11", id: neoforge-1.21.11, loader: neoforge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.11" }
+          - { mc: "26.4", id: neoforge-26.4, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.4" }
+          - { mc: "26.4", id: forge-26.4, loader: forge, kind: forge26, dir: ports/forge-26, run: 25, target: 25, type: beta, gv: "26.4" }
           - { mc: "26.3", id: neoforge-26.3, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.3" }
           - { mc: "26.3", id: forge-26.3, loader: forge, kind: forge26, dir: ports/forge-26, run: 25, target: 25, type: beta, gv: "26.3" }
           - { mc: "26.2", id: neoforge-26.2, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.2" }
@@ -290,7 +293,7 @@ jobs:
         if: needs.check.outputs.only == '' || contains(needs.check.outputs.only, format(' {0} ', matrix.id || matrix.mc))
         id: fapi
         run: |
-          if [ "${{ matrix.mc }}" = "26.3" ] && [ -z "${{ matrix.loader }}" ]; then echo "args=" >> "$GITHUB_OUTPUT"; exit 0; fi   # 26.3 uses the version in gradle.properties
+          if [ "${{ matrix.mc }}" = "26.4" ] && [ -z "${{ matrix.loader }}" ]; then echo "args=" >> "$GITHUB_OUTPUT"; exit 0; fi   # 26.4 uses the version in gradle.properties
           if [ "${{ matrix.kind }}" = "neo26" ]; then
             P="${{ matrix.mc }}"; case "$P" in *.*.*) ;; *) P="$P.0" ;; esac
             F=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>$P\.[0-9]+(-beta)?</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
