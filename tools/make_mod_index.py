@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Writes renderer/templates/mod-index.tsv: the open-license templates the mod can download in game (Saved builds >
-Templates). One line each: id, file name, name, category, size (WxHxD), blocks, creator, license, source link.
+Templates). One line each: id, file name, name, category, size (WxHxD), blocks, creator, license, source link, and the
+builder's own description ("builderDesc" in index.json: only Discord builds approved from now on, at most 200 letters).
 Run after the templates change: python3 tools/make_mod_index.py
 """
 import json, pathlib
@@ -19,7 +20,8 @@ for x in json.load(open(T / 'index.json')):
         name = (proj + ' ' + name).strip()
     clean = lambda v: str(v).replace('\t', ' ').replace('\n', ' ')
     rows.append('\t'.join(clean(v) for v in [x['id'], f, name, x.get('cat', ''), 'x'.join(str(n) for n in x.get('size', [])),
-                                             x.get('blocks', 0), credit, x.get('license', ''), x.get('source', '')]))
+                                             x.get('blocks', 0), credit, x.get('license', ''), x.get('source', ''),
+                                             str(x.get('builderDesc', ''))[:200]]))
 rows.sort(key=lambda r: r.split('\t')[2].lower())
 (T / 'mod-index.tsv').write_text('\n'.join(rows) + '\n')
 print(len(rows), 'templates')
