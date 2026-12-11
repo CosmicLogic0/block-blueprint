@@ -40,7 +40,7 @@ jobs:
           FA=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE "<version>[^<]*\+26\.4</version>" | sed 's/<[^>]*>//g' | tail -1)
           echo "FA=$FA" >> out/fabric.txt
           cd fabric-mod && chmod +x gradlew
-          ./gradlew help --stacktrace --no-daemon -Pminecraft_version=26.4 -Pfabric_api_version=$FA > ../out/loom.txt 2>&1 || true
+          ./gradlew build -x test --no-daemon -Pmod_version=1.13.0 > ../out/fabric-build.txt 2>&1 || true
           cd ..
           # NeoForge side
           N=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>26\.4\.0\.[0-9]+(-beta)?</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
