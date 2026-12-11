@@ -1,0 +1,34 @@
+* What went wrong:
+A problem occurred configuring root project 'buildblueprint-forge'.
+> Could not resolve all artifacts for configuration ':detachedConfiguration2'.
+   > Could not resolve org.ow2.asm:asm:9.0.
+     Required by:
+         root project 'buildblueprint-forge'
+         root project 'buildblueprint-forge' > net.minecraftforge:accesstransformers:3.0.1
+      > Could not resolve org.ow2.asm:asm:9.0.
+         > Could not parse POM https://maven.fabricmc.net/org/ow2/asm/asm/9.0/asm-9.0.pom
+            > Could not resolve org.ow2:ow2:1.5.
+               > Could not resolve org.ow2:ow2:1.5.
+                  > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5/ow2-1.5.pom'.
+                     > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5/ow2-1.5.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.antlr:antlr4-runtime:4.9.1.
+> Could not resolve all artifacts for configuration ':detachedConfiguration2'.
+   > Could not resolve org.ow2.asm:asm:9.0.
+      > Could not resolve org.ow2.asm:asm:9.0.
+         > Could not parse POM https://maven.fabricmc.net/org/ow2/asm/asm/9.0/asm-9.0.pom
+            > Could not resolve org.ow2:ow2:1.5.
+               > Could not resolve org.ow2:ow2:1.5.
+                  > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5/ow2-1.5.pom'.
+                     > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5/ow2-1.5.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.antlr:antlr4-runtime:4.9.1.
+      > Could not resolve org.antlr:antlr4-runtime:4.9.1.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve com.electronwill.night-config:core:3.6.2.
+      > Could not resolve com.electronwill.night-config:core:3.6.2.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.6.2/core-3.6.2.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.6.2/core-3.6.2.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve com.electronwill.night-config:toml:3.6.2.
+      > Could not resolve com.electronwill.night-config:toml:3.6.2.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.6.2/toml-3.6.2.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.6.2/toml-3.6.2.pom'. Received status code 429 from server: Too Many Requests

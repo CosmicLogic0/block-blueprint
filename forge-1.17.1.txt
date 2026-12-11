@@ -1,0 +1,34 @@
+* What went wrong:
+A problem occurred configuring root project 'buildblueprint-forge'.
+> Could not isolate value dev.architectury.loom.forge.tool.ForgeToolValueSource$Parameters_Decorated@189108d8 of type ForgeToolValueSource.Parameters
+   > Could not resolve all files for configuration ':detachedConfiguration2'.
+      > Could not resolve net.sf.jopt-simple:jopt-simple:5.0.4.
+        Required by:
+            root project 'buildblueprint-forge' > net.minecraftforge:installertools:1.2.0
+         > Could not resolve net.sf.jopt-simple:jopt-simple:5.0.4.
+            > Could not parse POM https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.pom
+               > Could not resolve org.sonatype.oss:oss-parent:7.
+                  > Could not resolve org.sonatype.oss:oss-parent:7.
+                     > Could not get resource 'https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom'.
+                        > Could not HEAD 'https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom'. Received status code 429 from server: Too Many Requests
+      > Could not resolve com.google.code.gson:gson:2.8.6.
+> Could not isolate value dev.architectury.loom.forge.tool.ForgeToolValueSource$Parameters_Decorated@189108d8 of type ForgeToolValueSource.Parameters
+   > Could not resolve all files for configuration ':detachedConfiguration2'.
+      > Could not resolve net.sf.jopt-simple:jopt-simple:5.0.4.
+         > Could not resolve net.sf.jopt-simple:jopt-simple:5.0.4.
+            > Could not parse POM https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.pom
+               > Could not resolve org.sonatype.oss:oss-parent:7.
+                  > Could not resolve org.sonatype.oss:oss-parent:7.
+                     > Could not get resource 'https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom'.
+                        > Could not HEAD 'https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/7/oss-parent-7.pom'. Received status code 429 from server: Too Many Requests
+      > Could not resolve com.google.code.gson:gson:2.8.6.
+         > Could not resolve com.google.code.gson:gson:2.8.6.
+            > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.6/gson-2.8.6.pom'.
+               > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.6/gson-2.8.6.pom'. Received status code 429 from server: Too Many Requests
+      > Could not resolve net.md-5:SpecialSource:1.8.5.
+         > Could not resolve net.md-5:SpecialSource:1.8.5.
+            > Could not get resource 'https://repo.maven.apache.org/maven2/net/md-5/SpecialSource/1.8.5/SpecialSource-1.8.5.pom'.
+               > Could not GET 'https://repo.maven.apache.org/maven2/net/md-5/SpecialSource/1.8.5/SpecialSource-1.8.5.pom'. Received status code 429 from server: Too Many Requests
+      > Could not resolve de.siegmar:fastcsv:2.0.0.
+         > Could not resolve de.siegmar:fastcsv:2.0.0.
+            > Could not get resource 'https://repo.maven.apache.org/maven2/de/siegmar/fastcsv/2.0.0/fastcsv-2.0.0.pom'.
