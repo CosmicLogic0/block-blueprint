@@ -17,7 +17,7 @@ jobs:
           mkdir -p out
           M=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
           echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['latest']);print([v['id'] for v in d['versions'][:12]])" > out/versions.txt
-          for V in 26.3 26.4; do
+          for V in 26.3 26.4; do  # client jars
             U=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print([v['url'] for v in d['versions'] if v['id']=='$V'][0])")
             J=$(curl -s "$U" | python3 -c "import json,sys;print(json.load(sys.stdin)['downloads']['client']['url'])")
             curl -s -o c$V.jar "$J"
@@ -40,11 +40,16 @@ jobs:
           ./gradlew help --stacktrace --no-daemon -Pminecraft_version=26.4 -Pfabric_api_version=$FA > ../out/loom.txt 2>&1 || true
           cd ..
           # NeoForge side
-          N=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>26\.4\.[0-9]+(-beta)?</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          N=$(curl -s https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml | grep -oE "<version>26\.4\.0\.[0-9]+(-beta)?</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
           echo "neo=$N" > out/neo.txt
           curl -s -o neo.jar "https://maven.neoforged.net/releases/net/neoforged/neoforge/$N/neoforge-$N-universal.jar"
           unzip -l neo.jar | awk '{print $4}' | grep -iE 'gui|hud|layer|overlay' >> out/neo.txt
-          for C in $(unzip -l neo.jar | awk '{print $4}' | grep -iE 'client/(event/Register|gui/).*(Gui|Hud|Layer|Element)[A-Za-z]*\.class$' | sed 's/\.class$//; s#/#.#g'); do echo "=== $C" >> out/neo-javap.txt; javap -cp neo.jar:c26.4.jar "$C" >> out/neo-javap.txt 2>&1 || true; done
+          for C in $(unzip -l neo.jar | awk '{print $4}' | grep -iE 'client/(event/Register|gui/|event/Render).*(Gui|Hud|Layer|Element)[A-Za-z$]*\.class$' | sed 's/\.class$//; s#/#.#g'); do echo "=== $C" >> out/neo-javap.txt; javap -cp neo.jar:c26.4.jar "$C" >> out/neo-javap.txt 2>&1 || true; done
+          # Fabric API HUD
+          FJ=$(curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-v1/maven-metadata.xml | grep -oE "<version>[^<]*\+[0-9a-f]+</version>" | tail -1 | sed 's/<[^>]*>//g')
+          echo "rendering=$FJ" > out/fapi-hud.txt
+          curl -s -o fr.jar "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-rendering-v1/$FJ/fabric-rendering-v1-$FJ.jar"
+          for C in $(unzip -l fr.jar | awk '{print $4}' | grep 'hud/[A-Za-z]*\.class$' | sed 's/\.class$//; s#/#.#g'); do javap -cp fr.jar:c26.4.jar "$C" >> out/fapi-hud.txt 2>&1; done
           # Forge side
           F=$(curl -s https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml | grep -o "<version>26.4-[^<]*</version>" | sed 's/<[^>]*>//g' | tail -1)
           echo "forge=$F" > out/forge.txt
