@@ -149,7 +149,11 @@ public final class UiTest {
                 }
             }
             System.out.println("BBUITEST connect failed: no way to join found");
-        } catch (Throwable t) { System.out.println("BBUITEST connect failed: " + t); }
+        } catch (Throwable t) {
+            Throwable c = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
+            System.out.println("BBUITEST connect failed: " + c);
+            c.printStackTrace(System.out);
+        }
     }
 
     private static Object serverData(Class<?> sd, String ip) throws ReflectiveOperationException {
