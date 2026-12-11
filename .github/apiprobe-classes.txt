@@ -1,12 +1,4 @@
-net.minecraft.client.gui.screens.Screen
-net.minecraft.client.gui.components.AbstractWidget
-net.minecraft.client.gui.components.Renderable
-net.minecraft.client.gui.GuiGraphicsExtractor
-net.minecraft.client.Minecraft
-net.minecraft.client.Gui
-net.minecraft.client.resources.sounds.SimpleSoundInstance
-net.minecraft.sounds.SoundEvents
-com.mojang.blaze3d.platform.InputConstants
-com.mojang.blaze3d.platform.InputConstants$Type
-net.minecraft.client.KeyMapping
-net.minecraft.world.item.component.ItemContainerContents
+net.minecraft.client.gui.screens.ConnectScreen
+net.minecraft.client.multiplayer.ServerData
+net.minecraft.client.multiplayer.resolver.ServerAddress
+net.minecraft.client.multiplayer.TransferState
