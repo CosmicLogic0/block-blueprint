@@ -28,6 +28,18 @@ public class BuildBlueprintClient implements ClientModInitializer {
         Modules.init();
     }
 
+    /** /buildblueprint move <direction> [amount]: one word per direction, so they tab-complete without a custom
+     *  suggestion list (NeoForge 26.4 can't merge client commands that have one). */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<FabricClientCommandSource> moveCommand() {
+        var mv = Cmd.literal("move");
+        for (String dir : DIRECTIONS)
+            mv.then(Cmd.literal(dir)
+                .executes(ctx -> move(dir, 1))
+                .then(Cmd.argument("amount", IntegerArgumentType.integer(-512, 512))
+                    .executes(ctx -> move(dir, IntegerArgumentType.getInteger(ctx, "amount")))));
+        return mv;
+    }
+
     private static void registerCommands(CommandDispatcher<FabricClientCommandSource> d) {
         d.register(Cmd.literal("buildblueprint")
             .executes(ctx -> { openMenuOrList(); return 1; })
@@ -37,12 +49,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
                     .then(Cmd.argument("data", StringArgumentType.greedyString())
                         .executes(ctx -> load(ctx, StringArgumentType.getString(ctx, "id"), StringArgumentType.getString(ctx, "data"))))))
 
-            .then(Cmd.literal("move")
-                .then(Cmd.argument("direction", StringArgumentType.word())
-                    .suggests((c, b) -> { for (String s : DIRECTIONS) b.suggest(s); return b.buildFuture(); })
-                    .executes(ctx -> move(StringArgumentType.getString(ctx, "direction"), 1))
-                    .then(Cmd.argument("amount", IntegerArgumentType.integer(-512, 512))
-                        .executes(ctx -> move(StringArgumentType.getString(ctx, "direction"), IntegerArgumentType.getInteger(ctx, "amount"))))))
+            .then(moveCommand())
 
             .then(Cmd.literal("rotate")
                 .then(Cmd.literal("right").executes(ctx -> rotate(1)))
