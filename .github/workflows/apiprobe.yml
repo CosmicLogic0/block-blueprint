@@ -17,7 +17,7 @@ jobs:
           mkdir -p out
           M=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
           echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['latest']);print([v['id'] for v in d['versions'][:12]])" > out/versions.txt
-          for V in 26.3 26.4; do  # client jars
+          for V in 26.4; do  # client jars
             U=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print([v['url'] for v in d['versions'] if v['id']=='$V'][0])")
             J=$(curl -s "$U" | python3 -c "import json,sys;print(json.load(sys.stdin)['downloads']['client']['url'])")
             curl -s -o c$V.jar "$J"
@@ -28,6 +28,9 @@ jobs:
             unzip -l c$V.jar | awk '{print $4}' | grep '\.class$' | sort > out/classes-$V.txt
           done
           diff out/javap-26.3.txt out/javap-26.4.txt > out/javap-diff.txt || true
+          mkdir rp && cd rp && unzip -q -o ../c26.4.jar 'com/mojang/renderpearl/*' 'com/mojang/blaze3d/*' && cd ..
+          for c in $(find rp -name '*.class' | grep -iE 'vulkan|opengl|backend|window|device' ); do javap -c -p -constants "$c" 2>/dev/null | grep -E 'String |ldc' | sed "s#^#$(basename $c): #" ; done | grep -iE 'cpu|software|llvm|property|getProperty|prefer|visual|hint|glfw|opengl|vulkan|-D|backend' | sort -u > out/renderpearl-strings.txt
+          for c in $(find rp -name '*.class' | grep -iE 'GlDevice|GlBackend|Window'); do echo "== $c"; javap -c -p -constants "$c" | grep -E 'ldc|invokestatic.*glfwWindowHint|bipush|sipush|iconst|ldc_w' | head -150; done > out/gl-hints.txt
           diff out/classes-26.3.txt out/classes-26.4.txt > out/classes-diff.txt || true
           # Fabric side
           curl -s https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -oE "<version>[^<]*26\.[34][^<]*</version>" | tail -6 > out/fabric.txt
