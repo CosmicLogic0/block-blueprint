@@ -1,0 +1,102 @@
+=== net.minecraft.client.gui.screens.ConnectScreen
+Compiled from "ConnectScreen.java"
+public class net.minecraft.client.gui.screens.ConnectScreen extends net.minecraft.client.gui.screens.Screen {
+  private static final java.util.concurrent.atomic.AtomicInteger UNIQUE_THREAD_ID;
+  private static final org.slf4j.Logger LOGGER;
+  private static final long NARRATION_DELAY_MS;
+  public static final net.minecraft.network.chat.Component ABORT_CONNECTION;
+  public static final net.minecraft.network.chat.Component UNKNOWN_HOST_MESSAGE;
+  private volatile net.minecraft.network.Connection connection;
+  private io.netty.channel.ChannelFuture channelFuture;
+  private volatile boolean aborted;
+  private final net.minecraft.client.gui.screens.Screen parent;
+  private net.minecraft.network.chat.Component status;
+  private long lastNarration;
+  private final net.minecraft.network.chat.Component connectFailedTitle;
+  private net.minecraft.client.gui.screens.ConnectScreen(net.minecraft.client.gui.screens.Screen, net.minecraft.network.chat.Component);
+  public static void startConnecting(net.minecraft.client.gui.screens.Screen, net.minecraft.client.Minecraft, net.minecraft.client.multiplayer.resolver.ServerAddress, net.minecraft.client.multiplayer.ServerData, boolean, net.minecraft.client.multiplayer.TransferState);
+  private void connect(net.minecraft.client.Minecraft, net.minecraft.client.multiplayer.resolver.ServerAddress, net.minecraft.client.multiplayer.ServerData, net.minecraft.client.multiplayer.TransferState);
+  private void updateStatus(net.minecraft.network.chat.Component);
+  public void tick();
+  public boolean shouldCloseOnEsc();
+  protected void init();
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+  private void lambda$init$0(net.minecraft.client.gui.components.Button);
+  static {};
+}
+=== net.minecraft.client.multiplayer.ServerData
+Compiled from "ServerData.java"
+public class net.minecraft.client.multiplayer.ServerData {
+  private static final org.slf4j.Logger LOGGER;
+  private static final int MAX_ICON_SIZE;
+  public java.lang.String name;
+  public java.lang.String ip;
+  public net.minecraft.network.chat.Component status;
+  public net.minecraft.network.chat.Component motd;
+  public net.minecraft.network.protocol.status.ServerStatus$Players players;
+  public long ping;
+  public int protocol;
+  public net.minecraft.network.chat.Component version;
+  public java.util.List<net.minecraft.network.chat.Component> playerList;
+  private net.minecraft.client.multiplayer.ServerData$ServerPackStatus packStatus;
+  private byte[] iconBytes;
+  private net.minecraft.client.multiplayer.ServerData$Type type;
+  private int acceptedCodeOfConduct;
+  private net.minecraft.client.multiplayer.ServerData$State state;
+  public net.minecraft.client.multiplayer.ServerData(java.lang.String, java.lang.String, net.minecraft.client.multiplayer.ServerData$Type);
+  public net.minecraft.nbt.CompoundTag write();
+  public net.minecraft.client.multiplayer.ServerData$ServerPackStatus getResourcePackStatus();
+  public void setResourcePackStatus(net.minecraft.client.multiplayer.ServerData$ServerPackStatus);
+  public static net.minecraft.client.multiplayer.ServerData read(net.minecraft.nbt.CompoundTag);
+  public byte[] getIconBytes();
+  public void setIconBytes(byte[]);
+  public boolean isLan();
+  public boolean isRealm();
+  public net.minecraft.client.multiplayer.ServerData$Type type();
+  public boolean hasAcceptedCodeOfConduct(java.lang.String);
+  public void acceptCodeOfConduct(java.lang.String);
+  public void clearCodeOfConduct();
+  public void copyNameIconFrom(net.minecraft.client.multiplayer.ServerData);
+  public void copyFrom(net.minecraft.client.multiplayer.ServerData);
+  public net.minecraft.client.multiplayer.ServerData$State state();
+  public void setState(net.minecraft.client.multiplayer.ServerData$State);
+  public static byte[] validateIcon(byte[]);
+  static {};
+}
+=== net.minecraft.client.multiplayer.resolver.ServerAddress
+Compiled from "ServerAddress.java"
+public final class net.minecraft.client.multiplayer.resolver.ServerAddress {
+  public static final char USER_SEPARATOR;
+  private static final org.slf4j.Logger LOGGER;
+  private final com.google.common.net.HostAndPort hostAndPort;
+  private final net.minecraft.network.QueryProperties properties;
+  private static final net.minecraft.client.multiplayer.resolver.ServerAddress INVALID;
+  public net.minecraft.client.multiplayer.resolver.ServerAddress(java.lang.String, int, net.minecraft.network.QueryProperties);
+  private net.minecraft.client.multiplayer.resolver.ServerAddress(com.google.common.net.HostAndPort, net.minecraft.network.QueryProperties);
+  public java.lang.String getHost();
+  public int getPort();
+  public net.minecraft.client.multiplayer.resolver.ServerAddress withHostAndPort(java.lang.String, int);
+  public net.minecraft.network.QueryProperties getProperties();
+  public net.minecraft.network.ServerConnectionDetails createConnectionDetails(java.net.InetSocketAddress);
+  public static net.minecraft.client.multiplayer.resolver.ServerAddress parseString(java.lang.String);
+  public static boolean isValidAddress(java.lang.String);
+  public static int parsePort(java.lang.String);
+  public java.lang.String toString();
+  public boolean equals(java.lang.Object);
+  public int hashCode();
+  static {};
+}
+=== net.minecraft.client.multiplayer.TransferState
+Compiled from "TransferState.java"
+public final class net.minecraft.client.multiplayer.TransferState extends java.lang.Record {
+  private final java.util.Map<net.minecraft.resources.Identifier, byte[]> cookies;
+  private final java.util.Map<java.util.UUID, net.minecraft.client.multiplayer.PlayerInfo> seenPlayers;
+  private final boolean seenInsecureChatWarning;
+  public net.minecraft.client.multiplayer.TransferState(java.util.Map<net.minecraft.resources.Identifier, byte[]>, java.util.Map<java.util.UUID, net.minecraft.client.multiplayer.PlayerInfo>, boolean);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public java.util.Map<net.minecraft.resources.Identifier, byte[]> cookies();
+  public java.util.Map<java.util.UUID, net.minecraft.client.multiplayer.PlayerInfo> seenPlayers();
+  public boolean seenInsecureChatWarning();
+}

@@ -1,0 +1,117 @@
+rendering=30.0.3+766e951b5a
+Compiled from "HudElement.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement extends net.minecraft.client.gui.components.Updatable {
+  public default void update(net.minecraft.client.DeltaTracker);
+  public abstract void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+Compiled from "HudElementRegistry.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry {
+  public static void addFirst(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void addLast(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementBefore(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementAfter(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void removeElement(net.minecraft.resources.Identifier);
+  public static void replaceElement(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement>);
+}
+Compiled from "HudStatusBarHeightRegistry.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry {
+  public static void addLeft(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void addRight(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void replaceLeft(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>);
+  public static void replaceRight(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>);
+  public static int getHeight(net.minecraft.resources.Identifier);
+  public static int getElementHeight(net.minecraft.resources.Identifier);
+}
+Compiled from "StatusBarHeightProvider.java"
+public interface net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider extends java.util.function.ToIntFunction<net.minecraft.world.entity.player.Player> {
+  public abstract int getStatusBarHeight(net.minecraft.world.entity.player.Player);
+  public default int applyAsInt(net.minecraft.world.entity.player.Player);
+  public default int applyAsInt(java.lang.Object);
+}
+Compiled from "VanillaHudElements.java"
+public final class net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements {
+  public static final net.minecraft.resources.Identifier MISC_OVERLAYS;
+  public static final net.minecraft.resources.Identifier CROSSHAIR;
+  public static final net.minecraft.resources.Identifier ARMOR_BAR;
+  public static final net.minecraft.resources.Identifier HEALTH_BAR;
+  public static final net.minecraft.resources.Identifier FOOD_BAR;
+  public static final net.minecraft.resources.Identifier AIR_BAR;
+  public static final net.minecraft.resources.Identifier MOUNT_HEALTH;
+  public static final net.minecraft.resources.Identifier INFO_BAR;
+  public static final net.minecraft.resources.Identifier EXPERIENCE_LEVEL;
+  public static final net.minecraft.resources.Identifier INFO_BAR_FOREGROUND;
+  public static final net.minecraft.resources.Identifier SPECTATOR_MENU;
+  public static final net.minecraft.resources.Identifier HOTBAR;
+  public static final net.minecraft.resources.Identifier HELD_ITEM_TOOLTIP;
+  public static final net.minecraft.resources.Identifier SPECTATOR_TOOLTIP;
+  public static final net.minecraft.resources.Identifier MOB_EFFECTS;
+  public static final net.minecraft.resources.Identifier BOSS_BAR;
+  public static final net.minecraft.resources.Identifier SLEEP;
+  public static final net.minecraft.resources.Identifier DEMO_TIMER;
+  public static final net.minecraft.resources.Identifier SCOREBOARD;
+  public static final net.minecraft.resources.Identifier OVERLAY_MESSAGE;
+  public static final net.minecraft.resources.Identifier TITLE_AND_SUBTITLE;
+  public static final net.minecraft.resources.Identifier CHAT;
+  public static final net.minecraft.resources.Identifier PLAYER_LIST;
+  public static final net.minecraft.resources.Identifier SUBTITLES;
+  static {};
+}
+Compiled from "HudElementRegistryImpl.java"
+public class net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl {
+  static final java.util.List<net.minecraft.resources.Identifier> VANILLA_ELEMENT_IDS;
+  public static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl$RootLayer> ROOT_ELEMENTS;
+  public net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl();
+  public static net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl$RootLayer getRoot(net.minecraft.resources.Identifier);
+  public static void update(net.minecraft.client.DeltaTracker);
+  public static void addFirst(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void addLast(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementBefore(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void attachElementAfter(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static void removeElement(net.minecraft.resources.Identifier);
+  public static void replaceElement(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement>);
+  static void validateUnique(net.minecraft.resources.Identifier);
+  static boolean findLayer(net.minecraft.resources.Identifier, net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl$LayerVisitor);
+  static boolean visitLayers(net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl$LayerVisitor);
+  static {};
+}
+Compiled from "HudLayer.java"
+public interface net.fabricmc.fabric.impl.client.rendering.hud.HudLayer {
+  public abstract net.minecraft.resources.Identifier id();
+  public abstract net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement element(net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public abstract boolean isRemoved();
+  public static net.fabricmc.fabric.impl.client.rendering.hud.HudLayer ofVanilla(net.minecraft.resources.Identifier);
+  public static net.fabricmc.fabric.impl.client.rendering.hud.HudLayer ofElement(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement);
+  public static net.fabricmc.fabric.impl.client.rendering.hud.HudLayer of(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement, net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement>, boolean);
+}
+Compiled from "HudStatusBarHeightRegistryImpl.java"
+public final class net.fabricmc.fabric.impl.client.rendering.hud.HudStatusBarHeightRegistryImpl implements net.fabricmc.api.ClientModInitializer {
+  public static final org.slf4j.Logger LOGGER;
+  static final int DEFAULT_HEIGHT;
+  static final int HELD_ITEM_TOOLTIP_HEIGHT;
+  static final int OVERLAY_MESSAGE_HEIGHT;
+  static final int TEXT_HEIGHT_DELTA;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider INFO_BAR;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider HEALTH_BAR;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider ARMOR_BAR;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider MOUNT_HEALTH;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider FOOD_BAR;
+  static final net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider AIR_BAR;
+  static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.impl.client.rendering.hud.HudStatusBarHeightRegistryImpl$YPosProvider> VANILLA_Y_POS_PROVIDERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider> LEFT_VANILLA_HEIGHT_PROVIDERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider> RIGHT_VANILLA_HEIGHT_PROVIDERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider> LEFT_HEIGHT_PROVIDERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider> RIGHT_HEIGHT_PROVIDERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>> LEFT_HEIGHT_PROVIDER_REPLACERS;
+  static final java.util.Map<net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>> RIGHT_HEIGHT_PROVIDER_REPLACERS;
+  static java.util.Map<net.minecraft.resources.Identifier, net.fabricmc.fabric.impl.client.rendering.hud.HudStatusBarHeightRegistryImpl$YPosProvider> yPosProviders;
+  public net.fabricmc.fabric.impl.client.rendering.hud.HudStatusBarHeightRegistryImpl();
+  public void onInitializeClient();
+  public static void addLeft(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void addRight(net.minecraft.resources.Identifier, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider);
+  public static void replaceLeft(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>);
+  public static void replaceRight(net.minecraft.resources.Identifier, java.util.function.Function<net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider, net.fabricmc.fabric.api.client.rendering.v1.hud.StatusBarHeightProvider>);
+  public static int getHeight(net.minecraft.resources.Identifier);
+  public static int getElementHeight(net.minecraft.resources.Identifier);
+  static void init();
+  static {};
+}
