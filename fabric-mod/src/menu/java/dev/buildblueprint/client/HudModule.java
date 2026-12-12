@@ -18,8 +18,7 @@ public final class HudModule {
     private static final int W = 168;
 
     public static void init() {
-        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath("buildblueprint", "materials"), (g, delta) -> Safe.run("the corner list", () -> {
+        Mc.hud(Identifier.fromNamespaceAndPath("buildblueprint", "materials"), g -> Safe.run("the corner list", () -> {
             Minecraft mc = Minecraft.getInstance();
             var s = BuildBlueprintClient.SESSION;
             if (mc.player != null && Copier.active && Mc.screen() == null) { copyPanel(g, mc); return; }

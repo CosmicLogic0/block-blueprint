@@ -66,8 +66,8 @@ jobs:
           ARGS=$(bash "$GITHUB_WORKSPACE/tools/ci/build_args.sh" "${{ matrix.mc }}" "${{ matrix.loader }}" "${{ matrix.kind }}" "${{ matrix.target }}" "${{ matrix.fapi }}" "${{ matrix.extra }}")
           V=$(node -p "require('$GITHUB_WORKSPACE/package.json').version")
           chmod +x gradlew && rm -rf build/libs
-          ./gradlew build -x test -Pmod_version="$V" $ARGS --no-daemon -q
           mkdir -p "$GITHUB_WORKSPACE/jar"
+          ./gradlew build -x test -Pmod_version="$V" $ARGS --no-daemon -q > "$GITHUB_WORKSPACE/jar/build-log.txt" 2>&1 || { tail -60 "$GITHUB_WORKSPACE/jar/build-log.txt"; exit 0; }
           for f in build/libs/buildblueprint-*.jar; do case "$f" in *-dev.jar|*-sources.jar|*-javadoc.jar) ;; *) cp "$f" "$GITHUB_WORKSPACE/jar/" ;; esac; done
           # No jar may carry anything under net/fabricmc: those names belong to Fabric itself (a second copy crashes packs that have it)
           if unzip -l "$GITHUB_WORKSPACE"/jar/*.jar | grep -q "net/fabricmc/"; then echo "::error::net/fabricmc classes in the Forge/NeoForge jar"; rm -f "$GITHUB_WORKSPACE"/jar/*.jar; exit 1; fi
@@ -128,7 +128,7 @@ jobs:
         run: |
           J=$(ls jar/*.jar 2>/dev/null | head -1)
           mkdir -p result
-          if [ -z "$J" ]; then echo "FAIL ${{ matrix.name }}: the mod did not build" > "result/${{ matrix.name }}.txt"; exit 0; fi
+          if [ -z "$J" ]; then echo "FAIL ${{ matrix.name }}: the mod did not build" > "result/${{ matrix.name }}.txt"; tail -40 jar/build-log.txt >> "result/${{ matrix.name }}.txt" 2>/dev/null; exit 0; fi
           bash tools/ci/launch_real.sh "$J" "${{ matrix.gv }}" "${{ matrix.loader }}" result "${{ matrix.name }}"
           cp game.log "result/${{ matrix.name }}.log" 2>/dev/null || true
       - uses: actions/upload-artifact@v4

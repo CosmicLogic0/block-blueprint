@@ -893,7 +893,7 @@ async function main() {
     const q = tplQuery.trim().toLowerCase();
     const MCB = 'Minecraft Buildings', sel = $('#mcbGroup'); if (sel) sel.style.display = tplCat === MCB ? '' : 'none';
     const list = tplIndex.filter((t) => (tplCat === 'All' ? t.cat !== MCB : t.cat === tplCat) && (tplCat !== MCB || !tplGroup || t.group === tplGroup)
-      && (!q || (t.name + ' ' + t.desc + ' ' + t.cat).toLowerCase().includes(q)));
+      && (!q || (t.name + ' ' + t.desc + ' ' + (t.builderDesc || '') + ' ' + t.cat).toLowerCase().includes(q)));
     const g = $('#tplGrid'); g.textContent = '';
     for (const t of list) {
       const d = document.createElement('div'); d.className = 'tcard';
@@ -983,6 +983,7 @@ async function main() {
     tplCur = t;
     $('#tplGrid').classList.add('hidden'); $('#tplTabs').classList.add('hidden'); $('#tplDetail').classList.remove('hidden');
     $('#tdCat').textContent = t.cat; $('#tdName').textContent = t.name; $('#tdDesc').textContent = t.desc;
+    $('#tdNote').textContent = t.builderDesc ? `“${String(t.builderDesc).slice(0, 200)}” — the builder` : ''; $('#tdNote').style.display = t.builderDesc ? '' : 'none';
     $('#tdStats').textContent = `${t.size.join(' × ')} blocks wide/tall/deep · ${t.blocks.toLocaleString()} blocks · ${t.types} block types`;
     $('#tdMats').textContent = '';
     tplCells = await loadTplCells(t.id);

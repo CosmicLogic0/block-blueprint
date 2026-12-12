@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  * 876 blocks"), press Swap. Double-click swaps straight away; Enter swaps the picked block.
  * "Remove from build" takes that block out of the build altogether (snow on a roof, say).
  */
-public class SwapScreen extends Screen {
+public class SwapScreen extends BbScreen {
     private final Screen parent;
     private final String itemId;           // the row clicked in the materials list
     private final String blockId;          // the block that item places
@@ -167,7 +167,7 @@ public class SwapScreen extends Screen {
     @Override public void onClose() { Materials.refresh(); Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the swap screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the swap screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw();
@@ -237,7 +237,7 @@ public class SwapScreen extends Screen {
         }
         swapBtn.active = pick != null;
         undoBtn.active = BuildBlueprintClient.SESSION.canUndoSwap();
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (hover != null && !dragging) {
             List<Component> tip = new ArrayList<>();
             tip.add(Component.literal(Tr.t(hover.name())).withStyle(ChatFormatting.WHITE));

@@ -133,7 +133,13 @@ public final class UiTest {
                     if (p[i] == sd) a[i] = serverData(sd, host + ":" + port);
                     else if (p[i] == boolean.class) a[i] = false;
                     else {
-                        try { a[i] = p[i].getConstructor(String.class, int.class).newInstance(host, port); } catch (NoSuchMethodException e) { a[i] = null; }
+                        try { a[i] = p[i].getConstructor(String.class, int.class).newInstance(host, port); } catch (NoSuchMethodException e) {
+                            a[i] = null;   // 26.4: ServerAddress is made by a static method that reads "host:port"
+                            for (java.lang.reflect.Method f : p[i].getDeclaredMethods())
+                                if (java.lang.reflect.Modifier.isStatic(f.getModifiers()) && f.getReturnType() == p[i] && f.getParameterCount() == 1 && f.getParameterTypes()[0] == String.class) {
+                                    f.setAccessible(true); a[i] = f.invoke(null, host + ":" + port); break;
+                                }
+                        }
                     }
                 }
                 m.setAccessible(true);
@@ -149,7 +155,11 @@ public final class UiTest {
                 }
             }
             System.out.println("BBUITEST connect failed: no way to join found");
-        } catch (Throwable t) { System.out.println("BBUITEST connect failed: " + t); }
+        } catch (Throwable t) {
+            Throwable c = t instanceof java.lang.reflect.InvocationTargetException && t.getCause() != null ? t.getCause() : t;
+            System.out.println("BBUITEST connect failed: " + c);
+            c.printStackTrace(System.out);
+        }
     }
 
     private static Object serverData(Class<?> sd, String ip) throws ReflectiveOperationException {

@@ -25,7 +25,7 @@ import net.minecraft.world.level.material.MapColor;
  * or schematic files (.schem, .litematic, .nbt). Search the list, look at a build in a turnable 3D preview (or top /
  * front view), then load it into the world. Rename, delete (asks twice), copy its code or save it as a .schem file.
  */
-public class SavedBuildsScreen extends Screen {
+public class SavedBuildsScreen extends BbScreen {
     private List<SavedBuilds.Entry> all, builds;   // everything / what the search shows
     private EditBox search;
     private boolean confirmDelete = false;
@@ -108,10 +108,10 @@ public class SavedBuildsScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, shortL ? ".schem" : "Save .schem", aw - 8)), b -> exportSchem()).bounds(ax + 3 * (aw + 4), ay, aw, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Save this build as a .schem file (BlockBlueprint/schematics in your user folder) for WorldEdit, Litematica, Axiom...")))).build());
         nameBox = new EditBox(font, x + 2, B() - 20, Math.min(220, pvW() - 80), 16, Component.literal(Tr.t("Name")));
-        nameBox.setMaxLength(40); nameBox.visible = false;
+        nameBox.setMaxLength(40); Mc.show(nameBox, false);
         addRenderableWidget(nameBox);
         saveName = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Save", 60 - 8)), b -> finishRename()).bounds(x + Math.min(224, pvW() - 76), B() - 22, 60, 20).build());
-        saveName.visible = false;
+        Mc.show(saveName, false);
     }
     private int ticks = 0;
     /** Builds sent from the desktop app show up without reopening the menu. */
@@ -253,13 +253,13 @@ public class SavedBuildsScreen extends Screen {
     }
     private void startRename() {
         SavedBuilds.Entry e = cur(); if (e == null) return;
-        renaming = true; nameBox.visible = true; saveName.visible = true; nameBox.setValue(e.name()); setFocused(nameBox);
+        renaming = true; Mc.show(nameBox, true); Mc.show(saveName, true); nameBox.setValue(e.name()); setFocused(nameBox);
     }
     private void finishRename() {
         SavedBuilds.Entry e = cur(); if (e == null || !renaming) return;
         String n = nameBox.getValue().trim(); if (n.isEmpty()) return;
         try { SavedBuilds.rename(e, n); all = SavedBuilds.list(); filter(); msg = "Renamed to \"" + n + "\"."; err = ""; } catch (Exception ex) { err = ex.getMessage(); }
-        renaming = false; nameBox.visible = false; saveName.visible = false;
+        renaming = false; Mc.show(nameBox, false); Mc.show(saveName, false);
     }
     private void deleteSel() {
         SavedBuilds.Entry e = cur(); if (e == null) return;
@@ -270,7 +270,7 @@ public class SavedBuildsScreen extends Screen {
 
     // ---- input
     @Override public boolean keyPressed(KeyEvent e) {
-        if (renaming) { if (e.key() == 257 || e.key() == 335) { finishRename(); return true; } if (e.key() == 256) { renaming = false; nameBox.visible = false; saveName.visible = false; return true; } return super.keyPressed(e); }
+        if (renaming) { if (e.key() == 257 || e.key() == 335) { finishRename(); return true; } if (e.key() == 256) { renaming = false; Mc.show(nameBox, false); Mc.show(saveName, false); return true; } return super.keyPressed(e); }
         if (search != null && search.isFocused()) return super.keyPressed(e);   // typing in the search box
         if (Modules.menuKey != null && Modules.menuKey.matches(e)) { onClose(); return true; }
         if (e.hasControlDown() && e.key() == 86) { paste(); return true; }   // Ctrl+V
@@ -311,7 +311,7 @@ public class SavedBuildsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the saved builds menu", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the saved builds menu", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int lx = M(), lw = listW(), t = T();
@@ -359,7 +359,7 @@ public class SavedBuildsScreen extends Screen {
             } catch (Exception ex) { g.text(font, Tr.t("Can't read this build: " + ex.getMessage()), pvX() + 6, pvY() + 6, 0xFFFF5555, true); }
         } else g.text(font, Tr.t("Paste a build to see it here"), pvX() + pvW() / 2 - 70, pvY() + pvH() / 2, 0xFFDDDDDD, true);
 
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         String line = !err.isEmpty() ? err : msg;
         if (!line.isEmpty()) g.text(font, Tr.t(line), width / 2 - font.width(Tr.t(line)) / 2, height - 10 - 0, !err.isEmpty() ? 0xFFFF5555 : 0xFF55FF55, true);
     }

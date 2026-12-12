@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
  * Turn it, change the speed, and record your screen to share it. Blocks that were there before you started come first;
  * blocks the mod never saw you place come last, bottom layer first.
  */
-public class ReplayScreen extends Screen {
+public class ReplayScreen extends BbScreen {
     private final Screen parent;
     private final BuildPicture pic = new BuildPicture();
     private static final int[] SECONDS = {10, 20, 40, 80};
@@ -80,13 +80,13 @@ public class ReplayScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the replay", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the replay", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = 12, y = 26, w = width - 24, h = height - 64;
         g.fill(0, 0, width, height, 0xFF10131C);
         g.text(font, Tr.t("Replay"), x, 10, UiKit.GOLD, true);
-        if (bp == null || order == null) { UiKit.center(g, font, "Load and place a build to watch its replay.", width / 2, height / 2, UiKit.MUTED); super.extractRenderState(g, mouseX, mouseY, delta); return; }
+        if (bp == null || order == null) { UiKit.center(g, font, "Load and place a build to watch its replay.", width / 2, height / 2, UiKit.MUTED); drawWidgets(g, mouseX, mouseY, delta); return; }
         String name = bp.name == null ? "Blueprint" : bp.name;
         g.text(font, Tr.t(UiKit.fit(font, name, w - 140)), x + 52, 10, UiKit.WHITE, true);
         g.fill(x, y, x + w, y + h, 0xFF1E4F8F);
@@ -101,6 +101,6 @@ public class ReplayScreen extends Screen {
         String how = rec == 0 ? "Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you."
                 : rec < order.length - start ? rec + " blocks in the order you placed them, the rest layer by layer" : rec + " blocks in the order you placed them";
         g.text(font, Tr.t(UiKit.fit(font, how, w)), x + 4, y + h - 11, 0xCCFFFFFF, false);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
     }
 }

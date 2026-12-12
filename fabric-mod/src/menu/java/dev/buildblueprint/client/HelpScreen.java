@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
  * "How it works": eight short pages with a small picture each, one idea per page. Opened with the i button in the build
  * menu, the swap screen and Settings. Left: the page list. Right: the page. Bottom: Back / Next / Done.
  */
-public class HelpScreen extends Screen {
+public class HelpScreen extends BbScreen {
     private final Screen parent;
     private int page;
     private Button prev, next;
@@ -156,14 +156,14 @@ public class HelpScreen extends Screen {
         if (tour) {
             if (prev != null) { prev.active = step > 0; next.active = step < TOUR.length - 1; }
             if (done != null) done.setMessage(Component.literal(UiKit.fit(font, step == TOUR.length - 1 ? "Finish" : "Skip tour", 72)));
-            if (server != null) server.visible = false;
-            if (again != null) again.visible = false;
+            if (server != null) Mc.show(server, false);
+            if (again != null) Mc.show(again, false);
             return;
         }
-        if (again != null) again.visible = page == 0;
+        if (again != null) Mc.show(again, page == 0);
         for (int i = 0; i < tabs.size(); i++) tabs.get(i).active = i != page;
         if (prev != null) { prev.active = page > 0; next.active = page < TITLES.length - 1; }
-        if (server != null) server.visible = page == SERVER_PAGE;
+        if (server != null) Mc.show(server, page == SERVER_PAGE);
     }
 
     @Override public boolean keyPressed(KeyEvent e) {
@@ -194,7 +194,7 @@ public class HelpScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the help screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the help screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         int x = px(), w = pw();
@@ -230,7 +230,7 @@ public class HelpScreen extends Screen {
             for (String l : wrap(Tr.t(line), tw)) { g.text(font, Tr.t(l), cx + 8, ty, l.startsWith("-") || l.startsWith("  ") ? 0xFFCCCCCC : UiKit.TEXT, false); ty += 11; }
             ty += 4;
         }
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (page == SERVER_PAGE && serverMsg != null) g.text(font, Tr.t(UiKit.fit(font, serverMsg, cw - 16)), cx + 8, height - 68, UiKit.GREEN, true);
     }
 

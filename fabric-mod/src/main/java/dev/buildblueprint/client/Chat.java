@@ -32,7 +32,7 @@ public final class Chat {
     public static void play(boolean big, int which) {
         if (!Settings.sounds) return;
         String name = (big ? BUILD_SOUNDS : LAYER_SOUNDS)[Math.max(0, Math.min(which, (big ? BUILD_SOUNDS : LAYER_SOUNDS).length - 1))];
-        net.minecraft.sounds.SoundEvent ev;
+        Object ev;   // a SoundEvent, or a Holder of one (26.4)
         switch (name) {
             case "Level up": ev = net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP; break;
             case "Challenge": ev = net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE; break;
@@ -44,7 +44,7 @@ public final class Chat {
         float pitch = name.equals("Orb") ? 1.2f : 1f, vol = Math.max(0, Math.min(100, Settings.soundVolume)) / 100f;
         if (vol <= 0) return;
         try {
-            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(ev, pitch, vol));
+            Mc.uiSound(ev, pitch, vol);
         } catch (Exception ignored) {}
     }
 

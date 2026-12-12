@@ -13,6 +13,22 @@ public final class Mc {
     /** Is this keyboard key held down right now? (26.3 asks with just the key.) */
     public static boolean keyDown(int key) { return InputConstants.isKeyDown(key); }
 
+    /** Shows or hides a button or text box. */
+    public static void show(net.minecraft.client.gui.components.AbstractWidget w, boolean on) { w.visible = on; }
+    /** Plays a menu sound. */
+    public static void uiSound(Object ev, float pitch, float vol) {
+        net.minecraft.sounds.SoundEvent s = ev instanceof net.minecraft.core.Holder<?> x ? (net.minecraft.sounds.SoundEvent) x.value() : (net.minecraft.sounds.SoundEvent) ev;
+        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(s, pitch, vol));
+    }
+
+    /** Adds a corner panel to the HUD, drawn just under the chat (26.4's HUD elements lost the delta argument). */
+    public static void hud(net.minecraft.resources.Identifier id, java.util.function.Consumer<net.minecraft.client.gui.GuiGraphicsExtractor> draw) {
+        net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.attachElementBefore(net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements.CHAT, id, (g, delta) -> draw.accept(g));
+    }
+    /** Draws on top of a screen after it is drawn (26.4's screen event lost the mouse and delta arguments). */
+    public static void afterScreenDraw(net.minecraft.client.gui.screens.Screen screen, java.util.function.BiConsumer<net.minecraft.client.gui.screens.Screen, net.minecraft.client.gui.GuiGraphicsExtractor> draw) {
+        net.fabricmc.fabric.api.client.screen.v1.ScreenEvents.afterExtract(screen).register((sc, g, mx, my, d) -> draw.accept(sc, g));
+    }
     /** Blocks inside a shulker box (or another box item) you carry: they count as yours. */
     public static void containerItems(net.minecraft.world.item.ItemStack st, java.util.function.BiConsumer<String, Integer> out) {
         net.minecraft.world.item.component.ItemContainerContents c = st.get(net.minecraft.core.component.DataComponents.CONTAINER);

@@ -240,6 +240,7 @@ public final class Materials {
             int[] e = per.computeIfAbsent(r.itemId(), q -> new int[2]);
             e[0] += left[c] * r.count(); e[1] += tot[c] * r.count();
         }
+        EntitySpots.count(bp, s, mc, per);   // item frames, paintings, armor stands
         Map<String, Integer> inv = PlayerInfo.inventoryCounts();
         rows = toRows(per, inv);
         Layers.auto(perLayer);

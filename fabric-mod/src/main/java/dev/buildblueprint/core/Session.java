@@ -106,7 +106,7 @@ public final class Session {
     private static Blueprint withPalette(Blueprint bp, java.util.function.UnaryOperator<String> fn) {
         String[] pal = new String[bp.palette.length];
         for (int i = 0; i < pal.length; i++) pal[i] = fn.apply(bp.palette[i]);
-        return new Blueprint(bp.name, bp.sx, bp.sy, bp.sz, pal, bp.cells);
+        return new Blueprint(bp.name, bp.sx, bp.sy, bp.sz, pal, bp.cells, bp.entities);
     }
     /** Restore a saved session exactly (used when you rejoin a world). */
     public void restore(Blueprint bp, int x, int y, int z, int layer, boolean locked) {

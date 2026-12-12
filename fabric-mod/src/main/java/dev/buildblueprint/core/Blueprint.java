@@ -11,10 +11,37 @@ public final class Blueprint {
     public final String[] palette;
     /** 0 = air, n = palette[n-1]. Index = (y * sz + z) * sx + x. */
     public final int[] cells;
+    /** Decorations that are entities, not blocks: item frames, glow item frames, paintings and armor stands (from schematics). */
+    public final java.util.List<Ent> entities;
+
+    /** One decoration entity. x/y/z are inside the build box (0..sx etc., not whole blocks); item is what an item frame holds. */
+    public static final class Ent {
+        public final String type, item;
+        public final double x, y, z;
+        public final float yaw;
+        public Ent(String type, double x, double y, double z, float yaw, String item) {
+            this.type = type; this.x = x; this.y = y; this.z = z; this.yaw = yaw; this.item = item;
+        }
+        /** The item you place it with: item frame, glow item frame, painting or armor stand. */
+        public String itemId() { return type; }
+    }
+
+    /** Entity ids Build Blueprint keeps (mobs and the like are left out). */
+    public static boolean keptEntity(String id) {
+        return "minecraft:item_frame".equals(id) || "minecraft:glow_item_frame".equals(id) || "minecraft:painting".equals(id) || "minecraft:armor_stand".equals(id);
+    }
 
     public Blueprint(String name, int sx, int sy, int sz, String[] palette, int[] cells) {
-        this.name = name; this.sx = sx; this.sy = sy; this.sz = sz; this.palette = palette; this.cells = cells;
+        this(name, sx, sy, sz, palette, cells, java.util.Collections.<Ent>emptyList());
     }
+
+    public Blueprint(String name, int sx, int sy, int sz, String[] palette, int[] cells, java.util.List<Ent> entities) {
+        this.name = name; this.sx = sx; this.sy = sy; this.sz = sz; this.palette = palette; this.cells = cells;
+        this.entities = entities == null ? java.util.Collections.<Ent>emptyList() : entities;
+    }
+
+    /** The same build with another name / palette / cells, keeping the decorations. */
+    public Blueprint with(String name, String[] palette, int[] cells) { return new Blueprint(name, sx, sy, sz, palette, cells, entities); }
 
     public int index(int x, int y, int z) { return (y * sz + z) * sx + x; }
 
@@ -59,7 +86,13 @@ public final class Blueprint {
                     }
             cur = next; cx = nx; cz = nz;
         }
-        return new Blueprint(name, cx, sy, cz, pal, cur);
+        java.util.List<Ent> ents = new java.util.ArrayList<>();
+        for (Ent e : entities) {
+            double ex = e.x, ez = e.z; int w = sx, d = sz;
+            for (int step = 0; step < t; step++) { double nx = d - ez, nz = ex; ex = nx; ez = nz; int tmp = w; w = d; d = tmp; }
+            ents.add(new Ent(e.type, ex, e.y, ez, e.yaw + 90f * t, e.item));
+        }
+        return new Blueprint(name, cx, sy, cz, pal, cur, ents);
     }
 
     /** Mirror image, flipped east <-> west. */
@@ -69,7 +102,9 @@ public final class Blueprint {
         int[] out = new int[cells.length];
         for (int y = 0; y < sy; y++) for (int z = 0; z < sz; z++) for (int x = 0; x < sx; x++)
             out[index(sx - 1 - x, y, z)] = cells[index(x, y, z)];
-        return new Blueprint(name, sx, sy, sz, pal, out);
+        java.util.List<Ent> ents = new java.util.ArrayList<>();
+        for (Ent e : entities) ents.add(new Ent(e.type, sx - e.x, e.y, e.z, -e.yaw, e.item));
+        return new Blueprint(name, sx, sy, sz, pal, out, ents);
     }
 
     /** A copy with every block whose state matches taken out (left empty). */
@@ -78,7 +113,7 @@ public final class Blueprint {
         for (int i = 0; i < d.length; i++) d[i] = drop.test(palette[i]);
         int[] out = cells.clone();
         for (int k = 0; k < out.length; k++) if (out[k] != 0 && d[out[k] - 1]) out[k] = 0;
-        return new Blueprint(name, sx, sy, sz, palette, out);
+        return new Blueprint(name, sx, sy, sz, palette, out, entities);
     }
 
     /** What the player must hold: item id -> count (air, fluids and second halves excluded). */
@@ -90,6 +125,10 @@ public final class Blueprint {
             if (perPalette[i] == 0) continue;
             MaterialMap.Req r = MaterialMap.of(palette[i]);
             if (r != null) out.merge(r.itemId(), r.count() * perPalette[i], Integer::sum);
+        }
+        for (Ent e : entities) {   // item frames, paintings, armor stands, and what the frames hold
+            out.merge(e.itemId(), 1, Integer::sum);
+            if (e.item != null) out.merge(e.item, 1, Integer::sum);
         }
         return out;
     }

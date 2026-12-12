@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
  * "More" has the fine-tuning, "Extras" has helpers that are off until you turn them on. Every button says what it does
  * when you hover it.
  */
-public class SettingsScreen extends Screen {
+public class SettingsScreen extends BbScreen {
     private final Screen parent;
     static boolean more = false;   // which page, remembered while the game runs
     static boolean extras = false; // the "Extras" page: helpers that are off until you turn them on
@@ -150,14 +150,14 @@ public class SettingsScreen extends Screen {
     @Override public void onClose() { Settings.save(); Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the settings menu", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the settings menu", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         UiKit.center(g, font, "Build Blueprint settings", width / 2, 12, UiKit.GOLD);
         int cols = cols(), cw = cols == 2 ? colW() : Math.min(260, width - 40), rows = (opts.size() + cols - 1) / cols;
         int w = cols * cw + (cols - 1) * 6 + 12;
         UiKit.panel(g, width / 2 - w / 2, top() - 6, w, rows * 24 + 8, colors ? UiKit.CYAN : extras ? UiKit.GREEN : more ? UiKit.BLUE : UiKit.GOLD);
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (reported != null) UiKit.center(g, font, UiKit.fit(font, reported, width - 16), width / 2, height - 40, UiKit.GREEN);
         else UiKit.center(g, font, "Hover a button to see what it does.", width / 2, height - 40, UiKit.DIM);
     }

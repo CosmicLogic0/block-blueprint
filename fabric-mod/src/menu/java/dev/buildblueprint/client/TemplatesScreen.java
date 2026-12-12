@@ -25,13 +25,24 @@ import net.minecraft.network.chat.Component;
  * Free builds to download (the same open-license community builds as in the Block Blueprint app), straight from the game:
  * search, pick one to see a picture of it, press Get it, and it's in Saved builds. Every build shows who made it and its license.
  */
-public class TemplatesScreen extends Screen {
+public class TemplatesScreen extends BbScreen {
     private static final String BASE = "https://raw.githubusercontent.com/CosmicLogic0/block-blueprint/main/renderer/templates/";
 
-    /** One build: file, name, kind, size, blocks, creator, license, link. */
+    /** One build: file, name, kind, size, blocks, creator, license, link, and the builder's own description (Discord builds, may be empty). */
     private static final class T {
-        final String file, name, cat, size, by, license, link; final int blocks;
-        T(String[] c) { file = c[1]; name = c[2]; cat = c[3]; size = c[4]; blocks = parse(c[5]); by = c[6]; license = c[7]; link = c.length > 8 ? c[8] : ""; }
+        final String file, name, cat, size, by, license, link, desc; final int blocks;
+        T(String[] c) { file = c[1]; name = c[2]; cat = c[3]; size = c[4]; blocks = parse(c[5]); by = c[6]; license = c[7]; link = c.length > 8 ? c[8] : ""; desc = c.length > 9 ? c[9].trim() : ""; }
+    }
+    /** Splits a description into lines of about n letters (at spaces). */
+    private static List<String> wrap(String text, int n) {
+        List<String> out = new ArrayList<>(); StringBuilder line = new StringBuilder();
+        for (String word : text.split(" ")) {
+            if (line.length() > 0 && line.length() + 1 + word.length() > n) { out.add(line.toString()); line.setLength(0); }
+            if (line.length() > 0) line.append(' ');
+            line.append(word);
+        }
+        if (line.length() > 0) out.add(line.toString());
+        return out;
     }
     private static int parse(String s) { try { return Integer.parseInt(s.trim()); } catch (Exception e) { return 0; } }
 
@@ -135,7 +146,7 @@ public class TemplatesScreen extends Screen {
         if (all != null) for (T t : all) {
             if (!kind.isEmpty() && !t.cat.equals(kind)) continue;
             if (!fits(t)) continue;
-            if (!q.isEmpty() && !(t.name.toLowerCase(Locale.ROOT).contains(q) || t.by.toLowerCase(Locale.ROOT).contains(q) || t.cat.toLowerCase(Locale.ROOT).contains(q))) continue;
+            if (!q.isEmpty() && !(t.name.toLowerCase(Locale.ROOT).contains(q) || t.by.toLowerCase(Locale.ROOT).contains(q) || t.cat.toLowerCase(Locale.ROOT).contains(q) || t.desc.toLowerCase(Locale.ROOT).contains(q))) continue;
             out.add(t);
         }
         if (sort == 1) out.sort((a, b) -> Integer.compare(a.blocks, b.blocks));
@@ -246,7 +257,7 @@ public class TemplatesScreen extends Screen {
     @Override public void onClose() { Mc.setScreen(parent); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the templates screen", () -> draw(g, mouseX, mouseY, delta)); }
+    protected void drawScreen(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) { Safe.run("the templates screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
         if (all != null && shown.isEmpty() && search.getValue().isEmpty() && kind.isEmpty()) refill();
@@ -289,11 +300,12 @@ public class TemplatesScreen extends Screen {
         kindBtn.active = all != null;
         sizeBtn.active = sortBtn.active = all != null;
         randBtn.active = !shown.isEmpty();
-        super.extractRenderState(g, mouseX, mouseY, delta);
+        drawWidgets(g, mouseX, mouseY, delta);
         if (hover != null) {
             List<Component> tip = new ArrayList<>();
             tip.add(Component.literal(Tr.t(hover.name)));
             tip.add(Component.literal(Tr.t("By " + hover.by + " (" + hover.license + ")")));
+            if (!hover.desc.isEmpty()) for (String part : wrap("\"" + hover.desc + "\"", 44)) tip.add(Component.literal(part));
             if (!hover.link.isEmpty()) tip.add(Component.literal(Tr.t(hover.link)));
             g.setComponentTooltipForNextFrame(font, tip, mouseX, mouseY);
         }
