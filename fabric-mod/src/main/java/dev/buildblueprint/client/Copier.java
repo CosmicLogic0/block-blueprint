@@ -164,7 +164,7 @@ public final class Copier {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (int y = 0; y < sy; y++) for (int z = 0; z < sz; z++) for (int x = 0; x < sx; x++) {
             BlockState st = mc.level.getBlockState(pos.set(x0 + x, y0 + y, z0 + z));
-            if (st.isAir() || st.getBlock() instanceof LiquidBlock) continue;
+            if (st.isAir() || (st.getBlock() instanceof LiquidBlock && !st.getFluidState().isSource())) continue;   // keep water / lava sources, not flowing water
             grid[(y * sz + z) * sx + x] = st;
         }
         int groundTop = skipGround ? removeGround(grid, sx, sy, sz) : -1;
