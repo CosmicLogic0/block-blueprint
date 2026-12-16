@@ -10,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Item frames, glow item frames, paintings and armor stands from a schematic. They are entities, not blocks, so they are
+ * Item frames, glow item frames, paintings, armor stands, boats and minecarts from a schematic. They are entities, not blocks, so they are
  * checked on their own: is there one of the right kind at its spot (and, for a frame, holding the right item)?
  */
 public final class EntitySpots {
@@ -24,11 +24,13 @@ public final class EntitySpots {
         List<AABB> out = new ArrayList<>();
         for (Blueprint.Ent e : bp.entities) {
             double x = s.ox + e.x, y = s.oy + e.y, z = s.oz + e.z;
-            boolean stand = e.type.endsWith("armor_stand");
-            AABB box = stand ? new AABB(x - 0.4, y, z - 0.4, x + 0.4, y + 1.98, z + 0.4) : new AABB(x - 0.55, y - 0.55, z - 0.55, x + 0.55, y + 0.55, z + 0.55);
+            boolean stand = e.type.endsWith("armor_stand"), vehicle = Blueprint.vehicle(e.type);
+            AABB box = stand ? new AABB(x - 0.4, y, z - 0.4, x + 0.4, y + 1.98, z + 0.4)
+                    : vehicle ? new AABB(x - 0.7, y, z - 0.7, x + 0.7, y + 0.7, z + 0.7)   // boats and minecarts sit on the ground
+                    : new AABB(x - 0.55, y - 0.55, z - 0.55, x + 0.55, y + 0.55, z + 0.55);
             boolean have = false, itemOk = e.item == null;
             for (Entity en : mc.level.getEntities((Entity) null, box.inflate(0.2), q -> true)) {
-                if (!String.valueOf(net.minecraft.world.entity.EntityType.getKey(en.getType())).equals(e.type)) continue;
+                if (!Blueprint.sameEntity(e.type, String.valueOf(net.minecraft.world.entity.EntityType.getKey(en.getType())))) continue;
                 have = true;
                 if (e.item != null && en instanceof net.minecraft.world.entity.decoration.ItemFrame
                         && V.itemId(((net.minecraft.world.entity.decoration.ItemFrame) en).getItem().getItem()).equals(e.item)) itemOk = true;

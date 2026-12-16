@@ -499,7 +499,7 @@ Red outline on blocks that are in the way of the build, or placed the wrong way 
 Broken block alert: {0}	方块被破坏提醒：{0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	建筑中已放好的方块被破坏时提醒你，并用引导框指向它，直到放回去。
 Check direction: {0}	检查方向：{0}
-Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	方块只有朝向正确才算完成：楼梯、台阶（上半或下半）、原木、门、按钮……方向放反的方块会显示红色框。
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	方块只有朝向正确才算完成：楼梯、台阶（上半或下半）、原木、门、按钮……方向放反的方块会显示红色框。
 Pick from ghost: {0}	从幽灵拿取：{0}
 Middle-click a ghost block to put that block in your hand.	用鼠标中键点击幽灵方块，就能把这个方块拿到手上。
 Build picture: {0}	建筑预览图：{0}
