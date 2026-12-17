@@ -34,4 +34,10 @@ public final class Draw {
         wrap.alpha = Math.round(a * 255); VertexConsumer vc = wrap;
         vc.putBulkData(p, q, r, g, b, light, overlay);   // this version has no alpha here, so the wrapper adds it
     }
+    /** The still water / lava picture (the fluid block's particle texture). */
+    public static net.minecraft.client.renderer.texture.TextureAtlasSprite fluidSprite(BlockState st) { return Minecraft.getInstance().getBlockRenderer().getBlockModel(st).getParticleIcon(); }
+    /** One textured corner of a water / lava ghost. */
+    public static void fluidVertex(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, int argb, float u, float v, int light, int overlay, float nx, float ny, float nz) {
+        vc.vertex(p.pose(), x, y, z).color((argb >> 16) & 255, (argb >> 8) & 255, argb & 255, (argb >>> 24) & 255).uv(u, v).overlayCoords(overlay).uv2(light).normal(p.normal(), nx, ny, nz).endVertex();
+    }
 }

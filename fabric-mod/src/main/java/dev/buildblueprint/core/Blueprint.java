@@ -26,9 +26,27 @@ public final class Blueprint {
         public String itemId() { return type; }
     }
 
-    /** Entity ids Build Blueprint keeps (mobs and the like are left out). */
+    /** Entity ids Build Blueprint keeps: decorations, boats and minecarts (mobs and the like are left out). */
     public static boolean keptEntity(String id) {
-        return "minecraft:item_frame".equals(id) || "minecraft:glow_item_frame".equals(id) || "minecraft:painting".equals(id) || "minecraft:armor_stand".equals(id);
+        return "minecraft:item_frame".equals(id) || "minecraft:glow_item_frame".equals(id) || "minecraft:painting".equals(id) || "minecraft:armor_stand".equals(id)
+                || vehicle(id);
+    }
+
+    /** A boat, raft or minecart you can place yourself (not command block or spawner minecarts). */
+    public static boolean vehicle(String id) {
+        if (id == null || !id.startsWith("minecraft:")) return false;
+        String p = id.substring(10);
+        return p.endsWith("boat") || p.endsWith("_raft") || p.equals("minecart") || p.equals("chest_minecart") || p.equals("furnace_minecart")
+                || p.equals("hopper_minecart") || p.equals("tnt_minecart");
+    }
+
+    /** Is the entity in the world (its id) the kind the build wants? Before 1.21.2 every boat was "minecraft:boat" / "minecraft:chest_boat". */
+    public static boolean sameEntity(String want, String have) {
+        if (want.equals(have)) return true;
+        boolean chest = want.endsWith("chest_boat") || want.endsWith("chest_raft");
+        if (have.equals("minecraft:boat")) return !chest && (want.endsWith("_boat") || want.endsWith("_raft"));
+        if (have.equals("minecraft:chest_boat")) return chest;
+        return false;
     }
 
     public Blueprint(String name, int sx, int sy, int sz, String[] palette, int[] cells) {

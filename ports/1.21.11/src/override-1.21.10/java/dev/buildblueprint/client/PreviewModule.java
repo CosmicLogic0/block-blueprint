@@ -222,12 +222,15 @@ public final class PreviewModule {
     private static final Map<net.minecraft.world.level.block.Block, String> IDS = new java.util.IdentityHashMap<>();
     private static String idOf(BlockState b) { return IDS.computeIfAbsent(b.getBlock(), k -> BuiltInRegistries.BLOCK.getKey(k).toString()); }
 
-    /** 0 = nothing to draw (already built the right way round), 1 = a ghost block, 2 = a red box (another block is in the way). */
+    private static BlockState water;
+    private static BlockState water() { if (water == null) water = parse("minecraft:water"); return water; }
+    /** 0 = nothing to draw (already built the right way round), 1 = a ghost block, 2 = a red box (another block is in the way), 3 = the block is there but its water is missing. */
     private static int check(Minecraft mc, Pal p, int c, int wx, int wy, int wz, BlockPos.MutableBlockPos pos) {
         BlockState here = mc.level.getBlockState(pos.set(wx, wy, wz));
         if (c == 0) return here.isAir() ? 0 : 2;   // blank world: should be empty
         String have = idOf(here);
-        if (p.fluid[c] && MaterialMap.sameBlock(have, p.id[c]) && !dev.buildblueprint.core.Orient.fluidOk(p.bp.palette[c - 1], here.toString())) return p.want[c] != null ? 1 : 0;   // flowing water / missing water: still a ghost
+        if (p.fluid[c] && MaterialMap.sameBlock(have, p.id[c]) && !dev.buildblueprint.core.Orient.fluidOk(p.bp.palette[c - 1], here.toString()))
+            return p.want[c] == null ? 0 : p.bp.palette[c - 1].contains("waterlogged=true") ? 3 : 1;   // flowing water: still a ghost; a block that's there but dry: a water ghost
         if (MaterialMap.sameBlock(have, p.id[c]) && (!p.props[c] || !have.equals(p.id[c]) || dev.buildblueprint.core.Orient.ok(p.bp.palette[c - 1], here.toString()))) return 0;   // (dirt counts for grass)   // the wrong way round gets a red box
         if (here.isAir() || !here.getFluidState().isEmpty() || here.canBeReplaced()) return p.want[c] != null ? 1 : 0;
         return 2;
@@ -299,6 +302,7 @@ public final class PreviewModule {
         void add(Minecraft mc, int c, int x, int y, int z, BlockPos.MutableBlockPos pos) {
             int k = check(mc, p, c, ox + x, oy + y, oz + z, pos);
             if (k == 1 && g.size() < MAX_GHOSTS) { g.add(new Ghost(ox + x, oy + y, oz + z, p.want[c], x, y, z)); at.set(bp.index(x, y, z)); }
+            else if (k == 3 && g.size() < MAX_GHOSTS && water() != null) { g.add(new Ghost(ox + x, oy + y, oz + z, water(), x, y, z)); at.set(bp.index(x, y, z)); }
             else if (k == 2 && r.size() < MAX_RED) { r.add(new Red(ox + x, oy + y, oz + z)); redAt.set(bp.index(x, y, z)); }
         }
     }
@@ -314,8 +318,10 @@ public final class PreviewModule {
         boolean changed = false, added = false;
         for (Ghost g : ghosts) {
             int i = bp.index(g.lx, g.ly, g.lz), k = check(mc, v.p, bp.cells[i], g.x, g.y, g.z, pos);
-            if (k == 1) { ng.add(g); continue; }
+            if (k == 1 && g.state == v.p.want[bp.cells[i]] || k == 3 && g.state == water()) { ng.add(g); continue; }
             changed = true; v.at.clear(i);
+            if (k == 3 && ng.size() < MAX_GHOSTS && water() != null) { ng.add(new Ghost(g.x, g.y, g.z, water(), g.lx, g.ly, g.lz)); v.at.set(i); added = true; continue; }   // placed, but its water is missing
+            if (k == 1 && ng.size() < MAX_GHOSTS) { ng.add(new Ghost(g.x, g.y, g.z, v.p.want[bp.cells[i]], g.lx, g.ly, g.lz)); v.at.set(i); added = true; continue; }
             if (k == 2 && nr.size() < MAX_RED) { nr.add(new Red(g.x, g.y, g.z)); v.redAt.set(i); }
         }
         for (Red r : reds) {
@@ -479,6 +485,22 @@ public final class PreviewModule {
         });
     }
 
+    /** Draws a water or lava ghost with the real still water / lava picture. False if the picture can't be found (then a glass stand-in is drawn). */
+    private static boolean drawFluid(VertexConsumer vc, PoseStack ps, Ghost g) {
+        net.minecraft.client.renderer.texture.TextureAtlasSprite sp;
+        try { sp = Minecraft.getInstance().getBlockRenderer().getBlockModel(g.state).particleIcon(); } catch (Throwable e) { return false; }
+        if (sp == null) return false;
+        boolean lava = g.state.getBlock() == net.minecraft.world.level.block.Blocks.LAVA;
+        final int argb = ((int) (Settings.ghostAlpha * 2.55) << 24) | (lava ? Colors.ghost(0xFFFFFF) : Colors.ghost(0x3F76E4));
+        ps.pushPose();
+        ps.translate(g.x, g.y, g.z);
+        final PoseStack.Pose p = ps.last();
+        dev.buildblueprint.core.FluidCube.draw(g.hide & 63, 0.875f, sp.getU0(), sp.getU1(), sp.getV0(), sp.getV1(),
+                (x, y, z, u, v, nx, ny, nz) -> vc.addVertex(p, x, y, z).setColor(argb).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(0xF000F0).setNormal(p, nx, ny, nz));
+        ps.popPose();
+        return true;
+    }
+
     private static void drawGhosts(PoseStack.Pose base, VertexConsumer vc) {
         Minecraft mc = Minecraft.getInstance();
         long perfD = System.nanoTime();
@@ -490,6 +512,7 @@ public final class PreviewModule {
         ps.last().normal().set(base.normal());
         float alpha = Settings.ghostAlpha / 100f;
         for (Ghost g : ghosts) {
+            if (g.state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock && drawFluid(vc, ps, g)) continue;   // water / lava: their own still picture
             if (!g.ready) {
                 g.ready = true;
                 g.q = quads(g.state);

@@ -447,6 +447,11 @@ public final class SchemCodec {
     private static void entity(List<Blueprint.Ent> out, Object id, Object pos, Map<String, Object> data, int ox, int oy, int oz, int sx, int sy, int sz) {
         if (!(id instanceof String) || !(pos instanceof List) || ((List<Object>) pos).size() < 3 || out.size() >= 4096) return;
         String type = ((String) id).indexOf(':') < 0 ? "minecraft:" + id : (String) id;
+        if (type.equals("minecraft:boat") || type.equals("minecraft:chest_boat")) {   // before 1.21.2 the wood was a "Type" tag: name the boat item instead
+            String wood = data.get("Type") instanceof String ? (String) data.get("Type") : "oak";
+            boolean chest = type.equals("minecraft:chest_boat");
+            type = "minecraft:" + wood + (wood.equals("bamboo") ? (chest ? "_chest_raft" : "_raft") : (chest ? "_chest_boat" : "_boat"));
+        }
         if (!Blueprint.keptEntity(type)) return;
         List<Object> p = (List<Object>) pos;
         if (!(p.get(0) instanceof Number) || !(p.get(1) instanceof Number) || !(p.get(2) instanceof Number)) return;

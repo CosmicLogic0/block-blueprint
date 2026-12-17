@@ -13,11 +13,13 @@ public final class Standin {
             "cyan", "purple", "blue", "brown", "green", "red", "black"};
     private static final String[] WOODS = {"pale_oak", "dark_oak", "oak", "spruce", "birch", "jungle", "acacia", "mangrove", "cherry", "bamboo", "crimson", "warped"};
 
-    /** Stand-in block ids (best first), or an empty list when nothing should be drawn (water, lava, air-like blocks). */
+    /** Stand-in block ids (best first), or an empty list when nothing should be drawn (air-like blocks). Water and lava show as tinted glass. */
     public static String[] of(String blockId) {
         String ns = blockId.contains(":") ? blockId.substring(0, blockId.indexOf(':')) : "minecraft";
         String p = blockId.contains(":") ? blockId.substring(blockId.indexOf(':') + 1) : blockId;
-        if (p.equals("water") || p.equals("lava") || p.equals("bubble_column") || p.endsWith("air") || p.equals("light") || p.equals("structure_void")
+        if (p.equals("water") || p.equals("bubble_column")) return m("light_blue_stained_glass", "glass");
+        if (p.equals("lava")) return m("orange_stained_glass", "glass");
+        if (p.endsWith("air") || p.equals("light") || p.equals("structure_void")
                 || p.equals("barrier") || p.equals("moving_piston") || p.contains("portal") || p.equals("end_gateway") || p.equals("fire") || p.equals("soul_fire")) return new String[0];
         String color = prefix(p, COLORS);
         String wood = prefix(p, WOODS);

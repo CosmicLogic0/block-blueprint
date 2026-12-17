@@ -499,7 +499,7 @@ Red outline on blocks that are in the way of the build, or placed the wrong way 
 Broken block alert: {0}	Alerte bloc cassé : {0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Quand un bloc déjà posé de ta construction est cassé, te prévient et la boîte guide le montre jusqu'à ce qu'il soit remis.
 Check direction: {0}	Vérifier le sens : {0}
-Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	Les blocs ne comptent comme faits que s'ils sont dans le bon sens : escaliers, dalles (haut ou bas), bûches, portes, boutons... Un bloc posé dans le mauvais sens reçoit une boîte rouge.
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Les blocs ne comptent comme faits que s'ils sont dans le bon sens : escaliers, dalles (haut ou bas), bûches, portes, boutons... Un bloc posé dans le mauvais sens reçoit une boîte rouge.
 Pick from ghost: {0}	Prendre du fantôme : {0}
 Middle-click a ghost block to put that block in your hand.	Clic molette sur un bloc fantôme pour mettre ce bloc dans ta main.
 Build picture: {0}	Image de la construction : {0}

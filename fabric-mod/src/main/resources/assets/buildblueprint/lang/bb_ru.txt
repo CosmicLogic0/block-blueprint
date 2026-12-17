@@ -499,7 +499,7 @@ Red outline on blocks that are in the way of the build, or placed the wrong way 
 Broken block alert: {0}	Сломанный блок: {0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Если уже готовый блок постройки сломан, мод скажет об этом и рамка-подсказка будет указывать на него, пока он не вернётся.
 Check direction: {0}	Проверять направление: {0}
-Blocks only count as done when they face the right way: stairs, slabs (top or bottom), logs, doors, buttons... A block placed the wrong way round gets a red box.	Блоки засчитываются, только если стоят правильной стороной: ступеньки, плиты (верх или низ), брёвна, двери, кнопки... Блок, стоящий не той стороной, получает красную рамку.
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Блоки засчитываются, только если стоят правильной стороной: ступеньки, плиты (верх или низ), брёвна, двери, кнопки... Блок, стоящий не той стороной, получает красную рамку.
 Pick from ghost: {0}	Брать из призрака: {0}
 Middle-click a ghost block to put that block in your hand.	Средняя кнопка мыши по блоку-призраку даёт этот блок в руку.
 Build picture: {0}	Картинка постройки: {0}

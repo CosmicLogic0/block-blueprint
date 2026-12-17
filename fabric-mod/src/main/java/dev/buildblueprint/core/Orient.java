@@ -6,7 +6,8 @@ import java.util.Map;
 /**
  * "Is it the right way round?" A placed block only counts as done when it faces the way the build says:
  * stairs (facing, upside down or not), slabs (top / bottom / double), logs and pillars (axis), doors (hinge),
- * buttons and levers (floor / wall / ceiling), signs and banners (rotation, one step off is fine)...
+ * buttons and levers (floor / wall / ceiling), signs and banners (rotation, one step off is fine), and the settings you
+ * click in: repeater delay, comparator mode, note block pitch, daylight sensor inverted...
  * Things the game works out by itself from the blocks around (stair corners, fence and wall connections, rails,
  * redstone, open / closed, lit, waterlogged...) are not checked, so they never make a correct block look wrong.
  */
@@ -19,7 +20,8 @@ public final class Orient {
     public static java.util.function.UnaryOperator<String> tr = s -> s;
     private static String tr(String template, String part) { return tr.apply(template).replace("{0}", tr.apply(part)); }
 
-    private static final String[] CHECK = {"facing", "half", "axis", "type", "rotation", "face", "hinge", "attachment", "hanging", "vertical_direction", "orientation"};
+    private static final String[] CHECK = {"facing", "half", "axis", "type", "rotation", "face", "hinge", "attachment", "hanging", "vertical_direction", "orientation",
+            "delay", "mode", "note", "inverted"};   // settings you click in: repeater delay, comparator mode, note block pitch, daylight sensor
 
     /**
      * True when the block in the world (its state as text, e.g. "Block{minecraft:oak_stairs}[facing=north,half=bottom,...]")
@@ -34,6 +36,7 @@ public final class Orient {
             if (a == null || b == null || a.equals(b)) continue;
             if (k.equals("type") && !(a.equals("top") || a.equals("bottom") || a.equals("double"))) continue;   // only slabs (chests use "type" for left / right halves)
             if (k.equals("rotation") && near16(a, b)) continue;
+            if (k.equals("mode") && !(a.equals("compare") || a.equals("subtract"))) continue;   // only comparators (not structure blocks)
             return false;
         }
         return true;
@@ -85,6 +88,10 @@ public final class Orient {
             case "face": return tr.apply(v.equals("floor") ? "be on the floor" : v.equals("ceiling") ? "hang from the ceiling" : "be on a wall");
             case "hinge": return tr("have its hinge on the {0}", v);
             case "hanging": return tr.apply(v.equals("true") ? "hang from the block above" : "stand on the block below");
+            case "delay": return tr("be set to {0} ticks (right-click to change)", v);
+            case "mode": return tr.apply(v.equals("subtract") ? "be in subtract mode (front torch on)" : "be in compare mode (front torch off)");
+            case "note": return tr("play note {0} (right-click to tune)", v);
+            case "inverted": return tr.apply(v.equals("true") ? "be inverted (night mode)" : "not be inverted (day mode)");
             default: return "have " + k.replace('_', ' ') + " " + v;
         }
     }
