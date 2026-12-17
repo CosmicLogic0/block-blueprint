@@ -1,3 +1,8 @@
+## 1.0.2
+- Water and lava show as see-through water and lava ghost blocks (1.21.100+).
+- Repeater delay and comparator mode are checked: a repeater on the wrong delay or a comparator in the wrong mode counts as wrong until you click it to the right setting.
+- A powered repeater or comparator now counts as the same block as an unpowered one.
+
 ## 1.0.1
 - Ghost blocks now show as smaller see-past copies of the real blocks (on 1.21.100+ they showed as dirt).
 - The build menu shows "% done" correctly.

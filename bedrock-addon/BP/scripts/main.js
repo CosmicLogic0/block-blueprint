@@ -24,7 +24,8 @@ const RANGE = 32;          // markers this far from the player
 const MAX_MARKERS = 300;   // per player, per half second
 const CHECK = ['minecraft:cardinal_direction', 'minecraft:facing_direction', 'facing_direction', 'weirdo_direction', 'upside_down_bit',
   'pillar_axis', 'minecraft:vertical_half', 'direction', 'ground_sign_direction', 'door_hinge_bit', 'upper_block_bit',
-  'head_piece_bit', 'minecraft:block_face', 'top_slot_bit', 'hanging', 'attached_bit', 'torch_facing_direction', 'lever_direction'];
+  'head_piece_bit', 'minecraft:block_face', 'top_slot_bit', 'hanging', 'attached_bit', 'torch_facing_direction', 'lever_direction',
+  'repeater_delay', 'output_subtract_bit'];   // settings you click in: repeater delay, comparator mode
 const SKIP = new Set(['minecraft:air', 'minecraft:structure_void', 'minecraft:light_block_0', 'minecraft:piston_arm_collision',
   'minecraft:sticky_piston_arm_collision', 'minecraft:moving_block']);   // piston heads come with the piston
 
@@ -171,7 +172,8 @@ function firstLayer(b, s) {
   return y;
 }
 
-const base = (n) => n.replace('minecraft:flowing_', 'minecraft:');   // flowing water / lava turn into still ones
+// flowing water / lava turn into still ones; powered / unpowered repeaters and comparators are the same block
+const base = (n) => n.replace('minecraft:flowing_', 'minecraft:').replace(/^minecraft:(un)?powered_(repeater|comparator)$/, 'minecraft:$2');
 const flowing = (n) => n.replace('minecraft:', 'minecraft:flowing_');
 /** The block's name. Bedrock 1.20.80 scripts can't read it, so there it's looked up by testing names. */
 function blockName(block) {

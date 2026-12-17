@@ -17,10 +17,11 @@ TEX = load(os.path.join(rp, 'textures/terrain_texture.json'))['texture_data']
 MAP = json.load(open(os.path.join(root, 'renderer/bedrock-blocks.json')))
 
 ALIAS = {'grass_block': 'grass', 'iron_chain': 'chain', 'sea_lantern': 'seaLantern', 'trip_wire': 'tripWire'}
-SKIP = {'air', 'water', 'flowing_water', 'lava', 'flowing_lava', 'structure_void', 'moving_block', 'unknown', 'barrier',
+SKIP = {'air', 'flowing_water', 'flowing_lava', 'structure_void', 'moving_block', 'unknown', 'barrier',
         'piston_arm_collision', 'sticky_piston_arm_collision', 'portal', 'end_portal', 'end_gateway', 'fire', 'soul_fire',
         'bubble_column', 'light_block', 'jigsaw', 'structure_block', 'command_block', 'chain_command_block', 'repeating_command_block'}
 SCALE = 0.7
+FLUIDS = {'water': ('still_water', 'water'), 'lava': ('still_lava', None)}   # terrain_texture name, tint
 
 names = set()
 for e in MAP.values():
@@ -65,6 +66,7 @@ made = []
 for name in sorted(names):
     if name in SKIP or name.startswith('element_') or 'command_block' in name: continue
     spec = BLOCKS.get(ALIAS.get(name, name), {}).get('textures')
+    if name in FLUIDS: spec = FLUIDS[name][0]   # water / lava: the still water / lava picture, see-through
     if not spec: continue
     faces = {}
     if isinstance(spec, str): faces['*'] = spec
@@ -77,8 +79,8 @@ for name in sorted(names):
     for f, short in faces.items():
         path = pick_path(short, name)
         if not path: continue
-        m = {'texture': short_for(path), 'render_method': 'alpha_test', 'face_dimming': True, 'ambient_occlusion': 1.0}
-        t = tint(path, name)
+        m = {'texture': short_for(path), 'render_method': 'blend' if name in FLUIDS else 'alpha_test', 'face_dimming': True, 'ambient_occlusion': 1.0}
+        t = FLUIDS[name][1] if name in FLUIDS else tint(path, name)
         if t: m['tint_method'] = t
         mats[f] = m
     if '*' not in mats: continue
