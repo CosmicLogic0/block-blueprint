@@ -1,9 +1,4 @@
-com.mojang.blaze3d.vertex.VertexConsumer
-net.minecraft.client.resources.model.geometry.BakedQuad
-net.minecraft.client.renderer.block.BlockModelShaper
-net.minecraft.client.renderer.texture.TextureAtlasSprite
-net.minecraft.client.renderer.block.BlockRenderDispatcher
-net.minecraft.client.resources.model.geometry.BakedQuad$MaterialInfo
-com.mojang.blaze3d.vertex.QuadInstance
-net.minecraft.client.renderer.texture.TextureAtlas
-net.minecraft.client.resources.model.ModelManager
+net.minecraft.client.renderer.block.dispatch.BlockStateModel
+net.minecraft.client.renderer.block.BlockStateModelSet
+net.minecraft.client.renderer.block.FluidStateModelSet
+net.minecraft.client.renderer.block.FluidModel
