@@ -33,6 +33,7 @@ final class Modules {
         AutoBuild.init();
         GhostPick.init();
         Details.init();   // sign text, chest contents and banner patterns from schematics
+        LastBlocks.init();   // sparkles over the last few blocks of a build
         AutoSwap.init();
         Chests.init();
         SessionStore.init();

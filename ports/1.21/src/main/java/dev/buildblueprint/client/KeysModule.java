@@ -140,7 +140,8 @@ public final class KeysModule {
             Chat.bar(ok ? (undo ? "Undid the last move / turn  ·  Ctrl+Y = redo" : "Redid it  ·  Ctrl+Z = undo") : (undo ? "Nothing to undo" : "Nothing to redo"));
             return;
         }
-        if (lu) Layers.step(1);
+        if (lu && shift()) Layers.jumpUnfinished();   // Shift+Home: the lowest layer with blocks missing
+        else if (lu) Layers.step(1);
         if (ld) Layers.step(-1);
         boolean mod = ctrl();
         String dir = u ? "up" : dn ? "down" : l ? KeyLogic.direction(KeyLogic.Key.LEFT, mod) : r ? KeyLogic.direction(KeyLogic.Key.RIGHT, mod)
