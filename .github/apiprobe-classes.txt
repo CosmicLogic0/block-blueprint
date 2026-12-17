@@ -1,3 +1,6 @@
+net.minecraft.client.renderer.block.dispatch.BlockStateModel
+net.minecraft.client.renderer.block.model.BlockStateModel
+net.minecraft.client.resources.model.ModelManager
 net.minecraft.client.resources.model.sprite.Material$Baked
-net.minecraft.client.renderer.block.FluidModel
-net.minecraft.client.renderer.block.FluidModel$Unbaked
+net.minecraft.client.renderer.block.BlockRenderDispatcher
+net.minecraft.client.renderer.block.BlockModelShaper
