@@ -1,6 +1,7 @@
 package dev.buildblueprint.client;
 
 import dev.buildblueprint.core.Blueprint;
+import dev.buildblueprint.core.SchemCodec;
 import dev.buildblueprint.core.BlueprintCodec;
 import java.util.HashMap;
 import java.util.List;
@@ -110,8 +111,12 @@ public class SavedBuildsScreen extends BbScreen {
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Delete this build from this computer. Click twice to be sure.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, shortL ? "Code" : "Copy code", aw - 8)), b -> copyCode()).bounds(ax + 2 * (aw + 4), ay, aw, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Puts this build's BB1: code on your clipboard, to import in the Block Blueprint app or send to a friend.")))).build());
-        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, shortL ? ".schem" : "Save .schem", aw - 8)), b -> exportSchem()).bounds(ax + 3 * (aw + 4), ay, aw, 20)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Save this build as a .schem file (BlockBlueprint/schematics in your user folder) for WorldEdit, Litematica, Axiom...")))).build());
+        saveBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, saveLabel(shortL), aw - 22)), b -> exportSchem()).bounds(ax + 3 * (aw + 4), ay, aw - 16, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Save this build as a file (BlockBlueprint/schematics in your user folder): .schem for WorldEdit, .litematic for Litematica, .nbt for structure blocks. The small button next to it picks which.")))).build());
+        final boolean sl = shortL; final int saw = aw;
+        addRenderableWidget(Button.builder(Component.literal("\u21C4"), b -> { saveFmt = (saveFmt + 1) % SchemCodec.SAVE_FORMATS.length; saveBtn.setMessage(Component.literal(UiKit.fit(font, saveLabel(sl), saw - 22))); })
+                .bounds(ax + 3 * (aw + 4) + aw - 14, ay, 14, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Switch the file type: .schem, .litematic or .nbt")))).build());
         nameBox = new EditBox(font, x + 2, B() - 20, Math.min(220, pvW() - 80), 16, Component.literal(Tr.t("Name")));
         nameBox.setMaxLength(40); Mc.show(nameBox, false);
         addRenderableWidget(nameBox);
@@ -250,13 +255,17 @@ public class SavedBuildsScreen extends BbScreen {
             msg = "Code for \"" + e.name() + "\" copied - paste it in the app (Templates > Import code)."; err = "";
         } catch (Exception ex) { err = ex.getMessage(); }
     }
+    private static int saveFmt = 0;
+    private Button saveBtn;
+    private static String saveLabel(boolean shortL) { String f = "." + SchemCodec.SAVE_FORMATS[saveFmt]; return shortL ? f : "Save " + f; }
     private void exportSchem() {
         SavedBuilds.Entry e = cur(); if (e == null) return;
         try {
             Blueprint bp = SavedBuilds.blueprint(e);
-            java.nio.file.Path p = SavedBuilds.exportSchem(new Blueprint(e.name(), bp.sx, bp.sy, bp.sz, bp.palette, bp.cells, bp.entities, bp.details));
+            String fmt = SchemCodec.SAVE_FORMATS[saveFmt];
+            java.nio.file.Path p = SavedBuilds.export(new Blueprint(e.name(), bp.sx, bp.sy, bp.sz, bp.palette, bp.cells, bp.entities, bp.details), fmt);
             msg = "Saved " + p.getFileName() + " in BlockBlueprint/schematics (your user folder)."; err = "";
-        } catch (Exception ex) { err = "Couldn't save the .schem file: " + ex.getMessage(); }
+        } catch (Exception ex) { err = "Couldn't save the file: " + ex.getMessage(); }
     }
     /** Select a build by file name (used after copying one from the world). */
     public SavedBuildsScreen select(String file) { this.pick = file; return this; }

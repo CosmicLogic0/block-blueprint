@@ -411,6 +411,175 @@ public final class SchemCodec {
         return "{\"text\":\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\"}";
     }
 
+    /** The file extensions builds can be saved as. */
+    public static final String[] SAVE_FORMATS = {"schem", "litematic", "nbt"};
+
+    /** The build as a file of the given kind: "schem" (WorldEdit), "litematic" (Litematica) or "nbt" (structure block). */
+    public static byte[] write(Blueprint bp, String format, int dataVersion) throws IOException {
+        switch (format) {
+            case "litematic": return writeLitematic(bp, dataVersion);
+            case "nbt": return writeStructure(bp, dataVersion);
+            default: return writeSchem(bp, dataVersion);
+        }
+    }
+
+    /** "minecraft:oak_stairs[facing=north]" -> {Name: ..., Properties: {facing: north}} (the way .litematic and .nbt files keep a block). */
+    private static Nbt.Tag stateTag(String st) {
+        Map<String, Nbt.Tag> m = new LinkedHashMap<>();
+        int b = st.indexOf('[');
+        m.put("Name", Nbt.ofString(b < 0 ? st : st.substring(0, b)));
+        if (b >= 0 && st.endsWith("]")) {
+            Map<String, Nbt.Tag> props = new LinkedHashMap<>();
+            for (String kv : st.substring(b + 1, st.length() - 1).split(",")) {
+                int e = kv.indexOf('=');
+                if (e > 0) props.put(kv.substring(0, e).trim(), Nbt.ofString(kv.substring(e + 1).trim()));
+            }
+            if (!props.isEmpty()) m.put("Properties", Nbt.ofCompound(props));
+        }
+        return Nbt.ofCompound(m);
+    }
+
+    private static Nbt.Tag xyz(int x, int y, int z) {
+        Map<String, Nbt.Tag> m = new LinkedHashMap<>();
+        m.put("x", Nbt.ofInt(x)); m.put("y", Nbt.ofInt(y)); m.put("z", Nbt.ofInt(z));
+        return Nbt.ofCompound(m);
+    }
+
+    /** Block entities in the form .litematic (x/y/z, no Pos) and .nbt (inside each block) want them. */
+    @SuppressWarnings("unchecked")
+    private static Map<Long, Map<String, Nbt.Tag>> blockEntityMap(Blueprint bp, int dataVersion) {
+        Map<Long, Map<String, Nbt.Tag>> out = new HashMap<>();
+        for (Nbt.Tag t : blockEntities(bp, dataVersion)) {
+            Map<String, Nbt.Tag> m = new LinkedHashMap<>((Map<String, Nbt.Tag>) t.value);
+            int[] p = (int[]) m.remove("Pos").value;
+            Nbt.Tag id = m.remove("Id");
+            if (id != null) m.put("id", id);
+            out.put(((long) p[1] << 40) ^ ((long) p[2] << 20) ^ p[0], m);
+        }
+        return out;
+    }
+
+    private static List<Nbt.Tag> entityTags(Blueprint bp, boolean structure) {
+        List<Nbt.Tag> out = new ArrayList<>();
+        for (Blueprint.Ent e : bp.entities) {
+            Map<String, Nbt.Tag> nbt = new LinkedHashMap<>();
+            nbt.put("id", Nbt.ofString(e.type));
+            List<Nbt.Tag> pos = new ArrayList<>();
+            pos.add(new Nbt.Tag(6, e.x)); pos.add(new Nbt.Tag(6, e.y)); pos.add(new Nbt.Tag(6, e.z));
+            nbt.put("Pos", Nbt.ofList(6, pos));
+            List<Nbt.Tag> rot = new ArrayList<>();
+            rot.add(new Nbt.Tag(5, e.yaw)); rot.add(new Nbt.Tag(5, 0f));
+            nbt.put("Rotation", Nbt.ofList(5, rot));
+            if (e.item != null) {
+                Map<String, Nbt.Tag> it = new LinkedHashMap<>();
+                it.put("id", Nbt.ofString(e.item)); it.put("count", Nbt.ofInt(1)); it.put("Count", Nbt.ofByte(1));
+                nbt.put("Item", Nbt.ofCompound(it));
+            }
+            if (!structure) { out.add(Nbt.ofCompound(nbt)); continue; }
+            Map<String, Nbt.Tag> m = new LinkedHashMap<>();
+            m.put("pos", Nbt.ofList(6, pos));
+            List<Nbt.Tag> bpos = new ArrayList<>();
+            bpos.add(Nbt.ofInt((int) Math.floor(e.x))); bpos.add(Nbt.ofInt((int) Math.floor(e.y))); bpos.add(Nbt.ofInt((int) Math.floor(e.z)));
+            m.put("blockPos", Nbt.ofList(3, bpos));
+            m.put("nbt", Nbt.ofCompound(nbt));
+            out.add(Nbt.ofCompound(m));
+        }
+        return out;
+    }
+
+    /** A Litematica file with one region. */
+    public static byte[] writeLitematic(Blueprint bp, int dataVersion) throws IOException {
+        Map<String, Integer> idx = new LinkedHashMap<>();
+        idx.put("minecraft:air", 0);
+        int[] ours = new int[bp.palette.length + 1];
+        for (int i = 0; i < bp.palette.length; i++) {
+            Integer id = idx.get(bp.palette[i]);
+            if (id == null) { id = idx.size(); idx.put(bp.palette[i], id); }
+            ours[i + 1] = id;
+        }
+        int bits = Math.max(2, 32 - Integer.numberOfLeadingZeros(idx.size() - 1));
+        long vol = (long) bp.sx * bp.sy * bp.sz;
+        long[] packed = new long[(int) ((vol * bits + 63) / 64)];
+        long mask = (1L << bits) - 1;
+        int blocks = 0;
+        for (int i = 0; i < bp.cells.length; i++) {   // packed tightly, a value can run over into the next long
+            long v = ours[bp.cells[i]] & mask;
+            if (v != 0) blocks++;
+            long start = (long) i * bits;
+            int li = (int) (start >> 6), off = (int) (start & 63);
+            packed[li] |= v << off;
+            if (off + bits > 64) packed[li + 1] |= v >>> (64 - off);
+        }
+        List<Nbt.Tag> pal = new ArrayList<>();
+        for (String st : idx.keySet()) pal.add(stateTag(st));
+        List<Nbt.Tag> tiles = new ArrayList<>();
+        for (Map.Entry<Long, Map<String, Nbt.Tag>> e : blockEntityMap(bp, dataVersion).entrySet()) {
+            long k = e.getKey();
+            Map<String, Nbt.Tag> m = new LinkedHashMap<>(e.getValue());
+            m.put("x", Nbt.ofInt((int) (k & 0xFFFFF))); m.put("y", Nbt.ofInt((int) (k >> 40))); m.put("z", Nbt.ofInt((int) ((k >> 20) & 0xFFFFF)));
+            tiles.add(Nbt.ofCompound(m));
+        }
+        Map<String, Nbt.Tag> region = new LinkedHashMap<>();
+        region.put("Position", xyz(0, 0, 0));
+        region.put("Size", xyz(bp.sx, bp.sy, bp.sz));
+        region.put("BlockStatePalette", Nbt.ofList(10, pal));
+        region.put("BlockStates", Nbt.ofLongs(packed));
+        region.put("TileEntities", Nbt.ofList(10, tiles));
+        region.put("Entities", Nbt.ofList(10, entityTags(bp, false)));
+        region.put("PendingBlockTicks", Nbt.ofEmptyList(10));
+        region.put("PendingFluidTicks", Nbt.ofEmptyList(10));
+        String name = bp.name == null || bp.name.trim().isEmpty() ? "Build" : bp.name;
+        Map<String, Nbt.Tag> regions = new LinkedHashMap<>();
+        regions.put(name, Nbt.ofCompound(region));
+        long now = System.currentTimeMillis();
+        Map<String, Nbt.Tag> meta = new LinkedHashMap<>();
+        meta.put("Name", Nbt.ofString(name));
+        meta.put("Author", Nbt.ofString("Build Blueprint"));
+        meta.put("Description", Nbt.ofString(""));
+        meta.put("RegionCount", Nbt.ofInt(1));
+        meta.put("TotalBlocks", Nbt.ofInt(blocks));
+        meta.put("TotalVolume", Nbt.ofInt((int) vol));
+        meta.put("EnclosingSize", xyz(bp.sx, bp.sy, bp.sz));
+        meta.put("TimeCreated", Nbt.ofLong(now));
+        meta.put("TimeModified", Nbt.ofLong(now));
+        Map<String, Nbt.Tag> root = new LinkedHashMap<>();
+        root.put("Version", Nbt.ofInt(6));
+        root.put("SubVersion", Nbt.ofInt(1));
+        root.put("MinecraftDataVersion", Nbt.ofInt(dataVersion));
+        root.put("Metadata", Nbt.ofCompound(meta));
+        root.put("Regions", Nbt.ofCompound(regions));
+        return Nbt.write("", root);
+    }
+
+    /** A structure block (.nbt) file. Air isn't written, so the structure leaves what's there alone. */
+    public static byte[] writeStructure(Blueprint bp, int dataVersion) throws IOException {
+        List<Nbt.Tag> pal = new ArrayList<>();
+        for (String st : bp.palette) pal.add(stateTag(st));
+        Map<Long, Map<String, Nbt.Tag>> bes = blockEntityMap(bp, dataVersion);
+        List<Nbt.Tag> blocks = new ArrayList<>();
+        for (int y = 0; y < bp.sy; y++) for (int z = 0; z < bp.sz; z++) for (int x = 0; x < bp.sx; x++) {
+            int c = bp.cells[bp.index(x, y, z)];
+            if (c == 0) continue;
+            Map<String, Nbt.Tag> b = new LinkedHashMap<>();
+            List<Nbt.Tag> pos = new ArrayList<>();
+            pos.add(Nbt.ofInt(x)); pos.add(Nbt.ofInt(y)); pos.add(Nbt.ofInt(z));
+            b.put("pos", Nbt.ofList(3, pos));
+            b.put("state", Nbt.ofInt(c - 1));
+            Map<String, Nbt.Tag> be = bes.get(((long) y << 40) ^ ((long) z << 20) ^ x);
+            if (be != null) b.put("nbt", Nbt.ofCompound(be));
+            blocks.add(Nbt.ofCompound(b));
+        }
+        List<Nbt.Tag> size = new ArrayList<>();
+        size.add(Nbt.ofInt(bp.sx)); size.add(Nbt.ofInt(bp.sy)); size.add(Nbt.ofInt(bp.sz));
+        Map<String, Nbt.Tag> root = new LinkedHashMap<>();
+        root.put("DataVersion", Nbt.ofInt(dataVersion));
+        root.put("size", Nbt.ofList(3, size));
+        root.put("palette", Nbt.ofList(10, pal));
+        root.put("blocks", Nbt.ofList(10, blocks));
+        root.put("entities", Nbt.ofList(10, entityTags(bp, true)));
+        return Nbt.write("", root);
+    }
+
     public static byte[] writeSchem(Blueprint bp, int dataVersion) throws IOException {
         Map<String, Integer> palette = new LinkedHashMap<>();
         palette.put("minecraft:air", 0);

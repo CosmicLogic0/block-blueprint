@@ -64,7 +64,10 @@ public class BuildBlueprintClient implements ClientModInitializer {
             .then(Cmd.literal("here").executes(ctx -> here()))
             .then(Cmd.literal("ground").executes(ctx -> { if (ready()) snapToGround(); return 1; }))
             .then(Cmd.literal("mirror").executes(ctx -> { if (ready()) mirror(); return 1; }))
-            .then(Cmd.literal("export").executes(ctx -> { exportSchem(); return 1; }))
+            .then(Cmd.literal("export").executes(ctx -> { exportSchem("schem"); return 1; })
+                .then(Cmd.literal("schem").executes(ctx -> { exportSchem("schem"); return 1; }))
+                .then(Cmd.literal("litematic").executes(ctx -> { exportSchem("litematic"); return 1; }))
+                .then(Cmd.literal("nbt").executes(ctx -> { exportSchem("nbt"); return 1; })))
             .then(Cmd.literal("find").executes(ctx -> { Finder.find(net.minecraft.client.Minecraft.getInstance()); return 1; }))
             .then(Cmd.literal("stats").executes(ctx -> { if (ready()) Chat.say("Building time " + Stats.time(Stats.activeMs()) + " · " + Stats.placedByYou() + " blocks placed · " + Math.round(Stats.perMinute()) + " a minute"); return 1; }))
             .then(Cmd.literal("place").executes(ctx -> { if (ready()) setLocked(true); return 1; }))
@@ -94,14 +97,16 @@ public class BuildBlueprintClient implements ClientModInitializer {
     }
 
     /** Saves the loaded build (as it is now: turned, mirrored, swapped) as a .schem file for WorldEdit, Litematica, Axiom... */
-    private static void exportSchem() {
+    private static void exportSchem(String format) {
         if (!ready()) return;
         try {
-            java.nio.file.Path p = SavedBuilds.exportSchem(SESSION.blueprint());
-            Chat.say("Saved as a .schem file: " + p);
-            Chat.say("Open it with WorldEdit (copy it to config/worldedit/schematics), Litematica, Axiom or any other schematic tool.");
+            java.nio.file.Path p = SavedBuilds.export(SESSION.blueprint(), format);
+            Chat.say("Saved as a ." + format + " file: " + p);
+            Chat.say(format.equals("litematic") ? "Open it with Litematica (copy it to .minecraft/schematics)."
+                    : format.equals("nbt") ? "Load it with a structure block (copy it to your world's generated/minecraft/structures folder)."
+                    : "Open it with WorldEdit (copy it to config/worldedit/schematics), Litematica, Axiom or any other schematic tool.");
         } catch (Exception e) {
-            Chat.err("Couldn't save the .schem file: " + e.getMessage());
+            Chat.err("Couldn't save the ." + format + " file: " + e.getMessage());
         }
     }
 
