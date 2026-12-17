@@ -96,6 +96,8 @@ public final class KeysModule {
     private static boolean shift() { return hold(fast, InputConstants.KEY_LSHIFT, InputConstants.KEY_RSHIFT); }
     private static boolean alt() { return hold(shrink, InputConstants.KEY_LALT, InputConstants.KEY_RALT); }
 
+    private static boolean zWas, yWas;
+
     private static void tick(Minecraft mc) {
         if (nameTick++ % 20 == 0) Safe.run("key names", KeysModule::names);
         if (nameTick == 1) Safe.run("held keys", () -> { boolean ignored = shift(); });   // reads them once, so a problem shows up early
@@ -128,6 +130,16 @@ public final class KeysModule {
         }
         if (!BuildBlueprintClient.SESSION.loaded()) return;
         if (pl) { BuildBlueprintClient.setLocked(!BuildBlueprintClient.SESSION.locked); return; }
+        // Ctrl+Z / Ctrl+Y: undo / redo moving, turning and flipping the build
+        boolean ctrlRaw = down(341) || down(345);   // left / right Ctrl
+        boolean zNow = ctrlRaw && down(90), yNow = ctrlRaw && down(89);
+        boolean undo = zNow && !zWas, redo = yNow && !yWas;
+        zWas = zNow; yWas = yNow;
+        if ((undo || redo) && !BuildBlueprintClient.SESSION.locked) {
+            boolean ok = undo ? BuildBlueprintClient.SESSION.undoPlace() : BuildBlueprintClient.SESSION.redoPlace();
+            Chat.bar(ok ? (undo ? "Undid the last move / turn  ·  Ctrl+Y = redo" : "Redid it  ·  Ctrl+Z = undo") : (undo ? "Nothing to undo" : "Nothing to redo"));
+            return;
+        }
         if (lu) Layers.step(1);
         if (ld) Layers.step(-1);
         boolean mod = ctrl();
