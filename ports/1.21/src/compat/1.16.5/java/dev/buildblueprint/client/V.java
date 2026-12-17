@@ -94,4 +94,6 @@ public final class V {
             if (!in.isEmpty()) out.accept(itemId(in.getItem()), in.getCount());
         }
     }
+    /** A sign's text: not read on this old version (copies keep the sign, without its text). */
+    public static String[] signLines(net.minecraft.world.level.block.entity.BlockEntity be) { return null; }
 }

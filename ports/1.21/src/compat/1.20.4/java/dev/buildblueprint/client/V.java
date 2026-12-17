@@ -69,4 +69,12 @@ public final class V {
             if (!in.isEmpty()) out.accept(itemId(in.getItem()), in.getCount());
         }
     }
+    /** A sign's text, front lines then back lines; null if it isn't a sign. */
+    public static String[] signLines(net.minecraft.world.level.block.entity.BlockEntity be) {
+        if (!(be instanceof net.minecraft.world.level.block.entity.SignBlockEntity)) return null;
+        net.minecraft.world.level.block.entity.SignBlockEntity s = (net.minecraft.world.level.block.entity.SignBlockEntity) be;
+        String[] out = new String[8];
+        for (int i = 0; i < 4; i++) { out[i] = s.getFrontText().getMessage(i, false).getString(); out[i + 4] = s.getBackText().getMessage(i, false).getString(); }
+        return out;
+    }
 }

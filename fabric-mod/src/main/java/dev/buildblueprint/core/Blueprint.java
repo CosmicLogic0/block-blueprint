@@ -54,12 +54,41 @@ public final class Blueprint {
     }
 
     public Blueprint(String name, int sx, int sy, int sz, String[] palette, int[] cells, java.util.List<Ent> entities) {
-        this.name = name; this.sx = sx; this.sy = sy; this.sz = sz; this.palette = palette; this.cells = cells;
-        this.entities = entities == null ? java.util.Collections.<Ent>emptyList() : entities;
+        this(name, sx, sy, sz, palette, cells, entities, java.util.Collections.<Detail>emptyList());
     }
 
-    /** The same build with another name / palette / cells, keeping the decorations. */
-    public Blueprint with(String name, String[] palette, int[] cells) { return new Blueprint(name, sx, sy, sz, palette, cells, entities); }
+    public Blueprint(String name, int sx, int sy, int sz, String[] palette, int[] cells, java.util.List<Ent> entities, java.util.List<Detail> details) {
+        this.name = name; this.sx = sx; this.sy = sy; this.sz = sz; this.palette = palette; this.cells = cells;
+        this.entities = entities == null ? java.util.Collections.<Ent>emptyList() : entities;
+        this.details = details == null ? java.util.Collections.<Detail>emptyList() : details;
+    }
+
+    /** Extra things a block holds that its block state doesn't say: sign text, what's in a chest, a banner's pattern. */
+    public final java.util.List<Detail> details;
+
+    /** One block's extra details. kind is SIGN (lines = the text, front then back), ITEMS (lines = "12 minecraft:iron_ingot") or BANNER (lines = "red cross"). */
+    public static final class Detail {
+        public static final String SIGN = "sign", ITEMS = "items", BANNER = "banner";
+        public final int x, y, z;
+        public final String kind;
+        public final String[] lines;
+        public Detail(int x, int y, int z, String kind, String[] lines) { this.x = x; this.y = y; this.z = z; this.kind = kind; this.lines = lines; }
+    }
+
+    /** The details of the block at x, y, z, or null. */
+    public Detail detailAt(int x, int y, int z) {
+        if (details.isEmpty()) return null;
+        if (detailIndex == null) {
+            java.util.Map<Long, Detail> m = new java.util.HashMap<>();
+            for (Detail d : details) m.put(((long) d.y << 40) ^ ((long) d.z << 20) ^ d.x, d);
+            detailIndex = m;
+        }
+        return detailIndex.get(((long) y << 40) ^ ((long) z << 20) ^ x);
+    }
+    private java.util.Map<Long, Detail> detailIndex;
+
+    /** The same build with another name / palette / cells, keeping the decorations and details. */
+    public Blueprint with(String name, String[] palette, int[] cells) { return new Blueprint(name, sx, sy, sz, palette, cells, entities, details); }
 
     public int index(int x, int y, int z) { return (y * sz + z) * sx + x; }
 
@@ -110,7 +139,13 @@ public final class Blueprint {
             for (int step = 0; step < t; step++) { double nx = d - ez, nz = ex; ex = nx; ez = nz; int tmp = w; w = d; d = tmp; }
             ents.add(new Ent(e.type, ex, e.y, ez, e.yaw + 90f * t, e.item));
         }
-        return new Blueprint(name, cx, sy, cz, pal, cur, ents);
+        java.util.List<Detail> dets = new java.util.ArrayList<>();
+        for (Detail d : details) {
+            int dx = d.x, dz = d.z, w = sx, dd = sz;
+            for (int step = 0; step < t; step++) { int nx = dd - 1 - dz, nz = dx; dx = nx; dz = nz; int tmp = w; w = dd; dd = tmp; }
+            dets.add(new Detail(dx, d.y, dz, d.kind, d.lines));
+        }
+        return new Blueprint(name, cx, sy, cz, pal, cur, ents, dets);
     }
 
     /** Mirror image, flipped east <-> west. */
@@ -122,7 +157,9 @@ public final class Blueprint {
             out[index(sx - 1 - x, y, z)] = cells[index(x, y, z)];
         java.util.List<Ent> ents = new java.util.ArrayList<>();
         for (Ent e : entities) ents.add(new Ent(e.type, sx - e.x, e.y, e.z, -e.yaw, e.item));
-        return new Blueprint(name, sx, sy, sz, pal, out, ents);
+        java.util.List<Detail> dets = new java.util.ArrayList<>();
+        for (Detail d : details) dets.add(new Detail(sx - 1 - d.x, d.y, d.z, d.kind, d.lines));
+        return new Blueprint(name, sx, sy, sz, pal, out, ents, dets);
     }
 
     /** A copy with every block whose state matches taken out (left empty). */
@@ -131,7 +168,7 @@ public final class Blueprint {
         for (int i = 0; i < d.length; i++) d[i] = drop.test(palette[i]);
         int[] out = cells.clone();
         for (int k = 0; k < out.length; k++) if (out[k] != 0 && d[out[k] - 1]) out[k] = 0;
-        return new Blueprint(name, sx, sy, sz, palette, out, entities);
+        return new Blueprint(name, sx, sy, sz, palette, out, entities, details);
     }
 
     /** What the player must hold: item id -> count (air, fluids and second halves excluded). */

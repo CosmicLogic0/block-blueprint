@@ -1,3 +1,7 @@
+## 1.16.0
+- **Signs, chests and banners from schematics:** .litematic, .schem and .nbt files now keep what a sign says, what a chest, barrel, shulker box or hopper holds, and the pattern on a banner. Look at the sign, chest or banner (its ghost or the placed block) and the bar above your hotbar tells you: "Sign: Welcome / to my / house", "Put in: 16 Iron Ingot, 3 Redstone", "Banner: red cross".
+- **Copying keeps sign text:** copying a build from your world (Insert) now keeps what its signs say, and Save .schem writes sign text and chest contents into the file.
+
 ## 1.15.0
 - **Water and lava in the preview:** water and lava now show as see-through water and lava ghosts (with the real water and lava texture). A waterlogged block that's placed but still dry gets a water ghost, so you can see it still needs water.
 - **Copying keeps water:** copying a build (Insert) now keeps water and lava source blocks. Flowing water is still left out.

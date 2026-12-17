@@ -52,4 +52,16 @@ public final class Mc {
         } catch (ReflectiveOperationException | RuntimeException ignored) {}
         return net.minecraft.world.item.ItemStack.EMPTY;
     }
+    /** A sign's text, front lines then back lines; null if it isn't a sign. */
+    public static String[] signLines(net.minecraft.world.level.block.entity.BlockEntity be) {
+        if (!(be instanceof net.minecraft.world.level.block.entity.SignBlockEntity)) return null;
+        net.minecraft.world.level.block.entity.SignBlockEntity s = (net.minecraft.world.level.block.entity.SignBlockEntity) be;
+        net.minecraft.world.level.block.entity.SignTextSlot[] sides = net.minecraft.world.level.block.entity.SignTextSlot.values();   // front, back
+        String[] out = new String[8];
+        for (int side = 0; side < 2; side++) {
+            java.util.List<net.minecraft.network.chat.Component> m = s.getText(sides[Math.min(side, sides.length - 1)]).getMessages(false);
+            for (int i = 0; i < 4; i++) out[side * 4 + i] = i < m.size() ? m.get(i).getString() : "";
+        }
+        return out;
+    }
 }

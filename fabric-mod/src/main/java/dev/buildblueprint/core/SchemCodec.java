@@ -103,7 +103,17 @@ public final class SchemCodec {
             Map<String, Object> ed = e.get("Data") instanceof Map ? (Map<String, Object>) e.get("Data") : e;   // v3 keeps the entity in "Data"
             entity(ents, id, e.get("Pos"), ed, 0, 0, 0, w, h, l);
         }
-        return new Blueprint(clean(name, fallbackName), w, h, l, pal.toArray(), cells, ents);
+        List<Blueprint.Detail> dets = new ArrayList<>();
+        Object bes = s.get("Blocks") instanceof Map ? ((Map<String, Object>) s.get("Blocks")).get("BlockEntities") : s.get("BlockEntities");
+        if (bes == null) bes = s.get("TileEntities");
+        if (bes instanceof List) for (Object o : (List<Object>) bes) if (o instanceof Map) {
+            Map<String, Object> e = (Map<String, Object>) o;
+            int[] bp = ints3(e.get("Pos"));
+            if (bp == null) continue;
+            Map<String, Object> ed = e.get("Data") instanceof Map ? (Map<String, Object>) e.get("Data") : e;   // v3 keeps it in "Data"
+            detail(dets, ed, bp[0], bp[1], bp[2], w, h, l);
+        }
+        return new Blueprint(clean(name, fallbackName), w, h, l, pal.toArray(), cells, ents, dets);
     }
 
     @SuppressWarnings("unchecked")
@@ -126,6 +136,7 @@ public final class SchemCodec {
         Pal pal = new Pal();
         int[] cells = new int[sx * sy * sz];
         List<Blueprint.Ent> ents = new ArrayList<>();
+        List<Blueprint.Detail> dets = new ArrayList<>();
         for (Object o : regions.values()) {
             Map<String, Object> r = (Map<String, Object>) o;
             int[] pos = xyz(r.get("Position")), size = xyz(r.get("Size"));
@@ -133,6 +144,11 @@ public final class SchemCodec {
             int ox = (size[0] < 0 ? pos[0] + size[0] + 1 : pos[0]) - mn[0];
             int oy = (size[1] < 0 ? pos[1] + size[1] + 1 : pos[1]) - mn[1];
             int oz = (size[2] < 0 ? pos[2] + size[2] + 1 : pos[2]) - mn[2];
+            if (r.get("TileEntities") instanceof List) for (Object eo : (List<Object>) r.get("TileEntities")) if (eo instanceof Map) {
+                Map<String, Object> e = (Map<String, Object>) eo;
+                if (e.get("x") instanceof Number && e.get("y") instanceof Number && e.get("z") instanceof Number)
+                    detail(dets, e, ((Number) e.get("x")).intValue() + ox, ((Number) e.get("y")).intValue() + oy, ((Number) e.get("z")).intValue() + oz, sx, sy, sz);
+            }
             if (r.get("Entities") instanceof List) for (Object eo : (List<Object>) r.get("Entities")) if (eo instanceof Map) {   // positions are from the region's corner
                 Map<String, Object> e = (Map<String, Object>) eo;
                 entity(ents, e.get("id"), e.get("Pos"), e, ox, oy, oz, sx, sy, sz);
@@ -158,7 +174,7 @@ public final class SchemCodec {
         String name = fallbackName;
         Object meta = root.get("Metadata");
         if (meta instanceof Map && ((Map<String, Object>) meta).get("Name") instanceof String) name = (String) ((Map<String, Object>) meta).get("Name");
-        return new Blueprint(clean(name, fallbackName), sx, sy, sz, pal.toArray(), cells, ents);
+        return new Blueprint(clean(name, fallbackName), sx, sy, sz, pal.toArray(), cells, ents, dets);
     }
 
     @SuppressWarnings("unchecked")
@@ -171,6 +187,7 @@ public final class SchemCodec {
         int[] map = new int[plist.size()];
         for (int i = 0; i < map.length; i++) map[i] = pal.of(stateOf((Map<String, Object>) plist.get(i)));
         int[] cells = new int[sx * sy * sz];
+        List<Blueprint.Detail> dets = new ArrayList<>();
         Object blocks = root.get("blocks");
         if (blocks instanceof List) for (Object o : (List<Object>) blocks) {
             Map<String, Object> b = (Map<String, Object>) o;
@@ -178,6 +195,7 @@ public final class SchemCodec {
             int x = num(p.get(0)), y = num(p.get(1)), z = num(p.get(2)), st = num(b.get("state"));
             if (x < 0 || y < 0 || z < 0 || x >= sx || y >= sy || z >= sz || st < 0 || st >= map.length) continue;
             cells[(y * sz + z) * sx + x] = map[st];
+            if (b.get("nbt") instanceof Map) detail(dets, (Map<String, Object>) b.get("nbt"), x, y, z, sx, sy, sz);
         }
         List<Blueprint.Ent> ents = new ArrayList<>();
         if (root.get("entities") instanceof List) for (Object o : (List<Object>) root.get("entities")) if (o instanceof Map) {
@@ -185,7 +203,7 @@ public final class SchemCodec {
             Map<String, Object> nbt = e.get("nbt") instanceof Map ? (Map<String, Object>) e.get("nbt") : new HashMap<String, Object>();
             entity(ents, nbt.get("id"), e.get("pos"), nbt, 0, 0, 0, sx, sy, sz);
         }
-        return new Blueprint(clean(fallbackName, "Structure"), sx, sy, sz, pal.toArray(), cells, ents);
+        return new Blueprint(clean(fallbackName, "Structure"), sx, sy, sz, pal.toArray(), cells, ents, dets);
     }
 
     // ------------------------------------------------------------------ old MCEdit .schematic
@@ -340,6 +358,59 @@ public final class SchemCodec {
     // ------------------------------------------------------------------ writing
 
     /** Writes a Sponge schematic v2 .schem (read by WorldEdit 7.2+, FAWE, Axiom, Amulet and Litematica). */
+    /** Sign text and container items, written the way the given Minecraft version (data version) reads them. */
+    private static List<Nbt.Tag> blockEntities(Blueprint bp, int dataVersion) {
+        List<Nbt.Tag> out = new ArrayList<>();
+        for (Blueprint.Detail d : bp.details) {
+            String st = bp.stateAt(d.x, d.y, d.z);
+            if (st == null) continue;
+            String block = st.indexOf('[') >= 0 ? st.substring(0, st.indexOf('[')) : st;
+            Map<String, Nbt.Tag> be = new LinkedHashMap<>();
+            be.put("Pos", Nbt.ofInts(new int[]{d.x, d.y, d.z}));
+            if (d.kind.equals(Blueprint.Detail.SIGN)) {
+                be.put("Id", Nbt.ofString(block.contains("hanging") ? "minecraft:hanging_sign" : "minecraft:sign"));
+                if (dataVersion >= 3463) {   // 1.20+: front and back
+                    for (int side = 0; side < 2; side++) {
+                        List<Nbt.Tag> msgs = new ArrayList<>();
+                        for (int i = 0; i < 4; i++) { int k = side * 4 + i; msgs.add(Nbt.ofString(line(k < d.lines.length ? d.lines[k] : "", dataVersion))); }
+                        Map<String, Nbt.Tag> text = new LinkedHashMap<>();
+                        text.put("messages", Nbt.ofList(8, msgs));
+                        text.put("color", Nbt.ofString("black"));
+                        text.put("has_glowing_text", Nbt.ofByte(0));
+                        be.put(side == 0 ? "front_text" : "back_text", Nbt.ofCompound(text));
+                    }
+                } else for (int i = 0; i < 4; i++) be.put("Text" + (i + 1), Nbt.ofString(line(i < d.lines.length ? d.lines[i] : "", dataVersion)));
+            } else if (d.kind.equals(Blueprint.Detail.ITEMS)) {
+                String id = block.endsWith("shulker_box") ? "minecraft:shulker_box" : block;
+                be.put("Id", Nbt.ofString(id));
+                List<Nbt.Tag> items = new ArrayList<>();
+                int slot = 0;
+                for (String line : d.lines) {
+                    String[] it = BlockDetails.item(line);
+                    int left; try { left = Integer.parseInt(it[1]); } catch (NumberFormatException e) { left = 1; }
+                    while (left > 0 && slot < 54) {
+                        int n = Math.min(64, left); left -= n;
+                        Map<String, Nbt.Tag> m = new LinkedHashMap<>();
+                        m.put("Slot", Nbt.ofByte(slot++));
+                        m.put("id", Nbt.ofString(it[0]));
+                        if (dataVersion >= 3837) m.put("count", Nbt.ofInt(n)); else m.put("Count", Nbt.ofByte(n));
+                        items.add(Nbt.ofCompound(m));
+                    }
+                }
+                be.put("Items", Nbt.ofList(10, items));
+            } else continue;
+            out.add(Nbt.ofCompound(be));
+        }
+        return out;
+    }
+
+    /** A sign line: plain text from 1.21.5 (data version 4325) on, JSON text before. */
+    private static String line(String text, int dataVersion) { return dataVersion >= 4325 ? text : json(text); }
+
+    private static String json(String text) {
+        return "{\"text\":\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\"}";
+    }
+
     public static byte[] writeSchem(Blueprint bp, int dataVersion) throws IOException {
         Map<String, Integer> palette = new LinkedHashMap<>();
         palette.put("minecraft:air", 0);
@@ -371,7 +442,7 @@ public final class SchemCodec {
         s.put("PaletteMax", Nbt.ofInt(palette.size()));
         s.put("Palette", Nbt.ofCompound(pal));
         s.put("BlockData", Nbt.ofBytes(data.toByteArray()));
-        s.put("BlockEntities", Nbt.ofEmptyList(10));
+        s.put("BlockEntities", Nbt.ofList(10, blockEntities(bp, dataVersion)));
         return Nbt.write("Schematic", s);
     }
 
@@ -440,6 +511,22 @@ public final class SchemCodec {
             first = false;
         }
         return sb.append(']').toString();
+    }
+
+    private static int[] ints3(Object o) {
+        if (o instanceof int[] && ((int[]) o).length >= 3) return (int[]) o;
+        if (o instanceof List && ((List<?>) o).size() >= 3 && ((List<?>) o).get(0) instanceof Number) {
+            List<?> l = (List<?>) o;
+            return new int[]{((Number) l.get(0)).intValue(), ((Number) l.get(1)).intValue(), ((Number) l.get(2)).intValue()};
+        }
+        return null;
+    }
+
+    /** Keeps a sign's text, a container's items or a banner's pattern (block entity data) for the block at x, y, z. */
+    private static void detail(List<Blueprint.Detail> out, Map<String, Object> data, int x, int y, int z, int sx, int sy, int sz) {
+        if (x < 0 || y < 0 || z < 0 || x >= sx || y >= sy || z >= sz || out.size() >= 20000) return;
+        Blueprint.Detail d = BlockDetails.read(data, x, y, z);
+        if (d != null) out.add(d);
     }
 
     /** Keeps an item frame, glow item frame, painting or armor stand that sits inside the build box. */
