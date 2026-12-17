@@ -1,3 +1,9 @@
+## 1.17.0
+- **Undo and redo for placing:** moved, turned or flipped the build by mistake? **Ctrl+Z** puts it back where it was, **Ctrl+Y** redoes it (up to 100 steps, until you load another build).
+- **Star your favorite builds:** the new ★ button in Saved builds stars a build, and starred builds always stay at the top of the list.
+- **Sort Saved builds:** a new button next to the search box sorts the list by newest, by name (A-Z) or by kind (free build, schem, litematic...).
+- Save .schem from Saved builds now keeps sign text, chest contents, item frames and the rest of a build's extras.
+
 ## 1.16.0
 - **Signs, chests and banners from schematics:** .litematic, .schem and .nbt files now keep what a sign says, what a chest, barrel, shulker box or hopper holds, and the pattern on a banner. Look at the sign, chest or banner (its ghost or the placed block) and the bar above your hotbar tells you: "Sign: Welcome / to my / house", "Put in: 16 Iron Ingot, 3 Redstone", "Banner: red cross".
 - **Copying keeps sign text:** copying a build from your world (Insert) now keeps what its signs say, and Save .schem writes sign text and chest contents into the file.

@@ -39,6 +39,24 @@ public final class SavedBuilds {
      * Shared library: <home>/BlockBlueprint/builds. Every modpack / launcher on this PC uses the same folder,
      * and the desktop app's "Send to Minecraft" writes here, so it never has to find where the modpack is installed.
      */
+    /** Starred builds (file names), kept in favorites.txt next to the saved builds. */
+    public static java.util.Set<String> favorites() {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        try {
+            Path p = dir().resolve("favorites.txt");
+            if (Files.exists(p)) for (String l : Files.readAllLines(p, java.nio.charset.StandardCharsets.UTF_8)) if (!l.trim().isEmpty()) out.add(l.trim());
+        } catch (Exception ignored) {}
+        return out;
+    }
+    /** Stars or unstars a build. Returns true if it's a favorite now. */
+    public static boolean toggleFavorite(Entry e) {
+        java.util.Set<String> f = favorites();
+        boolean now = !f.remove(e.file());
+        if (now) f.add(e.file());
+        try { Files.write(dir().resolve("favorites.txt"), String.join("\n", f).getBytes(java.nio.charset.StandardCharsets.UTF_8)); } catch (Exception ignored) {}
+        return now;
+    }
+
     public static Path dir() {
         Path d = Path.of(System.getProperty("user.home"), "BlockBlueprint", "builds");
         try { Files.createDirectories(d); } catch (IOException e) { return legacyDir(); }

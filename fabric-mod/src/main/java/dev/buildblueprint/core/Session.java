@@ -24,7 +24,7 @@ public final class Session {
     /** Load a blueprint so it sits in front of a player standing at (px,py,pz) facing the given yaw. */
     public void load(Blueprint bp, int px, int py, int pz, float yaw) {
         bp = withPalette(bp, fixState);
-        base = bp; turns = 0; current = bp; layer = -1; visible = true; locked = false; mirrored = false; swapUndo.clear();
+        base = bp; turns = 0; current = bp; layer = -1; visible = true; locked = false; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
         int[] f = forward(yaw);
         // Centre it sideways, put its near edge a few blocks ahead, base level with the player's feet.
         ox = px + f[0] * (3 + (f[0] > 0 ? 0 : f[0] < 0 ? bp.sx - 1 : 0)) - (f[0] == 0 ? bp.sx / 2 : 0);
@@ -61,13 +61,42 @@ public final class Session {
             case "west" -> dx = -n;
             default -> { return false; }
         }
+        remember();
         ox += dx; oy += dy; oz += dz;
+        return true;
+    }
+
+    // Undo / redo for moving, turning and flipping: where it was, how it was turned, and the build at that moment.
+    private static final class Spot {
+        final Blueprint base, current; final int turns, ox, oy, oz; final boolean mirrored;
+        Spot(Session s) { base = s.base; current = s.current; turns = s.turns; ox = s.ox; oy = s.oy; oz = s.oz; mirrored = s.mirrored; }
+        void apply(Session s) { s.base = base; s.current = current; s.turns = turns; s.ox = ox; s.oy = oy; s.oz = oz; s.mirrored = mirrored; }
+    }
+    private final java.util.ArrayDeque<Spot> placeUndo = new java.util.ArrayDeque<>(), placeRedo = new java.util.ArrayDeque<>();
+    private void remember() {
+        if (base == null) return;
+        placeUndo.push(new Spot(this));
+        while (placeUndo.size() > 100) placeUndo.removeLast();
+        placeRedo.clear();
+    }
+    /** Back to where the build was before the last move / turn / flip. False if there's nothing to undo. */
+    public boolean undoPlace() {
+        if (base == null || placeUndo.isEmpty()) return false;
+        placeRedo.push(new Spot(this));
+        placeUndo.pop().apply(this);
+        return true;
+    }
+    public boolean redoPlace() {
+        if (base == null || placeRedo.isEmpty()) return false;
+        placeUndo.push(new Spot(this));
+        placeRedo.pop().apply(this);
         return true;
     }
 
     /** Rotate about its centre by quarter turns (clockwise from above if positive). */
     public void rotate(int quarter) {
         if (base == null) return;
+        remember();
         Blueprint before = current;
         turns = (((turns + quarter) % 4) + 4) % 4;
         current = base.rotate(turns);
@@ -78,6 +107,7 @@ public final class Session {
     /** Flip left <-> right (as the build currently faces). Stays in the same spot. */
     public void mirror() {
         if (base == null) return;
+        remember();
         base = current.mirrorX(); turns = 0; current = base;
         mirrored = !mirrored;
     }

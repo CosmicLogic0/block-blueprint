@@ -64,11 +64,14 @@ public class SavedBuildsScreen extends BbScreen {
     protected void init() {
         all = SavedBuilds.list();
         String q = search == null ? "" : search.getValue();
-        search = new EditBox(font, M(), T(), listW(), 16, Component.literal(Tr.t("Search")));
+        search = new EditBox(font, M(), T(), listW() - 48, 16, Component.literal(Tr.t("Search")));
         search.setHint(Component.literal(Tr.t("Search...")));
         search.setValue(q);
         search.setResponder(t -> { filter(); sel = 0; scroll = 0; resetView(); });
         addRenderableWidget(search);
+        addRenderableWidget(Button.builder(Component.literal(Tr.t(SORTS[sortMode])), b -> { sortMode = (sortMode + 1) % SORTS.length; b.setMessage(Component.literal(Tr.t(SORTS[sortMode]))); filter(); sel = 0; scroll = 0; resetView(); })
+                .bounds(M() + listW() - 44, T() - 2, 44, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Sort the list: newest first, by name (A-Z) or by kind. Starred builds always come first.")))).build());
         filter();
         if (pick != null) { for (int i = 0; i < builds.size(); i++) if (builds.get(i).file().equals(pick)) sel = i; pick = null; }
         int lx = M(), lw = listW();
@@ -89,6 +92,8 @@ public class SavedBuildsScreen extends BbScreen {
         viewBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, viewName(), 70 - 8)), b -> { view = (view + 1) % 3; panX = panY = 0; b.setMessage(Component.literal(Tr.t(viewName()))); }).bounds(x, y, 70, 20).build());
         addRenderableWidget(Button.builder(Component.literal(Tr.t("⟲")), b -> turn = (turn + 3) % 4).bounds(x + 74, y, 20, 20).build());
         addRenderableWidget(Button.builder(Component.literal(Tr.t("⟳")), b -> turn = (turn + 1) % 4).bounds(x + 96, y, 20, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("\u2605"), b -> star()).bounds(x + 156, y, 20, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Star this build: starred builds stay at the top of the list.")))).build());
         addRenderableWidget(Button.builder(Component.literal(Tr.t("Fit")), b -> { zoom = 1f; panX = panY = 0; }).bounds(x + 122, y, 30, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Show the whole build again (scroll to zoom, drag to move).")))).build());
         // actions under the preview
@@ -130,7 +135,29 @@ public class SavedBuildsScreen extends BbScreen {
         String q = search == null ? "" : search.getValue().trim().toLowerCase(java.util.Locale.ROOT);
         builds = new java.util.ArrayList<>();
         for (SavedBuilds.Entry e : all) if (q.isEmpty() || e.name().toLowerCase(java.util.Locale.ROOT).contains(q)) builds.add(e);
+        favs = SavedBuilds.favorites();
+        java.util.Comparator<SavedBuilds.Entry> order = sortMode == 1 ? java.util.Comparator.comparing((SavedBuilds.Entry e) -> e.name().toLowerCase(java.util.Locale.ROOT))
+                : sortMode == 2 ? java.util.Comparator.comparing((SavedBuilds.Entry e) -> kind(e)).thenComparing((SavedBuilds.Entry e) -> e.name().toLowerCase(java.util.Locale.ROOT))
+                : java.util.Comparator.comparingLong((SavedBuilds.Entry e) -> -e.modified());
+        java.util.Collections.sort(builds, java.util.Comparator.comparing((SavedBuilds.Entry e) -> !favs.contains(e.file())).thenComparing(order));
         confirmDelete = false;
+    }
+
+    private static final String[] SORTS = {"New", "A-Z", "Kind"};
+    private static int sortMode = 0;
+    private java.util.Set<String> favs = new java.util.HashSet<>();
+
+    /** Stars / unstars the selected build. */
+    private void star() {
+        SavedBuilds.Entry e = cur();
+        if (e == null) return;
+        boolean on = SavedBuilds.toggleFavorite(e);
+        String file = e.file();
+        filter();
+        for (int i = 0; i < builds.size(); i++) if (builds.get(i).file().equals(file)) { sel = i; break; }
+        scroll = Math.max(0, Math.min(scroll, sel));
+        if (sel >= scroll + rows()) scroll = sel - rows() + 1;
+        msg = on ? "Starred \"" + e.name() + "\": it stays at the top." : "Unstarred \"" + e.name() + "\"."; err = "";
     }
     private static String kind(SavedBuilds.Entry e) {
         if (!SavedBuilds.isFile(e)) return "";
@@ -227,7 +254,7 @@ public class SavedBuildsScreen extends BbScreen {
         SavedBuilds.Entry e = cur(); if (e == null) return;
         try {
             Blueprint bp = SavedBuilds.blueprint(e);
-            java.nio.file.Path p = SavedBuilds.exportSchem(new Blueprint(e.name(), bp.sx, bp.sy, bp.sz, bp.palette, bp.cells));
+            java.nio.file.Path p = SavedBuilds.exportSchem(new Blueprint(e.name(), bp.sx, bp.sy, bp.sz, bp.palette, bp.cells, bp.entities, bp.details));
             msg = "Saved " + p.getFileName() + " in BlockBlueprint/schematics (your user folder)."; err = "";
         } catch (Exception ex) { err = "Couldn't save the .schem file: " + ex.getMessage(); }
     }
@@ -330,7 +357,8 @@ public class SavedBuildsScreen extends BbScreen {
             else if (hov) g.fill(lx, y, lx + lw, y + rowH() - 1, 0x40FFFFFF);
             String k = kind(builds.get(idx));
             int kw = k.isEmpty() ? 0 : font.width(Tr.t(k)) + 6;
-            String n = UiKit.fit(font, builds.get(idx).name(), lw - 10 - kw);
+            boolean fav = favs.contains(builds.get(idx).file());
+            String n = (fav ? "\u2605 " : "") + UiKit.fit(font, builds.get(idx).name(), lw - 10 - kw - (fav ? 10 : 0));
             g.text(font, Tr.t(n), lx + 5, y + 5, idx == sel ? 0xFFFFFFFF : 0xFFCCCCCC, true);
             if (!k.isEmpty()) g.text(font, Tr.t(k), lx + lw - font.width(Tr.t(k)) - 3, y + 5, 0xFF7FC8FF, false);
         }
