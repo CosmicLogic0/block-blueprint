@@ -1,4 +1,9 @@
-net.minecraft.client.gui.screens.ConnectScreen
-net.minecraft.client.multiplayer.ServerData
-net.minecraft.client.multiplayer.resolver.ServerAddress
-net.minecraft.client.multiplayer.TransferState
+com.mojang.blaze3d.vertex.VertexConsumer
+net.minecraft.client.resources.model.geometry.BakedQuad
+net.minecraft.client.renderer.block.BlockModelShaper
+net.minecraft.client.renderer.texture.TextureAtlasSprite
+net.minecraft.client.renderer.block.BlockRenderDispatcher
+net.minecraft.client.resources.model.geometry.BakedQuad$MaterialInfo
+com.mojang.blaze3d.vertex.QuadInstance
+net.minecraft.client.renderer.texture.TextureAtlas
+net.minecraft.client.resources.model.ModelManager
