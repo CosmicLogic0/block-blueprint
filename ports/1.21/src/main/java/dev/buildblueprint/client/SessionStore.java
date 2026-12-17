@@ -2,6 +2,7 @@ package dev.buildblueprint.client;
 
 import dev.buildblueprint.core.Blueprint;
 import dev.buildblueprint.core.BlueprintCodec;
+import dev.buildblueprint.core.Extras;
 import dev.buildblueprint.core.Session;
 import java.io.Reader;
 import java.io.Writer;
@@ -54,6 +55,7 @@ public final class SessionStore {
         if (mc.level == null || mc.player == null) return;
         if (wait > 0 && --wait == 0) { lastKey = key(mc); if (lastKey != null && !s.loaded()) restore(lastKey); return; }
         if (lastKey == null || ++tick % 100 != 0) return;                         // every 5 seconds
+        if (s.loaded() && s.locked) ProgressLog.update(s.blueprint().name, lastKey, Materials.wholePlaced(), Materials.wholeTotal(), Stats.activeMs());
         String print = s.loaded() ? System.identityHashCode(s.blueprint()) + ":" + s.ox + "," + s.oy + "," + s.oz + ":" + s.layer + ":" + s.locked : "none";
         if (dirty || !print.equals(lastPrint)) { save(lastKey); lastPrint = print; dirty = false; }
         else if (tick % 1200 == 0 && Materials.progressChanged()) saveProgress(lastKey);   // the progress, once a minute when it changed
@@ -94,6 +96,7 @@ public final class SessionStore {
             if (!s.loaded()) { Files.deleteIfExists(f); Files.deleteIfExists(progressFile(key)); return; }
             Properties p = new Properties();
             p.setProperty("data", BlueprintCodec.encode(s.blueprint()));
+            p.setProperty("extras", Extras.encode(s.blueprint()));   // sign text, chest items, item frames... (the code above doesn't carry them)
             p.setProperty("x", "" + s.ox); p.setProperty("y", "" + s.oy); p.setProperty("z", "" + s.oz);
             p.setProperty("layer", "" + s.layer); p.setProperty("locked", "" + s.locked);
             try (Writer w = Files.newBufferedWriter(f)) { p.store(w, "Build Blueprint: the blueprint you were building here"); }
@@ -107,7 +110,7 @@ public final class SessionStore {
             if (!Files.exists(f)) return;
             Properties p = new Properties();
             try (Reader r = Files.newBufferedReader(f)) { p.load(r); }
-            Blueprint bp = BlueprintCodec.decode(p.getProperty("data"));
+            Blueprint bp = Extras.decode(BlueprintCodec.decode(p.getProperty("data")), p.getProperty("extras", ""));
             BuildBlueprintClient.SESSION.restore(bp, Integer.parseInt(p.getProperty("x")), Integer.parseInt(p.getProperty("y")), Integer.parseInt(p.getProperty("z")),
                     Integer.parseInt(p.getProperty("layer", "-1")), Boolean.parseBoolean(p.getProperty("locked", "false")));
             Materials.restoreProgress(loadProgress(key));
