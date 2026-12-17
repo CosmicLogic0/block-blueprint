@@ -17,7 +17,7 @@ jobs:
           mkdir -p out
           M=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json)
           echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['latest']);print([v['id'] for v in d['versions'][:12]])" > out/versions.txt
-          for V in 26.1 26.2 26.3; do  # client jars
+          for V in 26.4; do  # client jars
             U=$(echo "$M" | python3 -c "import json,sys;d=json.load(sys.stdin);print([v['url'] for v in d['versions'] if v['id']=='$V'][0])")
             J=$(curl -s "$U" | python3 -c "import json,sys;print(json.load(sys.stdin)['downloads']['client']['url'])")
             curl -s -o c$V.jar "$J"

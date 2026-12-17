@@ -1,6 +1,2 @@
-net.minecraft.client.renderer.block.dispatch.BlockStateModel
-net.minecraft.client.renderer.block.model.BlockStateModel
-net.minecraft.client.resources.model.ModelManager
-net.minecraft.client.resources.model.sprite.Material$Baked
-net.minecraft.client.renderer.block.BlockRenderDispatcher
-net.minecraft.client.renderer.block.BlockModelShaper
+net.minecraft.world.level.block.entity.SignBlockEntity
+net.minecraft.world.level.block.entity.SignText
