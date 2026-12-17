@@ -1,3 +1,7 @@
+## 1.20.0
+- **Save as .litematic or .nbt:** Saved builds can now save a build as a .litematic (Litematica) or .nbt (structure block) file, as well as .schem. The small ⇄ button next to Save picks the file type. In chat: /buildblueprint export litematic (or nbt, or schem). Sign text, chest contents, item frames, armor stands, boats and minecarts are saved too.
+- **Bedrock add-on 1.0.2** (out at the same time): water and lava ghosts, and repeater delay and comparator mode are checked, like on Java.
+
 ## 1.19.0
 - **Progress for every build:** Saved builds now shows how far along each build is. The list shows its % done (a ✔ when finished), and the preview says where: "45% done in My World · 1:23:10 building", for each world (or server) you started it in.
 - **Extras survive a restart:** sign text, chest contents, item frames, armor stands, boats and the rest now stay with your build when you leave the world and come back.

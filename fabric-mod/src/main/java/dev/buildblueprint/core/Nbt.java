@@ -37,6 +37,8 @@ public final class Nbt {
     public static Tag ofCompound(Map<String, Tag> v) { return new Tag(10, v); }
     public static Tag ofEmptyList(int elementType) { return new Tag(9, new int[]{elementType}); }
     public static Tag ofByte(int v) { return new Tag(1, (byte) v); }
+    public static Tag ofLong(long v) { return new Tag(4, v); }
+    public static Tag ofLongs(long[] v) { return new Tag(12, v); }
     /** A list of tags that all have the same type. */
     public static Tag ofList(int elementType, List<Tag> items) { return items.isEmpty() ? ofEmptyList(elementType) : new Tag(9, new Object[]{elementType, items}); }
 
@@ -178,6 +180,10 @@ public final class Nbt {
                 break;
             }
             case 11: { int[] a = (int[]) t.value; d.writeInt(a.length); for (int v : a) d.writeInt(v); break; }
+            case 4: d.writeLong((Long) t.value); break;
+            case 5: d.writeFloat((Float) t.value); break;
+            case 6: d.writeDouble((Double) t.value); break;
+            case 12: { long[] a = (long[]) t.value; d.writeInt(a.length); for (long v : a) d.writeLong(v); break; }
             default: throw new IOException("Unsupported NBT tag " + t.type);
         }
     }

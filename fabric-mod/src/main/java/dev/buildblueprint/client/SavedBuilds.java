@@ -163,14 +163,17 @@ public final class SavedBuilds {
     }
 
     /** Saves a build as a .schem file in <home>/BlockBlueprint/schematics, for WorldEdit, Litematica, Axiom and other tools. */
-    public static Path exportSchem(Blueprint bp) throws IOException {
+    public static Path exportSchem(Blueprint bp) throws IOException { return export(bp, "schem"); }
+
+    /** Saves the build as a .schem, .litematic or .nbt file in BlockBlueprint/schematics in your user folder. */
+    public static Path export(Blueprint bp, String format) throws IOException {
         Path d = java.nio.file.Paths.get(System.getProperty("user.home"), "BlockBlueprint", "schematics");
         Files.createDirectories(d);
         String slug = (bp.name == null ? "" : bp.name).toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", "");
         if (slug.isEmpty()) slug = "build";
-        Path p = d.resolve(slug + ".schem");
-        for (int i = 2; Files.exists(p); i++) p = d.resolve(slug + "_" + i + ".schem");
-        Files.write(p, SchemCodec.writeSchem(bp, SchemCodec.dataVersion()));
+        Path p = d.resolve(slug + "." + format);
+        for (int i = 2; Files.exists(p); i++) p = d.resolve(slug + "_" + i + "." + format);
+        Files.write(p, SchemCodec.write(bp, format, SchemCodec.dataVersion()));
         return p;
     }
 
