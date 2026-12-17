@@ -1,0 +1,225 @@
+== rp/com/mojang/renderpearl/backend/opengl/GlDevice.class
+         5: iconst_1
+        11: ldc           #13                 // String Minecraft - RenderPearl OpenGL Hidden Utility Window
+        13: sipush        320
+        16: sipush        480
+        19: ldc2_w        #17                 // long 2147614728l
+        44: ldc           #39                 // String <no error>
+        92: ldc           #39                 // String <no error>
+       129: iconst_1
+       137: iconst_1
+       143: bipush        17
+       151: bipush        18
+       161: iconst_0
+       165: iconst_3
+       171: iconst_0
+       175: iconst_3
+       181: iconst_0
+       185: iconst_3
+       195: iconst_0
+       201: iconst_0
+       218: ldc           #100                // String Minecraft - RenderPearl OpenGL Hidden Test Window
+       220: sipush        320
+       223: sipush        480
+       226: ldc2_w        #17                 // long 2147614728l
+       248: ldc           #39                 // String <no error>
+       335: ldc           #128                // int 34047
+       347: ldc           #141                // String GL_EXT_texture_filter_anisotropic
+       358: iconst_1
+       366: sipush        7937
+       372: sipush        7936
+       452: iconst_1
+       456: iconst_0
+       493: ldc           #235                // int 34895
+       498: ldc           #240                // int 34370
+       511: ldc           #246                // int 36001
+       513: ldc           #247                // int 37727
+       520: ldc           #252                // String GL_ARB_clip_control
+       544: ldc_w         #259                // String GL_ARB_shader_draw_parameters
+       569: ldc_w         #266                // String GL_ARB_draw_indirect
+       594: ldc_w         #273                // String GL_ARB_multi_draw_indirect
+       619: ldc_w         #280                // String GL_ARB_base_instance
+         9: ldc_w         #341                // String OpenGL does not support a DXGI surface
+        27: bipush        16
+        33: iconst_1
+        37: iconst_0
+        45: ldc_w         #370                // int 34067
+        53: ldc_w         #370                // int 34067
+        70: sipush        3553
+        77: ldc_w         #377                // int 33085
+        82: iconst_1
+        89: ldc_w         #382                // int 33082
+        92: iconst_0
+        98: ldc_w         #383                // int 33083
+       103: iconst_1
+       117: ldc_w         #391                // int 34892
+       120: iconst_0
+       189: iconst_0
+       206: iconst_0
+       232: iconst_0
+       259: iconst_0
+       285: iconst_0
+       310: sipush        1285
+        34: sipush        1285
+        41: sipush        1285
+         7: iconst_1
+        11: iconst_0
+         9: iconst_0
+        13: sipush        7937
+        21: ldc_w         #469                // String AMD
+        31: ldc_w         #475                // int 35633
+         1: iconst_1
+         4: ldc_w         #511                // int 36392
+         6: iconst_1
+        10: iconst_1
+        14: iconst_1
+        18: iconst_1
+        22: iconst_1
+        26: iconst_1
+        30: iconst_1
+        34: iconst_1
+        38: iconst_1
+        42: iconst_1
+== rp/com/mojang/renderpearl/backend/opengl/GlBackend.class
+         0: ldc           #7                  // String OpenGL
+        38: ldc           #35                 // String <no error>
+        79: ldc           #74                 // String glGetError
+        86: ldc           #74                 // String glGetError
+       100: ldc           #84                 // String glGetError mismatch
+       120: iconst_1
+        15: iconst_0
+         0: bipush        17
+         2: iconst_3
+         7: bipush        18
+         9: iconst_3
+        14: bipush        20
+        16: iconst_1
+        21: bipush        19
+        23: iconst_2
+        28: bipush        22
+        30: iconst_1
+        38: ldc2_w        #93                 // long 2l
+== rp/com/mojang/blaze3d/platform/WindowEventHandler.class
+== rp/com/mojang/blaze3d/platform/Window.class
+         5: ldc           #7                  // String Startup
+        11: iconst_1
+       101: bipush        8
+       103: bipush        8
+       105: bipush        8
+       107: bipush        60
+       151: sipush        320
+       165: sipush        240
+       220: ldc           #135                // String wayland
+       233: ldc           #149                // String Created window using SDL video driver: {}
+       267: iconst_2
+       294: iconst_2
+       314: iconst_1
+       322: iconst_1
+       362: iconst_0
+       377: iconst_0
+         3: ldc           #240                // String unknown platform
+         4: iconst_4
+        15: ldc_w         #260                // int 376840196
+         0: ldc2_w        #271                // long 8232l
+        10: ldc2_w        #271                // long 8232l
+        34: ldc_w         #280                // String <no error>
+        54: sipush        320
+        57: sipush        240
+        16: ldc_w         #315                // String Failed to show window: {}
+        40: ldc_w         #323                // String Failed to synchronize SDL window after showing it: {}
+       280: iconst_1
+       288: iconst_0
+       308: iconst_1
+       316: iconst_0
+         1: iconst_1
+        59: ldc_w         #457                // String Not setting icon for unrecognized platform: {}
+        55: iconst_1
+       124: ldc_w         #509                // String Failed to add {}x{} icon as alternate window icon image: {}
+       127: iconst_3
+       132: iconst_0
+       143: iconst_1
+       154: iconst_2
+       186: ldc_w         #530                // String Failed to set window icon: {}
+        33: ldc_w         #545                // String Failed to create SDL surface for {}x{} icon: {}
+        36: iconst_3
+        41: iconst_0
+        51: iconst_1
+        61: iconst_2
+        51: ldc_w         #580                // String Window resize
+        61: ldc_w         #588                // String Window Dimensions
+        71: ldc_w         #594                // String Old
+        88: ldc_w         #605                // String New
+        14: iconst_1
+        18: iconst_0
+         5: iconst_1
+        11: iconst_1
+        49: iconst_0
+        53: iconst_1
+        58: iconst_0
+        62: iconst_1
+        11: iconst_1
+        15: iconst_0
+        27: iconst_1
+        18: iconst_0
+        71: ldc_w         #648                // String Couldn\'t {} fullscreen: {}
+        81: ldc_w         #650                // String enter
+        87: ldc_w         #652                // String leave
+       167: ldc_w         #664                // String Exclusive fullscreen request resolved to borderless desktop
+        14: iconst_1
+        18: iconst_0
+        34: ldc_w         #672                // String Failed to update window mouse grab state: {}
+        21: iconst_1
+        25: iconst_0
+        17: iconst_1
+        21: iconst_0
+        27: iconst_1
+        34: iconst_1
+        38: iconst_0
+        16: iconst_1
+        20: iconst_0
+        15: iconst_1
+        22: iconst_1
+        26: iconst_0
+         9: iconst_0
+        17: iconst_1
+        27: ldc_w         #703                // String Failed to restore window decorations: {}
+        16: ldc_w         #712                // String Failed to find suitable monitor for exclusive fullscreen, falling back to borderless fullscreen
+        41: ldc_w         #720                // String Exclusive target {} on monitor {}
+        77: iconst_1
+       111: ldc_w         #747                // String No matching exclusive fullscreen mode found for {}, falling back to borderless fullscreen
+         8: iconst_0
+        15: iconst_0
+        16: ldc_w         #759                // String Failed to find suitable monitor for borderless fullscreen, falling back to SDL borderless fullscreen
+        52: ldc_w         #773                // String Failed to query bounds of monitor {}, falling back to SDL borderless fullscreen: {}
+        92: iconst_0
+        99: iconst_0
+       118: iconst_1
+       126: iconst_0
+       136: ldc_w         #780                // String Failed to remove window decorations for borderless fullscreen: {}
+        13: ldc_w         #789                // String Failed to restore window before entering fullscreen: {}
+        13: ldc_w         #791                // String Failed to synchronize SDL window: {}
+        39: iconst_0
+        62: ldc_w         #799                // String Window manager declined window positioning: {}
+        73: iconst_1
+         7: iconst_0
+         2: sipush        320
+        13: sipush        240
+         0: iconst_1
+        28: iconst_1
+        31: sipush        320
+        42: iconst_1
+        45: sipush        240
+        62: iconst_2
+         5: ldc_w         #833                // String SDL_WINDOWS_CLOSE_ON_ALT_F4
+        12: ldc_w         #835                // String 1
+        18: ldc_w         #837                // String 0
+         0: ldc_w         #846                // float 2.5f
+         8: ldc_w         #847                // float 1920.0f
+        12: ldc_w         #846                // float 2.5f
+== rp/com/mojang/blaze3d/platform/Window$WindowInitFailed.class
+== rp/com/mojang/blaze3d/platform/Window$FramebufferSize.class
+== rp/com/mojang/blaze3d/platform/Window$1.class
+        18: iconst_1
+        33: iconst_2
+        48: iconst_3
+        63: iconst_4

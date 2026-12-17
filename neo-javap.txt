@@ -1,0 +1,148 @@
+=== net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering
+Compiled from "RegisterHudLayersEvent.java"
+final class net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering extends java.lang.Enum<net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering> {
+  public static final net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering BEFORE;
+  public static final net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering AFTER;
+  public static net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering[] values();
+  public static net.neoforged.neoforge.client.event.RegisterHudLayersEvent$Ordering valueOf(java.lang.String);
+  static {};
+}
+=== net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+Compiled from "RegisterHudLayersEvent.java"
+public class net.neoforged.neoforge.client.event.RegisterHudLayersEvent extends net.neoforged.bus.api.Event implements net.neoforged.fml.event.IModBusEvent {
+  public net.neoforged.neoforge.client.event.RegisterHudLayersEvent(java.util.List<net.neoforged.neoforge.client.gui.HudLayerManager$NamedLayer>);
+  public void registerBelowAll(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public void registerBelow(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public void registerAbove(net.minecraft.resources.Identifier, net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public void registerAboveAll(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public void replaceLayer(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public void wrapLayer(net.minecraft.resources.Identifier, java.util.function.UnaryOperator<net.neoforged.neoforge.client.gui.HudLayer>);
+}
+=== net.neoforged.neoforge.client.event.RenderHudEvent$Post
+Compiled from "RenderHudEvent.java"
+public class net.neoforged.neoforge.client.event.RenderHudEvent$Post extends net.neoforged.neoforge.client.event.RenderHudEvent {
+  public net.neoforged.neoforge.client.event.RenderHudEvent$Post(net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.neoforged.neoforge.client.event.RenderHudEvent$Pre
+Compiled from "RenderHudEvent.java"
+public class net.neoforged.neoforge.client.event.RenderHudEvent$Pre extends net.neoforged.neoforge.client.event.RenderHudEvent implements net.neoforged.bus.api.ICancellableEvent {
+  public net.neoforged.neoforge.client.event.RenderHudEvent$Pre(net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.neoforged.neoforge.client.event.RenderHudEvent
+Compiled from "RenderHudEvent.java"
+public abstract class net.neoforged.neoforge.client.event.RenderHudEvent extends net.neoforged.bus.api.Event {
+  protected net.neoforged.neoforge.client.event.RenderHudEvent(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public net.minecraft.client.gui.GuiGraphicsExtractor getGuiGraphics();
+}
+=== net.neoforged.neoforge.client.event.RenderHudLayerEvent$Post
+Compiled from "RenderHudLayerEvent.java"
+public class net.neoforged.neoforge.client.event.RenderHudLayerEvent$Post extends net.neoforged.neoforge.client.event.RenderHudLayerEvent {
+  public net.neoforged.neoforge.client.event.RenderHudLayerEvent$Post(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+}
+=== net.neoforged.neoforge.client.event.RenderHudLayerEvent$Pre
+Compiled from "RenderHudLayerEvent.java"
+public class net.neoforged.neoforge.client.event.RenderHudLayerEvent$Pre extends net.neoforged.neoforge.client.event.RenderHudLayerEvent implements net.neoforged.bus.api.ICancellableEvent {
+  public net.neoforged.neoforge.client.event.RenderHudLayerEvent$Pre(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+}
+=== net.neoforged.neoforge.client.event.RenderHudLayerEvent
+Compiled from "RenderHudLayerEvent.java"
+public abstract class net.neoforged.neoforge.client.event.RenderHudLayerEvent extends net.neoforged.bus.api.Event {
+  protected net.neoforged.neoforge.client.event.RenderHudLayerEvent(net.minecraft.client.gui.GuiGraphicsExtractor, net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public net.minecraft.client.gui.GuiGraphicsExtractor getGuiGraphics();
+  public net.minecraft.resources.Identifier getName();
+  public net.neoforged.neoforge.client.gui.HudLayer getLayer();
+}
+=== net.neoforged.neoforge.client.event.RenderPlayerEvent$Post
+Compiled from "RenderPlayerEvent.java"
+public class net.neoforged.neoforge.client.event.RenderPlayerEvent$Post<T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> extends net.neoforged.neoforge.client.event.RenderPlayerEvent<T> {
+  public net.neoforged.neoforge.client.event.RenderPlayerEvent$Post(net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+  public net.minecraft.client.renderer.entity.LivingEntityRenderer getRenderer();
+}
+=== net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre
+Compiled from "RenderPlayerEvent.java"
+public class net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre<T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> extends net.neoforged.neoforge.client.event.RenderPlayerEvent<T> implements net.neoforged.bus.api.ICancellableEvent {
+  public net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre(net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+  public net.minecraft.client.renderer.entity.LivingEntityRenderer getRenderer();
+}
+=== net.neoforged.neoforge.client.event.RenderPlayerEvent
+Compiled from "RenderPlayerEvent.java"
+public abstract class net.neoforged.neoforge.client.event.RenderPlayerEvent<T extends net.minecraft.world.entity.Avatar & net.minecraft.client.entity.ClientAvatarEntity> extends net.neoforged.neoforge.client.event.RenderLivingEvent<T, net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel> {
+  protected net.neoforged.neoforge.client.event.RenderPlayerEvent(net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.renderer.entity.player.AvatarRenderer<T>, float, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.SubmitNodeCollector);
+  public net.minecraft.client.renderer.entity.player.AvatarRenderer<T> getRenderer();
+  public net.minecraft.client.renderer.entity.LivingEntityRenderer getRenderer();
+}
+=== net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element
+Compiled from "ConfigurationScreen.java"
+public final class net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element extends java.lang.Record {
+  public net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.gui.components.AbstractWidget, net.minecraft.client.OptionInstance<?>, boolean);
+  public net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.gui.components.AbstractWidget);
+  public net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.gui.components.AbstractWidget, boolean);
+  public net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.OptionInstance<?>);
+  public net.neoforged.neoforge.client.gui.ConfigurationScreen$ConfigurationSectionScreen$Element(net.minecraft.network.chat.Component, net.minecraft.network.chat.Component, net.minecraft.client.OptionInstance<?>, boolean);
+  public net.minecraft.client.gui.components.AbstractWidget getWidget(net.minecraft.client.Options);
+  public java.lang.Object any();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.network.chat.Component name();
+  public net.minecraft.network.chat.Component tooltip();
+  public net.minecraft.client.gui.components.AbstractWidget widget();
+  public net.minecraft.client.OptionInstance<?> option();
+  public boolean undoable();
+}
+=== net.neoforged.neoforge.client.gui.HudLayer
+Compiled from "HudLayer.java"
+public interface net.neoforged.neoforge.client.gui.HudLayer {
+  public abstract void render(net.minecraft.client.gui.GuiGraphicsExtractor);
+}
+=== net.neoforged.neoforge.client.gui.HudLayerManager$NamedLayer
+Compiled from "HudLayerManager.java"
+public final class net.neoforged.neoforge.client.gui.HudLayerManager$NamedLayer extends java.lang.Record {
+  public net.neoforged.neoforge.client.gui.HudLayerManager$NamedLayer(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.resources.Identifier name();
+  public net.neoforged.neoforge.client.gui.HudLayer layer();
+}
+=== net.neoforged.neoforge.client.gui.HudLayerManager
+Compiled from "HudLayerManager.java"
+public class net.neoforged.neoforge.client.gui.HudLayerManager {
+  public net.neoforged.neoforge.client.gui.HudLayerManager();
+  public net.neoforged.neoforge.client.gui.HudLayerManager add(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer);
+  public net.neoforged.neoforge.client.gui.HudLayerManager add(net.minecraft.resources.Identifier, net.neoforged.neoforge.client.gui.HudLayer, java.util.function.BooleanSupplier);
+  public net.neoforged.neoforge.client.gui.HudLayerManager add(net.neoforged.neoforge.client.gui.HudLayerManager, java.util.function.BooleanSupplier);
+  public void render(net.minecraft.client.gui.GuiGraphicsExtractor);
+  public void initModdedLayers();
+  public int getLayerCount();
+}
+=== net.neoforged.neoforge.client.gui.VanillaHudLayers
+Compiled from "VanillaHudLayers.java"
+public final class net.neoforged.neoforge.client.gui.VanillaHudLayers {
+  public static final net.minecraft.resources.Identifier CAMERA_OVERLAYS;
+  public static final net.minecraft.resources.Identifier CROSSHAIR;
+  public static final net.minecraft.resources.Identifier AFTER_CAMERA_DECORATIONS;
+  public static final net.minecraft.resources.Identifier HOTBAR;
+  public static final net.minecraft.resources.Identifier PLAYER_HEALTH;
+  public static final net.minecraft.resources.Identifier ARMOR_LEVEL;
+  public static final net.minecraft.resources.Identifier FOOD_LEVEL;
+  public static final net.minecraft.resources.Identifier VEHICLE_HEALTH;
+  public static final net.minecraft.resources.Identifier AIR_LEVEL;
+  public static final net.minecraft.resources.Identifier CONTEXTUAL_INFO_BAR_BACKGROUND;
+  public static final net.minecraft.resources.Identifier EXPERIENCE_LEVEL;
+  public static final net.minecraft.resources.Identifier CONTEXTUAL_INFO_BAR;
+  public static final net.minecraft.resources.Identifier SELECTED_ITEM_NAME;
+  public static final net.minecraft.resources.Identifier SPECTATOR_TOOLTIP;
+  public static final net.minecraft.resources.Identifier EFFECTS;
+  public static final net.minecraft.resources.Identifier BOSS_OVERLAY;
+  public static final net.minecraft.resources.Identifier SLEEP_OVERLAY;
+  public static final net.minecraft.resources.Identifier DEMO_OVERLAY;
+  public static final net.minecraft.resources.Identifier SCOREBOARD_SIDEBAR;
+  public static final net.minecraft.resources.Identifier OVERLAY_MESSAGE;
+  public static final net.minecraft.resources.Identifier TITLE;
+  public static final net.minecraft.resources.Identifier CHAT;
+  public static final net.minecraft.resources.Identifier TAB_LIST;
+  public static final net.minecraft.resources.Identifier SUBTITLE_OVERLAY;
+  public net.neoforged.neoforge.client.gui.VanillaHudLayers();
+  static {};
+}
