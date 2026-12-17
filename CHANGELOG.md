@@ -1,3 +1,7 @@
+## 1.19.0
+- **Progress for every build:** Saved builds now shows how far along each build is. The list shows its % done (a ✔ when finished), and the preview says where: "45% done in My World · 1:23:10 building", for each world (or server) you started it in.
+- **Extras survive a restart:** sign text, chest contents, item frames, armor stands, boats and the rest now stay with your build when you leave the world and come back.
+
 ## 1.18.0
 - **Find the last blocks:** once a placed build has 32 or fewer blocks left, a column of sparkles rises from each missing (or wrong) block, so you can spot them from across the build, and the bar above your hotbar says how many are left and where the nearest one is ("3 blocks left: follow the sparkles · nearest: 12 ahead, 4 left, 2 up").
 - **Find the next block any time:** press **Ctrl+F** (or type /buildblueprint find) and the yellow box and line point at the nearest block that's still missing or wrong, anywhere in the build, every layer, however far away. The bar says what it is and where ("Nearest block to place: Oak Planks · 14 ahead, 3 left, 2 up").

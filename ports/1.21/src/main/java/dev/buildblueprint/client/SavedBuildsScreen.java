@@ -353,9 +353,11 @@ public class SavedBuildsScreen extends BBScreen {
             String k = kind(builds.get(idx));
             int kw = k.isEmpty() ? 0 : font.width(Tr.t(k)) + 6;
             boolean fav = favs.contains(builds.get(idx).file());
-            String n = (fav ? "\u2605 " : "") + UiKit.fit(font, builds.get(idx).name(), lw - 10 - kw - (fav ? 10 : 0));
+            String n = (fav ? "\u2605 " : "") + UiKit.fit(font, builds.get(idx).name(), lw - 10 - kw - (fav ? 10 : 0) - (ProgressLog.of(builds.get(idx).name()).isEmpty() ? 0 : 26));
             g.drawString(font, Tr.t(n), lx + 5, y + 5, idx == sel ? 0xFFFFFFFF : 0xFFCCCCCC, true);
             if (!k.isEmpty()) g.drawString(font, Tr.t(k), lx + lw - font.width(Tr.t(k)) - 3, y + 5, 0xFF7FC8FF, false);
+            java.util.List<ProgressLog.Row> pr = ProgressLog.of(builds.get(idx).name());
+            if (!pr.isEmpty()) { String pc = pr.get(0).percent >= 100 ? "\u2714" : pr.get(0).percent + "%"; g.drawString(font, pc, lx + lw - kw - font.width(pc) - 4, y + 5, pr.get(0).percent >= 100 ? 0xFF7CFF7C : 0xFFFFE27A, false); }
         }
         if (builds.isEmpty()) {
             String[] help = !all.isEmpty() ? new String[]{"No build matches", "your search."}
@@ -379,6 +381,12 @@ public class SavedBuildsScreen extends BBScreen {
                     g.drawString(font, Tr.t(info), pvX() + pvW() - font.width(Tr.t(info)), B() - 18, 0xFFAAAAAA, true);
                 }
                 g.drawString(font, Tr.t("drag to move · scroll to zoom"), pvX() + 4, pvY() + pvH() - 11, 0x99FFFFFF, false);
+                java.util.List<ProgressLog.Row> prog = ProgressLog.of(e.name());   // how far along it is, in each world it was started in
+                for (int pi = 0; pi < prog.size() && pi < 3; pi++) {
+                    ProgressLog.Row r = prog.get(pi);
+                    String pl = (r.percent >= 100 ? "Finished" : r.percent + "% done") + " in " + ProgressLog.worldName(r.world) + " · " + Stats.time(r.ms) + " building";
+                    g.drawString(font, UiKit.fit(font, pl, pvW() - 12), pvX() + 6, pvY() + 6 + pi * 11, r.percent >= 100 ? 0xFF7CFF7C : 0xFFFFE27A, true);
+                }
             } catch (Exception ex) { g.drawString(font, Tr.t("Can't read this build: " + ex.getMessage()), pvX() + 6, pvY() + 6, 0xFFFF5555, true); }
         } else g.drawString(font, Tr.t("Paste a build to see it here"), pvX() + pvW() / 2 - 70, pvY() + pvH() / 2, 0xFFDDDDDD, true);
 

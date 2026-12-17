@@ -1,7 +1,7 @@
 # Versions to upload to CurseForge with the next release (ids from release.yml: "1.20.1", "forge-1.20.1", ...).
 # Only list NEW versions or versions with real changes: CurseForge rejects re-uploads without changes.
 # This list is only used when this file is changed in the same push as the version bump.
-# 1.18.0 release: sparkles over the last blocks, Shift+Home to the next unfinished layer - every file
+# 1.19.0 release: progress per build in Saved builds, extras kept across rejoin - every file
 26.4
 forge-26.4
 neoforge-26.4
