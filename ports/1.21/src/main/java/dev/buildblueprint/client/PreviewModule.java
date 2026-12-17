@@ -478,6 +478,22 @@ public final class PreviewModule {
         });
     }
 
+    /** Draws a water or lava ghost with the real still water / lava picture. False if the picture can't be found (then a glass stand-in is drawn). */
+    private static boolean drawFluid(VertexConsumer vc, PoseStack ps, Ghost g) {
+        net.minecraft.client.renderer.texture.TextureAtlasSprite sp;
+        try { sp = Draw.fluidSprite(g.state); } catch (Throwable e) { return false; }
+        if (sp == null) return false;
+        boolean lava = g.state.getBlock() == net.minecraft.world.level.block.Blocks.LAVA;
+        final int argb = ((int) (Settings.ghostAlpha * 2.55) << 24) | (lava ? Colors.ghost(0xFFFFFF) : Colors.ghost(0x3F76E4));
+        ps.pushPose();
+        ps.translate(g.x, g.y, g.z);
+        final PoseStack.Pose p = ps.last();
+        dev.buildblueprint.core.FluidCube.draw(g.hide & 63, 0.875f, sp.getU0(), sp.getU1(), sp.getV0(), sp.getV1(),
+                (x, y, z, u, v, nx, ny, nz) -> Draw.fluidVertex(vc, p, x, y, z, argb, u, v, 0xF000F0, OverlayTexture.NO_OVERLAY, nx, ny, nz));
+        ps.popPose();
+        return true;
+    }
+
     private static void drawGhosts(PoseStack ps, VertexConsumer vc) {
         Minecraft mc = Minecraft.getInstance();
         long perfD = System.nanoTime();
@@ -486,6 +502,7 @@ public final class PreviewModule {
         if (bp == null) return;
         float alpha = Settings.ghostAlpha / 100f;
         for (Ghost g : ghosts) {
+            if (g.state.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock && drawFluid(vc, ps, g)) continue;   // water / lava: their own still picture
             if (!g.ready) {
                 g.ready = true;
                 g.q = quads(g.state);

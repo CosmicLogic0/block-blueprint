@@ -35,4 +35,10 @@ public final class Draw {
     public static void quad(VertexConsumer vc, PoseStack.Pose p, BakedQuad q, float r, float g, float b, float a, int light, int overlay) {
         vc.putBulkData(p, q, r, g, b, a, light, overlay);
     }
+    /** The still water / lava picture (the fluid block's particle texture). */
+    public static net.minecraft.client.renderer.texture.TextureAtlasSprite fluidSprite(BlockState st) { return Minecraft.getInstance().getBlockRenderer().getBlockModel(st).particleIcon(); }
+    /** One textured corner of a water / lava ghost. */
+    public static void fluidVertex(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, int argb, float u, float v, int light, int overlay, float nx, float ny, float nz) {
+        vc.addVertex(p, x, y, z).setColor(argb).setUv(u, v).setOverlay(overlay).setLight(light).setNormal(p, nx, ny, nz);
+    }
 }

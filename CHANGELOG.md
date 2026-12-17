@@ -1,5 +1,5 @@
 ## 1.15.0
-- **Water and lava in the preview:** water and lava now show as light blue / orange glass ghosts. A waterlogged block that's placed but still dry gets a water ghost, so you can see it still needs water.
+- **Water and lava in the preview:** water and lava now show as see-through water and lava ghosts (with the real water and lava texture). A waterlogged block that's placed but still dry gets a water ghost, so you can see it still needs water.
 - **Copying keeps water:** copying a build (Insert) now keeps water and lava source blocks. Flowing water is still left out.
 - **Redstone settings are checked:** a repeater on the wrong delay, a comparator in the wrong mode, a note block on the wrong note or a daylight sensor the wrong way round gets a red box and a hint saying how to set it.
 - **Boats and minecarts:** schematics now keep boats, rafts, chest boats and minecarts (chest, hopper, furnace, TNT). They're in the materials list and get a purple box where they go, like item frames.
