@@ -188,7 +188,17 @@ public final class Copier {
         int[] out = new int[tx * ty * tz];
         for (int y = 0; y < ty; y++) for (int z = 0; z < tz; z++) for (int x = 0; x < tx; x++)
             out[(y * tz + z) * tx + x] = cells[((y + mn[1]) * sz + z + mn[2]) * sx + x + mn[0]];
-        return new Blueprint(name, tx, ty, tz, pal.toArray(new String[0]), out);
+        List<Blueprint.Detail> dets = new ArrayList<>();   // sign text
+        for (int y = 0; y < ty; y++) for (int z = 0; z < tz; z++) for (int x = 0; x < tx; x++) {
+            int c = out[(y * tz + z) * tx + x];
+            if (c == 0 || !pal.get(c - 1).contains("sign")) continue;
+            String[] lines = V.signLines(mc.level.getBlockEntity(pos.set(x0 + x + mn[0], y0 + y + mn[1], z0 + z + mn[2])));
+            if (lines == null) continue;
+            boolean any = false;
+            for (String l : lines) if (l != null && !l.trim().isEmpty()) any = true;
+            if (any) dets.add(new Blueprint.Detail(x, y, z, Blueprint.Detail.SIGN, lines));
+        }
+        return new Blueprint(name, tx, ty, tz, pal.toArray(new String[0]), out, java.util.Collections.<Blueprint.Ent>emptyList(), dets);
     }
 
     /**

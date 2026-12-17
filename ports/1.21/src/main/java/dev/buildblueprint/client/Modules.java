@@ -32,6 +32,7 @@ final class Modules {
         Materials.init();
         AutoBuild.init();
         GhostPick.init();
+        Details.init();   // sign text, chest contents and banner patterns from schematics
         AutoSwap.init();
         Chests.init();
         SessionStore.init();

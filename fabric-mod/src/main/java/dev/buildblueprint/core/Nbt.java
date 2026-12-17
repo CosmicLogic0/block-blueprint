@@ -36,6 +36,9 @@ public final class Nbt {
     public static Tag ofInts(int[] v) { return new Tag(11, v); }
     public static Tag ofCompound(Map<String, Tag> v) { return new Tag(10, v); }
     public static Tag ofEmptyList(int elementType) { return new Tag(9, new int[]{elementType}); }
+    public static Tag ofByte(int v) { return new Tag(1, (byte) v); }
+    /** A list of tags that all have the same type. */
+    public static Tag ofList(int elementType, List<Tag> items) { return items.isEmpty() ? ofEmptyList(elementType) : new Tag(9, new Object[]{elementType, items}); }
 
     /** Reads a whole file (gzip-compressed or not). Returns the root compound. */
     @SuppressWarnings("unchecked")
@@ -152,11 +155,19 @@ public final class Nbt {
     @SuppressWarnings("unchecked")
     private static void writePayload(DataOutputStream d, Tag t) throws IOException {
         switch (t.type) {
+            case 1: d.writeByte((Byte) t.value); break;
             case 2: d.writeShort((Short) t.value); break;
             case 3: d.writeInt((Integer) t.value); break;
             case 7: { byte[] a = (byte[]) t.value; d.writeInt(a.length); d.write(a); break; }
             case 8: d.writeUTF((String) t.value); break;
-            case 9: { int[] et = (int[]) t.value; d.writeByte(et[0]); d.writeInt(0); break; }   // only empty lists are written
+            case 9: {
+                if (t.value instanceof int[]) { d.writeByte(((int[]) t.value)[0]); d.writeInt(0); break; }   // empty list
+                Object[] lv = (Object[]) t.value;
+                List<Tag> items = (List<Tag>) lv[1];
+                d.writeByte((Integer) lv[0]); d.writeInt(items.size());
+                for (Tag it : items) writePayload(d, it);
+                break;
+            }
             case 10: {
                 for (Map.Entry<String, Tag> e : ((Map<String, Tag>) t.value).entrySet()) {
                     d.writeByte(e.getValue().type);
