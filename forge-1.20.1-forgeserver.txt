@@ -1,0 +1,21 @@
+PASS forge-1.20.1-forgeserver
+[21:10:04] [_stdout_] [INFO] BBUITEST waiting on TitleScreen
+[21:10:14] [_stdout_] [INFO] BBUITEST joining 127.0.0.1:25565
+[21:10:17] [_stdout_] [INFO] BBUITEST in world
+[21:10:32] [_stdout_] [INFO] BBUITEST loaded 284 blocks
+[21:10:32] [_stdout_] [INFO] BBUITEST direction check: Block{minecraft:oak_stairs}[facing=south,half=top,shape=straight,waterlogged=false] -> right way false (should face north, be the right way up (bottom half)), same way true
+[21:10:32] [_stdout_] [INFO] BBUITEST renamed blocks: chain -> minecraft:chain[axis=y], iron_chain -> minecraft:chain[axis=y], grass -> minecraft:grass
+[21:10:35] [_stdout_] [INFO] BBUITEST shot world-ghost
+[21:10:37] [_stdout_] [INFO] BBUITEST placed, layer 1
+[21:10:41] [_stdout_] [INFO] BBUITEST shot world-placed
+[21:10:43] [_stdout_] [INFO] BBUITEST held: Cobblestone
+[21:10:46] [_stdout_] [INFO] BBUITEST shot world-held
+[21:10:48] [_stdout_] [INFO] BBUITEST held spots: 81, next block box green: true
+[21:10:48] [_stdout_] [INFO] BBUITEST broken alert: 1 pointing true (Put back: Oak Planks), after putting back 0
+[21:10:52] [_stdout_] [INFO] BBUITEST shot world-held-check
+[21:10:54] [_stdout_] [INFO] BBUITEST sync: available=true kind=forge invite: Invited Builder!
+[21:10:57] [_stdout_] [INFO] BBUITEST shot world-sync
+[21:10:59] [_stdout_] [INFO] BBUITEST sync check: invites 1
+[21:10:59] [_stdout_] [INFO] BBUITEST gallery list: 1 files
+[21:11:03] [_stdout_] [INFO] BBUITEST shot world-sync-check
+[21:11:05] [_stdout_] [INFO] BBUITEST social: version2 true, likes 1 liked true, challenge Starter_Cabin.nbt 2026-W51

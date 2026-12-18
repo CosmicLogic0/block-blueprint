@@ -1,0 +1,21 @@
+PASS neoforge-26.4
+[21:09:26] [_stdout_] [INFO] BBUITEST waiting on TitleScreen
+[21:09:36] [_stdout_] [INFO] BBUITEST joining 127.0.0.1:25565
+[21:09:39] [_stdout_] [INFO] BBUITEST in world
+[21:09:54] [_stdout_] [INFO] BBUITEST loaded 284 blocks
+[21:09:54] [_stdout_] [INFO] BBUITEST direction check: Block{minecraft:oak_stairs}[facing=south,half=top,shape=straight,waterlogged=false] -> right way false (should face north, be the right way up (bottom half)), same way true
+[21:09:54] [_stdout_] [INFO] BBUITEST renamed blocks: chain -> minecraft:iron_chain[axis=y], iron_chain -> minecraft:iron_chain[axis=y], grass -> minecraft:short_grass
+[21:09:58] [_stdout_] [INFO] BBUITEST shot world-ghost
+[21:10:00] [_stdout_] [INFO] BBUITEST placed, layer 1
+[21:10:03] [_stdout_] [INFO] BBUITEST shot world-placed
+[21:10:05] [_stdout_] [INFO] BBUITEST held: Cobblestone
+[21:10:09] [_stdout_] [INFO] BBUITEST shot world-held
+[21:10:11] [_stdout_] [INFO] BBUITEST held spots: 81, next block box green: true
+[21:10:11] [_stdout_] [INFO] BBUITEST broken alert: 1 pointing true (Put back: Oak Planks), after putting back 0
+[21:10:14] [_stdout_] [INFO] BBUITEST shot world-held-check
+[21:10:16] [_stdout_] [INFO] BBUITEST sync: available=false kind= invite: -
+[21:10:20] [_stdout_] [INFO] BBUITEST shot world-sync
+[21:10:22] [_stdout_] [INFO] BBUITEST sync check: invites 0
+[21:10:22] [_stdout_] [INFO] BBUITEST gallery list: 0 files
+[21:10:25] [_stdout_] [INFO] BBUITEST shot world-sync-check
+[21:10:27] [_stdout_] [INFO] BBUITEST social: version2 false, likes 0 liked false, challenge none

@@ -1,0 +1,4 @@
+FAIL fabric-1.19.2-paper: the server plugin did not build: * What went wrong: Execution failed for task ':compileJava'. > Could not resolve all files for configuration ':compileClasspath'. 
+
+
+--- end of log ---

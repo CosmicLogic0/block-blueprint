@@ -1,0 +1,4 @@
+FAIL forge-1.20.1-paper: the server plugin did not build: * What went wrong: Execution failed for task ':compileJava'. > Could not resolve all files for configuration ':compileClasspath'. 
+
+
+--- end of log ---

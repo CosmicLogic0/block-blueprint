@@ -1,0 +1,21 @@
+PASS quilt-1.21.11
+[21:03:16] [Render thread] [INFO] [STDOUT]: BBUITEST waiting on class_424
+[21:03:25] [Render thread] [INFO] [STDOUT]: BBUITEST joining 127.0.0.1:25565
+[21:03:28] [Render thread] [INFO] [STDOUT]: BBUITEST in world
+[21:03:43] [Render thread] [INFO] [STDOUT]: BBUITEST loaded 284 blocks
+[21:03:43] [Render thread] [INFO] [STDOUT]: BBUITEST direction check: Block{minecraft:oak_stairs}[facing=south,half=top,shape=straight,waterlogged=false] -> right way false (should face north, be the right way up (bottom half)), same way true
+[21:03:43] [Render thread] [INFO] [STDOUT]: BBUITEST renamed blocks: chain -> minecraft:iron_chain[axis=y], iron_chain -> minecraft:iron_chain[axis=y], grass -> minecraft:short_grass
+[21:03:47] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-ghost
+[21:03:49] [Render thread] [INFO] [STDOUT]: BBUITEST placed, layer 1
+[21:03:52] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-placed
+[21:03:54] [Render thread] [INFO] [STDOUT]: BBUITEST held: Cobblestone
+[21:03:58] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-held
+[21:04:00] [Render thread] [INFO] [STDOUT]: BBUITEST held spots: 81, next block box green: true
+[21:04:00] [Render thread] [INFO] [STDOUT]: BBUITEST broken alert: 1 pointing true (Put back: Oak Planks), after putting back 0
+[21:04:03] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-held-check
+[21:04:05] [Render thread] [INFO] [STDOUT]: BBUITEST sync: available=false kind= invite: -
+[21:04:09] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-sync
+[21:04:11] [Render thread] [INFO] [STDOUT]: BBUITEST sync check: invites 0
+[21:04:11] [Render thread] [INFO] [STDOUT]: BBUITEST gallery list: 0 files
+[21:04:14] [Render thread] [INFO] [STDOUT]: BBUITEST shot world-sync-check
+[21:04:16] [Render thread] [INFO] [STDOUT]: BBUITEST social: version2 false, likes 0 liked false, challenge none

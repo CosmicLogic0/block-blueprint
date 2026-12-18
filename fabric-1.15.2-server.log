@@ -1,0 +1,34 @@
+[21:03:34] [main/WARN]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:03:34] [main/WARN]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:03:34] [main/WARN]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:03:34] [main/WARN]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:03:34] [main/WARN]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:03:34] [Server thread/INFO]: Starting minecraft server version 1.15.2
+[21:03:34] [Server thread/INFO]: Loading properties
+[21:03:34] [Server thread/INFO]: Default game type: CREATIVE
+[21:03:34] [Server thread/INFO]: Generating keypair
+[21:03:34] [Server thread/INFO]: Starting Minecraft server on *:25565
+[21:03:34] [Server thread/INFO]: Using epoll channel type
+[21:03:34] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:03:34] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[21:03:34] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:03:34] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:03:34] [Server thread/INFO]: Preparing level "world"
+[21:03:34] [Server thread/INFO]: Found new data pack vanilla, loading it automatically
+[21:03:34] [Server thread/INFO]: Reloading ResourceManager: Default
+[21:03:35] [Server thread/INFO]: Loaded 6 recipes
+[21:03:35] [Server thread/INFO]: Loaded 825 advancements
+[21:03:40] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[21:03:40] [Server-Worker-3/INFO]: Preparing spawn area: 0%
+[21:03:41] [Server-Worker-3/INFO]: Preparing spawn area: 0%
+[21:03:41] [Server-Worker-2/INFO]: Preparing spawn area: 24%
+[21:03:42] [Server-Worker-1/INFO]: Preparing spawn area: 37%
+[21:03:42] [Server-Worker-2/INFO]: Preparing spawn area: 52%
+[21:03:42] [Server-Worker-2/INFO]: Preparing spawn area: 68%
+[21:03:43] [Server-Worker-2/INFO]: Preparing spawn area: 82%
+[21:03:43] [Server-Worker-2/INFO]: Preparing spawn area: 97%
+[21:03:44] [Server thread/INFO]: Time elapsed: 3614 ms
+[21:03:44] [Server thread/INFO]: Done (9.466s)! For help, type "help"
+[21:04:10] [Server thread/INFO]: Builder[/127.0.0.1:41772] logged in with entity id 1 at (-133.5, 4.0, -92.5)
+[21:04:10] [Server thread/INFO]: Builder joined the game
+2026-12-18 21:08:43,926 Server thread WARN Unable to register Log4j shutdown hook because JVM is shutting down. Using SimpleLogger
