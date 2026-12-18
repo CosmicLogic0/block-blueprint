@@ -1,0 +1,30 @@
+* What went wrong:
+A problem occurred configuring root project 'buildblueprint-1.21'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve com.google.code.gson:gson:2.14.0.
+     Required by:
+         buildscript of root project 'buildblueprint-1.21' > fabric-loom:fabric-loom.gradle.plugin:1.17-SNAPSHOT:20260915.110101-21 > net.fabricmc:fabric-loom:1.17.21
+      > Could not resolve com.google.code.gson:gson:2.14.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm:9.10.1.
+     Required by:
+         buildscript of root project 'buildblueprint-1.21' > fabric-loom:fabric-loom.gradle.plugin:1.17-SNAPSHOT:20260915.110101-21 > net.fabricmc:fabric-loom:1.17.21
+      > Could not resolve org.ow2.asm:asm:9.10.1.
+         > Could not parse POM https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.pom
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve com.google.code.gson:gson:2.14.0.
+      > Could not resolve com.google.code.gson:gson:2.14.0.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.14.0/gson-2.14.0.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.ow2.asm:asm:9.10.1.
+      > Could not resolve org.ow2.asm:asm:9.10.1.
+         > Could not parse POM https://maven.fabricmc.net/org/ow2/asm/asm/9.10.1/asm-9.10.1.pom
+            > Could not resolve org.ow2:ow2:1.5.1.
+               > Could not resolve org.ow2:ow2:1.5.1.
+                  > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom'.
+                     > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/ow2/1.5.1/ow2-1.5.1.pom'. Received status code 429 from server: Too Many Requests
+   > Could not resolve org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.20.
+      > Could not resolve org.jetbrains.kotlin:kotlin-metadata-jvm:2.3.20.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.3.20/kotlin-metadata-jvm-2.3.20.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-metadata-jvm/2.3.20/kotlin-metadata-jvm-2.3.20.pom'. Received status code 429 from server: Too Many Requests
