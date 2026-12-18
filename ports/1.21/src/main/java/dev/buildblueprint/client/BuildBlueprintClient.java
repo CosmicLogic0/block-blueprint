@@ -65,6 +65,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
             .then(Cmd.literal("ground").executes(ctx -> { if (ready()) snapToGround(); return 1; }))
             .then(Cmd.literal("mirror").executes(ctx -> { if (ready()) mirror(); return 1; }))
             .then(Cmd.literal("export").executes(ctx -> { exportSchem(); return 1; }))
+            .then(Cmd.literal("find").executes(ctx -> { Finder.find(net.minecraft.client.Minecraft.getInstance()); return 1; }))
             .then(Cmd.literal("stats").executes(ctx -> { if (ready()) Chat.say("Building time " + Stats.time(Stats.activeMs()) + " · " + Stats.placedByYou() + " blocks placed · " + Math.round(Stats.perMinute()) + " a minute"); return 1; }))
             .then(Cmd.literal("place").executes(ctx -> { if (ready()) setLocked(true); return 1; }))
             .then(Cmd.literal("lock").executes(ctx -> { if (ready()) setLocked(true); return 1; }))

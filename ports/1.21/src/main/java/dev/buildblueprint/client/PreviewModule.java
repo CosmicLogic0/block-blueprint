@@ -85,7 +85,7 @@ public final class PreviewModule {
         if (Settings.redOutline) for (Red r : reds) box(pose, lines, new AABB(new BlockPos(r.x, r.y, r.z)).inflate(0.004), Colors.red());
         if (Settings.scaffold) for (BlockPos sb : Materials.scaffold()) box(pose, lines, new AABB(sb).inflate(-0.08), Colors.scaffold());   // where temporary blocks help (Settings > Extras)
         // next block to place: pulsing yellow box, and a guide line when it's far away
-        if ((Settings.nextHint || Mistakes.showing()) && Hint.pos != null) {
+        if ((Settings.nextHint || Mistakes.showing() || Finder.active()) && Hint.pos != null) {
             float pulse = 0.6f + 0.4f * (float) Math.sin(System.currentTimeMillis() / 180.0);
             int col = Colors.hint(Hint.inHand);
             box(pose, lines, new AABB(Hint.pos).inflate(0.01 + 0.03 * pulse), col);
@@ -425,7 +425,8 @@ public final class PreviewModule {
     /** Next block helper: lowest unfinished layer first, then the block you're holding, then the closest. */
     private static void pickHint(Minecraft mc) {
         heldSpots(mc);
-        if (Mistakes.aim(mc)) return;   // showing mistakes: the guide points at the one to fix
+        if (Mistakes.aim(mc)) return;
+        if (Finder.aim(mc)) return;   // Ctrl+F / find: the block you asked for   // showing mistakes: the guide points at the one to fix
         if (!Settings.nextHint || ghosts.isEmpty() || mc.player == null) { Hint.clear(); return; }
         int low = Integer.MAX_VALUE;
         for (Ghost g : ghosts) low = Math.min(low, g.ly);
