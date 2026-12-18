@@ -106,6 +106,9 @@ public final class Materials {
     private static String[] palId;
     private static boolean[] palProps, palFluid;
     private static byte[] statusBuf = new byte[0];
+    /** 0 not seen yet, 1 to place, 2 done, 3 something else in the way, 4 the wrong way round (by cell index). */
+    public static byte statusAt(int idx) { byte[] b = statusBuf; return idx >= 0 && idx < b.length ? b[idx] : 0; }
+    public static int statusLength() { return statusBuf.length; }
     // What every block of the build was last seen as. Parts of the world that aren't loaded (too far away) keep what
     // they were last seen as, so the progress and the block list stay right when you walk away. Saved with the world.
     private static String statusKey = "";

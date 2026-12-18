@@ -24,6 +24,16 @@ public final class Layers {
         return 0;
     }
 
+    /** Shift+Home: straight to the lowest layer that still has blocks missing. */
+    public static void jumpUnfinished() {
+        Session s = BuildBlueprintClient.SESSION;
+        if (!s.loaded()) return;
+        int y = firstUnfinished();
+        if (prev != null && (y >= prev.length || prev[y] == 0)) { Chat.bar("Every layer is finished"); return; }
+        s.layer = y;
+        Chat.bar("Layer " + (y + 1) + " of " + s.blueprint().sy + " still has " + (prev != null && y < prev.length ? prev[y] + " " : "") + "blocks missing");
+    }
+
     public static void step(int d) {
         Session s = BuildBlueprintClient.SESSION;
         if (!s.loaded()) return;

@@ -86,7 +86,7 @@ public final class PreviewModule {
             if (Settings.redOutline) { GizmoStyle rs = GizmoStyle.stroke(Colors.red(), 6f); for (Red r : reds) Gizmos.cuboid(new BlockPos(r.x, r.y, r.z), rs); }
             if (Settings.scaffold) { GizmoStyle ss = GizmoStyle.stroke(Colors.scaffold(), 2f); for (BlockPos sb : Materials.scaffold()) Gizmos.cuboid(sb, ss); }   // where temporary blocks help (Settings > Extras)
             // next block to place: pulsing yellow box, and a guide line when it's far away
-            if ((Settings.nextHint || Mistakes.showing()) && Hint.pos != null) {
+            if ((Settings.nextHint || Mistakes.showing() || Finder.active()) && Hint.pos != null) {
                 float pulse = 3f + 2f * (float) Math.sin(System.currentTimeMillis() / 180.0);
                 Gizmos.cuboid(Hint.pos, GizmoStyle.stroke(Colors.hint(Hint.inHand), pulse));
                 var pl = Minecraft.getInstance().player;
@@ -412,7 +412,8 @@ public final class PreviewModule {
     /** Next block helper: lowest unfinished layer first, then the block you're holding, then the closest. */
     private static void pickHint(Minecraft mc) {
         heldSpots(mc);
-        if (Mistakes.aim(mc)) return;   // showing mistakes: the guide points at the one to fix
+        if (Mistakes.aim(mc)) return;
+        if (Finder.aim(mc)) return;   // Ctrl+F / find: the block you asked for   // showing mistakes: the guide points at the one to fix
         if (!Settings.nextHint || ghosts.isEmpty() || mc.player == null) { Hint.clear(); return; }
         int low = Integer.MAX_VALUE;
         for (Ghost g : ghosts) low = Math.min(low, g.ly);

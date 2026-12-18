@@ -96,7 +96,7 @@ public final class KeysModule {
     private static boolean shift() { return hold(fast, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_SHIFT, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_SHIFT); }
     private static boolean alt() { return hold(shrink, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_ALT, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_ALT); }
 
-    private static boolean zWas, yWas;
+    private static boolean zWas, yWas, fWas;
 
     private static void tick(Minecraft mc) {
         if (nameTick++ % 20 == 0) Safe.run("key names", KeysModule::names);
@@ -132,7 +132,9 @@ public final class KeysModule {
         if (pl) { BuildBlueprintClient.setLocked(!BuildBlueprintClient.SESSION.locked); return; }
         // Ctrl+Z / Ctrl+Y: undo / redo moving, turning and flipping the build
         boolean ctrlRaw = down(341) || down(345);   // left / right Ctrl
-        boolean zNow = ctrlRaw && down(90), yNow = ctrlRaw && down(89);
+        boolean zNow = ctrlRaw && down(90), yNow = ctrlRaw && down(89), fNow = ctrlRaw && down(70);
+        if (fNow && !fWas) { fWas = true; Finder.find(mc); return; }   // Ctrl+F: point at the nearest block still to place
+        fWas = fNow;
         boolean undo = zNow && !zWas, redo = yNow && !yWas;
         zWas = zNow; yWas = yNow;
         if ((undo || redo) && !BuildBlueprintClient.SESSION.locked) {
@@ -140,7 +142,8 @@ public final class KeysModule {
             Chat.bar(ok ? (undo ? "Undid the last move / turn  ·  Ctrl+Y = redo" : "Redid it  ·  Ctrl+Z = undo") : (undo ? "Nothing to undo" : "Nothing to redo"));
             return;
         }
-        if (lu) Layers.step(1);
+        if (lu && shift()) Layers.jumpUnfinished();   // Shift+Home: the lowest layer with blocks missing
+        else if (lu) Layers.step(1);
         if (ld) Layers.step(-1);
         boolean mod = ctrl();
         String dir = u ? "up" : dn ? "down" : l ? KeyLogic.direction(KeyLogic.Key.LEFT, mod) : r ? KeyLogic.direction(KeyLogic.Key.RIGHT, mod)
