@@ -34,7 +34,9 @@ public final class ChestHighlight {
     private static void draw(Screen s, GuiGraphics g) {
         if (!(s instanceof AbstractContainerScreen<?> cs)) return;
         if (!said && "world".equals(System.getProperty("buildblueprint.uitest"))) { said = true; System.out.println("BBUITEST chest highlight hooked on " + s.getClass().getSimpleName()); }
-        if (!Settings.chestFinder || !BuildBlueprintClient.SESSION.loaded()) return;
+        if (!BuildBlueprintClient.SESSION.loaded()) return;
+        Safe.run("what goes in a chest", () -> contents(s, cs, g));
+        if (!Settings.chestFinder) return;
         Set<String> need = needed();
         if (need.isEmpty()) return;
         int[] o = origin(cs);
@@ -56,6 +58,38 @@ public final class ChestHighlight {
             String t = Tr.t(n == 1 ? "Build Blueprint: your build needs the block in green" : "Build Blueprint: your build needs the blocks in green");
             g.drawString(font, t, s.width / 2 - font.width(t) / 2, Math.max(2, o[1] - 12), 0xFF55FF55, true);
         }
+    }
+
+    /** A chest of the build that has things in it: a list next to it of what goes in, with a check mark on what's there. */
+    private static void contents(Screen s, AbstractContainerScreen<?> cs, GuiGraphics g) {
+        var at = Chests.openAt();
+        var ss = BuildBlueprintClient.SESSION;
+        if (at == null || !ss.locked) return;
+        var d = ss.blueprint().detailAt(at.getX() - ss.ox, at.getY() - ss.oy, at.getZ() - ss.oz);
+        if (d == null || !dev.buildblueprint.core.Blueprint.Detail.ITEMS.equals(d.kind)) return;
+        int[] o = origin(cs);
+        if (o == null) return;
+        int w = Math.min(130, Math.max(o[0], s.width - o[0] - 176) - 8);
+        if (w < 60) return;   // no room next to the chest
+        int x = o[0] - 8 >= w ? o[0] - w - 4 : o[0] + 180, y = Math.max(14, o[1]);
+        java.util.Map<String, Integer> in = new java.util.HashMap<>();
+        for (Slot sl : cs.getMenu().slots) if (!(sl.container instanceof Inventory) && sl.hasItem()) in.merge(itemId(sl.getItem()), sl.getItem().getCount(), Integer::sum);
+        var font = net.minecraft.client.Minecraft.getInstance().font;
+        int fit = Math.max(1, (s.height - y - 24) / 17), n = Math.min(fit, d.lines.length);
+        UiKit.panel(g, x, y, w, 16 + n * 17 + (d.lines.length > n ? 11 : 0), UiKit.GOLD);
+        g.drawString(font, UiKit.fit(font, "Goes in here", w - 8), x + 4, y + 4, UiKit.GOLD, true);
+        for (int i = 0; i < n; i++) {   // each line: "12 minecraft:bread"
+            int sp = d.lines[i].indexOf(' '), ly = y + 15 + i * 17, need = 1;
+            String id = d.lines[i].substring(sp + 1);
+            try { need = Integer.parseInt(d.lines[i].substring(0, Math.max(0, sp))); } catch (NumberFormatException ignored) {}
+            int have = in.getOrDefault(id, 0);
+            ItemStack st = Materials.stackFor(id);
+            if (!st.isEmpty()) g.renderItem(st, x + 3, ly);
+            String c = have >= need ? "\u2714 " + need : have + "/" + need;
+            g.drawString(font, UiKit.fit(font, st.isEmpty() ? PlayerInfo.pretty(id) : st.getHoverName().getString(), w - 28 - font.width(c)), x + 21, ly + 5, have >= need ? UiKit.DIM : UiKit.TEXT, false);
+            g.drawString(font, c, x + w - 4 - font.width(c), ly + 5, have >= need ? UiKit.GREEN : UiKit.ORANGE, true);
+        }
+        if (d.lines.length > n) g.drawString(font, Tr.t("+" + (d.lines.length - n) + " more"), x + 4, y + 16 + n * 17, UiKit.MUTED, false);
     }
 
     private static boolean wasDown = true;

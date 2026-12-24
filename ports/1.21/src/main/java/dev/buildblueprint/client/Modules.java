@@ -34,6 +34,7 @@ final class Modules {
         Grab.init();        // carry the build where you look
         GhostPick.init();
         Details.init();   // sign text, chest contents and banner patterns from schematics
+        SignFill.init();   // writes the text of signs you place
         LastBlocks.init();   // sparkles over the last few blocks of a build
         AutoSwap.init();
         HeadsUp.init();     // running low on the block in your hand

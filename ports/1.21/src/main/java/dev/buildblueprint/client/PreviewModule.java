@@ -84,6 +84,7 @@ public final class PreviewModule {
         VertexConsumer lines = buf.getBuffer(Draw.lineType());
         if (Settings.redOutline) for (Red r : reds) box(pose, lines, new AABB(new BlockPos(r.x, r.y, r.z)).inflate(0.004), Colors.red());
         if (Settings.scaffold) for (BlockPos sb : Materials.scaffold()) box(pose, lines, new AABB(sb).inflate(-0.08), Colors.scaffold());   // where temporary blocks help (Settings > Extras)
+        if (BuildBlueprintClient.SESSION.loaded() && BuildBlueprintClient.SESSION.visible) for (AABB en : EntitySpots.left()) box(pose, lines, en, 0xFFB070FF);   // item frames, paintings, armor stands and boats still to put up (purple)
         // next block to place: pulsing yellow box, and a guide line when it's far away
         if ((Settings.nextHint || Mistakes.showing() || Finder.active()) && Hint.pos != null) {
             float pulse = 0.6f + 0.4f * (float) Math.sin(System.currentTimeMillis() / 180.0);
@@ -99,8 +100,8 @@ public final class PreviewModule {
         if (Settings.chestFinder && BuildBlueprintClient.SESSION.loaded()) {
             if (++chestTick % 20 == 0) chestCache = Chests.useful(48);
             for (BlockPos c : chestCache) box(pose, lines, new AABB(c).inflate(0.01), Colors.chest());
-            for (BlockPos sp : SPOTS) box(pose, lines, new AABB(sp).inflate(0.02), Colors.spots());   // show spots for held block
         }
+        for (BlockPos sp : SPOTS) box(pose, lines, new AABB(sp).inflate(0.02), Colors.spots());   // show spots for held block (also with the chest finder off)
         // copy mode: the box being selected (cyan), live to where you're looking until the 2nd corner is set
         if (Copier.active && Copier.c1 != null && mc.player != null) {
             BlockPos a = Copier.c1, b = Copier.c2 != null ? Copier.c2 : Copier.c1;

@@ -1,3 +1,9 @@
+## 1.29.0
+- **Signs write themselves:** place a sign that has text in the build and its front is filled in for you (Settings > Extras to turn it off). On 1.15 you still type it.
+- **Chest checklist:** open a chest that has things in it in the build and a list next to it shows what goes in, with a ✔ on what's already there.
+- **Boxes for item frames, paintings, armor stands and boats on 1.15 to 1.21.11:** a purple box shows where each one goes, like on 26.x.
+- Fixed on 1.21.8 and older: the boxes for the block in your hand were missing when the chest finder was off.
+
 ## 1.28.0
 - **Wrong block message:** place a different block than the build wants and the bar above your hotbar says so right away, and what goes there instead.
 - **Running low:** a message when you have 5 or fewer of the block in your hand and the build needs more.
