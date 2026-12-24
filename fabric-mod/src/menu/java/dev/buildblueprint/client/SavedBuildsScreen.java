@@ -97,6 +97,13 @@ public class SavedBuildsScreen extends BbScreen {
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Star this build: starred builds stay at the top of the list.")))).build());
         addRenderableWidget(Button.builder(Component.literal(Tr.t("Fit")), b -> { zoom = 1f; panX = panY = 0; }).bounds(x + 122, y, 30, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Show the whole build again (scroll to zoom, drag to move).")))).build());
+        if (pvW() >= 240) addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Blocks", 46)), b -> needs()).bounds(x + 180, y, 54, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("The blocks this build needs and how many you already have, before you load it.")))).build());
+        if (pvW() >= 300) addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Folder", 46)), b -> {
+                    boolean ok = SavedBuilds.openFolder();
+                    msg = ok ? "Put .schem, .litematic or .nbt files in this folder and they show up here." : ""; err = ok ? "" : "Couldn't open it. The folder is " + SavedBuilds.dir();
+                }).bounds(x + 238, y, 54, 20)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Open the folder with your builds. Schematic files you put there (.schem, .litematic, .nbt) show up in this list.")))).build());
         // actions under the preview
         int ay = B() + 4;
         // five actions share the width under the preview; short labels when the window is small
@@ -287,6 +294,11 @@ public class SavedBuildsScreen extends BbScreen {
             Chat.ok("Loaded \"" + e.name() + "\" in front of you, fully built. Arrows move it (Shift = 5 blocks), Page Down turns it, Delete places it.");
             onClose();
         } catch (Exception ex) { err = ex.getMessage(); }
+    }
+    private void needs() {
+        SavedBuilds.Entry e = cur(); if (e == null) return;
+        pick = e.file();
+        try { Mc.setScreen(new NeedScreen(this, e.name(), SavedBuilds.blueprint(e))); } catch (Exception ex) { err = ex.getMessage(); }
     }
     private void startRename() {
         SavedBuilds.Entry e = cur(); if (e == null) return;

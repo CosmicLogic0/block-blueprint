@@ -1,3 +1,8 @@
+## 1.26.0
+- **See the blocks before you load a build:** **Blocks** in Saved builds and in Get free builds lists everything a build needs, how many you already have (carried or in chests nearby), and what percent that is.
+- **Builds you can already build:** Get free builds can now sort by **I have the blocks**.
+- **Folder button** in Saved builds opens your builds folder. Put .schem, .litematic or .nbt files in it and they show up in the list.
+
 ## 1.25.0
 - **New ways to look at a build:** a button in the build menu switches between one layer, everything up to this layer, 3 layers at once, and slices from the side or the front (good for walls). Home and End go to the next layer or slice, and the block list follows what's shown.
 - **Jump to your layer:** U takes you to the layer you're standing on. You can change the key in Controls.

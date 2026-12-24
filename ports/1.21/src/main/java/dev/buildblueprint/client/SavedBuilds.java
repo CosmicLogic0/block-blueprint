@@ -63,6 +63,13 @@ public final class SavedBuilds {
         return d;
     }
 
+    /** Opens the builds folder in Explorer, Finder or the Linux file manager. Files put there show up in Saved builds. */
+    public static boolean openFolder() {
+        String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT), path = dir().toAbsolutePath().toString();
+        String[] cmd = os.contains("win") ? new String[]{"explorer.exe", path} : os.contains("mac") ? new String[]{"/usr/bin/open", path} : new String[]{"xdg-open", path};
+        try { new ProcessBuilder(cmd).start(); return true; } catch (Exception e) { return false; }
+    }
+
     /** Where older versions kept builds (inside this instance's config folder). Still read so nothing is lost. */
     private static Path legacyDir() {
         Path d = FabricLoader.getInstance().getConfigDir().resolve("buildblueprint").resolve("builds");

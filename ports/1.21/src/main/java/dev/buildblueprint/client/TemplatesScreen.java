@@ -53,7 +53,7 @@ public class TemplatesScreen extends BBScreen {
     private T pick;
     private int scroll;
     private EditBox search;
-    private Button getBtn, kindBtn, sizeBtn, sortBtn, randBtn;
+    private Button needBtn, getBtn, kindBtn, sizeBtn, sortBtn, randBtn;
     private static String kind = "";            // "" = all kinds
     private static int sizeF = 0;                // 0 any, 1 small (under 500 blocks), 2 medium (500-3,000), 3 big (3,000+)
     private static int sort = 0;                // 0 name, 1 fewest blocks, 2 most blocks
@@ -88,6 +88,7 @@ public class TemplatesScreen extends BBScreen {
 
     @Override protected void init() {
         if (all == null && !loading) load();
+        if (sort == 3) { refreshHave(); loadNeeds(); }
         int x = px(), w = pw();
         String q = search == null ? "" : search.getValue();
         search = new EditBox(font, x, 36, w - 124, 18, Component.literal(Tr.t("Search")));
@@ -100,14 +101,19 @@ public class TemplatesScreen extends BBScreen {
         int fw = (w - 8) / 3;   // second row: size, sort, random
         sizeBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, sizeLabel(), fw - 8)), b -> { sizeF = (sizeF + 1) % 4; b.setMessage(Component.literal(UiKit.fit(font, sizeLabel(), fw - 8))); scroll = 0; refill(); })
                 .bounds(x, 58, fw, 20).tooltip(Tooltip.create(Component.literal(Tr.t("Show only small, medium or big builds (by how many blocks they have).")))).build());
-        sortBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, sortLabel(), fw - 8)), b -> { sort = (sort + 1) % 3; b.setMessage(Component.literal(UiKit.fit(font, sortLabel(), fw - 8))); scroll = 0; refill(); })
+        sortBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, sortLabel(), fw - 8)), b -> { sort = (sort + 1) % 4; if (sort == 3) { refreshHave(); loadNeeds(); } b.setMessage(Component.literal(UiKit.fit(font, sortLabel(), fw - 8))); scroll = 0; refill(); })
                 .bounds(x + fw + 4, 58, fw, 20).build());
         randBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Random build", w - 2 * fw - 16)), b -> random())
                 .bounds(x + 2 * fw + 8, 58, w - 2 * fw - 8, 20).tooltip(Tooltip.create(Component.literal(Tr.t("Pick a random build from the list, to find something new.")))).build());
-        int by = height - 26, bw = (w - 4) / 2;
+        int by = height - 26, bw = (w - 8) / 3;
         getBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Get it", bw - 8)), b -> get()).bounds(x, by, bw, 20)
                 .tooltip(Tooltip.create(Component.literal(Tr.t("Download it into Saved builds.")))).build());
-        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", (w - bw - 4) - 8)), b -> onClose()).bounds(x + bw + 4, by, w - bw - 4, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", (w - 2 * bw - 8) - 8)), b -> onClose()).bounds(x + 2 * bw + 8, by, w - 2 * bw - 8, 20).build());
+        needBtn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Blocks", bw - 8)), b -> {
+                    Got got = pick == null ? null : GOT.get(pick.file);
+                    if (got != null && got.bp != null) Mc.setScreen(new NeedScreen(this, pick.name, got.bp));
+                }).bounds(x + bw + 4, by, bw, 20)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("The blocks this build needs and how many you already have, before you get it.")))).build());
         refill();
         setFocused(search);
     }
@@ -125,8 +131,38 @@ public class TemplatesScreen extends BBScreen {
         return i + 1 >= k.size() ? "" : k.get(i + 1);
     }
     private static String sizeLabel() { return sizeF == 1 ? "Small (under 500)" : sizeF == 2 ? "Medium (500 to 3,000)" : sizeF == 3 ? "Big (3,000+)" : "Any size"; }
-    private static String sortLabel() { return sort == 1 ? "Sort: fewest blocks" : sort == 2 ? "Sort: most blocks" : "Sort: A to Z"; }
+    private static String sortLabel() { return sort == 1 ? "Sort: fewest blocks" : sort == 2 ? "Sort: most blocks" : sort == 3 ? "Sort: I have the blocks" : "Sort: A to Z"; }
     private static boolean fits(T t) { return sizeF == 0 || (sizeF == 1 ? t.blocks < 500 : sizeF == 2 ? t.blocks >= 500 && t.blocks < 3000 : t.blocks >= 3000); }
+
+    // which blocks every free build needs (one small file), to put the ones you can build first
+    private static volatile Map<String, Map<String, Integer>> needs;
+    private static volatile boolean needsLoading;
+    private static Map<String, Integer> have = new java.util.HashMap<>();
+    private Map<String, Map<String, Integer>> sortedWith;
+    private static void refreshHave() { have = PlayerInfo.inWorld() ? Need.yours() : new java.util.HashMap<>(); }
+    private static int havePct(T t) {
+        Map<String, Integer> n = needs == null ? null : needs.get(t.file);
+        return n == null ? 0 : Need.percent(n, have);
+    }
+    private static void loadNeeds() {
+        if (needs != null || needsLoading) return;
+        needsLoading = true;
+        Thread th = new Thread(() -> {
+            try {
+                Map<String, Map<String, Integer>> out = new java.util.HashMap<>();
+                for (String l : new String(fetch(BASE + "mod-materials.tsv"), StandardCharsets.UTF_8).split("\n")) {
+                    int tab = l.indexOf('\t');
+                    if (tab < 0) continue;
+                    Map<String, Integer> m = new java.util.HashMap<>();
+                    for (String p : l.substring(tab + 1).split(" ")) { int q = p.indexOf('='); if (q > 0) m.put("minecraft:" + p.substring(0, q), parse(p.substring(q + 1))); }
+                    out.put(l.substring(0, tab), m);
+                }
+                needs = out;
+            } catch (Exception ignored) {}   // no connection: the list just isn't sorted by it
+            needsLoading = false;
+        }, "Build Blueprint block lists");
+        th.setDaemon(true); th.start();
+    }
 
     private void random() {
         if (shown.isEmpty()) return;
@@ -148,6 +184,7 @@ public class TemplatesScreen extends BBScreen {
             out.add(t);
         }
         if (sort == 1) out.sort((a, b) -> Integer.compare(a.blocks, b.blocks));
+        else if (sort == 3) out.sort((a, b) -> Integer.compare(havePct(b), havePct(a)));
         else if (sort == 2) out.sort((a, b) -> Integer.compare(b.blocks, a.blocks));
         shown = out;
         if (pick != null && !shown.contains(pick)) pick = null;
@@ -258,6 +295,7 @@ public class TemplatesScreen extends BBScreen {
     public void extractRenderState(GuiGraphics g, int mouseX, int mouseY, float delta) { Safe.run("the templates screen", () -> draw(g, mouseX, mouseY, delta)); }
 
     private void draw(GuiGraphics g, int mouseX, int mouseY, float delta) {
+        if (sort == 3 && needs != sortedWith) { sortedWith = needs; refill(); }   // the block lists just arrived
         if (all != null && shown.isEmpty() && search.getValue().isEmpty() && kind.isEmpty()) refill();
         if (autoPick && pick == null && !shown.isEmpty()) { autoPick = false; pick = shown.get(0); fetchPicture(pick); }
         int x = px(), w = pw(), top = listTop(), bot = listBottom();
@@ -276,7 +314,7 @@ public class TemplatesScreen extends BBScreen {
             boolean sel = t == pick, hov = mouseX >= x && mouseX < x + lw - 6 && mouseY >= y && mouseY < y + rowH();
             if (hov) hover = t;
             if (sel || hov) g.fill(x, y, x + lw - 6, y + rowH() - 1, sel ? 0xFF2F4A2A : 0xFF2A2A38);
-            String right = t.size + "  ·  " + t.blocks + " blocks";
+            String right = sort == 3 && needs != null ? "you have " + havePct(t) + "%  ·  " + t.blocks + " blocks" : t.size + "  ·  " + t.blocks + " blocks";
             g.drawString(font, Tr.t(UiKit.fit(font, t.name, lw - 30 - font.width(Tr.t(right)) - 90)), x + 4, y + 3, sel ? UiKit.WHITE : UiKit.TEXT, false);
             g.drawString(font, Tr.t(UiKit.fit(font, t.cat, 84)), x + lw - 14 - font.width(Tr.t(right)) - 90, y + 3, 0xFF8C7CC8, false);
             g.drawString(font, Tr.t(right), x + lw - 10 - font.width(Tr.t(right)), y + 3, UiKit.MUTED, false);
@@ -295,6 +333,8 @@ public class TemplatesScreen extends BBScreen {
             g.drawString(font, Tr.t(UiKit.fit(font, "by " + pick.by + "  ·  " + pick.license + " license", w)), x, iy + 11, UiKit.MUTED, false);
         } else UiKit.center(g, font, "Click a build, then Get it  ·  double-click gets it right away", x + w / 2, iy + 4, UiKit.MUTED);
         getBtn.active = pick != null && !busy;
+        Got gn = pick == null ? null : GOT.get(pick.file);
+        needBtn.active = gn != null && gn.bp != null;
         kindBtn.active = all != null;
         sizeBtn.active = sortBtn.active = all != null;
         randBtn.active = !shown.isEmpty();
