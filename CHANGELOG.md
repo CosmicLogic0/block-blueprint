@@ -1,3 +1,8 @@
+## 1.24.0
+- **Grab the build:** press **Grab** in the build menu (or type /buildblueprint grab) and the build follows the spot you look at. Click to set it down. The arrow keys push it further or pull it closer, = and - lift or lower it, and Page Down still turns it.
+- **Move to exact coordinates:** **Move to** in the build menu lets you type the X, Y and Z.
+- The tool buttons in the build menu now use two rows when there are many, so their names fit.
+
 ## 1.23.0
 - **Chests stay remembered:** the chest finder no longer forgets your chests when you go to the Nether or close the game. They are saved for each world and dimension.
 - **Take button in chests:** when a chest holds blocks your build needs, press **Take** at the top right of the chest and they go into your inventory, a stack at a time, until you have enough or you're full.

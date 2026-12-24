@@ -31,6 +31,7 @@ final class Modules {
         CreatorServer.firstStart();
         Materials.init();
         AutoBuild.init();
+        Grab.init();        // carry the build where you look
         GhostPick.init();
         Details.init();   // sign text, chest contents and banner patterns from schematics
         LastBlocks.init();   // sparkles over the last few blocks of a build

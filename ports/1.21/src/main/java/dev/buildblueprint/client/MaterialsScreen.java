@@ -46,6 +46,8 @@ public class MaterialsScreen extends BBScreen {
         List<String[]> t = new ArrayList<>();
         if (!s.loaded()) return t;
         if (!s.locked) {
+            t.add(new String[]{"Grab", "Carry the build: it follows the spot you look at. Click to set it down.", "grab"});
+            t.add(new String[]{"Move to", "Type the exact X, Y and Z to put the build at.", "moveTo"});
             t.add(new String[]{"Mirror", "Flip the build left <-> right, like in a mirror. Handy for matching houses on both sides of a street.", "mirror"});
             t.add(new String[]{"To ground", "Move the build up or down so it sits right on the ground under it.", "ground"});
         }
@@ -116,6 +118,8 @@ public class MaterialsScreen extends BBScreen {
             case "auto" -> { AutoBuild.start(-1); onClose(); }
             case "autoLayer" -> { AutoBuild.start(Materials.layer()); onClose(); }
             case "undo" -> { AutoBuild.undoLast(); onClose(); }
+            case "grab" -> { Mc.setScreen(null); Grab.start(); }
+            case "moveTo" -> Mc.setScreen(new MoveScreen(this));
             case "here" -> Mc.setScreen(new WorldBuildsScreen(this));
             case "coop" -> Mc.setScreen(new CoopScreen(this));
             case "shop" -> Mc.setScreen(new ShoppingScreen(this, layerTab));

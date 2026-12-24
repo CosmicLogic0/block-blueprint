@@ -56,6 +56,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
                 .then(Cmd.literal("left").executes(ctx -> rotate(-1)))
                 .then(Cmd.literal("180").executes(ctx -> rotate(2))))
 
+            .then(Cmd.literal("grab").executes(ctx -> { if (ready()) Grab.start(); return 1; }))
             .then(Cmd.literal("here").executes(ctx -> here()))
             .then(Cmd.literal("ground").executes(ctx -> { if (ready()) snapToGround(); return 1; }))
             .then(Cmd.literal("mirror").executes(ctx -> { if (ready()) mirror(); return 1; }))
