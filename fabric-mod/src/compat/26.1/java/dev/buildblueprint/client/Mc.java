@@ -61,4 +61,10 @@ public final class Mc {
         for (int i = 0; i < 4; i++) { out[i] = s.getFrontText().getMessage(i, false).getString(); out[i + 4] = s.getBackText().getMessage(i, false).getString(); }
         return out;
     }
+
+    /** The mouse on a screen this big: {x, y, 1 when the left button is down}. */
+    public static double[] mouse(int w, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        return new double[]{mc.mouseHandler.xpos() * w / Math.max(1, mc.getWindow().getScreenWidth()), mc.mouseHandler.ypos() * h / Math.max(1, mc.getWindow().getScreenHeight()), mc.mouseHandler.isLeftPressed() ? 1 : 0};
+    }
 }

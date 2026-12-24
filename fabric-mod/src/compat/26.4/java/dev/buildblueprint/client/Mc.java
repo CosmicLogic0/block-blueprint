@@ -66,4 +66,17 @@ public final class Mc {
         }
         return out;
     }
+
+    private static java.lang.reflect.Field activeButton;
+    /** The mouse on a screen this big: {x, y, 1 when the left button is down}. 26.4 only tells the screens which button is down, so it's read from its field. */
+    public static double[] mouse(int w, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        double left = 0;
+        try {
+            if (activeButton == null) { activeButton = net.minecraft.client.MouseHandler.class.getDeclaredField("activeButton"); activeButton.setAccessible(true); }
+            Object b = activeButton.get(mc.mouseHandler);
+            if (b instanceof net.minecraft.client.input.MouseButtonInfo i && i.button() == 0) left = 1;
+        } catch (ReflectiveOperationException | RuntimeException ignored) {}
+        return new double[]{mc.mouseHandler.getScaledXPos(mc.getWindow()), mc.mouseHandler.getScaledYPos(mc.getWindow()), left};
+    }
 }

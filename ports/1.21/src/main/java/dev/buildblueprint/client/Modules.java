@@ -36,6 +36,7 @@ final class Modules {
         LastBlocks.init();   // sparkles over the last few blocks of a build
         AutoSwap.init();
         Chests.init();
+        ChestTake.init();   // the Take button inside chests
         SessionStore.init();
         UpdateCheck.init();
         Welcome.init();

@@ -52,9 +52,28 @@ public final class ChestHighlight {
         }
         if (n > 0) {
             var font = net.minecraft.client.Minecraft.getInstance().font;
+            if (Chests.openAt() != null) takeButton(g, s, cs, o, font);
             String t = Tr.t(n == 1 ? "Build Blueprint: your build needs the block in green" : "Build Blueprint: your build needs the blocks in green");
             g.drawString(font, t, s.width / 2 - font.width(t) / 2, Math.max(2, o[1] - 12), 0xFF55FF55, true);
         }
+    }
+
+    private static boolean wasDown = true;
+    private static Object downOn;
+
+    /** "Take" on the chest's title line, on the right: takes the blocks in green. The title line has no slots, so the click does nothing else. */
+    private static void takeButton(GuiGraphics g, Screen s, AbstractContainerScreen<?> cs, int[] o, net.minecraft.client.gui.Font font) {
+        String t = Tr.t(ChestTake.running() ? "Taking..." : "Take");
+        int w = font.width(t) + 8, x = o[0] + 170 - w, y = o[1] + 4, h = 11;
+        double[] m = Mc.mouse(s.width, s.height);
+        double mx = m[0], my = m[1];
+        boolean hov = mx >= x && mx < x + w && my >= y && my < y + h, down = m[2] > 0;
+        g.fill(x, y, x + w, y + h, 0xFF14361A);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, hov ? 0xFF3F9F4A : 0xFF2C7A36);
+        g.drawString(font, t, x + 4, y + 2, 0xFFFFFFFF, true);
+        if (downOn != s) { downOn = s; wasDown = true; }   // the click that opened the chest doesn't count
+        if (down && !wasDown && hov) ChestTake.start(cs);
+        wasDown = down;
     }
 
     private static String itemId(ItemStack st) { Item it = st.getItem(); return V.itemId(it); }
