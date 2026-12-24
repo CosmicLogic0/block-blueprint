@@ -1,0 +1,80 @@
+Downloading mojang_1.20.1.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+*** Warning, you've not updated in a while! ***
+*** Please download a new build as per instructions from https://papermc.io/downloads/paper ***
+System Info: Java 17 (OpenJDK 64-Bit Server VM 17.0.21.1+2-LTS) Host: Linux 7.0.0-1021-aws (amd64)
+Loading libraries, please wait...
+2026-12-24 22:17:11,942 ServerMain WARN Advanced terminal features are not available in this environment
+[22:17:15 INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:17:15 INFO]: Found new data pack file/bukkit, loading it automatically
+[22:17:16 ERROR]: No key layers in MapLike[{}]
+[22:17:16 INFO]: Loaded 7 recipes
+[22:17:16 INFO]: Starting minecraft server version 1.20.1
+[22:17:16 INFO]: Loading properties
+[22:17:16 INFO]: This server is running Paper version git-Paper-196 (MC: 1.20.1) (Implementing API version 1.20.1-R0.1-SNAPSHOT) (Git: 773dd72)
+[22:17:17 INFO]: Server Ping Player Sample Count: 12
+[22:17:17 INFO]: Using 4 threads for Netty based IO
+[22:17:17 INFO]: [ChunkTaskScheduler] Chunk system is using 1 I/O threads, 1 worker threads, and gen parallelism of 1 threads
+[22:17:17 WARN]: [!] The timings profiler has been enabled but has been scheduled for removal from Paper in the future.
+    We recommend installing the spark profiler as a replacement: https://spark.lucko.me/
+    For more information please visit: https://github.com/PaperMC/Paper/issues/8948
+[22:17:17 INFO]: Default game type: CREATIVE
+[22:17:17 INFO]: Generating keypair
+[22:17:17 INFO]: Starting Minecraft server on *:25565
+[22:17:17 INFO]: Using epoll channel type
+[22:17:17 INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[22:17:17 INFO]: Paper: Using OpenSSL 3.0.x (Linux x86_64) cipher from Velocity.
+[22:17:17 INFO]: [BuildBlueprint] Loading server plugin BuildBlueprint v1.30.0
+[22:17:17 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:17:17 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[22:17:17 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[22:17:17 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:17:17 INFO]: Preparing level "world"
+[22:17:17 ERROR]: No key layers in MapLike[{}]
+[22:17:18 ERROR]: No key layers in MapLike[{}]
+[22:17:19 ERROR]: No key layers in MapLike[{}]
+[22:17:19 INFO]: Preparing start region for dimension minecraft:overworld
+[22:17:19 INFO]: Time elapsed: 39 ms
+[22:17:19 INFO]: Preparing start region for dimension minecraft:the_nether
+[22:17:19 INFO]: Time elapsed: 25 ms
+[22:17:19 INFO]: Preparing start region for dimension minecraft:the_end
+[22:17:19 INFO]: Time elapsed: 19 ms
+[22:17:19 INFO]: [BuildBlueprint] Enabling BuildBlueprint v1.30.0
+[22:17:19 INFO]: [BuildBlueprint] Build Blueprint server part is on: players with the mod can share builds and invite each other. Server builds folder: plugins/BuildBlueprint/gallery
+[22:17:19 INFO]: Running delayed init tasks
+[22:17:19 INFO]: Done (3.060s)! For help, type "help"
+[22:17:19 INFO]: Timings Reset
+[22:17:50 INFO]: UUID of player Builder is a1b1b4de-45be-3659-b2e1-5c9a1693e63b
+[22:17:50 INFO]: Builder joined the game
+[22:17:50 INFO]: Builder[/127.0.0.1:51116] logged in with entity id 53 at ([world]9.5, -60.0, 8.5)
+[22:17:52 INFO]: [BuildBlueprint] Builder has Build Blueprint
+[22:23:18 INFO]: Stopping server
+[22:23:18 INFO]: [BuildBlueprint] Disabling BuildBlueprint v1.30.0
+[22:23:18 INFO]: Saving players
+[22:23:18 INFO]: Builder lost connection: Server closed
+[22:23:18 INFO]: Builder left the game
+[22:23:18 INFO]: Saving worlds
+[22:23:18 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:23:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world'
+[22:23:18 INFO]: [ChunkHolderManager] Halted chunk system for world 'world'
+[22:23:18 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world'
+[22:23:18 INFO]: [ChunkHolderManager] Saved 1584 block chunks, 0 entity chunks, 0 poi chunks in world 'world' in 0.23s
+[22:23:18 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:23:18 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[22:23:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_nether'
+[22:23:18 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_nether'
+[22:23:18 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_nether'
+[22:23:18 INFO]: [ChunkHolderManager] Saved 1145 block chunks, 0 entity chunks, 0 poi chunks in world 'world_nether' in 0.30s
+[22:23:18 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:23:18 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[22:23:18 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'world_the_end'
+[22:23:18 INFO]: [ChunkHolderManager] Halted chunk system for world 'world_the_end'
+[22:23:18 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'world_the_end'
+[22:23:18 INFO]: [ChunkHolderManager] Saved 1154 block chunks, 10 entity chunks, 0 poi chunks in world 'world_the_end' in 0.17s
+[22:23:18 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:23:18 INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:23:18 INFO]: Flushing Chunk IO
+[22:23:18 INFO]: Closing Thread Pool
+2026-12-24 22:23:18,921 Log4j2-AsyncAppenderEventDispatcher-1-Async WARN Advanced terminal features are not available in this environment
+[22:23:18 INFO]: Closing Server

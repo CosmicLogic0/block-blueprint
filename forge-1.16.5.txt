@@ -1,0 +1,21 @@
+PASS forge-1.16.5
+[22:19:20] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:44]: BBUITEST waiting on MainMenuScreen
+[22:19:30] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:connect:118]: BBUITEST joining 127.0.0.1:25565
+[22:19:35] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:49]: BBUITEST in world
+[22:19:50] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:170]: BBUITEST loaded 284 blocks
+[22:19:50] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:174]: BBUITEST direction check: Block{minecraft:oak_stairs}[facing=south,half=top,shape=straight,waterlogged=false] -> right way false (should face north, be the right way up (bottom half)), same way true
+[22:19:50] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:177]: BBUITEST renamed blocks: chain -> minecraft:chain[axis=y], iron_chain -> minecraft:chain[axis=y], grass -> minecraft:grass
+[22:19:53] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-ghost
+[22:19:55] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:262]: BBUITEST placed, layer 1
+[22:19:58] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-placed
+[22:20:00] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:353]: BBUITEST held: Cobblestone
+[22:20:04] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-held
+[22:20:06] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:356]: BBUITEST held spots: 81, next block box green: true
+[22:20:06] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:362]: BBUITEST broken alert: 1 pointing true (Put back: Oak Planks), after putting back 0
+[22:20:09] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-held-check
+[22:20:12] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:367]: BBUITEST sync: available=false kind= invite: -
+[22:20:15] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-sync
+[22:20:17] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:371]: BBUITEST sync check: invites 0
+[22:20:17] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:372]: BBUITEST gallery list: 0 files
+[22:20:20] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-sync-check
+[22:20:23] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:380]: BBUITEST social: version2 false, likes 0 liked false, challenge none

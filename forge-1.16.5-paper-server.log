@@ -1,0 +1,78 @@
+Downloading vanilla jar...
+Patching vanilla jar...
+System Info: Java 1.8 (OpenJDK 64-Bit Server VM 25.514-b01) Host: Linux 7.0.0-1024-azure (amd64)
+Loading libraries, please wait...
+2026-12-24 22:23:54,227 main WARN Advanced terminal features are not available in this environment
+[22:23:56 ERROR]: No key layers in MapLike[{}]; No key structures in MapLike[{}]
+[22:23:56 INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[22:23:56 INFO]: Found new data pack file/bukkit, loading it automatically
+[22:23:56 INFO]: Reloading ResourceManager: Default, bukkit
+[22:23:56 INFO]: Loaded 7 recipes
+[22:23:57 INFO]: Starting minecraft server version 1.16.5
+[22:23:57 INFO]: Loading properties
+[22:23:57 INFO]: This server is running Paper version git-Paper-794 (MC: 1.16.5) (Implementing API version 1.16.5-R0.1-SNAPSHOT)
+[22:23:57 INFO]: Using 4 threads for Netty based IO
+[22:23:57 INFO]: Server Ping Player Sample Count: 12
+[22:23:57 INFO]: Debug logging is disabled
+[22:23:57 INFO]: Default game type: CREATIVE
+[22:23:57 INFO]: Generating keypair
+[22:23:57 INFO]: Starting Minecraft server on *:25565
+[22:23:57 INFO]: Using epoll channel type
+[22:23:58 INFO]: [BuildBlueprint] Loading BuildBlueprint v1.30.0
+[22:23:58 WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[22:23:58 WARN]: The server will make no attempt to authenticate usernames. Beware.
+[22:23:58 WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[22:23:58 WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[22:23:58 INFO]: Preparing level "world"
+[22:23:58 WARN]: Unable to find spawn biome
+[22:23:58 WARN]: Unable to find spawn biome
+[22:23:59 INFO]: Preparing start region for dimension minecraft:overworld
+[22:23:59 INFO]: Preparing spawn area: 0%
+[22:23:59 INFO]: Time elapsed: 85 ms
+[22:23:59 INFO]: Preparing start region for dimension minecraft:the_nether
+[22:23:59 INFO]: Preparing spawn area: 0%
+[22:23:59 INFO]: Time elapsed: 183 ms
+[22:23:59 INFO]: Preparing start region for dimension minecraft:the_end
+[22:23:59 INFO]: Preparing spawn area: 0%
+[22:23:59 INFO]: Time elapsed: 88 ms
+[22:23:59 INFO]: [BuildBlueprint] Enabling BuildBlueprint v1.30.0
+[22:23:59 INFO]: [BuildBlueprint] Build Blueprint server part is on: players with the mod can share builds and invite each other. Server builds folder: plugins/BuildBlueprint/gallery
+[22:23:59 INFO]: Running delayed init tasks
+[22:23:59 INFO]: Done (1.968s)! For help, type "help"
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] ************************************************************
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * WARNING - YOU ARE RUNNING AN OUTDATED VERSION OF JAVA.
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * PAPER WILL STOP BEING COMPATIBLE WITH THIS VERSION OF
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * JAVA WHEN MINECRAFT 1.17 IS RELEASED.
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] *
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * Please update the version of Java you use to run Paper
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * to at least Java 16. When Paper for Minecraft 1.17 is
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * released support for versions of Java before 16 will
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * be dropped.
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] *
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * Current Java version: 1.8.0_514
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] *
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] * Check this forum post for more information: 
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] *   https://papermc.io/java16
+[22:23:59 WARN]: [io.papermc.paper.util.PaperJvmChecker] ************************************************************
+[22:23:59 INFO]: Timings Reset
+[22:24:30 INFO]: UUID of player Builder is a1b1b4de-45be-3659-b2e1-5c9a1693e63b
+[22:24:30 INFO]: Builder joined the game
+[22:24:30 INFO]: Builder[/127.0.0.1:50088] logged in with entity id 33 at ([world]-105.5, 4.0, 217.5)
+[22:24:33 INFO]: [BuildBlueprint] Builder has Build Blueprint
+[22:30:07 INFO]: Stopping server
+[22:30:07 INFO]: Saving players
+[22:30:07 INFO]: Builder lost connection: Server closed
+[22:30:07 INFO]: Builder left the game
+[22:30:07 INFO]: Saving worlds
+[22:30:07 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:30:07 INFO]: Saving chunks for level 'ServerLevel[world_nether]'/minecraft:the_nether
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:30:07 INFO]: Saving chunks for level 'ServerLevel[world_the_end]'/minecraft:the_end
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:30:07 INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:30:07 INFO]: Flushing Chunk IO
+[22:30:07 INFO]: Closing Thread Pool
+[22:30:07 INFO]: Closing Server

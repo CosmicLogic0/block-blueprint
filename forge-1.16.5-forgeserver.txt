@@ -1,0 +1,21 @@
+PASS forge-1.16.5-forgeserver
+[22:25:05] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:44]: BBUITEST waiting on MainMenuScreen
+[22:25:15] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:connect:118]: BBUITEST joining 127.0.0.1:25565
+[22:25:23] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:49]: BBUITEST in world
+[22:25:37] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:170]: BBUITEST loaded 284 blocks
+[22:25:37] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:174]: BBUITEST direction check: Block{minecraft:oak_stairs}[facing=south,half=top,shape=straight,waterlogged=false] -> right way false (should face north, be the right way up (bottom half)), same way true
+[22:25:37] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:loadTestBuild:177]: BBUITEST renamed blocks: chain -> minecraft:chain[axis=y], iron_chain -> minecraft:chain[axis=y], grass -> minecraft:grass
+[22:25:41] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-ghost
+[22:25:43] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:262]: BBUITEST placed, layer 1
+[22:25:46] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-placed
+[22:25:48] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:353]: BBUITEST held: Cobblestone
+[22:25:52] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-held
+[22:25:54] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:356]: BBUITEST held spots: 81, next block box green: true
+[22:25:54] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:362]: BBUITEST broken alert: 1 pointing true (Put back: Oak Planks), after putting back 0
+[22:25:57] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-held-check
+[22:25:59] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:367]: BBUITEST sync: available=true kind=forge invite: Invited Builder!
+[22:26:03] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-sync
+[22:26:05] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:371]: BBUITEST sync check: invites 1
+[22:26:05] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:372]: BBUITEST gallery list: 1 files
+[22:26:08] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:tick:65]: BBUITEST shot world-sync-check
+[22:26:10] [Render thread] [INFO] [dev.buildblueprint.client.UiTest:open:380]: BBUITEST social: version2 true, likes 1 liked true, challenge Starter_Cabin.nbt 2026-W52
