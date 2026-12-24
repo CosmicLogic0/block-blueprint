@@ -99,6 +99,7 @@ public final class PreviewModule {
                 { GizmoStyle cs = GizmoStyle.stroke(Colors.chest(), 3f); for (BlockPos c : chestCache) Gizmos.cuboid(c, cs); }
             }
             // show spots for held block: every spot near you that still needs the block in your hand
+            if (BuildBlueprintClient.SESSION.loaded() && BuildBlueprintClient.SESSION.visible && !EntitySpots.left().isEmpty()) { GizmoStyle es = GizmoStyle.stroke(0xFFB070FF, 2f); for (net.minecraft.world.phys.AABB en : EntitySpots.left()) Gizmos.cuboid(en, es); }   // item frames, paintings, armor stands and boats still to put up (purple)
             if (!SPOTS.isEmpty()) { GizmoStyle hs = GizmoStyle.stroke(Colors.spots(), 2f); for (BlockPos sp : SPOTS) Gizmos.cuboid(sp, hs); }
             // copy mode: the box being selected (cyan), live to where you're looking until the 2nd corner is set
             if (Copier.active && Copier.c1 != null && Minecraft.getInstance().player != null) {

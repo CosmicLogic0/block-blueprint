@@ -35,6 +35,8 @@ public class SettingsScreen extends BBScreen {
     private int colW() { return Math.min(170, (width - 40) / 2); }
     private int cols() { return width >= 380 ? 2 : 1; }
     private int top() { return 58; }
+    /** Rows sit closer together when a page has more of them than the window has room for. */
+    private int rowStep() { int rows = Math.max(1, (opts.size() + cols() - 1) / cols()); return Math.max(20, Math.min(24, (height - 44 - top()) / rows)); }
 
     @Override protected void init() {
         opts.clear();
@@ -76,6 +78,8 @@ public class SettingsScreen extends BBScreen {
                     "Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.");
             opt(() -> "Low blocks message: " + onOff(Settings.lowWarn), () -> Settings.lowWarn = !Settings.lowWarn,
                     "Says when you have 5 or fewer of the block in your hand and the build needs more.");
+            opt(() -> "Fill in signs: " + onOff(Settings.signFill), () -> Settings.signFill = !Settings.signFill,
+                    "When you place a sign that has text in the build, its text is written for you.");
             opt(() -> "Arrow to build: " + onOff(Settings.buildArrow), () -> Settings.buildArrow = !Settings.buildArrow,
                     "When you're more than 32 blocks from your build, the corner list shows an arrow pointing back to it and how far it is.");
             opt(() -> "Last block sparkles: " + onOff(Settings.sparkles), () -> Settings.sparkles = !Settings.sparkles,
@@ -125,7 +129,7 @@ public class SettingsScreen extends BBScreen {
             Opt o = opts.get(i);
             int c = i % cols, r = i / cols;
             addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, o.label().get(), cw - 8)), b -> { o.click().run(); Settings.save(); b.setMessage(Component.literal(UiKit.fit(font, o.label().get(), cw - 8))); })
-                    .bounds(x0 + c * (cw + gap), top() + r * 24, cw, 20).tooltip(Tooltip.create(Component.literal(Tr.t(o.tip())))).build());
+                    .bounds(x0 + c * (cw + gap), top() + r * rowStep(), cw, 20).tooltip(Tooltip.create(Component.literal(Tr.t(o.tip())))).build());
         }
         // page tabs
         int tw = Math.min(90, (width - 28) / 4);
@@ -165,7 +169,7 @@ public class SettingsScreen extends BBScreen {
         UiKit.center(g, font, "Build Blueprint settings", width / 2, 12, UiKit.GOLD);
         int cols = cols(), cw = cols == 2 ? colW() : Math.min(260, width - 40), rows = (opts.size() + cols - 1) / cols;
         int w = cols * cw + (cols - 1) * 6 + 12;
-        UiKit.panel(g, width / 2 - w / 2, top() - 6, w, rows * 24 + 8, colors ? UiKit.CYAN : extras ? UiKit.GREEN : more ? UiKit.BLUE : UiKit.GOLD);
+        UiKit.panel(g, width / 2 - w / 2, top() - 6, w, rows * rowStep() + 8, colors ? UiKit.CYAN : extras ? UiKit.GREEN : more ? UiKit.BLUE : UiKit.GOLD);
         super.extractRenderState(g, mouseX, mouseY, delta);
         if (reported != null) UiKit.center(g, font, UiKit.fit(font, reported, width - 16), width / 2, height - 40, UiKit.GREEN);
         else UiKit.center(g, font, "Hover a button to see what it does.", width / 2, height - 40, UiKit.DIM);

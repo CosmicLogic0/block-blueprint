@@ -93,6 +93,7 @@ public final class PreviewModule {
         Minecraft mc = Minecraft.getInstance();
         if (Settings.redOutline) for (Red r : reds) box(p, vc, new AABB(new BlockPos(r.x, r.y, r.z)).inflate(0.004), Colors.red());
         if (Settings.scaffold) for (BlockPos sb : Materials.scaffold()) box(p, vc, new AABB(sb).inflate(-0.08), Colors.scaffold());   // where temporary blocks help (Settings > Extras)
+        if (BuildBlueprintClient.SESSION.loaded() && BuildBlueprintClient.SESSION.visible) for (AABB en : EntitySpots.left()) box(p, vc, en, 0xFFB070FF);   // item frames, paintings, armor stands and boats still to put up (purple)
         // next block to place: pulsing yellow box, and a guide line when it's far away
         if ((Settings.nextHint || Mistakes.showing() || Finder.active()) && Hint.pos != null) {
             float pulse = 0.6f + 0.4f * (float) Math.sin(System.currentTimeMillis() / 180.0);
