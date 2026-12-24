@@ -1,3 +1,7 @@
+## 1.23.0
+- **Chests stay remembered:** the chest finder no longer forgets your chests when you go to the Nether or close the game. They are saved for each world and dimension.
+- **Take button in chests:** when a chest holds blocks your build needs, press **Take** at the top right of the chest and they go into your inventory, a stack at a time, until you have enough or you're full.
+
 ## 1.22.0
 - **More than one build per world:** loading another build no longer loses the one you placed. It stays in this world with its own spot, layer and progress. Open the build menu and press **Builds here** to see them all and click one to go on with it.
 - **Another copy:** put the same build down again somewhere else, for a row of houses. The first one stays.
