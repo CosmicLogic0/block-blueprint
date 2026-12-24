@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -26,13 +27,17 @@ public class MaterialsScreen extends BbScreen {
     private Button tabAll, tabLayer, layerDown, layerUp;
 
     public MaterialsScreen() { super(Component.literal(Tr.t("Build"))); }
-    public MaterialsScreen(boolean firstOpen) { this(); if (firstOpen) { layerTab = Materials.showLayer(); scroll = 0; } }
+    public MaterialsScreen(boolean firstOpen) { this(); if (firstOpen) { layerTab = Materials.showLayer(); scroll = 0; query = ""; } }
 
     @Override public boolean isPauseScreen() { return false; }
 
     private int pw() { return Math.min(400, width - 20); }
     private int px() { return (width - pw()) / 2; }
-    private int top() { return 60; }
+    private int top() { return 82; }
+    private static String query = "";
+    private static int sort = 0;               // 0 missing first, 1 A to Z, 2 most blocks first
+    private static final String[] SORTS = {"Missing first", "A to Z", "Most first"};
+    private EditBox search;
     private int rowH() { return 20; }
     private static final int PER_ROW = 6;
     private int toolRows() { return (tools().size() + PER_ROW - 1) / PER_ROW; }
@@ -87,6 +92,14 @@ public class MaterialsScreen extends BbScreen {
                 .tooltip(tip("Just the layer you're building now.")).build());
         layerUp = addRenderableWidget(Button.builder(Component.literal(Tr.t(">")), b -> { Layers.step(1); layerTab = true; Materials.refresh(); }).bounds(x + w - 20, ty, 20, 20)
                 .tooltip(tip("Layer up (Home key). Past the top shows all layers.")).build());
+        // search and sort
+        search = new EditBox(font, x + 1, 60, w - 102, 16, Component.literal(Tr.t("Search")));
+        search.setHint(Component.literal(Tr.t("Search blocks...")));
+        search.setValue(query);
+        search.setResponder(q -> { if (!q.equals(query)) scroll = 0; query = q; });
+        addRenderableWidget(search);
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, SORTS[sort], 88)), b -> { sort = (sort + 1) % SORTS.length; scroll = 0; b.setMessage(Component.literal(UiKit.fit(font, SORTS[sort], 88))); })
+                .bounds(x + w - 96, 58, 96, 20).tooltip(tip("How the block list is sorted.")).build());
         // main row
         int by = height - 24, bw = Math.min(96, (w - 12) / 4);
         int[] bx = UiKit.row(width / 2, 4, bw, 4);
@@ -140,6 +153,7 @@ public class MaterialsScreen extends BbScreen {
     }
 
     @Override public boolean keyPressed(KeyEvent e) {
+        if (search != null && search.isFocused()) return super.keyPressed(e);   // typing in the search box
         if (Modules.menuKey != null && Modules.menuKey.matches(e)) { onClose(); return true; }
         if (e.key() == 268) { Layers.step(1); layerTab = true; Materials.refresh(); return true; }   // Home
         if (e.key() == 269) { Layers.step(-1); layerTab = true; Materials.refresh(); return true; }  // End
@@ -176,7 +190,16 @@ public class MaterialsScreen extends BbScreen {
         return false;
     }
 
-    private List<Materials.Row> list() { return layerTab ? Materials.layerRows() : Materials.rows(); }
+    private List<Materials.Row> list() {
+        List<Materials.Row> all = layerTab ? Materials.layerRows() : Materials.rows();
+        String q = query.trim().toLowerCase(java.util.Locale.ROOT);
+        if (q.isEmpty() && sort == 0) return all;
+        List<Materials.Row> out = new ArrayList<>();
+        for (Materials.Row r : all) if (q.isEmpty() || r.name().toLowerCase(java.util.Locale.ROOT).contains(q) || r.id().contains(q)) out.add(r);
+        if (sort == 1) out.sort((a, b) -> a.name().compareToIgnoreCase(b.name()));
+        else if (sort == 2) out.sort((a, b) -> Integer.compare(b.total(), a.total()));
+        return out;
+    }
 
     /** For the automatic screenshot test: open on the raw materials view. */
     static void testRaw(boolean on) { raw = on; }
@@ -298,7 +321,7 @@ public class MaterialsScreen extends BbScreen {
                 g.fill(cx, y + 5, cx + 30, y + 15, 0xFF1C5A6A);
                 g.text(font, Tr.t("chest"), cx + 3, y + 6, 0xFF9FF0FF, false);
             }
-            String hv = String.valueOf(r.have());
+            String hv = (Settings.hudMarks && r.enough() ? "\u2714 " : "") + r.have();
             g.text(font, Tr.t(hv), x + w - 108 - font.width(Tr.t(hv)) / 2, y + 6, r.enough() ? UiKit.GREEN : UiKit.RED, true);
             String left = r.done() ? "done" : String.valueOf(r.left());
             int bx = x + w - 66, bw = 60;   // little bar: share of this block already placed
@@ -306,7 +329,7 @@ public class MaterialsScreen extends BbScreen {
             g.fill(bx, y + 14, bx + (int) (bw * (r.total() - r.left()) / (double) Math.max(1, r.total())), y + 17, col);
             g.text(font, Tr.t(left), bx + bw / 2 - font.width(Tr.t(left)) / 2, y + 4, UiKit.WHITE, true);
         }
-        if (list.isEmpty()) g.text(font, Tr.t(!s.loaded() ? "Load a build first (Saved builds)." : layerTab ? "This layer is done!" : "Nothing left to place - the build is done!"), x + 8, t + 22, UiKit.MUTED, true);
+        if (list.isEmpty()) g.text(font, Tr.t(!s.loaded() ? "Load a build first (Saved builds)." : !query.trim().isEmpty() ? "No block matches your search." : layerTab ? "This layer is done!" : "Nothing left to place - the build is done!"), x + 8, t + 22, UiKit.MUTED, true);
         if (list.size() > rows) {
             int sh = Math.max(12, (h - 16) * rows / list.size()), sy = t + 14 + (h - 16 - sh) * scroll / Math.max(1, list.size() - rows);
             g.fill(x + w - 1, sy, x + w + 1, sy + sh, 0xFFAAAAAA);
