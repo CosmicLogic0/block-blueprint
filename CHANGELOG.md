@@ -1,3 +1,7 @@
+## 1.30.0
+- **Trip planner:** the Shopping list now tells you how far what you carry gets you, like "You carry enough for layers 1 to 6".
+- **Pack for the next layers:** switch the Shopping list between the whole build, this layer, and the next 3, 5, 10 or 20 layers, so you take just what one trip needs.
+
 ## 1.29.0
 - **Signs write themselves:** place a sign that has text in the build and its front is filled in for you (Settings > Extras to turn it off). On 1.15 you still type it.
 - **Chest checklist:** open a chest that has things in it in the build and a list next to it shows what goes in, with a ✔ on what's already there.

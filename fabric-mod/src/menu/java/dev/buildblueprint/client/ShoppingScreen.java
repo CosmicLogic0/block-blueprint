@@ -18,7 +18,9 @@ import net.minecraft.network.chat.Component;
  */
 public class ShoppingScreen extends BbScreen {
     private final Screen parent;
-    private final boolean layer;
+    /** What the list is for: 0 = the whole build, 1 = the layer you're on, more = that many layers from the lowest unfinished one. */
+    private int span;
+    private static final int[] SPANS = {0, 1, 3, 5, 10, 20};
     private int scroll;
     private String msg = "";
 
@@ -33,7 +35,11 @@ public class ShoppingScreen extends BbScreen {
     private static String packedFor = "";
     private Line hovered;
 
-    public ShoppingScreen(Screen parent, boolean layer) { super(Component.literal(Tr.t("Shopping list"))); this.parent = parent; this.layer = layer; }
+    public ShoppingScreen(Screen parent, boolean layer) { super(Component.literal(Tr.t("Shopping list"))); this.parent = parent; this.span = layer ? 1 : 0; }
+
+    private List<Materials.Row> source() { return span == 0 ? Materials.rows() : span == 1 ? Materials.layerRows() : Trip.rows(span); }
+    private String spanName() { return span == 0 ? "Whole build" : span == 1 ? BuildBlueprintClient.SESSION.loaded() ? BuildBlueprintClient.SESSION.viewName(Materials.layer()) : "Layer" : Trip.name(span); }
+    private String spanLabel() { return span == 0 ? "For: whole build" : span == 1 ? "For: this layer" : "For: next " + span + " layers"; }
 
     @Override public boolean isPauseScreen() { return false; }
 
@@ -45,7 +51,7 @@ public class ShoppingScreen extends BbScreen {
 
     private List<Line> lines() {
         List<Line> get = new ArrayList<>(), ready = new ArrayList<>();
-        for (Materials.Row r : layer ? Materials.layerRows() : Materials.rows()) {
+        for (Materials.Row r : source()) {
             if (r.left() <= 0) continue;
             int[] ch = Chests.nearby(r.id(), 48);
             int g = Math.max(0, r.left() - r.have() - ch[0]);
@@ -75,10 +81,16 @@ public class ShoppingScreen extends BbScreen {
     private int slotsLeft(List<Line> ls) { int n = 0; for (Line l : ls) if (l.get > 0 && !ticked(l)) n += l.slots(); return n; }
 
     @Override protected void init() {
-        int x = px(), w = pw(), by = height - 26, bw = (w - 4) / 2;
+        int x = px(), w = pw(), by = height - 26, bw = (w - 8) / 3;
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, spanLabel(), bw - 8)), b -> {
+                    int i = 0; while (i < SPANS.length && SPANS[i] != span) i++;
+                    span = SPANS[(i + 1) % SPANS.length]; scroll = 0; msg = "";
+                    b.setMessage(Component.literal(UiKit.fit(font, spanLabel(), bw - 8)));
+                }).bounds(x + bw + 4, by, bw, 20)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("What to pack for: the whole build, the layer you're on, or the next few layers for one trip.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Copy list", bw - 8)), b -> copy()).bounds(x, by, bw, 20)
                 .tooltip(Tooltip.create(Component.literal(Tr.t("Copy the list as text, to paste in a chat or a note, or to print.")))).build());
-        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", (w - bw - 4) - 8)), b -> onClose()).bounds(x + bw + 4, by, w - bw - 4, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", (w - 2 * bw - 8) - 8)), b -> onClose()).bounds(x + 2 * bw + 8, by, w - 2 * bw - 8, 20).build());
     }
 
     static String stacks(int n) { return stacks(n, 64); }
@@ -94,7 +106,7 @@ public class ShoppingScreen extends BbScreen {
         var s = BuildBlueprintClient.SESSION;
         StringBuilder sb = new StringBuilder();
         sb.append(Tr.t("Shopping list")).append(" - ").append(s.loaded() && s.blueprint().name != null ? s.blueprint().name : "Build")
-                .append(" (").append(Tr.t(layer ? "layer " + (Materials.layer() + 1) : "whole build")).append(")\n");
+                .append(" (").append(Tr.t(spanName())).append(")\n");
         List<Line> ls = lines();
         boolean any = false;
         for (Line l : ls) if (l.get > 0) {
@@ -138,8 +150,8 @@ public class ShoppingScreen extends BbScreen {
         int x = px(), w = pw(), t = top(), rows = rowsFit();
         UiKit.panel(g, x - 6, 4, w + 12, height - 8, UiKit.BLUE);
         g.text(font, Tr.t("Shopping list"), x, 10, UiKit.GOLD, true);
-        g.text(font, Tr.t(UiKit.fit(font, "What you still have to get, after what you carry and the chests you've opened nearby.", w)), x, 22, UiKit.MUTED, false);
-        String what = layer ? "Layer " + (Materials.layer() + 1) : "Whole build";
+        g.text(font, Tr.t(UiKit.fit(font, Trip.line().isEmpty() ? "What you still have to get, after what you carry and the chests you've opened nearby." : Trip.line(), w)), x, 22, Trip.line().startsWith("You carry") ? UiKit.GREEN : UiKit.MUTED, false);
+        String what = spanName();
         g.text(font, Tr.t(what), x, 34, UiKit.TEXT, false);
         List<Line> ls = lines();
         if (!ls.isEmpty()) { String c = Tr.t(carry(slotsLeft(ls))); g.text(font, c, x + w - font.width(c), 34, UiKit.GOLD, false); }

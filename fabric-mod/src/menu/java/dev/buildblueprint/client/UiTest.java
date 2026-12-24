@@ -26,7 +26,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -250,6 +250,7 @@ public final class UiTest {
         System.out.println("BBUITEST view from " + (int) ex + " " + (int) ey + " " + (int) ez);
     }
 
+    private static String grabAt = "";
     private static void open(String what) {
         if (!what.startsWith("lang-")) lang("en_us");
         switch (what) {
@@ -309,6 +310,45 @@ public final class UiTest {
                     if (k.getName().startsWith("key.buildblueprint")) kb.append(k.getName().substring(19)).append('=').append(k.saveString().replace("key.keyboard.", "")).append(' ');
                 System.out.println("BBUITEST keybinds: " + kb + "| hints: up " + KeyNames.up + ", down " + KeyNames.down + ", fast " + KeyNames.fast + ", shrink " + KeyNames.shrink + ", rotate " + KeyNames.rotate);
             }
+            // 1.21 - 1.30: several builds per world, layer views, the movable list, blocks before loading, trips, carrying the build
+            case "q-here" -> {
+                Mc.setScreen(null);
+                if (!BuildBlueprintClient.SESSION.locked) BuildBlueprintClient.setLocked(true);
+                String first = BuildBlueprintClient.SESSION.blueprint().name; int x0 = BuildBlueprintClient.SESSION.ox;
+                boolean ok = SessionStore.makeRoom();
+                String after = "aside " + ok + ", loaded " + BuildBlueprintClient.SESSION.loaded() + ", others " + SessionStore.others().size();
+                String[] pal = {"minecraft:oak_planks", "minecraft:glass"}; int[] cells = new int[5 * 4 * 5];
+                for (int i = 0; i < cells.length; i++) cells[i] = i % 7 == 0 ? 2 : 1;
+                BuildBlueprintClient.SESSION.load(new dev.buildblueprint.core.Blueprint("Second build", 5, 4, 5, pal, cells), PlayerInfo.x() + 12, PlayerInfo.y(), PlayerInfo.z(), PlayerInfo.yaw());
+                BuildBlueprintClient.setLocked(true);
+                System.out.println("BBUITEST builds here: " + after + " (" + first + " at " + x0 + ")");
+                Mc.setScreen(new WorldBuildsScreen(null));
+            }
+            case "q-back" -> {
+                java.util.List<SessionStore.Slot> o = SessionStore.others();
+                boolean sw = !o.isEmpty() && SessionStore.switchTo(o.get(0));
+                var s = BuildBlueprintClient.SESSION;
+                System.out.println("BBUITEST switched back: " + sw + " to " + (s.loaded() ? s.blueprint().name + " at " + s.ox + " placed " + s.locked : "nothing") + ", others " + SessionStore.others().size());
+                for (SessionStore.Slot b : SessionStore.others()) SessionStore.forget(b);
+                System.out.println("BBUITEST after remove: others " + SessionStore.others().size());
+                Mc.setScreen(new MaterialsScreen(true));
+            }
+            case "q-upto" -> { Mc.setScreen(null); BuildBlueprintClient.SESSION.layer = 1; Layers.nextView(); System.out.println("BBUITEST view: " + Layers.viewLabel() + " = " + BuildBlueprintClient.SESSION.viewName(Materials.layer()) + ", " + Materials.layerRows().size() + " kinds"); }
+            case "q-slice" -> { Layers.nextView(); Layers.nextView(); Layers.step(1); System.out.println("BBUITEST view: " + Layers.viewLabel() + " = " + BuildBlueprintClient.SESSION.viewName(Materials.layer()) + ", " + Materials.layerRows().size() + " kinds"); }
+            case "q-hud" -> { Layers.nextView(); Layers.nextView(); Settings.hudX = 500; Settings.hudY = 400; Settings.hudCompact = true; Settings.hudScale = 100; }
+            case "q-hudmove" -> Mc.setScreen(new HudMoveScreen(null));
+            case "q-need" -> Mc.setScreen(new NeedScreen(null, "Test build", BuildBlueprintClient.SESSION.blueprint()));
+            case "q-trip" -> { Settings.hudX = -1; Settings.hudCompact = false; Settings.hudScale = 50; System.out.println("BBUITEST trip: " + Trip.line() + " | " + Trip.name(5) + " | " + Trip.rows(5).size() + " kinds"); Mc.setScreen(new ShoppingScreen(null, true)); }
+            case "q-grab" -> { Mc.setScreen(null); BuildBlueprintClient.setLocked(false); grabAt = BuildBlueprintClient.SESSION.ox + "," + BuildBlueprintClient.SESSION.oy + "," + BuildBlueprintClient.SESSION.oz; Grab.start(); Grab.nudge(6, 2); }
+            case "q-move" -> {
+                var s = BuildBlueprintClient.SESSION;
+                String now = s.ox + "," + s.oy + "," + s.oz;
+                boolean on = Grab.active(); Grab.stop();
+                boolean undone = s.undoPlace();
+                System.out.println("BBUITEST grab: active " + on + ", from " + grabAt + " to " + now + ", one undo back: " + (undone && grabAt.equals(s.ox + "," + s.oy + "," + s.oz)));
+                Mc.setScreen(new MoveScreen(null));
+            }
+            case "q-end" -> { Mc.setScreen(null); BuildBlueprintClient.setLocked(true); }
             case "world-copy" -> {
                 Mc.setScreen(null);
                 BuildBlueprintClient.setLocked(false); BuildBlueprintClient.SESSION.clear();
