@@ -12,10 +12,11 @@ const ALLOWED = ['CC0-1.0', 'MIT', 'Apache-2.0', 'Unlicense', 'CC-BY-4.0', 'CC-B
 const DERIVED = /\b(vanilla|better|improved|overhaul|revamp|repair|unwrecked|remake|reimagin|retexture|rework|redone|compat|enhanced|tweaks?|fix(es)?|backport|legacy)\b/i;
 const BUILDY = /structure|village|house|tower|ship|castle|dungeon|ruin|temple|building|town|city|outpost|fort|camp|tavern|inn|mansion|cabin|cottage|bridge|church|windmill|lighthouse|shrine|monument/i;
 const OUT = process.argv[2] || 'out';
-const MAX_PER_PROJECT = 60, MIN_BLOCKS = 60, MAX_BYTES = 120_000_000;
+const MAX_PER_PROJECT = 60, MIN_BLOCKS = 150, MAX_BYTES = 120_000_000;
 const SKIP_BLOCKS = new Set(['jigsaw', 'structure_block', 'structure_void', 'air', 'cave_air', 'void_air']);
 // Minecraft's own village / shipwreck / end city piece names: packs that reuse them are copies or recolors of Mojang's builds
 const VANILLA_PIECE = /((plains|desert|savanna|snowy|taiga|swamp|jungle|birch(forest)?|dark_?forest|forest|mangrove|cherry|badlands|mesa|beach|mushroom)_(armorer(_house)?|butcher_shop|cartographer(_house)?|fisher_cottage|fletcher_house|library|masons?_house|shepherds?_house|tannery|tool_?smith|weaponsmith|temple|(small|medium|big)_house|animal_pen|meeting_point|stable|lamp_?\d*)|rightsideup_(full|fronthalf|backhalf)|upsidedown_(full|fronthalf|backhalf)|sideways_(full|fronthalf|backhalf)|with_mast|end_ship)(_degraded)?_?\d*\.nbt$/i;
+const SEEN = new Set(fs.readFileSync('tools/templates/seen.txt', 'utf8').split('\n'));   // looked at before (kept or thrown out)
 const shapeKeys = new Set();   // same shape already kept (a recolor in another wood or stone)
 fs.mkdirSync(path.join(OUT, 'schem'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'licenses'), { recursive: true });
 
@@ -39,11 +40,13 @@ const titleCase = (s) => s.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUp
 const report = [], index = [];
 let total = 0, bytes = 0;
 const hits = [];
-for (const type of ['datapack', 'mod']) {
-  for (let off = 0; off < 3000; off += 100) {
-    const facets = JSON.stringify([[`project_type:${type}`], ['categories:worldgen'], ALLOWED.map((l) => 'license:' + l)]);
-    const r = await api(`search?limit=100&offset=${off}&index=downloads&facets=${encodeURIComponent(facets)}`);
-    hits.push(...r.hits.map((h) => ({ ...h, type })));
+const QUERIES = ['', 'structure', 'structures', 'builds', 'buildings', 'house', 'houses', 'village', 'castle', 'tower', 'ship', 'medieval', 'fantasy', 'japanese', 'modern', 'cabin', 'cottage', 'bridge', 'temple', 'mansion', 'farm', 'tavern', 'lighthouse', 'statue', 'city', 'town', 'base', 'schematic', 'dungeon', 'ruins', 'airship', 'treehouse', 'fort', 'church', 'camp', 'winter', 'spawn', 'lobby', 'decoration'];
+const got = new Set();
+for (const type of ['datapack', 'mod']) for (const q of QUERIES) {
+  for (let off = 0; off < (q ? 500 : 3000); off += 100) {
+    const fac = [[`project_type:${type}`], ALLOWED.map((l) => 'license:' + l)]; if (!q) fac.push(['categories:worldgen']);
+    const r = await api(`search?limit=100&offset=${off}&index=${q ? 'relevance' : 'newest'}&query=${encodeURIComponent(q)}&facets=${encodeURIComponent(JSON.stringify(fac))}`);
+    for (const h of r.hits) if (!got.has(h.project_id)) { got.add(h.project_id); hits.push({ ...h, type }); }
     if (r.hits.length < 100) break;
   }
 }
@@ -51,7 +54,7 @@ report.push(`Modrinth projects with an open license in worldgen: ${hits.length}`
 for (const h of hits) {
   const text = `${h.title} ${h.description}`;
   if (!ALLOWED.includes(h.license)) continue;
-  if (DERIVED.test(text)) { report.push(`skip (remakes/changes existing structures): ${h.slug}`); continue; }
+  if (DERIVED.test(h.title)) { report.push(`skip (remakes/changes existing structures): ${h.slug}`); continue; }
   if (!BUILDY.test(text)) continue;
   if (bytes > MAX_BYTES * 20) { report.push('stopped: download budget used'); break; }
   try {
@@ -90,9 +93,9 @@ for (const h of hits) {
         }
         if (blocks.some((x) => String(x[3]).includes(':'))) continue;   // modded blocks: the app can't show them
         const types = new Set(blocks.map((x) => x[3]));
-        if (types.size < 4) continue;                                    // a slab of one block isn't a build
+        if (types.size < 7) continue;                                    // a slab of one block isn't a build
         const id = ('m_' + h.slug + '_' + e.entryName.replace(/^.*structures?\//, '').replace(/\.nbt$/, '')).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 80);
-        if (index.some((x) => x.id === id)) continue;
+        if (index.some((x) => x.id === id) || SEEN.has(id)) continue;
         fs.writeFileSync(path.join(OUT, 'schem', id + '.nbt'), e.getData());
         let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
         for (const [x, y, z] of blocks) { mn = [Math.min(mn[0], x), Math.min(mn[1], y), Math.min(mn[2], z)]; mx = [Math.max(mx[0], x), Math.max(mx[1], y), Math.max(mx[2], z)]; }
