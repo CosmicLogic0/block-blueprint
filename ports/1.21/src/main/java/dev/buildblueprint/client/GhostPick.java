@@ -51,7 +51,7 @@ public final class GhostPick {
             if (x == lx && y == ly && z == lz) continue;
             lx = x; ly = y; lz = z;
             int bx = x - s.ox, by = y - s.oy, bz = z - s.oz;
-            if (!s.layerShown(by)) continue;
+            if (!s.layerShown(by) || !s.columnShown(bx, bz)) continue;
             String st = bp.stateAt(bx, by, bz);
             if (st == null) continue;
             BlockState here = mc.level.getBlockState(p.set(x, y, z));

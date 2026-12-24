@@ -1,3 +1,7 @@
+## 1.25.0
+- **New ways to look at a build:** a button in the build menu switches between one layer, everything up to this layer, 3 layers at once, and slices from the side or the front (good for walls). Home and End go to the next layer or slice, and the block list follows what's shown.
+- **Jump to your layer:** U takes you to the layer you're standing on. You can change the key in Controls.
+
 ## 1.24.0
 - **Grab the build:** press **Grab** in the build menu (or type /buildblueprint grab) and the build follows the spot you look at. Click to set it down. The arrow keys push it further or pull it closer, = and - lift or lower it, and Page Down still turns it.
 - **Move to exact coordinates:** **Move to** in the build menu lets you type the X, Y and Z.
