@@ -7,7 +7,9 @@ public final class MenuModule {
     private MenuModule() {}
 
     public static void open() {
-        if (BuildBlueprintClient.SESSION.loaded()) openMaterials(); else openSaved();
+        if (BuildBlueprintClient.SESSION.loaded()) openMaterials();
+        else if (!SessionStore.others().isEmpty()) Minecraft.getInstance().execute(() -> Mc.setScreen(new WorldBuildsScreen(null)));
+        else openSaved();
     }
     public static void openMaterials() {
         Minecraft mc = Minecraft.getInstance();

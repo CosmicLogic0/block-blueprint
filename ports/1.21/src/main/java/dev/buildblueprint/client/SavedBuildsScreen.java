@@ -276,6 +276,7 @@ public class SavedBuildsScreen extends BBScreen {
         SavedBuilds.Entry e = cur(); if (e == null || !PlayerInfo.inWorld()) return;
         try {
             Blueprint bp = SavedBuilds.blueprint(e);
+            if (!SessionStore.makeRoom()) return;
             BuildBlueprintClient.SESSION.load(bp, PlayerInfo.x(), PlayerInfo.y(), PlayerInfo.z(), PlayerInfo.yaw());
             Materials.refresh();
             Chat.ok("Loaded \"" + e.name() + "\" in front of you, fully built. Arrows move it (Shift = 5 blocks), Page Down turns it, Delete places it.");

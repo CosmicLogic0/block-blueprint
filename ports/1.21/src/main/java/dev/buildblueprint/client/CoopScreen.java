@@ -69,6 +69,7 @@ public class CoopScreen extends BBScreen {
             boolean known = false;
             for (SavedBuilds.Entry be : SavedBuilds.list()) if (be.data().equals(data)) known = true;
             if (!known) SavedBuilds.save(cb.name == null || cb.name.trim().isEmpty() ? "Co-op build" : cb.name, data);
+            if (!SessionStore.makeRoom()) return;
             BuildBlueprintClient.SESSION.restore(cb, coop[0], coop[1], coop[2], 0, true);
             Coop.set(coop[3], 1);
             Coop.split = coop[4];

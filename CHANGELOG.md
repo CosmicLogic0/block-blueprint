@@ -1,3 +1,8 @@
+## 1.22.0
+- **More than one build per world:** loading another build no longer loses the one you placed. It stays in this world with its own spot, layer and progress. Open the build menu and press **Builds here** to see them all and click one to go on with it.
+- **Another copy:** put the same build down again somewhere else, for a row of houses. The first one stays.
+- Fixed: undo could bring back an older build after a new one was put in place.
+
 ## 1.21.0
 - **Minecraft 26.4.1** on Fabric, Forge and NeoForge.
 - **82 new free builds** in Get free builds, each one looked at from every side and picked by hand from openly licensed Modrinth projects (creator and license shown on every one): the Babylonian Mansion, Norman Castle, Qin Fortress, a Medieval Inn, an Old Stone Windmill, a Harbor Tugboat, city towers, factories, pagodas, spruce chalets, treehouses, lighthouses and more.

@@ -34,8 +34,9 @@ public class MaterialsScreen extends BbScreen {
     private int px() { return (width - pw()) / 2; }
     private int top() { return 60; }
     private int rowH() { return 20; }
-    private boolean toolsShown() { return !tools().isEmpty(); }
-    private int rowsFit() { return Math.max(3, (height - top() - 18 - (toolsShown() ? 54 : 30)) / rowH()); }
+    private static final int PER_ROW = 6;
+    private int toolRows() { return (tools().size() + PER_ROW - 1) / PER_ROW; }
+    private int rowsFit() { return Math.max(3, (height - top() - 18 - (30 + 24 * toolRows())) / rowH()); }
 
     private static boolean creative() { var mc = net.minecraft.client.Minecraft.getInstance(); return mc.player != null && mc.player.isCreative(); }
     private static net.minecraft.client.gui.components.Tooltip tip(String t) { return Tooltip.create(Component.literal(Tr.t(t))); }
@@ -57,6 +58,7 @@ public class MaterialsScreen extends BbScreen {
         if (s.locked) t.add(new String[]{Coop.gatherer() ? "Co-op: gatherer" : Coop.on() ? "Co-op " + Coop.me + "/" + Coop.parts : "Co-op", "Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.", "coop"});
         if (s.locked) t.add(new String[]{"Replay", "Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.", "replay"});
         if (!creative()) t.add(new String[]{"Shopping list", "What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.", "shop"});
+        t.add(new String[]{"Builds here", "The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.", "here"});
         t.add(new String[]{"Remove", "Take this build out of your world view. It stays in Saved builds, so you can load it again.", "remove"});
         return t;
     }
@@ -95,11 +97,13 @@ public class MaterialsScreen extends BbScreen {
         // tools row: only what makes sense now
         List<String[]> t = tools();
         if (!t.isEmpty()) {
-            int tw = Math.min(84, (w - 4 * (t.size() - 1)) / t.size());
-            int[] tx = UiKit.row(width / 2, t.size(), tw, 4);
+            int lines = toolRows(), per = (t.size() + lines - 1) / lines;   // spread evenly over the rows
+            int tw = Math.min(84, (w - 4 * (per - 1)) / per);
             for (int i = 0; i < t.size(); i++) {
+                int line = i / per;
+                int[] tx = UiKit.row(width / 2, Math.min(per, t.size() - line * per), tw, 4);
                 String[] d = t.get(i);
-                Button btn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, d[0], tw - 8)), b -> tool(d[2])).bounds(tx[i], by - 24, tw, 20).tooltip(tip(d[1])).build());
+                Button btn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, d[0], tw - 8)), b -> tool(d[2])).bounds(tx[i % per], by - 24 * (lines - line), tw, 20).tooltip(tip(d[1])).build());
                 if ((d[2].equals("auto") || d[2].equals("autoLayer")) && AutoBuild.running()) btn.active = false;
             }
         }
@@ -113,6 +117,7 @@ public class MaterialsScreen extends BbScreen {
             case "auto" -> { AutoBuild.start(-1); onClose(); }
             case "autoLayer" -> { AutoBuild.start(Materials.layer()); onClose(); }
             case "undo" -> { AutoBuild.undoLast(); onClose(); }
+            case "here" -> Mc.setScreen(new WorldBuildsScreen(this));
             case "coop" -> Mc.setScreen(new CoopScreen(this));
             case "shop" -> Mc.setScreen(new ShoppingScreen(this, layerTab));
             case "remove" -> { BuildBlueprintClient.removeBuild(); MenuModule.openSaved(); }

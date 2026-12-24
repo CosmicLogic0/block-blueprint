@@ -32,7 +32,7 @@ public final class Session {
         oy = py;
     }
 
-    public void clear() { base = null; current = null; turns = 0; layer = -1; locked = false; }
+    public void clear() { base = null; current = null; turns = 0; layer = -1; locked = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear(); }
 
     /** Unit (dx, dz) the player faces. Minecraft yaw: 0 = south, 90 = west, 180 = north, 270 = east. */
     public static int[] forward(float yaw) {
@@ -141,7 +141,7 @@ public final class Session {
     /** Restore a saved session exactly (used when you rejoin a world). */
     public void restore(Blueprint bp, int x, int y, int z, int layer, boolean locked) {
         bp = withPalette(bp, fixState);
-        base = bp; current = bp; turns = 0; ox = x; oy = y; oz = z; this.layer = layer; this.locked = locked; visible = true; mirrored = false; swapUndo.clear();
+        base = bp; current = bp; turns = 0; ox = x; oy = y; oz = z; this.layer = layer; this.locked = locked; visible = true; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
     }
 
     public boolean layerShown(int y) { return layer < 0 || layer == y; }

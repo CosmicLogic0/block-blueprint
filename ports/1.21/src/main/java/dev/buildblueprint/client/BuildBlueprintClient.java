@@ -129,6 +129,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
                 String joined = p.data();
                 if (joined != null && SavedBuilds.list().stream().noneMatch(e -> e.data().equals(joined))) SavedBuilds.save(bp.name == null || bp.name.trim().isEmpty() ? "My build" : bp.name, joined);
             } catch (Exception ignored) {}
+            if (!SessionStore.makeRoom()) return 0;
             SESSION.load(bp, PlayerInfo.x(), PlayerInfo.y(), PlayerInfo.z(), PlayerInfo.yaw());
             Chat.ok("Loaded \"" + bp.name + "\": " + bp.blockCount() + " blocks, " + bp.sx + " x " + bp.sy + " x " + bp.sz + ".");
             Chat.say("It's shown in front of you, fully built. Move it into place, then press Delete (or Page Up > Place it) to start building layer by layer.");

@@ -257,6 +257,7 @@ public class PictureScreen extends BbScreen {
             int px = 1 << zoom, north = staircase ? px : 0;   // staircase art has one extra row north of the maps
             int ox = MapArt.gridStart((int) Math.floor(p.getX()), zoom), oz = MapArt.gridStart((int) Math.floor(p.getZ()), zoom) - north;
             int oy = (int) Math.floor(p.getY());   // on the ground you stand on
+            if (!SessionStore.makeRoom()) return;
             BuildBlueprintClient.SESSION.restore(bp, ox, oy, oz, 0, true);
             MapHelp.placed(bp.name, ox, oz + north, zoom, GRIDS[grid][0], GRIDS[grid][1]);   // the corner list then says which map you're on
             Coop.off();
