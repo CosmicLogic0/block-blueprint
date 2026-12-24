@@ -1,3 +1,8 @@
+## 1.22.0
+- **More than one build per world:** loading another build no longer loses the one you placed. It stays in this world with its own spot, layer and progress. Open the build menu and press **Builds here** to see them all and click one to go on with it.
+- **Another copy:** put the same build down again somewhere else, for a row of houses. The first one stays.
+- Fixed: undo could bring back an older build after a new one was put in place.
+
 ## 1.21.0
 - **82 new free builds** in Get free builds, each one looked at from every side and picked by hand from openly licensed Modrinth projects (creator and license shown on every one): the Babylonian Mansion, Norman Castle, Qin Fortress, a Medieval Inn, an Old Stone Windmill, a Harbor Tugboat, city towers, factories, pagodas, spruce chalets, treehouses, lighthouses and more.
 - **Quick keys:** H hides or shows the ghost blocks, K hides or shows the corner list, and N points at the nearest block still to place (that was Ctrl+F, which could also swap the item in your other hand).
