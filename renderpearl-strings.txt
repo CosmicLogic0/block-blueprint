@@ -1,0 +1,441 @@
+BackendCreationException$Reason.class:          0: ldc           #1                  // class com/mojang/renderpearl/api/device/BackendCreationException$Reason
+BackendCreationException$Reason.class:          4: ldc           #60                 // String PLATFORM_ERROR
+BackendCreationException$Reason.class:          7: ldc           #61                 // String platform_error
+BackendCreationException$Reason.class:         19: ldc           #66                 // String VULKAN_LOADER_MISSING
+BackendCreationException$Reason.class:         22: ldc           #67                 // String vulkan_loader_missing
+BackendCreationException$Reason.class:         34: ldc           #69                 // String VULKAN_INSTANCE_CREATION_FAILED
+BackendCreationException$Reason.class:         37: ldc           #70                 // String vulkan_instance_creation_failed
+BackendCreationException$Reason.class:         49: ldc           #72                 // String VULKAN_NO_DEVICE
+BackendCreationException$Reason.class:         52: ldc           #73                 // String vulkan_no_device
+BackendCreationException$Reason.class:         64: ldc           #75                 // String VULKAN_KNOWN_PROBLEMATIC
+BackendCreationException$Reason.class:         67: ldc           #76                 // String vulkan_known_problematic
+BackendCreationException$Reason.class:         79: ldc           #78                 // String VULKAN_DEVICE_VERSION_TOO_LOW
+BackendCreationException$Reason.class:         82: ldc           #79                 // String vulkan_device_version_too_low
+BackendCreationException$Reason.class:         94: ldc           #81                 // String VULKAN_NO_GRAPHICS_QUEUE
+BackendCreationException$Reason.class:         98: ldc           #82                 // String vulkan_no_graphics_queue
+BackendCreationException$Reason.class:        110: ldc           #84                 // String VULKAN_MISSING_EXTENSION
+BackendCreationException$Reason.class:        114: ldc           #85                 // String vulkan_missing_extension
+BackendCreationException$Reason.class:        126: ldc           #87                 // String VULKAN_MISSING_FEATURE
+BackendCreationException$Reason.class:        130: ldc           #88                 // String vulkan_missing_feature
+BackendCreationException$Reason.class:        142: ldc           #90                 // String OPENGL_MISSING
+BackendCreationException$Reason.class:        146: ldc           #91                 // String opengl_missing
+BackendCreationException$Reason.class:        158: ldc           #93                 // String OTHER
+BackendCreationException$Reason.class:        162: ldc           #94                 // String other
+BackendCreationException$Reason.class:   private final java.lang.String displayName;
+BackendCreationException$Reason.class:   public java.lang.String displayName();
+CheckpointExtension$CheckpointType.class:          0: ldc           #1                  // class com/mojang/renderpearl/backend/vulkan/checkpoints/CheckpointExtension$CheckpointType
+D3D12GpuSurface.class:          0: ldc           #2                  // class com/mojang/renderpearl/backend/vulkan/D3D12GpuSurface
+D3D12GpuSurface.class:         18: ldc           #22                 // String ENABLE_VULKAN_RENDERDOC_CAPTURE
+D3D12GpuSurface.class:        132: ldc           #183                // String Vulkan unable to import D3D12 images
+D3D12GpuSurface.class:        228: ldc           #219                // String Vulkan unable to import D3D12 fence
+D3D12GpuSurface.class:        345: ldc_w         #273                // String Unable to find D3D12 device with LUID matching Vulkan device
+D3D12GpuSurface.class:        401: ldc_w         #276                // String Vulkan device doesn\'t have D3D12 LUID
+DeviceInfo.class:   private final java.lang.String backendName;
+DeviceInfo.class:   public java.lang.String backendName();
+DeviceType.class:         56: ldc           #43                 // String CPU
+FrontendGpuDevice.class:         31: ldc           #223                // String Backend Compile
+GlBackend.class:          0: ldc           #7                  // String OpenGL
+GlBackend.class:         38: ldc           #35                 // String <no error>
+GlBackend.class:         38: ldc2_w        #93                 // long 2l
+GlBackend.class:         79: ldc           #74                 // String glGetError
+GlBackend.class:         86: ldc           #74                 // String glGetError
+GlBackend.class:        100: ldc           #84                 // String glGetError mismatch
+GlBackend.class:   public java.lang.String getName();
+GlCommandEncoder.class:          0: ldc           #7                  // class com/mojang/renderpearl/backend/opengl/GlCommandEncoder
+GlDebug.class:        108: ldc           #104                // String OpenGL debug message: {}
+GlDevice.class:          9: ldc_w         #341                // String OpenGL does not support a DXGI surface
+GlDevice.class:         11: ldc           #13                 // String Minecraft - RenderPearl OpenGL Hidden Utility Window
+GlDevice.class:        218: ldc           #100                // String Minecraft - RenderPearl OpenGL Hidden Test Window
+GlHeuristics.class:          8: ldc           #250                // String llvmpipe
+GlHeuristics.class:        114: ldc           #134                // String OpenGL
+GlProgram.class:   private static java.lang.String lambda$shaderList$0(com.mojang.renderpearl.backend.opengl.GlShaderModule);
+GlProgram.class:   private static java.lang.String shaderList(java.util.List<com.mojang.renderpearl.backend.opengl.GlShaderModule>);
+GlRenderPass.class:          4: ldc           #232                // String OpenGL does not support the multiDrawDirectInterleaved device feature
+GlTransientMemory$Fallback.class:          0: ldc_w         #302                // String OpenGL Transient Buffer
+GlTransientMemory$PersistentMapping.class:          0: ldc           #1                  // class com/mojang/renderpearl/backend/opengl/GlTransientMemory
+GlTransientMemory$PersistentMapping.class:          0: ldc_w         #343                // String OpenGL Transient Buffer
+GlTransientMemory.class:          0: ldc           #9                  // class com/mojang/renderpearl/backend/opengl/GlTransientMemory
+GpuBackend.class:   public abstract java.lang.String getName();
+HintsAndWorkarounds.class:   public final java.lang.String toString();
+RenderPassCache$PermutationKey.class:          0: ldc           #49                 // class com/mojang/renderpearl/backend/vulkan/RenderPassCache
+TransientBlockAllocator$Allocator$CpuBlock.class:         14: ldc           #11                 // String Failed to allocate CPU block
+TransientBlockAllocator$Allocator$CpuBlock.class:   public final java.lang.String toString();
+TransientBlockAllocator.class:          0: ldc           #6                  // class com/mojang/renderpearl/backend/util/TransientBlockAllocator
+VulkanBackend.class:          0: ldc           #15                 // String Vulkan
+VulkanBackend.class:          0: ldc           #18                 // class com/mojang/renderpearl/backend/vulkan/VulkanBackend
+VulkanBackend.class:          3: ldc2_w        #138                // long 268435456l
+VulkanBackend.class:         10: ldc           #33                 // String Vulkan loader library is missing
+VulkanBackend.class:         10: ldc_w         #470                // String Device [{}] does not support Vulkan 1.1, skipping further capability checks
+VulkanBackend.class:         12: ldc           #117                // String RenderPearl
+VulkanBackend.class:         26: ldc_w         #475                // String Device missing capabilities
+VulkanBackend.class:         28: ldc_w         #386                // String Failed to get number of physical devices
+VulkanBackend.class:         31: ldc           #33                 // String Vulkan loader library is missing
+VulkanBackend.class:         32: ldc_w         #480                // String VULKAN_CORE_1_1
+VulkanBackend.class:         50: ldc_w         #396                // String No Vulkan capable devices
+VulkanBackend.class:         51: ldc           #155                // String 1
+VulkanBackend.class:         53: ldc           #157                // String ENABLE_VULKAN_RENDERDOC_CAPTURE
+VulkanBackend.class:         69: ldc_w         #359                // String Failed to create VMA allocator
+VulkanBackend.class:         72: ldc           #61                 // String <no error>
+VulkanBackend.class:         84: ldc_w         #398                // String Failed to get physical devices
+VulkanBackend.class:        102: ldc           #78                 // String vkGetInstanceProcAddr
+VulkanBackend.class:        103: ldc_w         #521                // String Device [{}] is known to be problematic, skipping
+VulkanBackend.class:        110: ldc_w         #396                // String No Vulkan capable devices
+VulkanBackend.class:        117: ldc_w         #523                // String Device known problematic
+VulkanBackend.class:        120: ldc_w         #400                // String renderpearl.vulkan.allowcpudevice
+VulkanBackend.class:        121: ldc           #90                 // String vkGetInstanceProcAddr mismatch
+VulkanBackend.class:        190: ldc           #223                // String Enabling required for device FeatureSet [{}]
+VulkanBackend.class:        205: ldc_w         #538                // String Device [{}] supports all extensions from FeatureSet [{}], making required
+VulkanBackend.class:        221: ldc_w         #415                // String Skipping CPU device: {}
+VulkanBackend.class:        268: ldc_w         #424                // String Preferring discrete GPU: {}
+VulkanBackend.class:        277: ldc           #238                // String Enabling optional FeatureSet [{}]
+VulkanBackend.class:        295: ldc           #240                // String Optional FeatureSet [{}] supported but device condition failed and will not be enabled
+VulkanBackend.class:        300: ldc_w         #552                // String Device [{}] does not support required features from FeatureSet [{}], missing: {}
+VulkanBackend.class:        303: ldc_w         #719                // String Failed to create device
+VulkanBackend.class:        313: ldc           #242                // String Optional FeatureSet [{}] not supported
+VulkanBackend.class:        347: ldc_w         #396                // String No Vulkan capable devices
+VulkanBackend.class:        379: ldc_w         #260                // String Enabled
+VulkanBackend.class:        441: ldc_w         #568                // String Device [{}] does not support required extensions from FeatureSet [{}], missing: {}
+VulkanBackend.class:        499: ldc_w         #580                // String Device [{}] does not have a graphics queue
+VulkanBackend.class:        516: ldc_w         #585                // String COMBINED_GRAPHICS_COMPUTE_PRESENT_QUEUE
+VulkanBackend.class:        541: ldc_w         #587                // String Device [{}] does not support Vulkan 1.2
+VulkanBackend.class:        558: ldc_w         #589                // String VULKAN_CORE_1_2
+VulkanBackend.class:        575: ldc_w         #591                // String Device [{}] is not suitable
+VulkanBackend.class:        589: ldc_w         #475                // String Device missing capabilities
+VulkanBackend.class:        635: ldc_w         #603                // String Device [{}] is suitable
+VulkanBackend.class:   private static java.lang.String getDeviceName(org.lwjgl.vulkan.VkPhysicalDevice);
+VulkanBackend.class:   public java.lang.String getName();
+VulkanCommandEncoder.class:          5: ldc2_w        #9                  // long 2l
+VulkanCommandEncoder.class:          8: ldc2_w        #9                  // long 2l
+VulkanCommandEncoder.class:         10: ldc2_w        #304                // long 65536l
+VulkanCommandEncoder.class:         11: ldc_w         #275                // String Cannot add semaphore operation while inside RenderPass
+VulkanCommandEncoder.class:         11: ldc_w         #284                // String Cannot execute command buffer while inside RenderPass
+VulkanCommandEncoder.class:         11: ldc_w         #683                // String Cannot submit a renderpass if one hasn\'t been started!
+VulkanCommandEncoder.class:         18: ldc2_w        #310                // long 98304l
+VulkanCommandEncoder.class:         20: ldc2_w        #304                // long 65536l
+VulkanCommandEncoder.class:         23: ldc           #248                // String Cannot start command buffer while inside RenderPass
+VulkanCommandEncoder.class:         25: ldc2_w        #304                // long 65536l
+VulkanCommandEncoder.class:         26: ldc2_w        #304                // long 65536l
+VulkanCommandEncoder.class:         26: ldc_w         #259                // String Cannot end command buffer while inside RenderPass
+VulkanCommandEncoder.class:         32: ldc_w         #905                // String Cannot wait on a fence for the current submit
+VulkanCommandEncoder.class:         34: ldc2_w        #310                // long 98304l
+VulkanCommandEncoder.class:         35: ldc           #236                // String Failed to begin VkCommandBuffer
+VulkanCommandEncoder.class:         39: ldc_w         #269                // String Failed to end VkCommandBuffer
+VulkanCommandEncoder.class:         61: ldc_w         #366                // String Failed to allocate descriptor set from new pool
+VulkanCommandEncoder.class:         90: ldc2_w        #9                  // long 2l
+VulkanCommandEncoder.class:         94: ldc2_w        #370                // long 5000000000l
+VulkanCommandEncoder.class:         94: ldc_w         #269                // String Failed to end VkCommandBuffer
+VulkanCommandEncoder.class:        106: ldc_w         #380                // String Timeout whilst waiting for submit completion; checking again!
+VulkanCommandEncoder.class:        109: ldc_w         #934                // String Failed to wait for semaphore
+VulkanCommandEncoder.class:        119: ldc2_w        #9                  // long 2l
+VulkanCommandEncoder.class:        123: ldc2_w        #387                // long 1000000000l
+VulkanCommandEncoder.class:        134: ldc_w         #269                // String Failed to end VkCommandBuffer
+VulkanCommandEncoder.class:        134: ldc_w         #962                // String Cannot fetch current timestamp
+VulkanCommandEncoder.class:        144: ldc           #112                // String Failed to create submit VkSemaphore
+VulkanCommandEncoder.class:        443: ldc_w         #636                // String Failed to create VkFramebuffer
+VulkanCommandPool.class:         59: ldc           #57                 // String Failed to create VkCommandPool
+VulkanCommandPool.class:        138: ldc           #168                // String Failed to allocate VkCommandBuffers
+VulkanDebug$Enabled.class:          6: ldc           #10                 // class com/mojang/renderpearl/backend/vulkan/VulkanDebug$Enabled
+VulkanDebug$Enabled.class:         11: ldc2_w        #238                // long 5l
+VulkanDebug$Enabled.class:         20: ldc_w         #280                // String org.lwjgl
+VulkanDebug$Enabled.class:         23: ldc           #160                // String {}
+VulkanDebug$Enabled.class:         29: ldc           #249                // String \n
+VulkanDebug$Enabled.class:         46: ldc           #160                // String {}
+VulkanDebug$Enabled.class:         58: ldc           #78                 // String Error creating debug utils messenger: {}
+VulkanDebug$Enabled.class:         73: ldc           #168                // String vkDestroyInstance
+VulkanDebug$Enabled.class:         83: ldc           #174                // String vkDestroyDevice
+VulkanDebug$Enabled.class:         94: ldc           #160                // String {}
+VulkanDebug$Enabled.class:        125: ldc           #190                // String {}\n{}
+VulkanDebug$Enabled.class:        141: ldc           #160                // String {}
+VulkanDebug$Enabled.class:   private static java.lang.String lambda$onDebugMessage$0(java.util.stream.Stream);
+VulkanDebug$Enabled.class:   private static java.lang.String lambda$onDebugMessage$2(java.lang.StackWalker$StackFrame);
+VulkanDebug.class:          9: ldc           #3                  // String VK_EXT_debug_utils
+VulkanDebug.class:         20: ldc           #3                  // String VK_EXT_debug_utils
+VulkanDevice.class:          0: ldc           #8                  // class com/mojang/renderpearl/backend/vulkan/VulkanDevice
+VulkanDevice.class:         21: ldc_w         #337                // String
+VulkanDevice.class:         22: ldc_w         #316                // String DXGI surface unavailable
+VulkanDevice.class:        175: ldc           #103                // int 2147483647
+VulkanDevice.class:        183: ldc           #103                // int 2147483647
+VulkanDevice.class:        200: ldc           #103                // int 2147483647
+VulkanDevice.class:        208: ldc           #103                // int 2147483647
+VulkanDevice.class:        238: ldc           #123                // String Vulkan
+VulkanDevice.class:        276: ldc2_w        #148                // long 9223372036854775807l
+VulkanDevice.class:        297: ldc           #103                // int 2147483647
+VulkanDevice.class:        550: ldc_w         #266                // int 32902
+VulkanFeature.class:          9: ldc           #33                 // String Features
+VulkanFeature.class:   private final java.lang.String name;
+VulkanFeature.class:   public java.lang.String name();
+VulkanFeature.class:   public java.lang.String toString();
+VulkanFeatureSets.class:          4: ldc           #51                 // class org/lwjgl/vulkan/VkPhysicalDeviceFeatures2
+VulkanFeatureSets.class:         16: ldc           #60                 // class org/lwjgl/vulkan/VkPhysicalDeviceVulkan11Features
+VulkanFeatureSets.class:         28: ldc           #65                 // class org/lwjgl/vulkan/VkPhysicalDeviceVulkan12Features
+VulkanFeatureSets.class:         40: ldc           #70                 // class org/lwjgl/vulkan/VkPhysicalDeviceSynchronization2Features
+VulkanFeatureSets.class:         52: ldc           #75                 // class org/lwjgl/vulkan/VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT
+VulkanFeatureSets.class:         64: ldc           #80                 // String Minecraft base required
+VulkanFeatureSets.class:         66: ldc           #84                 // String VK_KHR_synchronization2
+VulkanFeatureSets.class:         68: ldc           #88                 // String VK_EXT_vertex_attribute_divisor
+VulkanFeatureSets.class:         70: ldc           #92                 // String VK_KHR_swapchain
+VulkanFeatureSets.class:         82: ldc           #101                // String multiDrawIndirect
+VulkanFeatureSets.class:         94: ldc           #106                // String drawIndirectFirstInstance
+VulkanFeatureSets.class:        106: ldc           #108                // String samplerAnisotropy
+VulkanFeatureSets.class:        118: ldc           #110                // String shaderDrawParameters
+VulkanFeatureSets.class:        130: ldc           #112                // String timelineSemaphore
+VulkanFeatureSets.class:        142: ldc           #114                // String hostQueryReset
+VulkanFeatureSets.class:        154: ldc           #116                // String synchronization2
+VulkanFeatureSets.class:        166: ldc           #118                // String vertexAttributeInstanceRateDivisor
+VulkanFeatureSets.class:        184: ldc           #126                // class org/lwjgl/vulkan/VkPhysicalDevicePortabilitySubsetFeaturesKHR
+VulkanFeatureSets.class:        196: ldc           #131                // String Vulkan Portability Subset
+VulkanFeatureSets.class:        198: ldc           #135                // String VK_KHR_portability_subset
+VulkanFeatureSets.class:        210: ldc           #140                // String triangleFans
+VulkanFeatureSets.class:        228: ldc           #142                // class org/lwjgl/vulkan/VkPhysicalDeviceMultiDrawFeaturesEXT
+VulkanFeatureSets.class:        240: ldc           #147                // String EXT MultiDraw
+VulkanFeatureSets.class:        242: ldc           #151                // String VK_EXT_multi_draw
+VulkanFeatureSets.class:        254: ldc           #153                // String multiDraw
+VulkanFeatureSets.class:        272: ldc           #155                // String AMD Buffer Marker
+VulkanFeatureSets.class:        274: ldc           #159                // String VK_AMD_buffer_marker
+VulkanFeatureSets.class:        292: ldc           #164                // String NV Diagnostic Checkpoint
+VulkanFeatureSets.class:        294: ldc           #168                // String VK_NV_device_diagnostic_checkpoints
+VulkanFeatureSets.class:        317: ldc           #177                // String Wireframe
+VulkanFeatureSets.class:        329: ldc           #179                // String fillModeNonSolid
+VulkanFeatureSets.class:        347: ldc           #181                // String Calibrated Timestamps
+VulkanFeatureSets.class:        349: ldc           #185                // String VK_EXT_calibrated_timestamps
+VulkanFeatureSets.class:        367: ldc           #187                // String DXGI Surface
+VulkanFeatureSets.class:        369: ldc           #191                // String VK_KHR_external_semaphore_win32
+VulkanFeatureSets.class:        371: ldc           #195                // String VK_KHR_external_memory_win32
+VulkanGpuBuffer$Direct.class:         11: ldc           #189                // String Buffer already closed
+VulkanGpuBuffer$Direct.class:         24: ldc           #170                // String Attempt to close a mapped buffer
+VulkanGpuBuffer$Direct.class:         31: ldc           #193                // String At least read or write must be true
+VulkanGpuBuffer$Direct.class:         55: ldc           #198                // String Buffer is not readable
+VulkanGpuBuffer$Direct.class:         79: ldc           #200                // String Buffer is not writable
+VulkanGpuBuffer$Direct.class:        116: ldc2_w        #210                // long 2147483647l
+VulkanGpuBuffer$Direct.class:        127: ldc           #212                // String Mapping buffer slice larger than 2GB is not supported
+VulkanGpuBuffer$Direct.class:        149: ldc           #214                // String Offset or length must be positive integer values
+VulkanGpuBuffer$Direct.class:        198: ldc           #220                // String Failed to map buffer
+VulkanGpuBuffer$Direct.class:        216: ldc           #98                 // String Failed to allocate VkBuffer
+VulkanGpuSampler.class:         84: ldc2_w        #64                 // double 1000.0d
+VulkanGpuSampler.class:         90: ldc2_w        #72                 // double 0.25d
+VulkanGpuSampler.class:        135: ldc           #88                 // float 0.25f
+VulkanGpuSampler.class:        139: ldc2_w        #64                 // double 1000.0d
+VulkanGpuSampler.class:        200: ldc           #117                // String Can\'t create sampler
+VulkanGpuSurface.class:          0: ldc           #11                 // class com/mojang/renderpearl/backend/vulkan/VulkanGpuSurface
+VulkanGpuSurface.class:          0: ldc           #212                // class com/mojang/renderpearl/api/device/GpuSurface$PresentMode
+VulkanGpuSurface.class:         11: ldc_w         #468                // String Attempt to use out of date swapchain
+VulkanGpuSurface.class:         31: ldc_w         #313                // String Failed to get surface capabilities
+VulkanGpuSurface.class:         37: ldc_w         #468                // String Attempt to use out of date swapchain
+VulkanGpuSurface.class:         61: ldc_w         #261                // String Could not find compatible swapchain format
+VulkanGpuSurface.class:         95: ldc_w         #482                // int -1000001004
+VulkanGpuSurface.class:        104: ldc_w         #344                // String Requested swapchain extent (%d x %d) not within allowed extent: min(%d x %d) max(%d x %d)
+VulkanGpuSurface.class:        105: ldc2_w        #526                // long 4096l
+VulkanGpuSurface.class:        106: ldc2_w        #474                // long 5000000000l
+VulkanGpuSurface.class:        114: ldc2_w        #526                // long 4096l
+VulkanGpuSurface.class:        116: ldc_w         #749                // String Failed to present image, swapchain out of date
+VulkanGpuSurface.class:        129: ldc_w         #485                // int 1000001003
+VulkanGpuSurface.class:        137: ldc_w         #480                // String Timed out whilst acquiring next image
+VulkanGpuSurface.class:        145: ldc           #128                // String Failed to enumerate surface present modes
+VulkanGpuSurface.class:        148: ldc_w         #751                // String Failed to present image
+VulkanGpuSurface.class:        155: ldc_w         #482                // int -1000001004
+VulkanGpuSurface.class:        175: ldc_w         #483                // String Failed to acquire image, swapchain out of date
+VulkanGpuSurface.class:        184: ldc_w         #485                // int 1000001003
+VulkanGpuSurface.class:        186: ldc           #128                // String Failed to enumerate surface present modes
+VulkanGpuSurface.class:        204: ldc_w         #486                // String Failed to acquire image
+VulkanGpuSurface.class:        322: ldc           #201                // String Failed to create VkSemaphore(binary)
+VulkanGpuSurface.class:        341: ldc_w         #435                // String Failed to create Swapchain
+VulkanGpuSurface.class:        381: ldc_w         #441                // String Failed to get swapchain image count
+VulkanGpuSurface.class:        421: ldc_w         #443                // String Failed to get swapchain images
+VulkanGpuSurface.class:        521: ldc           #201                // String Failed to create VkSemaphore(binary)
+VulkanGpuSurface.class:        612: ldc2_w        #526                // long 4096l
+VulkanGpuSurface.class:        621: ldc2_w        #526                // long 4096l
+VulkanGpuSurface.class:        630: ldc2_w        #672                // long 65536l
+VulkanGpuSurface.class:        654: ldc_w         #674                // int 1000001002
+VulkanGpuSurface.class:        738: ldc2_w        #526                // long 4096l
+VulkanGpuSurface.class:        747: ldc2_w        #688                // long 2048l
+VulkanGpuSurface.class:        756: ldc2_w        #672                // long 65536l
+VulkanGpuSurface.class:        765: ldc2_w        #694                // long 98304l
+VulkanGpuSurface.class:        854: ldc_w         #706                // String Failed to end VkCommandBuffer
+VulkanGpuSurface.class:        871: ldc2_w        #672                // long 65536l
+VulkanGpuSurface.class:        894: ldc2_w        #526                // long 4096l
+VulkanGpuTexture.class:         21: ldc_w         #267                // String Too many views removed from texture
+VulkanGpuTexture.class:        203: ldc           #126                // String Failed to create image
+VulkanGpuTexture.class:        262: ldc           #168                // int 98304
+VulkanGpuTextureView.class:        164: ldc           #103                // String Failed to create VkImageView
+VulkanInstance.class:         15: ldc_w         #292                // String Error enumerating validation layers
+VulkanInstance.class:         27: ldc_w         #267                // String Error enumerating instance extensions
+VulkanInstance.class:         43: ldc           #44                 // String MinecraftJE
+VulkanInstance.class:         43: ldc_w         #292                // String Error enumerating validation layers
+VulkanInstance.class:         61: ldc_w         #267                // String Error enumerating instance extensions
+VulkanInstance.class:         79: ldc           #65                 // String VK_LAYER_KHRONOS_validation
+VulkanInstance.class:        102: ldc           #65                 // String VK_LAYER_KHRONOS_validation
+VulkanInstance.class:        114: ldc           #90                 // String Enabling Vulkan validation layers
+VulkanInstance.class:        130: ldc           #98                 // String Vulkan validation layers requested but not found
+VulkanInstance.class:        157: ldc           #112                // String Failed to find the SDL platform surface extensions
+VulkanInstance.class:        186: ldc           #139                // String VK_KHR_portability_enumeration
+VulkanInstance.class:        236: ldc           #139                // String VK_KHR_portability_enumeration
+VulkanInstance.class:        262: ldc           #139                // String VK_KHR_portability_enumeration
+VulkanInstance.class:        407: ldc           #223                // String Error creating instance
+VulkanInstance.class:   private static final java.lang.String ENGINE_NAME = "MinecraftJE";
+VulkanPNextStruct.class:          4: ldc           #141                // class org/lwjgl/vulkan/VkPhysicalDeviceFeatures2
+VulkanPNextStruct.class:          6: ldc           #26                 // String calloc
+VulkanPNextStruct.class:          9: ldc           #143                // class org/lwjgl/vulkan/VkPhysicalDeviceFeatures
+VulkanPNextStruct.class:         14: ldc           #28                 // class org/lwjgl/system/MemoryStack
+VulkanPNextStruct.class:         22: ldc           #34                 // String sType$Default
+VulkanPNextStruct.class:         34: ldc           #36                 // String PNEXT
+VulkanPNextStruct.class:         42: ldc           #42                 // String STYPE
+VulkanPNextStruct.class:         52: ldc           #157                // String Only booleans are supported for struct methods
+VulkanPNextStruct.class:   public java.lang.String toString();
+VulkanPhysicalDevice.class:         19: ldc_w         #347                // String %s %s %s
+VulkanPhysicalDevice.class:         26: ldc_w         #338                // String %d.%d.%d
+VulkanPhysicalDevice.class:         29: ldc           #31                 // String Failed to get number of device extension properties
+VulkanPhysicalDevice.class:         62: ldc           #61                 // String Failed to get extension properties
+VulkanPhysicalDevice.class:        135: ldc           #117                // String VK_EXT_multi_draw
+VulkanPhysicalDevice.class:        136: ldc_w         #263                // String AMD
+VulkanPhysicalDevice.class:        142: ldc_w         #265                // String NVIDIA
+VulkanPhysicalDevice.class:        148: ldc_w         #267                // String INTEL
+VulkanPhysicalDevice.class:        154: ldc_w         #269                // String QUALCOMM
+VulkanPhysicalDevice.class:        160: ldc_w         #271                // String IMGTEC
+VulkanPhysicalDevice.class:        166: ldc_w         #273                // String BROADCOM
+VulkanPhysicalDevice.class:        172: ldc_w         #275                // String ARM
+VulkanPhysicalDevice.class:        178: ldc_w         #277                // String MICROSOFT
+VulkanPhysicalDevice.class:        184: ldc_w         #279                // String APPLE
+VulkanPhysicalDevice.class:        193: ldc_w         #287                // String 0x%x
+VulkanPhysicalDevice.class:   private static java.lang.String getStandardEncodingVersion(int);
+VulkanPhysicalDevice.class:   public java.lang.String deviceName();
+VulkanPhysicalDevice.class:   public java.lang.String driverInfo();
+VulkanPhysicalDevice.class:   public java.lang.String vendorName();
+VulkanQueryPool.class:         61: ldc           #56                 // String Cannot create query pool
+VulkanQueryPool.class:         68: ldc2_w        #104                // long 16l
+VulkanQueryPool.class:         75: ldc           #110                // String Cannot fetch query results
+VulkanQueue$Submission$SemaphoreOp.class:   public final java.lang.String toString();
+VulkanQueue$Submission$SubmitStage.class:   public final java.lang.String toString();
+VulkanQueue$Submission.class:         11: ldc           #39                 // String Attempt to use closed Submission
+VulkanQueue.class:   public final java.lang.String toString();
+VulkanRenderPass.class:          0: ldc           #8                  // class com/mojang/renderpearl/backend/vulkan/VulkanRenderPass
+VulkanRenderPass.class:          4: ldc_w         #305                // String Vulkan does not support the multiDrawDirectSeparate device feature
+VulkanRenderPass.class:         11: ldc           #121                // String Can\'t pop more debug groups than was pushed!
+VulkanRenderPass.class:         19: ldc           #134                // String Pipeline must be instance of VulkanRenderPipeline
+VulkanRenderPass.class:         25: ldc2_w        #573                // long 65536l
+VulkanRenderPass.class:         32: ldc           #174                // int 2147483647
+VulkanRenderPass.class:        495: ldc_w         #522                // String Couldn\'t create buffer view for texel buffer
+VulkanRenderPipeline.class:        333: ldc           #225                // int 2147483647
+VulkanRenderPipeline.class:   private static java.lang.String lambda$compile$0(com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo);
+VulkanRenderPipeline.class:   private static java.lang.String lambda$compile$1(com.mojang.renderpearl.api.pipeline.CompiledRenderPipeline$CreateInfo);
+VulkanTransientMemory$TransferPair.class:   public final java.lang.String toString();
+VulkanTransientMemory$TransientGpuBuffer.class:          4: ldc           #29                 // String Cannot map transient buffer
+VulkanTransientMemory$TransientGpuBuffer.class:          4: ldc           #39                 // String Cannot slice transient buffer
+VulkanTransientMemory$VulkanAllocation.class:   public final java.lang.String toString();
+VulkanTransientMemory.class:          0: ldc           #11                 // class com/mojang/renderpearl/backend/vulkan/VulkanTransientMemory
+VulkanTransientMemory.class:          7: ldc2_w        #13                 // long 524288l
+VulkanTransientMemory.class:          7: ldc2_w        #403                // long 2147483647l
+VulkanTransientMemory.class:          9: ldc2_w        #13                 // long 524288l
+VulkanTransientMemory.class:         12: ldc2_w        #15                 // long 16l
+VulkanTransientMemory.class:         16: ldc2_w        #586                // long 9223372036854775807l
+VulkanTransientMemory.class:         60: ldc2_w        #15                 // long 16l
+VulkanTransientMemory.class:        128: ldc2_w        #94                 // long -1l
+VulkanTransientMemory.class:        145: ldc2_w        #15                 // long 16l
+VulkanTransientMemory.class:        159: ldc2_w        #15                 // long 16l
+VulkanTransientMemory.class:        173: ldc_w         #327                // String Failed to allocate VkBuffer
+VulkanTransientMemory.class:        220: ldc_w         #343                // String Failed to map buffer
+VulkanTransientMemory.class:        251: ldc_w         #358                // String Vulkan Transient Memory Buffer
+VulkanTransientMemory.class:        392: ldc           #132                // String Could not select heap for CPU allocations
+VulkanTransientMemory.class:        451: ldc2_w        #13                 // long 524288l
+VulkanTransientMemory.class:        483: ldc2_w        #13                 // long 524288l
+VulkanTransientMemory.class:        515: ldc2_w        #13                 // long 524288l
+VulkanUtils$DeviceUUID.class:   public final java.lang.String toString();
+VulkanUtils.class:          6: ldc           #119                // String NONE
+VulkanUtils.class:         15: ldc           #121                // String TOP_OF_PIPE
+VulkanUtils.class:         19: ldc2_w        #123                // long 2l
+VulkanUtils.class:         26: ldc           #125                // String DRAW_INDIRECT
+VulkanUtils.class:         28: ldc_w         #359                // String Failed to get number of device extension properties
+VulkanUtils.class:         30: ldc2_w        #127                // long 4l
+VulkanUtils.class:         35: ldc           #70                 // String Queue 0x
+VulkanUtils.class:         37: ldc           #129                // String VERTEX_INPUT
+VulkanUtils.class:         41: ldc2_w        #131                // long 8l
+VulkanUtils.class:         48: ldc           #133                // String VERTEX_SHADER
+VulkanUtils.class:         52: ldc2_w        #135                // long 16l
+VulkanUtils.class:         58: ldc_w         #383                // String Failed to get extension properties
+VulkanUtils.class:         59: ldc           #137                // String TESSELLATION_CONTROL_SHADER
+VulkanUtils.class:         63: ldc2_w        #139                // long 32l
+VulkanUtils.class:         70: ldc           #141                // String TESSELLATION_EVALUATION_SHADER
+VulkanUtils.class:         74: ldc2_w        #143                // long 64l
+VulkanUtils.class:         81: ldc           #145                // String GEOMETRY_SHADER
+VulkanUtils.class:         85: ldc2_w        #147                // long 128l
+VulkanUtils.class:         92: ldc           #149                // String FRAGMENT_SHADER
+VulkanUtils.class:         96: ldc2_w        #151                // long 256l
+VulkanUtils.class:        103: ldc           #153                // String EARLY_FRAGMENT_TESTS
+VulkanUtils.class:        106: ldc           #101                // String  =
+VulkanUtils.class:        107: ldc2_w        #155                // long 512l
+VulkanUtils.class:        114: ldc           #157                // String LATE_FRAGMENT_TESTS
+VulkanUtils.class:        118: ldc2_w        #159                // long 1024l
+VulkanUtils.class:        125: ldc           #161                // String COLOR_ATTACHMENT_OUTPUT
+VulkanUtils.class:        129: ldc2_w        #163                // long 2048l
+VulkanUtils.class:        136: ldc           #165                // String COMPUTE_SHADER
+VulkanUtils.class:        140: ldc2_w        #167                // long 4096l
+VulkanUtils.class:        147: ldc           #169                // String TRANSFER
+VulkanUtils.class:        151: ldc2_w        #171                // long 8192l
+VulkanUtils.class:        158: ldc           #173                // String BOTTOM_OF_PIPE
+VulkanUtils.class:        162: ldc2_w        #175                // long 16384l
+VulkanUtils.class:        169: ldc           #177                // String HOST
+VulkanUtils.class:        173: ldc2_w        #179                // long 32768l
+VulkanUtils.class:        180: ldc           #181                // String ALL_GRAPHICS
+VulkanUtils.class:        184: ldc2_w        #183                // long 65536l
+VulkanUtils.class:        191: ldc           #185                // String ALL_COMMANDS
+VulkanUtils.class:        195: ldc2_w        #187                // long 131072l
+VulkanUtils.class:        202: ldc           #189                // String COMMAND_PREPROCESS
+VulkanUtils.class:        206: ldc2_w        #191                // long 262144l
+VulkanUtils.class:        213: ldc           #193                // String CONDITIONAL_RENDERING
+VulkanUtils.class:        217: ldc2_w        #195                // long 524288l
+VulkanUtils.class:        224: ldc           #197                // String TASK_SHADER
+VulkanUtils.class:        228: ldc           #254                // String VK_SUCCESS
+VulkanUtils.class:        228: ldc2_w        #199                // long 1048576l
+VulkanUtils.class:        233: ldc_w         #256                // String VK_NOT_READY
+VulkanUtils.class:        235: ldc           #201                // String MESH_SHADER
+VulkanUtils.class:        239: ldc2_w        #203                // long 2097152l
+VulkanUtils.class:        239: ldc_w         #258                // String VK_TIMEOUT
+VulkanUtils.class:        245: ldc_w         #260                // String VK_EVENT_SET
+VulkanUtils.class:        246: ldc           #205                // String RAY_TRACING_SHADER
+VulkanUtils.class:        250: ldc2_w        #207                // long 4194304l
+VulkanUtils.class:        251: ldc_w         #262                // String VK_EVENT_RESET
+VulkanUtils.class:        257: ldc           #209                // String FRAGMENT_SHADING_RATE_ATTACHMENT
+VulkanUtils.class:        257: ldc_w         #264                // String VK_INCOMPLETE
+VulkanUtils.class:        261: ldc2_w        #211                // long 8388608l
+VulkanUtils.class:        263: ldc_w         #266                // String VK_ERROR_OUT_OF_HOST_MEMORY
+VulkanUtils.class:        268: ldc           #213                // String FRAGMENT_DENSITY_PROCESS
+VulkanUtils.class:        269: ldc_w         #268                // String VK_ERROR_OUT_OF_DEVICE_MEMORY
+VulkanUtils.class:        272: ldc2_w        #215                // long 16777216l
+VulkanUtils.class:        275: ldc_w         #270                // String VK_ERROR_INITIALIZATION_FAILED
+VulkanUtils.class:        279: ldc           #217                // String TRANSFORM_FEEDBACK
+VulkanUtils.class:        281: ldc_w         #272                // String VK_ERROR_DEVICE_LOST
+VulkanUtils.class:        283: ldc2_w        #219                // long 33554432l
+VulkanUtils.class:        287: ldc_w         #274                // String VK_ERROR_MEMORY_MAP_FAILED
+VulkanUtils.class:        290: ldc           #221                // String ACCELERATION_STRUCTURE_BUILD
+VulkanUtils.class:        293: ldc_w         #276                // String VK_ERROR_LAYER_NOT_PRESENT
+VulkanUtils.class:        294: ldc2_w        #223                // long 4294967296l
+VulkanUtils.class:        299: ldc_w         #278                // String VK_ERROR_EXTENSION_NOT_PRESENT
+VulkanUtils.class:        301: ldc           #225                // String COPY
+VulkanUtils.class:        305: ldc2_w        #227                // long 8589934592l
+VulkanUtils.class:        305: ldc_w         #280                // String VK_ERROR_FEATURE_NOT_PRESENT
+VulkanUtils.class:        311: ldc_w         #282                // String VK_ERROR_INCOMPATIBLE_DRIVER
+VulkanUtils.class:        312: ldc           #229                // String RESOLVE
+VulkanUtils.class:        316: ldc2_w        #231                // long 17179869184l
+VulkanUtils.class:        317: ldc_w         #284                // String VK_ERROR_TOO_MANY_OBJECTS
+VulkanUtils.class:        323: ldc           #233                // String BLIT
+VulkanUtils.class:        323: ldc_w         #286                // String VK_ERROR_FORMAT_NOT_SUPPORTED
+VulkanUtils.class:        327: ldc2_w        #235                // long 34359738368l
+VulkanUtils.class:        329: ldc_w         #288                // String VK_ERROR_FRAGMENTED_POOL
+VulkanUtils.class:        334: ldc           #237                // String CLEAR
+VulkanUtils.class:        335: ldc_w         #290                // String VK_ERROR_UNKNOWN
+VulkanUtils.class:        338: ldc2_w        #239                // long 68719476736l
+VulkanUtils.class:        341: ldc_w         #292                // String VK_ERROR_OUT_OF_POOL_MEMORY
+VulkanUtils.class:        345: ldc           #241                // String INDEX_INPUT
+VulkanUtils.class:        347: ldc_w         #294                // String VK_ERROR_INVALID_EXTERNAL_HANDLE
+VulkanUtils.class:        349: ldc2_w        #243                // long 137438953472l
+VulkanUtils.class:        353: ldc_w         #296                // String VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS
+VulkanUtils.class:        356: ldc           #245                // String VERTEX_ATTRIBUTE_INPUT
+VulkanUtils.class:        359: ldc_w         #298                // String VK_ERROR_FRAGMENTATION
+VulkanUtils.class:        360: ldc2_w        #247                // long 274877906944l
+VulkanUtils.class:        365: ldc_w         #300                // String VK_ERROR_SURFACE_LOST_KHR
+VulkanUtils.class:        367: ldc           #249                // String PRE_RASTERIZATION_SHADERS
+VulkanUtils.class:        371: ldc_w         #302                // String VK_ERROR_NATIVE_WINDOW_IN_USE_KHR
+VulkanUtils.class:        377: ldc_w         #304                // String VK_SUBOPTIMAL_KHR
+VulkanUtils.class:        383: ldc_w         #306                // String VK_ERROR_OUT_OF_DATE_KHR
+VulkanUtils.class:   public static java.lang.String formatCheckpoints(java.util.List<com.mojang.renderpearl.backend.vulkan.checkpoints.CheckpointExtension$QueueCheckpoints>);
+VulkanUtils.class:   public static java.lang.String pipelineStageToString(long);
+VulkanUtils.class:   public static java.lang.String resultToString(int);
