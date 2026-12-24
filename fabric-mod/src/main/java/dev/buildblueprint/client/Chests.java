@@ -131,6 +131,16 @@ public final class Chests {
         return new int[]{n, chests};
     }
 
+    /** Everything in the remembered chests within range blocks of you. */
+    public static Map<String, Integer> allNearby(double range) {
+        Minecraft mc = Minecraft.getInstance();
+        Map<String, Integer> out = new HashMap<>();
+        if (mc.player == null) return out;
+        for (Map.Entry<BlockPos, Map<String, Integer>> e : SEEN.entrySet())
+            if (d2(e.getKey(), mc.player.position()) <= range * range) for (Map.Entry<String, Integer> i : e.getValue().entrySet()) out.merge(i.getKey(), i.getValue(), Integer::sum);
+        return out;
+    }
+
     /** Remembered chests near you that hold something the blueprint still needs (you don't carry enough of). */
     public static java.util.List<BlockPos> useful(double range) {
         Minecraft mc = Minecraft.getInstance();
