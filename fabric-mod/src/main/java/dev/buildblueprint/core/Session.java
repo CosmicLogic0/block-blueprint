@@ -79,6 +79,11 @@ public final class Session {
         while (placeUndo.size() > 100) placeUndo.removeLast();
         placeRedo.clear();
     }
+    /** Remember this spot once, before a longer move (carrying the build), so one undo takes it back. */
+    public void mark() { remember(); }
+    /** Straight to this spot (no undo step, see mark). */
+    public void put(int x, int y, int z) { ox = x; oy = y; oz = z; }
+
     /** Back to where the build was before the last move / turn / flip. False if there's nothing to undo. */
     public boolean undoPlace() {
         if (base == null || placeUndo.isEmpty()) return false;

@@ -105,6 +105,8 @@ public final class KeysModule {
 
     private static boolean zWas, yWas, fWas;
 
+    private static dev.buildblueprint.core.Session s0() { return BuildBlueprintClient.SESSION; }
+
     /** True when this key was pressed since the last tick. */
     private static boolean hit(KeyMapping k) { boolean c = false; while (k.consumeClick()) c = true; return c; }
 
@@ -146,6 +148,7 @@ public final class KeysModule {
             return;
         }
         if (!BuildBlueprintClient.SESSION.loaded()) return;
+        if (pl && Grab.active()) Grab.stop();
         if (pl) { BuildBlueprintClient.setLocked(!BuildBlueprintClient.SESSION.locked); return; }
         if (fi) { Finder.find(mc); return; }   // the nearest block still to place
         // Ctrl+Z / Ctrl+Y (or the keys set for them): undo / redo moving, turning and flipping the build
@@ -164,6 +167,13 @@ public final class KeysModule {
         if (lu && shift()) Layers.jumpUnfinished();   // Shift+Home: the lowest layer with blocks missing
         else if (lu) Layers.step(1);
         if (ld) Layers.step(-1);
+        if (Grab.active()) {   // carrying the build: push, pull, lift; the turn key turns it
+            int n = shift() ? 5 : 1;
+            boolean cv = ctrl();
+            if (u || (f && cv)) Grab.nudge(0, n); else if (dn || (b && cv)) Grab.nudge(0, -n); else if (f) Grab.nudge(n, 0); else if (b) Grab.nudge(-n, 0);
+            if (rot) s0().rotate(1);
+            return;
+        }
         boolean mod = ctrl();
         String dir = u ? "up" : dn ? "down" : l ? KeyLogic.direction(KeyLogic.Key.LEFT, mod) : r ? KeyLogic.direction(KeyLogic.Key.RIGHT, mod)
                 : f ? KeyLogic.direction(KeyLogic.Key.FORWARD, mod) : b ? KeyLogic.direction(KeyLogic.Key.BACK, mod) : null;
