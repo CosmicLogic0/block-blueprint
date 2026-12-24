@@ -1,3 +1,8 @@
+## 1.28.0
+- **Wrong block message:** place a different block than the build wants and the bar above your hotbar says so right away, and what goes there instead.
+- **Running low:** a message when you have 5 or fewer of the block in your hand and the build needs more.
+- **Right block in hand** (off until you turn it on in Settings > Extras): placing on a ghost block switches to the block it needs first. Still one click for each block.
+
 ## 1.27.0
 - **Put the corner list anywhere:** Settings > **Move the list** lets you drag it, for example out from under a minimap.
 - **Short list:** a setting that leaves out the block pictures so more fits in less room.

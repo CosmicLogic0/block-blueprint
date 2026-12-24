@@ -27,6 +27,8 @@ public final class GhostPick {
         ClientTickEvents.START_CLIENT_TICK.register(mc -> Safe.run("pick from ghost", () -> {
             if (!Settings.ghostPick || mc.player == null || Mc.screen() != null) return;
             if (!BuildBlueprintClient.SESSION.loaded() || !BuildBlueprintClient.SESSION.visible) return;
+            // "Right block in hand": placing on a ghost switches to the block it needs, then the game places it as usual
+            if (Settings.ghostHand && BuildBlueprintClient.SESSION.locked && mc.options.keyUse.isDown()) hand(mc);
             if (!mc.options.keyPickItem.isDown()) return;
             Target t = look(mc);
             if (t == null) return;
@@ -34,6 +36,22 @@ public final class GhostPick {
             while (mc.options.keyPickItem.consumeClick()) clicked = true;   // vanilla won't see this click
             if (clicked) pick(mc, t);
         }));
+    }
+
+    private static long handAt;
+    private static void hand(Minecraft mc) {
+        ItemStack held = mc.player.getMainHandItem();
+        if (!held.isEmpty() && !(held.getItem() instanceof net.minecraft.world.item.BlockItem)) return;   // eating, using a bucket or a tool: leave it
+        Target t = look(mc);
+        MaterialMap.Req r = t == null ? null : MaterialMap.of(t.state());
+        ItemStack want = r == null ? ItemStack.EMPTY : Materials.stackFor(r.itemId());
+        if (want.isEmpty() || held.getItem() == want.getItem() || System.currentTimeMillis() - handAt < 200) return;
+        Inventory inv = mc.player.getInventory();
+        boolean has = mc.player.isCreative();
+        for (int i = 0; i < 36 && !has; i++) has = inv.getItem(i).getItem() == want.getItem();
+        if (!has) return;   // you don't have it: the click does what it always does
+        handAt = System.currentTimeMillis();
+        pick(mc, t);
     }
 
     /** The first ghost cell along your view, if it is closer than the real block you're looking at. */

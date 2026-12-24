@@ -225,7 +225,7 @@ public final class Materials {
                         }
                     } else {
                         left[c]++; perLayer[y]++;
-                        if (solid(hs)) { status[idx] = 3; if (mistakes.size() < MAX_MISTAKES) mistakes.add(Mistakes.make(pos.asLong(), st, "Block{" + have + "}", r.itemId(), false)); }
+                        if (solid(hs)) { status[idx] = 3; if (before == 1 && s.locked) HeadsUp.wrong(pos.asLong(), st, "Block{" + have + "}", r.itemId()); if (mistakes.size() < MAX_MISTAKES) mistakes.add(Mistakes.make(pos.asLong(), st, "Block{" + have + "}", r.itemId(), false)); }
                         else status[idx] = 1;
                     }
                     if (before == 2 && status[idx] == 1) Mistakes.broke(pos.asLong(), st, r.itemId());   // was done, now gone: someone broke it
@@ -267,6 +267,7 @@ public final class Materials {
         sayWrong(wrong, mc);
         Mistakes.update(mistakes);
         Mistakes.sayBroken();
+        HeadsUp.sayWrong(mc);
         Replay.tick();
         totalBlocks = all;
         wholePlaced = done + fDone; wholeTotal = all + fAll;
