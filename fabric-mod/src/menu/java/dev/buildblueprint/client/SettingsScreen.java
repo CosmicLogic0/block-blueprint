@@ -85,7 +85,8 @@ public class SettingsScreen extends BbScreen {
             opt(() -> "Ghost blocks: " + Settings.ghostAlpha + "% solid", () -> Settings.ghostAlpha = next(Settings.ghostAlpha, 25, 40, 55, 70, 85), "How see-through the preview blocks are.");
             opt(() -> "Show preview: " + onOff(BuildBlueprintClient.SESSION.visible), () -> BuildBlueprintClient.SESSION.visible = !BuildBlueprintClient.SESSION.visible, "Hide or show the ghost blocks.");
             opt(() -> "Corner list: " + onOff(Settings.hudShow), () -> Settings.hudShow = !Settings.hudShow, "The list of blocks you still need, shown in a corner while you build.");
-            opt(() -> "Corner: " + (Settings.hudRight ? "top right" : "top left"), () -> Settings.hudRight = !Settings.hudRight, "Which top corner of the screen the list sits in.");
+            opt(() -> "Corner: " + (Settings.hudX >= 0 ? "moved" : Settings.hudRight ? "top right" : "top left"), () -> { Settings.hudRight = !Settings.hudRight; Settings.hudX = -1; }, "Which top corner of the screen the list sits in.");
+            opt(() -> "Move the list...", () -> Mc.setScreen(new HudMoveScreen(this)), "Drag the corner list anywhere on the screen, for example out from under a minimap.");
             opt(() -> "List size: " + Settings.hudScale + "%", () -> Settings.hudScale = next(Settings.hudScale, 50, 75, 100, 125, 150), "Make the corner list smaller or bigger.");
             opt(() -> "Next block: " + onOff(Settings.nextHint), () -> Settings.nextHint = !Settings.nextHint, "A yellow box shows which block to place next (bottom layer first, closest first).");
             opt(() -> "Spots for held block: " + onOff(Settings.heldSpots), () -> Settings.heldSpots = !Settings.heldSpots,
@@ -100,6 +101,8 @@ public class SettingsScreen extends BbScreen {
                     () -> Settings.matMode = switch (Settings.matMode) { case "auto" -> "layer"; case "layer" -> "all"; default -> "auto"; },
                     "Auto: the layer you're on while building layer by layer, otherwise the whole build.");
             opt(() -> "Blocks in list: " + Settings.hudLines, () -> Settings.hudLines = next(Settings.hudLines, 3, 5, 8, 12, 16), "How many block types the corner list shows before \"+ more\".");
+            opt(() -> "Short list: " + onOff(Settings.hudCompact), () -> Settings.hudCompact = !Settings.hudCompact, "The corner list without block pictures, so more fits in less room.");
+            opt(() -> "Check marks: " + onOff(Settings.hudMarks), () -> Settings.hudMarks = !Settings.hudMarks, "A check mark on blocks you have enough of, so you don't have to tell red from green.");
             opt(() -> "Progress bars: " + onOff(Settings.hudBar), () -> Settings.hudBar = !Settings.hudBar, "Green bar = whole build, blue bar = the layer you're on.");
             opt(() -> "Build timer: " + onOff(Settings.hudStats), () -> Settings.hudStats = !Settings.hudStats, "How long you've been building and how many blocks a minute.");
             opt(() -> "Key hints: " + onOff(Settings.hudHints), () -> Settings.hudHints = !Settings.hudHints, "The small reminder of the keys under the corner list.");

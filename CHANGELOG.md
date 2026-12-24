@@ -1,3 +1,9 @@
+## 1.27.0
+- **Put the corner list anywhere:** Settings > **Move the list** lets you drag it, for example out from under a minimap.
+- **Short list:** a setting that leaves out the block pictures so more fits in less room.
+- **Check marks:** blocks you have enough of get a ✔, so you don't have to tell red from green.
+- **Search and sort the block list** in the build menu.
+
 ## 1.26.0
 - **See the blocks before you load a build:** **Blocks** in Saved builds and in Get free builds lists everything a build needs, how many you already have (carried or in chests nearby), and what percent that is.
 - **Builds you can already build:** Get free builds can now sort by **I have the blocks**.

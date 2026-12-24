@@ -22,15 +22,27 @@ public final class HudModule {
             if (mc.player != null && Mc.screen() == null && Stats.completeAt > 0 && System.currentTimeMillis() - Stats.completeAt < 9000) doneCard(g, mc);
             if (mc.player != null && Mc.screen() == null && Settings.hudShow && !s.loaded()) { SyncClient.Other o = SyncClient.near(mc); if (o != null) nearCard(g, mc, o); }
             if (!Settings.hudShow || !s.loaded() || !s.visible || mc.player == null) return;
-            if (Mc.screen() instanceof MaterialsScreen || Mc.screen() instanceof SavedBuildsScreen || Mc.screen() instanceof SettingsScreen) return;
+            if (Mc.screen() instanceof MaterialsScreen || Mc.screen() instanceof SavedBuildsScreen || Mc.screen() instanceof SettingsScreen || Mc.screen() instanceof HudMoveScreen) return;
             float sc = Settings.hudScale / 100f;
-            int sw = (int) (g.guiWidth() / sc);
             V.hudPush(g, sc);
-            int hx = Settings.hudRight ? sw - W - 4 : 4;
-            int bottom = draw(g, mc, hx, 4);
-            if (Settings.layerMap) layerMap(g, mc, hx, bottom + 8);
+            int[] at = spot(g.guiWidth(), g.guiHeight());
+            int bottom = draw(g, mc, at[0], at[1]);
+            lastH = bottom - at[1];
+            if (Settings.layerMap) layerMap(g, mc, at[0], bottom + 8);
             V.hudPop(g);
         }));
+    }
+
+    private static int lastH = 120;   // how tall the list was, to keep all of it on screen
+    static int boxW() { return W + 6; }
+    static int boxH() { return lastH + 3; }
+
+    /** Where the list goes, in its own (scaled) pixels: a corner, or where it was dragged to. */
+    static int[] spot(int guiW, int guiH) {
+        float sc = Settings.hudScale / 100f;
+        int sw = (int) (guiW / sc), sh = (int) (guiH / sc);
+        if (Settings.hudX < 0) return new int[]{Settings.hudRight ? sw - W - 4 : 4, 4};
+        return new int[]{4 + Math.max(0, sw - W - 8) * Settings.hudX / 1000, 4 + Math.max(0, sh - lastH - 8) * Settings.hudY / 1000};
     }
 
     /** Standing at another player's shared build (and no build of your own loaded): who is building what, and how to join. */
@@ -108,7 +120,7 @@ public final class HudModule {
         boolean layerMode = Materials.showLayer();
         List<Materials.Row> rows = layerMode ? Materials.layerRows() : Materials.rows();
         int shown = 0; for (Materials.Row r : rows) if (!r.done()) shown++;
-        int lines = Math.min(Settings.hudLines, shown);
+        int lines = Math.min(Settings.hudLines, shown), rowH = Settings.hudCompact ? 11 : 18;
         boolean complete = Materials.placed() >= Materials.totalBlocks() && Materials.totalBlocks() > 0;
 
         boolean stats = Settings.hudStats && Stats.started();
@@ -119,7 +131,7 @@ public final class HudModule {
         boolean coop = Coop.on();
         int far = Settings.buildArrow ? farAway(mc) : -1;   // arrow back to the build when you're far from it
         String[] mapHelp = MapHelp.lines();   // map art: which map you're on
-        int h = 14 + mapHelp.length * 11 + (coop ? 22 : 0) + (far >= 0 ? 11 : 0) + (notPlaced ? 32 : 0) + (Settings.hudBar ? 26 : 0) + (stats ? 11 : 0) + (eta ? 11 : 0) + (hint ? 22 : 0) + 12 + lines * 18 + (shown > lines ? 10 : 0) + (shown == 0 ? 10 : 0) + (Settings.hudHints ? 11 : 0);
+        int h = 14 + mapHelp.length * 11 + (coop ? 22 : 0) + (far >= 0 ? 11 : 0) + (notPlaced ? 32 : 0) + (Settings.hudBar ? 26 : 0) + (stats ? 11 : 0) + (eta ? 11 : 0) + (hint ? 22 : 0) + 12 + lines * rowH + (shown > lines ? 10 : 0) + (shown == 0 ? 10 : 0) + (Settings.hudHints ? 11 : 0);
         // panel: dark glass with a 1px light edge, like vanilla tooltips
         g.fill(x - 3, y - 3, x + W + 3, y + h, 0xD0100A18);
         g.fill(x - 3, y - 3, x + W + 3, y - 2, 0xFF5A3FA0);
@@ -193,15 +205,16 @@ public final class HudModule {
             for (Materials.Row r : rows) {
                 if (r.done()) continue;
                 if (drawn++ >= lines) break;
-                if (drawn % 2 == 0) g.fill(x - 1, ly - 1, x + W + 1, ly + 17, 0x18FFFFFF);
-                if (!r.icon().isEmpty()) g.renderItem(r.icon(), x, ly);
+                if (drawn % 2 == 0) g.fill(x - 1, ly - 1, x + W + 1, ly + rowH - 1, 0x18FFFFFF);
+                boolean cp = Settings.hudCompact;
+                if (!cp && !r.icon().isEmpty()) g.renderItem(r.icon(), x, ly);
                 String n = r.name();
-                String count = r.have() + "/" + r.left();
-                int room = W - 22 - font.width(Tr.t(count)) - 6;
+                String count = (Settings.hudMarks && r.enough() ? "\u2714 " : "") + r.have() + "/" + r.left();
+                int room = W - (cp ? 2 : 22) - font.width(Tr.t(count)) - 6;
                 if (font.width(Tr.t(n)) > room) n = font.plainSubstrByWidth(n, room - 6) + "..";
-                g.drawString(font, Tr.t(n), x + 20, ly + 5, 0xFFE0E0E0, true);
-                g.drawString(font, Tr.t(count), x + W - font.width(Tr.t(count)), ly + 5, r.enough() ? 0xFF55FF55 : 0xFFFF6060, true);
-                ly += 18;
+                g.drawString(font, Tr.t(n), x + (cp ? 0 : 20), ly + (cp ? 1 : 5), 0xFFE0E0E0, true);
+                g.drawString(font, Tr.t(count), x + W - font.width(Tr.t(count)), ly + (cp ? 1 : 5), r.enough() ? 0xFF55FF55 : 0xFFFF6060, true);
+                ly += rowH;
             }
             if (shown > lines) { g.drawString(font, Tr.t("+" + (shown - lines) + " more  (Page Up)"), x, ly, 0xFF999999, true); ly += 10; }
             if (shown == 0) { g.drawString(font, Tr.t("Layer done!"), x, ly, 0xFF55FF55, true); ly += 10; }
