@@ -77,7 +77,7 @@ public class SavedBuildsScreen extends BbScreen {
         if (pick != null) { for (int i = 0; i < builds.size(); i++) if (builds.get(i).file().equals(pick)) sel = i; pick = null; }
         int lx = M(), lw = listW();
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Get free builds", lw - 8)), b -> Mc.setScreen(new TemplatesScreen(this))).bounds(lx, B() - 66, lw, 20)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("1,300+ free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.")))).build());
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Hundreds of free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "From picture", (lw / 2 - 2) - 8)), b -> Mc.setScreen(new PictureScreen(this))).bounds(lx + lw / 2 + 2, B() - 44, lw / 2 - 2, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(Tr.t("Turn a picture into a build: pixel art standing up, or lying flat like map art.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "+ Paste build", (lw / 2 - 2) - 8)), b -> paste()).bounds(lx, B() - 44, lw / 2 - 2, 20)

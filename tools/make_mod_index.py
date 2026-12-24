@@ -23,5 +23,8 @@ for x in json.load(open(T / 'index.json')):
                                              x.get('blocks', 0), credit, x.get('license', ''), x.get('source', ''),
                                              str(x.get('builderDesc', ''))[:200]]))
 rows.sort(key=lambda r: r.split('\t')[2].lower())
+# the builds made for Build Blueprint (ids bb_...) aren't in index.json: keep their lines, first in the list
+own = [l for l in (T / 'mod-index.tsv').read_text().splitlines() if l.startswith('bb_')]
+rows = own + rows
 (T / 'mod-index.tsv').write_text('\n'.join(rows) + '\n')
 print(len(rows), 'templates')

@@ -16,13 +16,14 @@ import net.minecraft.client.Minecraft;
  * in some versions two bindings on one key means only one of them works. Not set = the usual key; set one to use it.
  * Held keys are read straight from the keyboard for the same reason.
  * While copying a build (Insert), the arrows shape the copy box instead and Page Down stretches it to the block you look at.
+ * H hides / shows the ghost blocks, K the corner list, N finds the next block. Undo / redo not set = Ctrl+Z / Ctrl+Y.
  * The ids start with a_, b_, ... so Minecraft lists them in this order.
  */
 public final class KeysModule {
     private KeysModule() {}
 
     private static final String CATEGORY = "key.category.buildblueprint.main";
-    private static KeyMapping left, right, forward, back, vertical, rotate, menu, layerUp, layerDown, copy, place, up, down, fast, shrink;
+    private static KeyMapping left, right, forward, back, vertical, rotate, menu, layerUp, layerDown, copy, place, up, down, fast, shrink, ghosts, list, find, undo, redo;
     private static final int REPEAT_DELAY = 8, REPEAT_EVERY = 2; // ticks: holding a key keeps moving it
     private static final int[] held = new int[9];
     private static int nameTick = 0;
@@ -54,6 +55,11 @@ public final class KeysModule {
         down = reg("m_down", org.lwjgl.glfw.GLFW.GLFW_KEY_MINUS);
         fast = regNone("n_fast");       // not set = Shift
         shrink = regNone("o_shrink");   // not set = Alt
+        ghosts = reg("p_ghosts", org.lwjgl.glfw.GLFW.GLFW_KEY_H);
+        list = reg("q_list", org.lwjgl.glfw.GLFW.GLFW_KEY_K);
+        find = reg("r_find", org.lwjgl.glfw.GLFW.GLFW_KEY_N);
+        undo = regNone("s_undo");       // not set = Ctrl+Z
+        redo = regNone("t_redo");       // not set = Ctrl+Y
         Modules.menuKey = menu;
         ClientTickEvents.END_CLIENT_TICK.register(mc -> Safe.run("keys", () -> tick(mc)));
     }
@@ -90,6 +96,7 @@ public final class KeysModule {
         KeyNames.up = name(up, null); KeyNames.down = name(down, null); KeyNames.vertical = name(vertical, "Ctrl");
         KeyNames.rotate = name(rotate, null); KeyNames.menu = name(menu, null); KeyNames.layerUp = name(layerUp, null); KeyNames.layerDown = name(layerDown, null);
         KeyNames.copy = name(copy, null); KeyNames.place = name(place, null); KeyNames.fast = name(fast, "Shift"); KeyNames.shrink = name(shrink, "Alt");
+        KeyNames.ghosts = name(ghosts, null); KeyNames.list = name(list, null); KeyNames.find = name(find, null); KeyNames.undo = name(undo, "Ctrl + Z"); KeyNames.redo = name(redo, "Ctrl + Y");
     }
 
     private static boolean ctrl() { return hold(vertical, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_CONTROL, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_CONTROL); }
@@ -97,6 +104,9 @@ public final class KeysModule {
     private static boolean alt() { return hold(shrink, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_ALT, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_ALT); }
 
     private static boolean zWas, yWas, fWas;
+
+    /** True when this key was pressed since the last tick. */
+    private static boolean hit(KeyMapping k) { boolean c = false; while (k.consumeClick()) c = true; return c; }
 
     private static void tick(Minecraft mc) {
         if (nameTick++ % 20 == 0) Safe.run("key names", KeysModule::names);
@@ -115,8 +125,15 @@ public final class KeysModule {
         while (copy.consumeClick()) cp = true;
         boolean openMenu = false;
         while (menu.consumeClick()) openMenu = true;
+        boolean gh = hit(ghosts), li = hit(list), fi = hit(find), un = hit(undo), re = hit(redo);
         if (!noScreen) return;
         if (openMenu) { BuildBlueprintClient.openMenuOrList(); return; }
+        if (li) { Settings.hudShow = !Settings.hudShow; Settings.save(); Chat.bar(Settings.hudShow ? "Corner list shown" : "Corner list hidden  ·  " + KeyNames.list + " = show it"); }
+        if (gh && BuildBlueprintClient.SESSION.loaded()) {
+            var gs = BuildBlueprintClient.SESSION;
+            gs.visible = !gs.visible;
+            Chat.bar(gs.visible ? "Ghost blocks shown" : "Ghost blocks hidden  ·  " + KeyNames.ghosts + " = show them");
+        }
         if (cp) { Copier.corner(); return; }
         Copier.tick();
         if (Copier.active) {   // copy mode: the arrow keys shape the selection box instead of moving the blueprint
@@ -130,16 +147,18 @@ public final class KeysModule {
         }
         if (!BuildBlueprintClient.SESSION.loaded()) return;
         if (pl) { BuildBlueprintClient.setLocked(!BuildBlueprintClient.SESSION.locked); return; }
-        // Ctrl+Z / Ctrl+Y: undo / redo moving, turning and flipping the build
+        if (fi) { Finder.find(mc); return; }   // the nearest block still to place
+        // Ctrl+Z / Ctrl+Y (or the keys set for them): undo / redo moving, turning and flipping the build
         boolean ctrlRaw = down(341) || down(345);   // left / right Ctrl
-        boolean zNow = ctrlRaw && down(90), yNow = ctrlRaw && down(89), fNow = ctrlRaw && down(70);
-        if (fNow && !fWas) { fWas = true; Finder.find(mc); return; }   // Ctrl+F: point at the nearest block still to place
+        boolean zNow = unset(undo.saveString()) && ctrlRaw && down(90), yNow = unset(redo.saveString()) && ctrlRaw && down(89), fNow = ctrlRaw && down(70);
+        // Ctrl+F found the next block until 1.21, but Minecraft also swaps your hands on F: say which key it is now
+        if (fNow && !fWas) Chat.bar("Find the next block is " + KeyNames.find + " now (change it in Controls)");
         fWas = fNow;
-        boolean undo = zNow && !zWas, redo = yNow && !yWas;
+        boolean doUndo = un || (zNow && !zWas), doRedo = re || (yNow && !yWas);
         zWas = zNow; yWas = yNow;
-        if ((undo || redo) && !BuildBlueprintClient.SESSION.locked) {
-            boolean ok = undo ? BuildBlueprintClient.SESSION.undoPlace() : BuildBlueprintClient.SESSION.redoPlace();
-            Chat.bar(ok ? (undo ? "Undid the last move / turn  ·  Ctrl+Y = redo" : "Redid it  ·  Ctrl+Z = undo") : (undo ? "Nothing to undo" : "Nothing to redo"));
+        if ((doUndo || doRedo) && !BuildBlueprintClient.SESSION.locked) {
+            boolean ok = doUndo ? BuildBlueprintClient.SESSION.undoPlace() : BuildBlueprintClient.SESSION.redoPlace();
+            Chat.bar(ok ? (doUndo ? "Undid the last move / turn  ·  " + KeyNames.redo + " = redo" : "Redid it  ·  " + KeyNames.undo + " = undo") : (doUndo ? "Nothing to undo" : "Nothing to redo"));
             return;
         }
         if (lu && shift()) Layers.jumpUnfinished();   // Shift+Home: the lowest layer with blocks missing

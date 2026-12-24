@@ -1,0 +1,5 @@
+The T-Birds Structure Collection by Conure512
+https://modrinth.com/datapack/tbirds-structures
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

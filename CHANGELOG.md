@@ -1,3 +1,10 @@
+## 1.21.0
+- **82 new free builds** in Get free builds, each one looked at from every side and picked by hand from openly licensed Modrinth projects (creator and license shown on every one): the Babylonian Mansion, Norman Castle, Qin Fortress, a Medieval Inn, an Old Stone Windmill, a Harbor Tugboat, city towers, factories, pagodas, spruce chalets, treehouses, lighthouses and more.
+- **Quick keys:** H hides or shows the ghost blocks, K hides or shows the corner list, and N points at the nearest block still to place (that was Ctrl+F, which could also swap the item in your other hand).
+- **Undo and redo can have their own keys** in Controls. Leave them empty to keep Ctrl+Z and Ctrl+Y.
+- **Last block sparkles** can be turned off (Settings > Extras). Small builds no longer sparkle from the start, and the message above the hotbar only comes back when the number changes.
+- Fixed: a hint said to press Enter to place a build, the key is Delete. The All shortcuts page now lists every key, and the free builds text no longer shows an old number.
+
 ## 1.20.0
 - **Save as .litematic or .nbt:** Saved builds can now save a build as a .litematic (Litematica) or .nbt (structure block) file, as well as .schem. The small ⇄ button next to Save picks the file type. In chat: /buildblueprint export litematic (or nbt, or schem). Sign text, chest contents, item frames, armor stands, boats and minecarts are saved too.
 - **Bedrock add-on 1.0.2** (out at the same time): water and lava ghosts, and repeater delay and comparator mode are checked, like on Java.

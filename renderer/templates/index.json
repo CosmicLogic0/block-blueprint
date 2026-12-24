@@ -12578,5 +12578,1645 @@
   "tags": [
    "open-license"
   ]
+ },
+ {
+  "id": "m_cf_structures_boat_greg_1",
+  "name": "Harbor Tugboat",
+  "cat": "Ships",
+  "schem": true,
+  "size": [
+   23,
+   15,
+   12
+  ],
+  "blocks": 1370,
+  "types": 75,
+  "desc": "From \"CF Structures\" by CoolerMinecraft (MIT). https://modrinth.com/datapack/cf-structures",
+  "credit": "CoolerMinecraft (MIT)",
+  "source": "https://modrinth.com/datapack/cf-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cf_structures_boat_gurg_full_1",
+  "name": "Glass Sail Boat",
+  "cat": "Ships",
+  "schem": true,
+  "size": [
+   29,
+   25,
+   9
+  ],
+  "blocks": 2024,
+  "types": 73,
+  "desc": "From \"CF Structures\" by CoolerMinecraft (MIT). https://modrinth.com/datapack/cf-structures",
+  "credit": "CoolerMinecraft (MIT)",
+  "source": "https://modrinth.com/datapack/cf-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cf_structures_fire_tower_big",
+  "name": "Fire Watch Tower",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   11,
+   32,
+   11
+  ],
+  "blocks": 1044,
+  "types": 46,
+  "desc": "From \"CF Structures\" by CoolerMinecraft (MIT). https://modrinth.com/datapack/cf-structures",
+  "credit": "CoolerMinecraft (MIT)",
+  "source": "https://modrinth.com/datapack/cf-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cf_structures_med_georg_1",
+  "name": "Medieval Townhouse",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   21,
+   22,
+   20
+  ],
+  "blocks": 2518,
+  "types": 152,
+  "desc": "From \"CF Structures\" by CoolerMinecraft (MIT). https://modrinth.com/datapack/cf-structures",
+  "credit": "CoolerMinecraft (MIT)",
+  "source": "https://modrinth.com/datapack/cf-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cf_structures_mill_base_1",
+  "name": "Old Stone Windmill",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   24,
+   37,
+   23
+  ],
+  "blocks": 3787,
+  "types": 96,
+  "desc": "From \"CF Structures\" by CoolerMinecraft (MIT). https://modrinth.com/datapack/cf-structures",
+  "credit": "CoolerMinecraft (MIT)",
+  "source": "https://modrinth.com/datapack/cf-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gun_and_adventure_igapqs_datapacks_city_apartment_1_1",
+  "name": "City Apartment Block",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   21,
+   26,
+   18
+  ],
+  "blocks": 3254,
+  "types": 27,
+  "desc": "From \"Gun and adventure- igapqs datapacks\" by gap20222202 (CC-BY-4.0). https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "credit": "gap20222202 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gun_and_adventure_igapqs_datapacks_city_apartment_2_1",
+  "name": "Glass Office Tower",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   18,
+   44,
+   27
+  ],
+  "blocks": 9414,
+  "types": 50,
+  "desc": "From \"Gun and adventure- igapqs datapacks\" by gap20222202 (CC-BY-4.0). https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "credit": "gap20222202 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gun_and_adventure_igapqs_datapacks_city_apartment_2_2",
+  "name": "White Terrace Building",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   12,
+   25,
+   24
+  ],
+  "blocks": 1711,
+  "types": 23,
+  "desc": "From \"Gun and adventure- igapqs datapacks\" by gap20222202 (CC-BY-4.0). https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "credit": "gap20222202 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gun_and_adventure_igapqs_datapacks_city_apartment_3_2",
+  "name": "Grand City Building",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   44,
+   21,
+   29
+  ],
+  "blocks": 5014,
+  "types": 80,
+  "desc": "From \"Gun and adventure- igapqs datapacks\" by gap20222202 (CC-BY-4.0). https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "credit": "gap20222202 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gun_and_adventure_igapqs_datapacks_garden",
+  "name": "Walled Garden Temple",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   19,
+   13,
+   19
+  ],
+  "blocks": 1175,
+  "types": 45,
+  "desc": "From \"Gun and adventure- igapqs datapacks\" by gap20222202 (CC-BY-4.0). https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "credit": "gap20222202 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gun-and-adventure-igapqs-datapacks",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gye_structures_abandonedchurch",
+  "name": "Little Stone Church",
+  "cat": "Ruins & Temples",
+  "schem": true,
+  "size": [
+   20,
+   23,
+   11
+  ],
+  "blocks": 1134,
+  "types": 23,
+  "desc": "From \"GYREE Structures\" by gye20 (CC-BY-4.0). https://modrinth.com/datapack/gye-structures",
+  "credit": "gye20 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gye-structures",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_gye_structures_camp5",
+  "name": "Treetop Camp",
+  "cat": "Camps & Outposts",
+  "schem": true,
+  "size": [
+   13,
+   31,
+   24
+  ],
+  "blocks": 1124,
+  "types": 14,
+  "desc": "From \"GYREE Structures\" by gye20 (CC-BY-4.0). https://modrinth.com/datapack/gye-structures",
+  "credit": "gye20 (CC-BY-4.0)",
+  "source": "https://modrinth.com/datapack/gye-structures",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_hz_unbreakable_babylonian_mansion",
+  "name": "Babylonian Mansion",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   31,
+   17,
+   33
+  ],
+  "blocks": 5188,
+  "types": 94,
+  "desc": "From \"牢不可破（Unbreakable）\" by Hua_Zi (CC0-1.0). https://modrinth.com/datapack/hz_unbreakable",
+  "credit": "Hua_Zi (CC0-1.0)",
+  "source": "https://modrinth.com/datapack/hz_unbreakable",
+  "license": "CC0-1.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_hz_unbreakable_norman_castle",
+  "name": "Norman Castle",
+  "cat": "Castles & Forts",
+  "schem": true,
+  "size": [
+   21,
+   30,
+   27
+  ],
+  "blocks": 5648,
+  "types": 83,
+  "desc": "From \"牢不可破（Unbreakable）\" by Hua_Zi (CC0-1.0). https://modrinth.com/datapack/hz_unbreakable",
+  "credit": "Hua_Zi (CC0-1.0)",
+  "source": "https://modrinth.com/datapack/hz_unbreakable",
+  "license": "CC0-1.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_hz_unbreakable_qin_fortress",
+  "name": "Qin Fortress",
+  "cat": "Castles & Forts",
+  "schem": true,
+  "size": [
+   41,
+   25,
+   21
+  ],
+  "blocks": 4937,
+  "types": 46,
+  "desc": "From \"牢不可破（Unbreakable）\" by Hua_Zi (CC0-1.0). https://modrinth.com/datapack/hz_unbreakable",
+  "credit": "Hua_Zi (CC0-1.0)",
+  "source": "https://modrinth.com/datapack/hz_unbreakable",
+  "license": "CC0-1.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_mxsxc1_lucky_fishing_set_fishinghut5",
+  "name": "Modern Fishing House",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   25,
+   15,
+   17
+  ],
+  "blocks": 1498,
+  "types": 44,
+  "desc": "From \"MxSxC1 Lucky Fishing Set Firefly Bobber\" by mxsxc1 (Apache-2.0). https://modrinth.com/datapack/mxsxc1-lucky-fishing-set",
+  "credit": "mxsxc1 (Apache-2.0)",
+  "source": "https://modrinth.com/datapack/mxsxc1-lucky-fishing-set",
+  "license": "Apache-2.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_shattered_kingdom_shipwreck_shipwreck",
+  "name": "Old Sailing Ship",
+  "cat": "Ships",
+  "schem": true,
+  "size": [
+   41,
+   26,
+   9
+  ],
+  "blocks": 1311,
+  "types": 23,
+  "desc": "From \"Shattered Kingdom\" by Truff1e (Apache-2.0). https://modrinth.com/datapack/shattered-kingdom",
+  "credit": "Truff1e (Apache-2.0)",
+  "source": "https://modrinth.com/datapack/shattered-kingdom",
+  "license": "Apache-2.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_1",
+  "name": "Chimney Factory",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   22,
+   31,
+   17
+  ],
+  "blocks": 2739,
+  "types": 49,
+  "desc": "From \"kogtyv-Towny and Village\" by kogtyv (MIT). https://modrinth.com/datapack/tav",
+  "credit": "kogtyv (MIT)",
+  "source": "https://modrinth.com/datapack/tav",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_4",
+  "name": "Copper Roof Factory",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   22,
+   26,
+   17
+  ],
+  "blocks": 3076,
+  "types": 50,
+  "desc": "From \"kogtyv-Towny and Village\" by kogtyv (MIT). https://modrinth.com/datapack/tav",
+  "credit": "kogtyv (MIT)",
+  "source": "https://modrinth.com/datapack/tav",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_archery_center",
+  "name": "Cherry Archery House",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   18,
+   10,
+   13
+  ],
+  "blocks": 659,
+  "types": 44,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_cherry_houses_profession_cleric1",
+  "name": "Cherry Pagoda",
+  "cat": "Ruins & Temples",
+  "schem": true,
+  "size": [
+   11,
+   18,
+   17
+  ],
+  "blocks": 866,
+  "types": 39,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_cherry_houses_profession_mason1",
+  "name": "Stonecutter's Pavilion",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   13,
+   10,
+   9
+  ],
+  "blocks": 587,
+  "types": 29,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_cherry_houses_residence_common5",
+  "name": "Small Garden Pavilion",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   9,
+   11,
+   9
+  ],
+  "blocks": 330,
+  "types": 22,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_creole_buildings_library",
+  "name": "Garden Library",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   13,
+   8,
+   12
+  ],
+  "blocks": 749,
+  "types": 26,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_creole_buildings_voodoo_house",
+  "name": "Voodoo House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   13,
+   10
+  ],
+  "blocks": 492,
+  "types": 43,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_large_villa",
+  "name": "Large Villa",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   26,
+   17,
+   31
+  ],
+  "blocks": 3534,
+  "types": 89,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_santorini_buildings_blacksmith",
+  "name": "Island Blacksmith",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   8,
+   8,
+   15
+  ],
+  "blocks": 479,
+  "types": 26,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_santorini_buildings_cartographer",
+  "name": "Blue Dome House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   9,
+   10,
+   9
+  ],
+  "blocks": 345,
+  "types": 25,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_santorini_buildings_greenhouse",
+  "name": "Garden Greenhouse",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   8,
+   9,
+   16
+  ],
+  "blocks": 256,
+  "types": 19,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_santorini_buildings_house_2",
+  "name": "White Island House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   8,
+   9,
+   8
+  ],
+  "blocks": 369,
+  "types": 28,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_vineyard_town_extras_bath_house",
+  "name": "Roman Bath House",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   18,
+   14,
+   18
+  ],
+  "blocks": 1495,
+  "types": 25,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_greek_vineyard_town_houses_villa_2",
+  "name": "Country Villa",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   17,
+   7,
+   11
+  ],
+  "blocks": 560,
+  "types": 34,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_mangrove_houses_profession_cleric1",
+  "name": "Bamboo Shrine",
+  "cat": "Ruins & Temples",
+  "schem": true,
+  "size": [
+   14,
+   12,
+   9
+  ],
+  "blocks": 628,
+  "types": 26,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_tbirds_structures_village_mangrove_houses_profession_librarian1",
+  "name": "Mangrove Library",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   16,
+   14,
+   9
+  ],
+  "blocks": 689,
+  "types": 25,
+  "desc": "From \"The T-Birds Structure Collection\" by Conure512 (MIT). https://modrinth.com/datapack/tbirds-structures",
+  "credit": "Conure512 (MIT)",
+  "source": "https://modrinth.com/datapack/tbirds-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_acacia_treehouse",
+  "name": "Acacia Treehouse",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   18,
+   13
+  ],
+  "blocks": 437,
+  "types": 20,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_castle",
+  "name": "Round Castle Keep",
+  "cat": "Castles & Forts",
+  "schem": true,
+  "size": [
+   15,
+   16,
+   15
+  ],
+  "blocks": 754,
+  "types": 16,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_gazebo",
+  "name": "Leafy Gazebo",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   10,
+   8,
+   10
+  ],
+  "blocks": 414,
+  "types": 13,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_graveyard",
+  "name": "Church and Graveyard",
+  "cat": "Ruins & Temples",
+  "schem": true,
+  "size": [
+   27,
+   21,
+   24
+  ],
+  "blocks": 1722,
+  "types": 28,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_hobbit_hole",
+  "name": "Hillside Burrow Home",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   10,
+   8,
+   14
+  ],
+  "blocks": 398,
+  "types": 26,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_lighthouse",
+  "name": "Striped Lighthouse",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   15,
+   33,
+   14
+  ],
+  "blocks": 1207,
+  "types": 22,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_oasis",
+  "name": "Desert Oasis II",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   21,
+   14,
+   19
+  ],
+  "blocks": 801,
+  "types": 24,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_observatory",
+  "name": "Star Observatory",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   21,
+   20,
+   18
+  ],
+  "blocks": 1585,
+  "types": 29,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_thuns_structures_windmill",
+  "name": "Small Windmill",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   17,
+   19,
+   18
+  ],
+  "blocks": 944,
+  "types": 37,
+  "desc": "From \"Thun's Structures\" by Thun (MIT). https://modrinth.com/datapack/thuns-structures",
+  "credit": "Thun (MIT)",
+  "source": "https://modrinth.com/datapack/thuns-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_vanilla_expanded_structures_log_cabin",
+  "name": "Glass Front Log Cabin",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   18,
+   13,
+   14
+  ],
+  "blocks": 1188,
+  "types": 23,
+  "desc": "From \"Expanded Structures\" by SviatGamesYouTube (MIT). https://modrinth.com/datapack/vanilla-expanded-structures",
+  "credit": "SviatGamesYouTube (MIT)",
+  "source": "https://modrinth.com/datapack/vanilla-expanded-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_wonderous_sky_world_vanilla_airship_oak",
+  "name": "Oak Airship",
+  "cat": "Ships",
+  "schem": true,
+  "size": [
+   28,
+   20,
+   9
+  ],
+  "blocks": 1263,
+  "types": 22,
+  "desc": "From \"Wonderous Sky World\" by aforce23 (MIT). https://modrinth.com/datapack/wonderous-sky-world",
+  "credit": "aforce23 (MIT)",
+  "source": "https://modrinth.com/datapack/wonderous-sky-world",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_iglo0",
+  "name": "Snowy Igloo with Pine",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   16,
+   19,
+   17
+  ],
+  "blocks": 674,
+  "types": 26,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_pillager_village_big_house0",
+  "name": "Spruce Chalet",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   17,
+   19,
+   19
+  ],
+  "blocks": 1120,
+  "types": 44,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_pillager_village_big_house1",
+  "name": "Spruce Family House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   19,
+   15,
+   21
+  ],
+  "blocks": 1181,
+  "types": 28,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_pillager_village_big_house2",
+  "name": "Spruce A-Frame House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   15,
+   18
+  ],
+  "blocks": 691,
+  "types": 23,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_pillager_village_small_barrack",
+  "name": "Small Spruce Lodge",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   15,
+   14,
+   17
+  ],
+  "blocks": 831,
+  "types": 16,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_betteroverworld_swamp_house0",
+  "name": "Stilt House II",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   20,
+   13,
+   22
+  ],
+  "blocks": 1043,
+  "types": 21,
+  "desc": "From \"BetterOverworld\" by PB11 (MIT). https://modrinth.com/mod/betteroverworld",
+  "credit": "PB11 (MIT)",
+  "source": "https://modrinth.com/mod/betteroverworld",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_biome_houses_savanna_house1",
+  "name": "Savanna Round House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   23,
+   14,
+   17
+  ],
+  "blocks": 1215,
+  "types": 72,
+  "desc": "From \"Biome Houses\" by NO_CHEESE_ (MIT). https://modrinth.com/mod/biome-houses",
+  "credit": "NO_CHEESE_ (MIT)",
+  "source": "https://modrinth.com/mod/biome-houses",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_biome_houses_snowy_house",
+  "name": "Snowy Log House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   13,
+   11,
+   13
+  ],
+  "blocks": 679,
+  "types": 40,
+  "desc": "From \"Biome Houses\" by NO_CHEESE_ (MIT). https://modrinth.com/mod/biome-houses",
+  "credit": "NO_CHEESE_ (MIT)",
+  "source": "https://modrinth.com/mod/biome-houses",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_biome_houses_spruce_house",
+  "name": "Ruined Yard Spruce House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   18,
+   9,
+   16
+  ],
+  "blocks": 846,
+  "types": 49,
+  "desc": "From \"Biome Houses\" by NO_CHEESE_ (MIT). https://modrinth.com/mod/biome-houses",
+  "credit": "NO_CHEESE_ (MIT)",
+  "source": "https://modrinth.com/mod/biome-houses",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cazuelas_additions_mushroom_house_1",
+  "name": "Mushroom Cottage",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   16,
+   13
+  ],
+  "blocks": 1081,
+  "types": 24,
+  "desc": "From \"Cazuela's additions\" by thegreengu (MIT). https://modrinth.com/mod/cazuelas-additions",
+  "credit": "thegreengu (MIT)",
+  "source": "https://modrinth.com/mod/cazuelas-additions",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cozy_survival_house_survivalhouse",
+  "name": "Cozy Survival House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   18,
+   15,
+   18
+  ],
+  "blocks": 1309,
+  "types": 70,
+  "desc": "From \"Cozy Survival House\" by Lindolas_mc (MIT). https://modrinth.com/mod/cozy-survival-house",
+  "credit": "Lindolas_mc (MIT)",
+  "source": "https://modrinth.com/mod/cozy-survival-house",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cozystructures_coffee_shop",
+  "name": "Coffee Shop",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   16,
+   10,
+   18
+  ],
+  "blocks": 835,
+  "types": 56,
+  "desc": "From \"Cozy Structures\" by AniSndwlkr (MIT). https://modrinth.com/mod/cozystructures",
+  "credit": "AniSndwlkr (MIT)",
+  "source": "https://modrinth.com/mod/cozystructures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_cs_towers_abandoned_tower",
+  "name": "Domed Stone Tower",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   21,
+   37,
+   21
+  ],
+  "blocks": 2829,
+  "types": 17,
+  "desc": "From \"CS - Complementary Structures: Towers\" by ElAguilaMC623 (MIT). https://modrinth.com/mod/cs-towers",
+  "credit": "ElAguilaMC623 (MIT)",
+  "source": "https://modrinth.com/mod/cs-towers",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_deserts_bounty_sphinx",
+  "name": "Small Sphinx",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   16,
+   11,
+   12
+  ],
+  "blocks": 611,
+  "types": 15,
+  "desc": "From \"Desert's Bounty\" by Real_Kracken (Apache-2.0). https://modrinth.com/mod/deserts-bounty",
+  "credit": "Real_Kracken (Apache-2.0)",
+  "source": "https://modrinth.com/mod/deserts-bounty",
+  "license": "Apache-2.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_dimensions_dungeons_dark_oak_01",
+  "name": "Dark Oak Longhouse",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   31,
+   12,
+   30
+  ],
+  "blocks": 2110,
+  "types": 25,
+  "desc": "From \"Dimensions & Dungeons\" by DeeP_Z0nE (MIT). https://modrinth.com/mod/dimensions-dungeons",
+  "credit": "DeeP_Z0nE (MIT)",
+  "source": "https://modrinth.com/mod/dimensions-dungeons",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_dimensions_dungeons_tower_dungeon",
+  "name": "Tall Tower House",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   13,
+   19,
+   13
+  ],
+  "blocks": 1165,
+  "types": 12,
+  "desc": "From \"Dimensions & Dungeons\" by DeeP_Z0nE (MIT). https://modrinth.com/mod/dimensions-dungeons",
+  "credit": "DeeP_Z0nE (MIT)",
+  "source": "https://modrinth.com/mod/dimensions-dungeons",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_fierros_world_stonevillage_houses_residence_small_house1",
+  "name": "Two Floor Pagoda House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   13,
+   11
+  ],
+  "blocks": 560,
+  "types": 26,
+  "desc": "From \"Fierros' World\" by Fierro (MIT). https://modrinth.com/mod/fierros-world",
+  "credit": "Fierro (MIT)",
+  "source": "https://modrinth.com/mod/fierros-world",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_fierros_world_stonevillage_houses_residence_small_house3",
+  "name": "Prismarine Pavilion",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   8,
+   11
+  ],
+  "blocks": 457,
+  "types": 27,
+  "desc": "From \"Fierros' World\" by Fierro (MIT). https://modrinth.com/mod/fierros-world",
+  "credit": "Fierro (MIT)",
+  "source": "https://modrinth.com/mod/fierros-world",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_goecia_forgotten_rites_purple_hot_air_balloon",
+  "name": "Purple Hot Air Balloon",
+  "cat": "Modern & Fun",
+  "schem": true,
+  "size": [
+   11,
+   26,
+   11
+  ],
+  "blocks": 762,
+  "types": 22,
+  "desc": "From \"Goecia: Forgotten Rites\" by suryamael (MIT). https://modrinth.com/mod/goecia-forgotten-rites",
+  "credit": "suryamael (MIT)",
+  "source": "https://modrinth.com/mod/goecia-forgotten-rites",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_lilos_starter_house_oakhousestarter",
+  "name": "Hillside Starter House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   15,
+   12,
+   15
+  ],
+  "blocks": 872,
+  "types": 27,
+  "desc": "From \"Lilo's Starter House\" by LiloGaming145 (MIT). https://modrinth.com/mod/lilos-starter-house",
+  "credit": "LiloGaming145 (MIT)",
+  "source": "https://modrinth.com/mod/lilos-starter-house",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_mana_and_artifice_more_structures_villages_undead_poi_fountain_3",
+  "name": "Tiered Fountain",
+  "cat": "Decor",
+  "schem": true,
+  "size": [
+   11,
+   14,
+   11
+  ],
+  "blocks": 426,
+  "types": 8,
+  "desc": "From \"Mana and Artifice - More Structures\" by mattyd1977 (MIT). https://modrinth.com/mod/mana-and-artifice-more-structures",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/mana-and-artifice-more-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_mystic_structures_small_tree_house",
+  "name": "Small Tree House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   10,
+   29,
+   14
+  ],
+  "blocks": 622,
+  "types": 16,
+  "desc": "From \"Mystic Structures\" by playset (MIT). https://modrinth.com/mod/mystic-structures",
+  "credit": "playset (MIT)",
+  "source": "https://modrinth.com/mod/mystic-structures",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_rings_shipidy_discovery_inn",
+  "name": "Medieval Inn",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   18,
+   17,
+   20
+  ],
+  "blocks": 2339,
+  "types": 53,
+  "desc": "From \"rings\" by shipidy (MIT). https://modrinth.com/mod/rings-shipidy",
+  "credit": "shipidy (MIT)",
+  "source": "https://modrinth.com/mod/rings-shipidy",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_ruins_of_growsseth_cydonia_ruins_noteblock_lab_house",
+  "name": "Round Stone House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   16,
+   15,
+   18
+  ],
+  "blocks": 1408,
+  "types": 42,
+  "desc": "From \"Ruins of Growsseth\" by Filloax (MIT). https://modrinth.com/mod/ruins-of-growsseth",
+  "credit": "Filloax (MIT)",
+  "source": "https://modrinth.com/mod/ruins-of-growsseth",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_ruins_of_growsseth_misc_researcher_tent_simple",
+  "name": "Explorer's Tent",
+  "cat": "Camps & Outposts",
+  "schem": true,
+  "size": [
+   15,
+   8,
+   20
+  ],
+  "blocks": 449,
+  "types": 28,
+  "desc": "From \"Ruins of Growsseth\" by Filloax (MIT). https://modrinth.com/mod/ruins-of-growsseth",
+  "credit": "Filloax (MIT)",
+  "source": "https://modrinth.com/mod/ruins-of-growsseth",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_ruins_of_growsseth_village_savanna_savanna_golem_house",
+  "name": "Savanna Corner House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   15,
+   11,
+   10
+  ],
+  "blocks": 472,
+  "types": 29,
+  "desc": "From \"Ruins of Growsseth\" by Filloax (MIT). https://modrinth.com/mod/ruins-of-growsseth",
+  "credit": "Filloax (MIT)",
+  "source": "https://modrinth.com/mod/ruins-of-growsseth",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_ruins_of_growsseth_village_snowy_snowy_golem_house",
+  "name": "Snowy Roof House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   12,
+   9,
+   13
+  ],
+  "blocks": 582,
+  "types": 32,
+  "desc": "From \"Ruins of Growsseth\" by Filloax (MIT). https://modrinth.com/mod/ruins-of-growsseth",
+  "credit": "Filloax (MIT)",
+  "source": "https://modrinth.com/mod/ruins-of-growsseth",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_ruins_of_growsseth_village_taiga_taiga_golem_house",
+  "name": "Taiga Family House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   15,
+   9,
+   16
+  ],
+  "blocks": 614,
+  "types": 38,
+  "desc": "From \"Ruins of Growsseth\" by Filloax (MIT). https://modrinth.com/mod/ruins-of-growsseth",
+  "credit": "Filloax (MIT)",
+  "source": "https://modrinth.com/mod/ruins-of-growsseth",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_settlers_and_settlements_hunter_cottage",
+  "name": "Hunter's Cottage",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   15,
+   9,
+   11
+  ],
+  "blocks": 628,
+  "types": 24,
+  "desc": "From \"Settlers & Settlements\" by chipcord (Apache-2.0). https://modrinth.com/mod/settlers-and-settlements",
+  "credit": "chipcord (Apache-2.0)",
+  "source": "https://modrinth.com/mod/settlers-and-settlements",
+  "license": "Apache-2.0",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_silly_mod_zslimer152_anyascastle",
+  "name": "Four Tower Castle",
+  "cat": "Castles & Forts",
+  "schem": true,
+  "size": [
+   33,
+   35,
+   36
+  ],
+  "blocks": 6752,
+  "types": 23,
+  "desc": "From \"silly mod!\" by zslimer152 (MIT). https://modrinth.com/mod/silly-mod-zslimer152",
+  "credit": "zslimer152 (MIT)",
+  "source": "https://modrinth.com/mod/silly-mod-zslimer152",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_buildings_square11_enchanting",
+  "name": "Enchanter's Hut",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   18,
+   11
+  ],
+  "blocks": 677,
+  "types": 38,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_buildings_square11_house1",
+  "name": "Crooked Roof House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   15,
+   11
+  ],
+  "blocks": 641,
+  "types": 35,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_buildings_square11_house2",
+  "name": "Crooked Chimney House",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   11,
+   13,
+   11
+  ],
+  "blocks": 574,
+  "types": 39,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_buildings_square11_toolsmith",
+  "name": "Toolsmith's Tower Hut",
+  "cat": "Village Buildings",
+  "schem": true,
+  "size": [
+   11,
+   19,
+   11
+  ],
+  "blocks": 683,
+  "types": 40,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_buildings_square9_fisherman",
+  "name": "Fisherman's Hut",
+  "cat": "Houses",
+  "schem": true,
+  "size": [
+   9,
+   11,
+   9
+  ],
+  "blocks": 314,
+  "types": 24,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_sky_village_islands_villages_witch_hat_islands_sky_tower",
+  "name": "Ivy Wizard Tower",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   30,
+   46,
+   29
+  ],
+  "blocks": 6557,
+  "types": 70,
+  "desc": "From \"Sky Village - Islands\" by mattyd1977 (MIT). https://modrinth.com/mod/sky-village-islands",
+  "credit": "mattyd1977 (MIT)",
+  "source": "https://modrinth.com/mod/sky-village-islands",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
+ },
+ {
+  "id": "m_village_revolution_earth_mage_tower",
+  "name": "Earth Mage Tower",
+  "cat": "Towers",
+  "schem": true,
+  "size": [
+   13,
+   41,
+   13
+  ],
+  "blocks": 2529,
+  "types": 27,
+  "desc": "From \"Village Revolution\" by chenhai256 (MIT). https://modrinth.com/mod/village_revolution",
+  "credit": "chenhai256 (MIT)",
+  "source": "https://modrinth.com/mod/village_revolution",
+  "license": "MIT",
+  "tags": [
+   "open-license"
+  ]
  }
 ]

@@ -9,7 +9,8 @@ public final class KeyNames {
 
     public static volatile String forward = "Up", back = "Down", left = "Left", right = "Right", up = "=", down = "-",
             vertical = "Ctrl", rotate = "Page Down", menu = "B", layerUp = "Home", layerDown = "End",
-            copy = "Insert", place = "Delete", fast = "Shift", shrink = "Alt";
+            copy = "Insert", place = "Delete", fast = "Shift", shrink = "Alt",
+            ghosts = "H", list = "K", find = "N", undo = "Ctrl + Z", redo = "Ctrl + Y";
 
     /** The four move keys, or null while they're still the arrow keys. */
     private static String arrows() {
@@ -25,6 +26,12 @@ public final class KeyNames {
             case "Delete": return place;
             case "Insert": return copy;
             case "Shift": return fast;
+            case "Shift + Home": return fast + " + " + layerUp;
+            case "H": return ghosts;
+            case "K": return list;
+            case "N": return find;
+            case "Ctrl + Z": return undo;
+            case "Ctrl + Y": return redo;
             case "Home / End": return layerUp + " / " + layerDown;
             case "Ctrl + Up / Down": case "Ctrl + Up/Down": return up + " / " + down;
             case "Arrow keys": case "Arrows": return a == null ? k : a;
