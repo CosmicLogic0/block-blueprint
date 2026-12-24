@@ -36,6 +36,7 @@ final class Modules {
         Details.init();   // sign text, chest contents and banner patterns from schematics
         LastBlocks.init();   // sparkles over the last few blocks of a build
         AutoSwap.init();
+        HeadsUp.init();     // running low on the block in your hand
         Chests.init();
         ChestTake.init();   // the Take button inside chests
         SessionStore.init();

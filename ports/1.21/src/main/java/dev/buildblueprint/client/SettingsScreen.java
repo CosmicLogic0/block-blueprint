@@ -72,6 +72,10 @@ public class SettingsScreen extends BBScreen {
                     "Before you place a build, only draw the layers around your height (3 below your feet to 4 above) instead of all of it. Lighter for big builds, and you can see inside.");
             opt(() -> "Auto-swap blocks: " + onOff(Settings.autoSwap), () -> Settings.autoSwap = !Settings.autoSwap,
                     "When the stack in your hand runs out, the next block the build needs moves into your hand: more of the same first, then the next block to place.");
+            opt(() -> "Right block in hand: " + onOff(Settings.ghostHand), () -> Settings.ghostHand = !Settings.ghostHand,
+                    "Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.");
+            opt(() -> "Low blocks message: " + onOff(Settings.lowWarn), () -> Settings.lowWarn = !Settings.lowWarn,
+                    "Says when you have 5 or fewer of the block in your hand and the build needs more.");
             opt(() -> "Arrow to build: " + onOff(Settings.buildArrow), () -> Settings.buildArrow = !Settings.buildArrow,
                     "When you're more than 32 blocks from your build, the corner list shows an arrow pointing back to it and how far it is.");
             opt(() -> "Last block sparkles: " + onOff(Settings.sparkles), () -> Settings.sparkles = !Settings.sparkles,
@@ -107,6 +111,7 @@ public class SettingsScreen extends BBScreen {
             opt(() -> "Key hints: " + onOff(Settings.hudHints), () -> Settings.hudHints = !Settings.hudHints, "The small reminder of the keys under the corner list.");
             opt(() -> "Draw distance: " + Settings.range, () -> Settings.range = next(Settings.range, 32, 48, 64, 96, 128, 192), "How far away ghost blocks are still drawn. Lower = faster.");
             opt(() -> "Red boxes: " + onOff(Settings.redOutline), () -> Settings.redOutline = !Settings.redOutline, "Red outline on blocks that are in the way of the build, or placed the wrong way round, and the \"to fix\" count in the build menu.");
+            opt(() -> "Wrong block message: " + onOff(Settings.wrongWarn), () -> Settings.wrongWarn = !Settings.wrongWarn, "Says so right after you place a different block than the build wants.");
             opt(() -> "Broken block alert: " + onOff(Settings.brokenWarn), () -> Settings.brokenWarn = !Settings.brokenWarn, "When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.");
             opt(() -> "Check direction: " + onOff(Settings.checkFacing), () -> { Settings.checkFacing = !Settings.checkFacing; dev.buildblueprint.core.Orient.on = Settings.checkFacing; Materials.refresh(); },
                     "Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.");
