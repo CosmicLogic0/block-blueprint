@@ -65,7 +65,7 @@ public class HelpScreen extends BbScreen {
          "Every key can be changed in Settings -> Key binds (or Options > Controls > Key Binds > Build Blueprint)."},
         {"Build with friends: Co-op in the build menu gives you a code for your friends. The build appears in the same spot for them, and each of you builds your own part.",
          "Something placed wrong? The build menu shows how many to fix at the top. Click it to be shown each one, and click Stop fixing to stop.",
-         "Saved builds > Get free builds has 1,300+ free builds from the Minecraft community.",
+         "Saved builds > Get free builds has hundreds of free builds from the Minecraft community.",
          "Settings > Extras has more helpers you can turn on: raw materials, a map of the layer you're on, and scaffold hints.",
          "The mod follows your game language: English, Spanish, Portuguese, German, French, Russian and Chinese.",
          "Holding a block lights up the spots near you that still need it (Settings: Spots for held block).",
@@ -78,6 +78,12 @@ public class HelpScreen extends BbScreen {
          "key:Page Down:turn it",
          "key:Delete:place it / unlock it",
          "key:Home / End:go up or down a layer",
+         "key:Shift + Home:go to the lowest layer with blocks missing",
+         "key:N:find the next block to place",
+         "key:H:hide or show the ghost blocks",
+         "key:K:hide or show the corner list",
+         "key:Ctrl + Z:undo a move or turn",
+         "key:Ctrl + Y:redo it",
          "key:Insert:start or save a copy box",
          "key:Alt + arrows:make the copy box smaller",
          "key:Middle-click:hold the block of the ghost you look at",
@@ -224,7 +230,7 @@ public class HelpScreen extends BbScreen {
             if (line.startsWith("key:")) {
                 String[] k = line.split(":", 3);
                 UiKit.key(g, font, cx + 10, ty + 1, k[1], k[2]);
-                ty += 15;
+                ty += page == 8 ? 12 : 15;   // the shortcuts page has the most lines
                 continue;
             }
             for (String l : wrap(Tr.t(line), tw)) { g.text(font, Tr.t(l), cx + 8, ty, l.startsWith("-") || l.startsWith("  ") ? 0xFFCCCCCC : UiKit.TEXT, false); ty += 11; }

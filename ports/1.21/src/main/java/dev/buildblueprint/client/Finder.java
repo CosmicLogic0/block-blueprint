@@ -7,7 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
 /**
- * "Where's the next block?" on demand (Ctrl+F or /buildblueprint find): looks through the whole build, every layer and
+ * "Where's the next block?" on demand (the N key or /buildblueprint find): looks through the whole build, every layer and
  * however far away, for the nearest block that's still missing or wrong, and points the yellow box and line at it
  * until it's placed (or for a minute).
  */
@@ -31,7 +31,7 @@ public final class Finder {
     public static void find(Minecraft mc) {
         Session s = BuildBlueprintClient.SESSION;
         if (!s.loaded() || mc.player == null) { Chat.bar("Load a build first"); return; }
-        if (!s.locked) { Chat.bar("Place the build first (Enter), then I can find the next block"); return; }
+        if (!s.locked) { Chat.bar("Place the build first (" + KeyNames.place + "), then I can find the next block"); return; }
         Blueprint bp = s.blueprint();
         int vol = bp.sx * bp.sy * bp.sz;
         if (Materials.statusLength() != vol) { Materials.refresh(); }

@@ -13,7 +13,7 @@ MOD = ROOT / 'fabric-mod/src'
 FILES = [(SRC, n) for n in ['MaterialsScreen', 'SettingsScreen', 'CopyScreen', 'SwapScreen', 'SavedBuildsScreen', 'MenuModule', 'UiKit', 'HudModule', 'UiTest', 'HelpScreen', 'ChestHighlight', 'CoopScreen', 'TemplatesScreen', 'BuildPicture', 'ShoppingScreen', 'SyncClient', 'ServerScreen', 'PictureScreen', 'ChallengeScreen', 'ReplayScreen']] + \
         [(MOD / 'keys/java/dev/buildblueprint/client', 'KeysModule'), (MOD / 'main/java/dev/buildblueprint/client', 'Copier'),
          (MOD / 'main/java/dev/buildblueprint/client', 'Swapper')] + \
-        [(MOD / 'main/java/dev/buildblueprint/client', n) for n in ['Materials', 'Settings', 'Coop', 'Mistakes', 'Hide', 'Stats', 'Tr', 'Hint', 'Chat', 'Welcome', 'MapHelp', 'Replay']]
+        [(MOD / 'main/java/dev/buildblueprint/client', n) for n in ['Materials', 'Settings', 'Coop', 'Mistakes', 'Hide', 'Stats', 'Tr', 'Hint', 'Welcome', 'MapHelp', 'Replay', 'Layers', 'SessionStore', 'Finder', 'LastBlocks', 'KeyNames', 'Details', 'Colors', 'ProgressLog', 'Modules', 'Chests', 'AutoSwap', 'Chat', 'GhostPick', 'BuildBlueprintClient', 'EntitySpots', 'PlayerInfo', 'SavedBuilds', 'AutoBuild']]
 GLFW = {'LCONTROL': 'LEFT_CONTROL', 'RCONTROL': 'RIGHT_CONTROL', 'LSHIFT': 'LEFT_SHIFT', 'RSHIFT': 'RIGHT_SHIFT', 'PAGEDOWN': 'PAGE_DOWN', 'PAGEUP': 'PAGE_UP', 'LALT': 'LEFT_ALT', 'RALT': 'RIGHT_ALT', 'EQUALS': 'EQUAL'}
 
 SUBS = [
@@ -54,6 +54,14 @@ SUBS = [
     # chat (Chat)
     (r'mc\.player\.sendSystemMessage\(Component\.literal\(text\)\.withStyle\(color\)\)', 'V.chat(mc.player, Component.literal(text).withStyle(color))'),
     (r'mc\.player\.sendOverlayMessage\(Component\.literal\(text\)\)', 'mc.player.displayClientMessage(Component.literal(text), true)'),
+    # the 26.x screen base and helpers
+    (r'extends BbScreen \{', 'extends BBScreen {'), (r'protected void drawScreen\(', 'public void extractRenderState('), (r'\bdrawWidgets\(', 'super.extractRenderState('),
+    (r'Mc\.show\((\w+), ([^;]+)\);', r'\1.visible = \2;'), (r'Mc\.(signLines|containerItems)\(', r'V.\1('),
+    # container clicks and the held slot (AutoSwap, Take button)
+    (r'handleContainerInput\(', 'handleInventoryMouseClick('), (r'\bContainerInput\b', 'ClickType'),
+    (r'(\w+)\.setSelectedSlot\((\w+)\)', r'V.select(\1, \2)'), (r'(\w+)\.getSelectedSlot\(\)', r'V.selected(\1)'),
+    (r'(\w+(?:\.getKey\(\))?)\.distToCenterSqr\(mc\.player\.position\(\)\)', r'd2(\1, mc.player.position())'),
+    (r'BuiltInRegistries\.ITEM\.getKey\((\w+)\.getItem\(\)\)\.toString\(\)', r'V.itemId(\1.getItem())'),
     # registry access (Swapper and friends)
     (r'BuiltInRegistries\.BLOCK\.containsKey\(Identifier\.parse\((\w+)\)\)', r'V.blockExists(\1)'),
     (r'for \(Item (\w+) : BuiltInRegistries\.ITEM\)', r'for (Item \1 : V.allItems())'),
@@ -99,16 +107,33 @@ def convert(s):
         if not re.search(r'\b' + short + r'\b', body): s = s.replace('import ' + imp + ';\n', '')
     return s
 
+def git_show(rel):
+    import subprocess
+    r = subprocess.run(['git', 'show', 'HEAD:' + str(rel)], cwd=ROOT, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
 def main():
+    """Carries over only what changed since the last commit (a 3-way merge), so fixes made by hand in the older copy stay."""
+    import subprocess, tempfile
     check = '--check' in sys.argv
     for d, f in FILES:
         src = d / (f + '.java')
         if not src.exists(): continue
         out = convert(src.read_text())
         dst = DST / (f + '.java')
-        old = dst.read_text() if dst.exists() else ''
+        was = git_show(src.relative_to(ROOT))
+        old = git_show(dst.relative_to(ROOT))
+        if was is not None and old is not None:
+            if was == src.read_text(): out = old   # not changed: leave the older copy as it is
+            else:
+                t = pathlib.Path(tempfile.mkdtemp())
+                (t / 'a').write_text(old); (t / 'o').write_text(convert(was)); (t / 'b').write_text(out)
+                r = subprocess.run(['git', 'merge-file', '-p', '-L', 'older copy', '-L', 'before', '-L', 'new', str(t / 'a'), str(t / 'o'), str(t / 'b')], capture_output=True, text=True)
+                out = r.stdout
+                if r.returncode != 0: print('!! conflicts in', f, r.returncode)
+        cur = dst.read_text() if dst.exists() else ''
         if check:
-            d = list(difflib.unified_diff(old.splitlines(), out.splitlines(), lineterm='', n=0))
-            print(f'== {f}: {len([l for l in d if l[:1] in "+-" and not l.startswith(("+++", "---"))])} changed lines'); print('\n'.join(d[:40]))
-        elif out != old: dst.write_text(out); print('wrote', dst.relative_to(ROOT))
+            dd = list(difflib.unified_diff(cur.splitlines(), out.splitlines(), lineterm='', n=0))
+            if dd: print(f'== {f}: {len([l for l in dd if l[:1] in "+-" and not l.startswith(("+++", "---"))])} changed lines'); print('\n'.join(dd[:40]))
+        elif out != cur: dst.write_text(out); print('wrote', dst.relative_to(ROOT))
 main()

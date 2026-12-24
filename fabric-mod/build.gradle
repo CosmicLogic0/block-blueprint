@@ -24,7 +24,7 @@ sourceSets {
             if (project.findProperty('enablePreview') == 'true') srcDir 'src/preview/java'
             if (project.findProperty('enableKeys') == 'true') srcDir 'src/keys/java'
             // version-specific bits: src/compat/<group>/java (the newest group that is not newer than this Minecraft)
-            srcDir "src/compat/${project.findProperty('compat') ?: project.minecraft_version}/java"
+            srcDir "src/compat/${project.findProperty('compat') ?: project.minecraft_version.toString().tokenize('.').take(2).join('.')}/java"
             // the server part (shared builds / invites) and its network messages, client and server
             if (project.findProperty('enableNet') != 'false') { srcDir 'src/net/java'; srcDir 'src/netfabric/java' }
         }

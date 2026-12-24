@@ -6,7 +6,7 @@ plugins {
 }
 
 def mcv = project.minecraft_version
-def compat = project.findProperty('compat') ?: (mcv.startsWith('26.1') ? '26.1' : mcv)
+def compat = project.findProperty('compat') ?: mcv.tokenize('.').take(2).join('.')   // 26.4.1 uses the 26.4 helpers
 version = "${project.mod_version}+forge-${mcv}"
 group = 'dev.buildblueprint'
 base { archivesName = 'buildblueprint' }

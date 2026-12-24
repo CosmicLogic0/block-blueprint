@@ -20,6 +20,7 @@ public final class LastBlocks {
     private static final List<BlockPos> left = new ArrayList<>();
     private static int tick, lastCount = -1;
     private static long lastBar;
+    private static int saidCount = -1;
 
     /** Where the last blocks still go (empty when more than MAX are left). */
     public static List<BlockPos> left() { return left; }
@@ -28,7 +29,7 @@ public final class LastBlocks {
 
     private static void tick(Minecraft mc) {
         Session s = BuildBlueprintClient.SESSION;
-        if (mc.player == null || mc.level == null || !s.loaded() || !s.locked || !s.visible) { left.clear(); lastCount = -1; return; }
+        if (mc.player == null || mc.level == null || !s.loaded() || !s.locked || !s.visible || !Settings.sparkles) { left.clear(); lastCount = -1; return; }
         Blueprint bp = s.blueprint();
         if (++tick % 20 == 0) find(s, bp);
         if (left.isEmpty()) return;
@@ -40,8 +41,8 @@ public final class LastBlocks {
             mc.level.addParticle(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 0.5 + h, p.getZ() + 0.5, 0, 0.04, 0);
         }
         long now = System.currentTimeMillis();
-        if (Mc.screen() == null && now - lastBar > 4000) {
-            lastBar = now;
+        if (Mc.screen() == null && (left.size() != saidCount || now - lastBar > 30000)) {
+            lastBar = now; saidCount = left.size();
             BlockPos near = null; double best = Double.MAX_VALUE;
             for (BlockPos p : left) { double dx = p.getX() + 0.5 - mc.player.getX(), dy = p.getY() - mc.player.getY(), dz = p.getZ() + 0.5 - mc.player.getZ(), d = dx * dx + dy * dy + dz * dz; if (d < best) { best = d; near = p; } }
             BlockPos keep = Hint.pos;
@@ -56,12 +57,12 @@ public final class LastBlocks {
         left.clear();
         int vol = bp.sx * bp.sy * bp.sz;
         if (Materials.statusLength() != vol) return;
-        int n = 0;
+        int n = 0, max = Math.min(MAX, Math.max(3, Materials.totalBlocks() / 4));   // a tiny build doesn't sparkle from the first block
         for (int i = 0; i < vol; i++) {
             byte st = Materials.statusAt(i);
-            if (st == 1 || st == 3 || st == 4) { if (++n > MAX) { left.clear(); lastCount = n; return; } left.add(posOf(s, bp, i)); }
+            if (st == 1 || st == 3 || st == 4) { if (++n > max) { left.clear(); lastCount = n; return; } left.add(posOf(s, bp, i)); }
         }
-        if (n > 0 && lastCount > MAX) Chat.bar("Only " + n + " blocks left - look for the sparkles");
+        if (n > 0 && lastCount > max) Chat.bar("Only " + n + " blocks left - look for the sparkles");
         lastCount = n;
     }
 

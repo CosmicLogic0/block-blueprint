@@ -191,7 +191,7 @@ jobs:
       max-parallel: 8
       matrix:
         include:
-          - { mc: "26.4",    dir: fabric-mod,    run: 25, target: 25, type: release, gv: "26.4" }
+          - { mc: "26.4",    dir: fabric-mod,    run: 25, target: 25, type: release, gv: "26.4 26.4.1" }
           - { mc: "26.3",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.3" }
           - { mc: "26.2",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.2" }
           - { mc: "26.1",    dir: fabric-mod,    run: 25, target: 25, type: beta,    gv: "26.1 26.1.1 26.1.2" }
@@ -256,6 +256,8 @@ jobs:
           - { mc: "1.21.11", id: forge-1.21.11, loader: forge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.11" }
           - { mc: "1.21.10", id: neoforge-1.21.10, loader: neoforge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.10" }
           - { mc: "1.21.11", id: neoforge-1.21.11, loader: neoforge, dir: ports/forge, run: 21, target: 21, type: beta, gv: "1.21.11" }
+          - { mc: "26.4.1", id: neoforge-26.4.1, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.4.1" }
+          - { mc: "26.4.1", id: forge-26.4.1, loader: forge, kind: forge26, dir: ports/forge-26, run: 25, target: 25, type: beta, gv: "26.4.1" }
           - { mc: "26.4", id: neoforge-26.4, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.4" }
           - { mc: "26.4", id: forge-26.4, loader: forge, kind: forge26, dir: ports/forge-26, run: 25, target: 25, type: beta, gv: "26.4" }
           - { mc: "26.3", id: neoforge-26.3, loader: neoforge, kind: neo26, dir: ports/neoforge-26, run: 25, target: 25, type: beta, gv: "26.3" }

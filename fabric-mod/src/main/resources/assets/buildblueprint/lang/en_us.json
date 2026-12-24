@@ -14,5 +14,10 @@
   "key.buildblueprint.l_up": "Move up",
   "key.buildblueprint.m_down": "Move down",
   "key.buildblueprint.n_fast": "Hold: move 5 blocks (empty = Shift)",
-  "key.buildblueprint.o_shrink": "Hold: shrink copy box (empty = Alt)"
+  "key.buildblueprint.o_shrink": "Hold: shrink copy box (empty = Alt)",
+  "key.buildblueprint.p_ghosts": "Hide / show ghost blocks",
+  "key.buildblueprint.q_list": "Hide / show the corner list",
+  "key.buildblueprint.r_find": "Find the next block",
+  "key.buildblueprint.s_undo": "Undo move / turn (empty = Ctrl+Z)",
+  "key.buildblueprint.t_redo": "Redo move / turn (empty = Ctrl+Y)"
 }
