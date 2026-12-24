@@ -1,0 +1,1153 @@
+file	best	score	blocks
+m_abandoned_cities_city_skyscraper_base.nbt	trial_chambers/chamber/chamber_4	0.03	5149
+m_abandoned_cities_city_skyscraper_top.nbt		0.00	1390
+m_abandonedstructures_cottage1.nbt	spring/sulfur_spring_large_1	0.11	766
+m_abandonedstructures_factory1.nbt	bastion/treasure/ramparts/top_wall	0.01	1342
+m_abandonedstructures_piglinhouse.nbt	village/plains/houses/plains_library_1	0.16	587
+m_adamraichu_structures_graveyard_plains_main.nbt	village/plains/houses/plains_stable_2	0.24	256
+m_adamraichu_structures_graveyard_plains_right_side_house_1_structure.nbt	village/savanna/houses/savanna_butchers_shop_2	0.19	374
+m_adamraichu_structures_villager_graveyard_plains.nbt		0	522
+m_alekiships_unfinished_sloop_hut_birch.nbt	ancient_city/structures/small_statue	0.26	151
+m_arcade_cabinets_cabinet.nbt		0	24642
+m_battletowers_bamboo_lower_part.nbt		0.00	1965
+m_battletowers_bamboo_upper_part.nbt		0	1803
+m_battletowers_underground_bamboo_lower_part.nbt		0.00	2027
+m_battletowers_underground_bamboo_top_floor.nbt	village/desert/zombie/town_centers/desert_meeting_point_2	0.29	203
+m_battletowers_underground_bamboo_upper_part.nbt		0	1867
+m_betterendcities_end_city_base_roof.nbt	end_city/second_roof	0.34	296
+m_betterendcities_end_city_fat_tower_top.nbt	end_city/fat_tower_top	0.71	798
+m_betterendcities_end_city_second_floor_1.nbt	end_city/second_floor_1	0.88	289
+m_betterendcities_end_city_second_floor_2.nbt	end_city/second_floor_1	0.86	293
+m_betterendcities_end_city_second_roof.nbt	end_city/third_roof	0.44	356
+m_betterendcities_end_city_ship.nbt		0.00	2172
+m_betterendcities_end_city_third_floor_1.nbt	end_city/third_floor_1	0.93	363
+m_betterendcities_end_city_third_floor_2.nbt	end_city/third_floor_2	0.79	394
+m_betterendcities_end_city_third_roof.nbt	end_city/fat_tower_top	0.23	440
+m_betterendcities_end_city_tower_top.nbt	village/taiga/houses/taiga_cartographer_house_1	0.09	279
+m_betteroverworld_better_desert_temple_surface_temple.nbt		0	34835
+m_betteroverworld_better_jungle_temple_temple.nbt		0	28978
+m_betteroverworld_camp.nbt		0.00	737
+m_betteroverworld_desert_house0.nbt	ancient_city/structures/barracks	0.19	1137
+m_betteroverworld_desert_structure2.nbt	village/taiga/zombie/town_centers/taiga_meeting_point_2	0.07	150
+m_betteroverworld_iglo0.nbt		0.00	674
+m_betteroverworld_pillager_village_barrack.nbt	ancient_city/structures/barracks	0.10	1013
+m_betteroverworld_pillager_village_big_house0.nbt	woodland_mansion/entrance	0.09	1120
+m_betteroverworld_pillager_village_big_house1.nbt		0.00	1181
+m_betteroverworld_pillager_village_big_house2.nbt		0.00	691
+m_betteroverworld_pillager_village_house1.nbt	village/snowy/houses/snowy_tool_smith_1	0.46	210
+m_betteroverworld_pillager_village_house2.nbt	village/snowy/houses/snowy_tannery_1	0.41	265
+m_betteroverworld_pillager_village_house3.nbt	village/snowy/houses/snowy_weapon_smith_1	0.41	281
+m_betteroverworld_pillager_village_house5.nbt	village/snowy/houses/snowy_cartographer_house_1	0.33	294
+m_betteroverworld_pillager_village_house_0.nbt		0.00	238
+m_betteroverworld_pillager_village_small_barrack.nbt	ancient_city/walls/intact_horizontal_wall_1	0.04	831
+m_betteroverworld_swamp_house0.nbt	ancient_city/walls/ruined_corner_wall_1	0.01	1043
+m_bieluuus_hard_dungeons_village_desert_houses_desert_large_farm_1.nbt	village/desert/houses/desert_large_farm_1	1.00	334
+m_biome_houses_abandoned_snowy_house1.nbt	village/savanna/houses/savanna_shepherd_1	0.18	649
+m_biome_houses_abandoned_snowy_house_1.nbt	village/savanna/houses/savanna_shepherd_1	0.21	595
+m_biome_houses_desert_house.nbt	woodland_mansion/2x2_a1	0.12	829
+m_biome_houses_jungle_house.nbt	bastion/treasure/bases/lava_basin	0.01	1566
+m_biome_houses_junglehouse1.nbt	ancient_city/walls/ruined_corner_wall_1	0.01	1314
+m_biome_houses_plains_house.nbt	village/plains/houses/plains_library_1	0.13	622
+m_biome_houses_savanna_house1.nbt	ancient_city/structures/barracks	0.02	1216
+m_biome_houses_snowy_house.nbt	village/savanna/houses/savanna_shepherd_1	0.17	680
+m_biome_houses_snowy_house1.nbt	village/savanna/houses/savanna_shepherd_1	0.18	679
+m_biome_houses_snowy_igloo.nbt		0.00	906
+m_biome_houses_spruce_house.nbt	ancient_city/structures/chamber_1	0.04	846
+m_biome_houses_taiga_house.nbt	bastion/treasure/bases/lava_basin	0.01	1270
+m_border_guard_tower.nbt		0.00	335
+m_bygone_nether_portlet_dock_crane.nbt		0	153
+m_carpets_random_stuff_tower.nbt	trial_chambers/chamber/slanted/quadrant_3	0.04	283
+m_carpets_random_stuff_tower2.nbt	trial_chambers/chamber/slanted/quadrant_2	0.05	441
+m_carpets_random_stuff_tower3.nbt		0.00	264
+m_carpetskyadditionsreborn_desert_pyramid.nbt		0	1475
+m_cazuelas_additions_blue_dungeon.nbt		0	1488
+m_cazuelas_additions_mushroom_house_1.nbt		0.00	1081
+m_cf_structures_boat_greg_1.nbt		0	1370
+m_cf_structures_boat_greg_2.nbt		0	1347
+m_cf_structures_boat_greg_3.nbt		0	1369
+m_cf_structures_boat_greg_4.nbt		0	1349
+m_cf_structures_boat_gurg_full_1.nbt		0	2024
+m_cf_structures_boat_gurg_full_2.nbt		0	2016
+m_cf_structures_boat_gurg_full_3.nbt		0	2016
+m_cf_structures_boat_gurg_low_1.nbt		0	2020
+m_cf_structures_boat_gurg_low_2.nbt		0	2021
+m_cf_structures_boat_gurg_low_3.nbt		0	2022
+m_cf_structures_boat_gurg_med_1.nbt		0	2019
+m_cf_structures_boat_gurg_med_2.nbt		0	2022
+m_cf_structures_boat_gurg_med_3.nbt		0	2023
+m_cf_structures_fire_tower_big.nbt		0	1044
+m_cf_structures_fire_tower_burned_half.nbt	abandoned_camp/camp/sparse_jungle/campsite_sparse_jungle_1	0.04	260
+m_cf_structures_fire_tower_small.nbt		0.00	834
+m_cf_structures_med_georg_1.nbt		0.00	2518
+m_cf_structures_med_georg_1_loos.nbt		0.00	2476
+m_cf_structures_med_georg_2.nbt		0.00	2518
+m_cf_structures_med_georg_2_loos.nbt		0.00	2477
+m_cf_structures_med_georg_3.nbt		0.00	2520
+m_cf_structures_med_georg_3_loos.nbt		0.00	2478
+m_cf_structures_mill_1_barroom.nbt	woodland_mansion/2x2_a1	0.19	1146
+m_cf_structures_mill_1_eatrooms.nbt	woodland_mansion/2x2_a1	0.19	1088
+m_cf_structures_mill_1_living.nbt	woodland_mansion/2x2_a1	0.20	1084
+m_cf_structures_mill_1_lost.nbt	woodland_mansion/2x2_a1	0.21	1098
+m_cf_structures_mill_2_bedroomd.nbt	village/snowy/houses/snowy_masons_house_2	0.07	583
+m_cf_structures_mill_2_lost.nbt	village/snowy/houses/snowy_masons_house_2	0.06	609
+m_cf_structures_mill_2_necromancy.nbt	village/snowy/houses/snowy_masons_house_2	0.06	614
+m_cf_structures_mill_2_office.nbt	village/snowy/houses/snowy_masons_house_2	0.07	575
+m_cf_structures_mill_base_1.nbt		0.00	3787
+m_cf_structures_mill_base_2.nbt		0.00	3798
+m_cf_structures_mill_base_2s.nbt		0.00	3776
+m_cf_structures_puzzle_box_golem1.nbt		0	1958
+m_cf_structures_trader_house_1.nbt	shipwreck/sideways_backhalf	0.07	529
+m_cf_structures_trader_house_2.nbt	shipwreck/rightsideup_backhalf	0.07	503
+m_cf_structures_trader_house_3.nbt	shipwreck/sideways_backhalf	0.07	502
+m_cf_structures_trader_house_lost.nbt	shipwreck/sideways_backhalf	0.07	525
+m_cheks_mint_structures_village_desert_houses_desert_fisher_1.nbt	village/desert/houses/desert_fisher_1	0.61	268
+m_cheks_mint_structures_village_desert_houses_desert_large_farm_1.nbt	village/desert/houses/desert_large_farm_1	0.90	329
+m_cheks_mint_structures_village_desert_houses_desert_mason_1.nbt	village/desert/houses/desert_mason_1	0.72	199
+m_cheks_mint_structures_village_plains_houses_plains_large_farm_1.nbt	village/plains/houses/plains_large_farm_1	0.72	190
+m_cheks_mint_structures_village_savanna_houses_savanna_butchers_shop_1.nbt	village/savanna/houses/savanna_butchers_shop_1	0.40	321
+m_cheks_mint_structures_village_savanna_houses_savanna_butchers_shop_2.nbt	village/savanna/houses/savanna_butchers_shop_2	0.58	387
+m_cheks_mint_structures_village_savanna_houses_savanna_large_farm_1.nbt	village/savanna/houses/savanna_large_farm_1	0.77	192
+m_cheks_mint_structures_village_savanna_houses_savanna_mason_1.nbt	village/savanna/houses/savanna_mason_1	0.43	312
+m_clutter_and_homes_classic_abode_3.nbt	bastion/treasure/bases/lava_basin	0.01	2433
+m_clutter_and_homes_classic_abode_4.nbt	ancient_city/structures/barracks	0.08	1901
+m_clutter_and_homes_classic_abode_5.nbt		0	5060
+m_clutter_and_homes_crimson_house_1.nbt	village/plains/houses/plains_library_1	0.24	757
+m_clutter_and_homes_crimson_house_2.nbt	village/plains/houses/plains_medium_house_1	0.14	633
+m_clutter_and_homes_crimson_house_3.nbt		0.00	404
+m_clutter_and_homes_crimson_house_4.nbt		0.00	898
+m_clutter_and_homes_crimson_house_5.nbt	village/taiga/houses/taiga_temple_1	0.06	461
+m_clutter_and_homes_desert_ruins2.nbt	village/desert/houses/desert_temple_2	0.34	249
+m_clutter_and_homes_desert_ruins4.nbt	village/desert/houses/desert_large_farm_1	0.40	236
+m_clutter_and_homes_desert_ruins5.nbt	village/desert/houses/desert_large_farm_1	0.31	219
+m_clutter_and_homes_frame_work1.nbt	abandoned_camp/camp/swamp/campsite_swamp_4	0.26	250
+m_clutter_and_homes_frame_work2.nbt	village/savanna/houses/savanna_animal_pen_3	0.23	197
+m_clutter_and_homes_high_1.nbt		0	1594
+m_clutter_and_homes_high_2.nbt	village/plains/houses/plains_butcher_shop_2	0.12	483
+m_clutter_and_homes_high_3.nbt		0	979
+m_clutter_and_homes_high_4.nbt		0	2413
+m_clutter_and_homes_home1.nbt	ancient_city/structures/chamber_1	0.07	706
+m_clutter_and_homes_home2.nbt	woodland_mansion/2x2_a2	0.11	731
+m_clutter_and_homes_home3.nbt	trail_ruins/buildings/large_room_5	0.04	922
+m_clutter_and_homes_home4.nbt	ancient_city/walls/ruined_corner_wall_1	0.01	1440
+m_clutter_and_homes_home5.nbt	village/snowy/houses/snowy_tool_smith_1	0.24	267
+m_clutter_and_homes_lost10.nbt	village/savanna/houses/savanna_large_farm_1	0.18	225
+m_clutter_and_homes_lost16.nbt		0.00	383
+m_clutter_and_homes_lost18.nbt	ancient_city/structures/chamber_2	0.15	312
+m_clutter_and_homes_lost19.nbt	village/plains/zombie/houses/plains_stable_1	0.06	287
+m_clutter_and_homes_lost20.nbt	village/desert/houses/desert_butcher_shop_1	0.23	162
+m_clutter_and_homes_lost21.nbt	woodland_mansion/1x2_a7	0.18	270
+m_clutter_and_homes_lost22.nbt	village/plains/houses/plains_tool_smith_1	0.16	184
+m_clutter_and_homes_lost23.nbt	village/taiga/houses/taiga_butcher_shop_1	0.14	307
+m_clutter_and_homes_lost25.nbt	village/desert/houses/desert_cartographer_house_1	0.27	197
+m_clutter_and_homes_lost6.nbt	village/plains/houses/plains_big_house_1	0.30	394
+m_clutter_and_homes_lost9.nbt	village/taiga/houses/taiga_shepherds_house_1	0.19	250
+m_clutter_and_homes_resting_site_6.nbt	village/savanna/houses/savanna_medium_house_2	0.14	232
+m_clutter_and_homes_ruins14.nbt	village/decays/grass_16x16	0.34	413
+m_clutter_and_homes_ruins4.nbt	woodland_mansion/1x1_b5	0.13	180
+m_clutter_and_homes_ruins6.nbt	village/savanna/houses/savanna_animal_pen_3	0.30	182
+m_clutter_and_homes_ruins7.nbt	woodland_mansion/2x2_a2	0.05	419
+m_clutter_and_homes_ruins8.nbt	village/taiga/houses/taiga_masons_house_1	0.18	242
+m_clutter_and_homes_ruins9.nbt	shipwreck/rightsideup_fronthalf	0.01	439
+m_clutter_and_homes_swamp_shack_1.nbt	village/plains/houses/plains_big_house_1	0.21	242
+m_clutter_and_homes_swamp_shack_2.nbt	village/plains/houses/plains_big_house_1	0.15	380
+m_clutter_and_homes_swamp_shack_3.nbt	village/plains/houses/plains_library_1	0.04	642
+m_clutter_and_homes_swamp_shack_4.nbt	village/plains/houses/plains_big_house_1	0.28	269
+m_clutter_and_homes_tu0_castle.nbt		0	6446
+m_clutter_and_homes_tu0_lighthouse.nbt	ancient_city/city_center/walls/top_right_corner	0.04	675
+m_clutter_and_homes_tu0_villa.nbt		0	4261
+m_clutter_and_homes_tu0_villa_1.nbt		0	3698
+m_clutter_and_homes_tu19_castle.nbt		0	99014
+m_clutter_and_homes_tu19_castle_small.nbt		0	42826
+m_clutter_and_homes_tu19_donan_castle.nbt		0	38414
+m_clutter_and_homes_tu19_forest_cottage.nbt	village/plains/houses/plains_stable_1	0.20	420
+m_clutter_and_homes_tu19_lighthouse.nbt		0	1798
+m_clutter_and_homes_tu5_town.nbt		0	3845
+m_clutter_and_homes_tu9_castle.nbt		0	17694
+m_clutter_and_homes_tu9_cottage.nbt	village/plains/houses/plains_butcher_shop_1	0.26	386
+m_clutter_and_homes_tu9_tower.nbt	bastion/treasure/extensions/fire_room	0.26	446
+m_clutter_and_homes_underground_camp_1.nbt	village/plains/houses/plains_meeting_point_4	0.07	275
+m_clutter_and_homes_underground_camp_2.nbt	village/desert/town_centers/desert_meeting_point_3	0.06	428
+m_clutter_and_homes_underground_camp_3.nbt	ancient_city/structures/chamber_2	0.18	299
+m_cobblemon_cities_structures_houses_1x1_bamboo.nbt	abandoned_camp/camp/sparse_jungle/campsite_sparse_jungle_2	0.05	294
+m_cobblemon_cities_structures_houses_azalea_1x1_well.nbt	trial_chambers/hallway/encounter_3	0.05	1500
+m_cobblemon_cities_structures_houses_azalea_2x2_well.nbt		0	9715
+m_cobblemon_cities_structures_houses_fuchsia_1x1_display.nbt	abandoned_camp/camp/sparse_jungle/campsite_sparse_jungle_2	0.10	192
+m_cobblemon_cities_structures_houses_fuchsia_1x1_display_2.nbt	village/savanna/houses/savanna_shepherd_1	0.13	302
+m_cobblemon_cities_structures_houses_fuchsia_1x1_display_4.nbt	abandoned_camp/camp/sparse_jungle/campsite_sparse_jungle_2	0.04	207
+m_cobblemon_cities_structures_houses_fuchsia_2x1_display_1.nbt		0	611
+m_cobblemon_cities_structures_houses_new_bark_1x1_wind.nbt		0.00	237
+m_cobblemon_nit_integration_fortress_pokeball_forge.nbt	underwater_ruin/big_mossy_3	0.19	488
+m_collapsing_skies_altar.nbt		0.00	1608
+m_collapsing_skies_altar_front.nbt		0.00	780
+m_collapsing_skies_altar_front_2.nbt		0.00	788
+m_collapsing_skies_citadel.nbt		0	4881
+m_combat_structures_spruce_villager_ship.nbt		0	4364
+m_combat_structures_towerruin.nbt		0	1456
+m_combat_structures_tudor_dungeon.nbt		0	20546
+m_combat_structures_withercastlefrontleftportico.nbt	spring/sulfur_spring_medium_2	0.07	652
+m_combat_structures_withercastlefrontportico.nbt		0	709
+m_combat_structures_withercastlefrontrightportico.nbt	trial_chambers/hallway/lower_hallway_connector	0.00	578
+m_combat_structures_withercastleleftarchway.nbt	trial_chambers/chamber/addon/full_stacked_walkway	0.06	852
+m_combat_structures_withercastleleftporch.nbt	trail_ruins/roads/long_road_end	0.08	225
+m_combat_structures_withercastlerearhall.nbt	trial_chambers/chamber/eruption/slice_1	0.09	556
+m_combat_structures_withercastlerearroom.nbt	bastion/treasure/ramparts/bottom_wall_0	0.19	2579
+m_combat_structures_withercastlerightroom.nbt		0	5812
+m_combat_structures_withercastlerightwing.nbt		0.00	1269
+m_cozy_survival_house_survivalhouse.nbt	bastion/hoglin_stable/ramparts/ramparts_3	0.04	1309
+m_cozystructures_coffee_shop.nbt	ancient_city/structures/chamber_1	0.03	835
+m_craft_defense_w42.nbt	pillager_outpost/watchtower	0.00	1770
+m_crops_n_corpses_house_mailbox.nbt	village/savanna/houses/savanna_weaponsmith_1	0.28	212
+m_crops_n_corpses_house_pool.nbt	village/savanna/houses/savanna_tool_smith_1	0.20	233
+m_cs_towers_abandoned_swamp_tower.nbt	pillager_outpost/watchtower	0.00	1039
+m_cs_towers_abandoned_tower.nbt		0.00	2829
+m_cs_towers_great_desert_tower.nbt		0	18406
+m_cs_towers_small_desert_tower.nbt	village/plains/houses/plains_temple_4	0.31	407
+m_cs_towers_small_ice_tower.nbt	village/plains/houses/plains_temple_4	0.01	328
+m_cs_towers_small_nether_tower.nbt	village/plains/houses/plains_temple_4	0.31	418
+m_cube_infection_hypotenuse_afragmentoftheroyalmines.nbt	bastion/treasure/bases/centers/center_2	0.23	210
+m_cube_infection_hypotenuse_fragmentofthetemple.nbt	village/desert/houses/desert_cartographer_house_1	0.18	177
+m_damascus_damascusruins1.nbt		0.00	928
+m_desert_pyramid_trial_desert_pyramid.nbt		0	5840
+m_desert_pyramid_trial_desert_pyramid_2.nbt		0	5508
+m_desert_pyramid_trial_desert_pyramid_3.nbt		0	5705
+m_desert_pyramid_trial_desert_pyramid_4.nbt		0	5464
+m_deserts_bounty_sphinx.nbt	village/plains/houses/plains_library_1	0.15	611
+m_diamond_gear_plus_my_castle.nbt	bastion/hoglin_stable/stairs/stairs_3_1	0.11	574
+m_dimensions_dungeons_d_o01.nbt	village/taiga/houses/taiga_small_house_1	0.32	219
+m_dimensions_dungeons_d_o05.nbt	village/taiga/zombie/houses/taiga_medium_house_2	0.20	316
+m_dimensions_dungeons_d_o06.nbt	village/plains/houses/plains_small_house_8	0.25	340
+m_dimensions_dungeons_dar_oak_house_small.nbt	village/taiga/houses/taiga_small_house_1	0.29	193
+m_dimensions_dungeons_dark_oak_01.nbt		0.00	2110
+m_dimensions_dungeons_goblin_dark_oak_armorer.nbt	woodland_mansion/2x2_a1	0.08	959
+m_dimensions_dungeons_goblin_dark_oak_brewer.nbt	village/plains/houses/plains_medium_house_1	0.15	736
+m_dimensions_dungeons_goblin_dark_oak_house.nbt	village/savanna/houses/savanna_animal_pen_2	0.32	504
+m_dimensions_dungeons_goblin_dark_oak_toolsmith.nbt	woodland_mansion/2x2_a1	0.08	1245
+m_dimensions_dungeons_goblin_dark_oak_weaponsmith.nbt	spring/sulfur_spring_extra_large_1	0.05	1241
+m_dimensions_dungeons_huge.nbt		0	1214
+m_dimensions_dungeons_medium.nbt		0	644
+m_dimensions_dungeons_tower_dungeon.nbt	pillager_outpost/watchtower	0.18	1166
+m_end_expanse_citadel_archive.nbt	village/desert/houses/desert_weaponsmith_1	0.34	195
+m_end_expanse_citadel_loot_vault.nbt	village/desert/houses/desert_weaponsmith_1	0.34	229
+m_end_expanse_citadel_puzzle_vault.nbt	village/desert/houses/desert_temple_1	0.33	355
+m_enhancer_mod_badlands_outpost_badlands_church_1.nbt	village/taiga/houses/taiga_temple_1	0.17	538
+m_enhancer_mod_badlands_outpost_badlands_church_1_chest.nbt	village/taiga/houses/taiga_temple_1	0.17	529
+m_enhancer_mod_badlands_outpost_badlands_church_2.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.18	224
+m_enhancer_mod_badlands_outpost_badlands_church_2_chest.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.18	230
+m_enhancer_mod_badlands_outpost_badlands_church_3.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.18	214
+m_enhancer_mod_badlands_outpost_badlands_church_3_chest.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.18	211
+m_faerithia_elven_ruins_2.nbt	ancient_city/structures/small_statue	0.34	169
+m_faerithia_witch_hut.nbt	village/plains/zombie/houses/plains_small_house_5	0.30	284
+m_fierros_world_stonevillage_houses_residence_small_house1.nbt	village/plains/houses/plains_small_house_5	0.06	560
+m_fierros_world_stonevillage_houses_residence_small_house2.nbt	village/savanna/houses/savanna_weaponsmith_2	0.11	472
+m_fierros_world_stonevillage_houses_residence_small_house3.nbt	village/plains/houses/plains_weaponsmith_1	0.12	457
+m_fierros_world_stonevillage_houses_residence_small_house4.nbt	village/plains/houses/plains_weaponsmith_1	0.11	419
+m_fierros_world_stonevillage_houses_residence_small_house5.nbt	village/plains/houses/plains_small_house_5	0.08	522
+m_fierros_world_stonevillage_houses_residence_small_house6.nbt	village/plains/houses/plains_weaponsmith_1	0.09	433
+m_fierros_world_stonevillage_houses_residence_small_house7.nbt	village/plains/houses/plains_weaponsmith_1	0.10	477
+m_fierros_world_stonevillage_houses_residence_small_house8.nbt	village/plains/houses/plains_weaponsmith_1	0.11	462
+m_fierros_world_stonevillage_houses_residence_small_house9.nbt	village/plains/houses/plains_small_house_5	0.05	565
+m_fight_styles_fightstyleslostrepair.nbt	village/desert/houses/desert_library_1	0.42	220
+m_friday_the_13th_jason_voorhees_large_spruce_cabin.nbt		0.00	1576
+m_goecia_forgotten_rites_exorcist_tower_top.nbt		0	603
+m_goecia_forgotten_rites_purple_hot_air_balloon.nbt		0.00	762
+m_goecia_forgotten_rites_sandstone_portal.nbt		0	7755
+m_goecia_forgotten_rites_villagercastle.nbt		0	12324
+m_gun_and_adventure_igapqs_datapacks_city_apartment_1_1.nbt		0	3254
+m_gun_and_adventure_igapqs_datapacks_city_apartment_1_2.nbt		0	3855
+m_gun_and_adventure_igapqs_datapacks_city_apartment_1_3.nbt		0	3171
+m_gun_and_adventure_igapqs_datapacks_city_apartment_1_4.nbt		0	3986
+m_gun_and_adventure_igapqs_datapacks_city_apartment_2_1.nbt		0	9414
+m_gun_and_adventure_igapqs_datapacks_city_apartment_2_2.nbt		0	1711
+m_gun_and_adventure_igapqs_datapacks_city_apartment_2_3.nbt	ancient_city/city_center/walls/bottom_right_corner	0.09	1261
+m_gun_and_adventure_igapqs_datapacks_city_apartment_2_park.nbt		0.00	303
+m_gun_and_adventure_igapqs_datapacks_city_apartment_3_1.nbt		0	2005
+m_gun_and_adventure_igapqs_datapacks_city_apartment_3_2.nbt		0	5014
+m_gun_and_adventure_igapqs_datapacks_city_apartment_3_3.nbt		0.00	1770
+m_gun_and_adventure_igapqs_datapacks_city_apartment_3_corr.nbt		0	1263
+m_gun_and_adventure_igapqs_datapacks_city_apartment_4_1.nbt		0	10333
+m_gun_and_adventure_igapqs_datapacks_city_apartment_5_1.nbt		0.00	4819
+m_gun_and_adventure_igapqs_datapacks_city_feature_helicopter.nbt		0.00	175
+m_gun_and_adventure_igapqs_datapacks_city_mall_1.nbt		0	10300
+m_gun_and_adventure_igapqs_datapacks_city_mall_2.nbt		0	2299
+m_gun_and_adventure_igapqs_datapacks_city_park_1.nbt		0	4558
+m_gun_and_adventure_igapqs_datapacks_city_road_straight_2.nbt		0	1117
+m_gun_and_adventure_igapqs_datapacks_city_stop_1.nbt		0.00	859
+m_gun_and_adventure_igapqs_datapacks_cloudisland_cloudisland1.nbt		0	968
+m_gun_and_adventure_igapqs_datapacks_cloudisland_cloudisland2.nbt		0	2145
+m_gun_and_adventure_igapqs_datapacks_colosseum_colosseum_ne.nbt		0	5447
+m_gun_and_adventure_igapqs_datapacks_garden.nbt	ancient_city/walls/ruined_corner_wall_1	0.03	1175
+m_gun_and_adventure_igapqs_datapacks_palace.nbt		0	84818
+m_gun_and_adventure_igapqs_datapacks_pavilion.nbt	village/plains/houses/plains_small_house_2	0.21	253
+m_gun_and_adventure_igapqs_datapacks_skylord.nbt		0	512
+m_gun_and_adventure_igapqs_datapacks_zhouse0.nbt	village/plains/houses/plains_armorer_house_1	0.31	298
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab1_0.nbt	woodland_mansion/2x2_a1	0.08	630
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2.nbt	woodland_mansion/2x2_a1	0.06	593
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_2.nbt	woodland_mansion/2x2_a1	0.06	624
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_3.nbt	woodland_mansion/2x2_a1	0.06	663
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_4.nbt	woodland_mansion/2x2_a1	0.06	672
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_5.nbt	woodland_mansion/2x2_a1	0.06	631
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_6.nbt	woodland_mansion/2x2_a1	0.06	692
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab2_7.nbt	woodland_mansion/2x2_a1	0.06	661
+m_gun_and_adventure_igapqs_datapacks_zlab_zlab3_0.nbt	woodland_mansion/2x2_a1	0.06	636
+m_gye_structures_abandonedchurch.nbt		0	1134
+m_gye_structures_abandonedchurch3.nbt	village/plains/houses/plains_meeting_point_4	0.10	296
+m_gye_structures_agua_interior.nbt	bastion/treasure/corners/bottom/corner_0	0.16	288
+m_gye_structures_agua_interior2.nbt	bastion/treasure/corners/bottom/corner_0	0.12	266
+m_gye_structures_agua_interior3.nbt	bastion/treasure/corners/bottom/corner_0	0.07	178
+m_gye_structures_big_cave_room1.nbt	spring/sulfur_spring_large_1	0.09	1208
+m_gye_structures_big_cave_room_interior.nbt	village/savanna/houses/savanna_shepherd_1	0.02	417
+m_gye_structures_big_cave_room_interior2.nbt	village/taiga/houses/taiga_temple_1	0.15	343
+m_gye_structures_camp2.nbt	village/plains/zombie/town_centers/plains_meeting_point_3	0.07	199
+m_gye_structures_camp3.nbt		0.00	344
+m_gye_structures_camp4.nbt		0	550
+m_gye_structures_camp5.nbt		0	1124
+m_gye_structures_casa.nbt	ruined_portal/portal_8	0.02	154
+m_gye_structures_casa2.nbt	village/snowy/houses/snowy_masons_house_1	0.08	261
+m_gye_structures_casa3.nbt	abandoned_camp/camp/swamp/campsite_swamp_1	0.11	346
+m_gye_structures_casa4.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.13	354
+m_gye_structures_casa5.nbt	woodland_mansion/2x2_a4	0.07	629
+m_gye_structures_castle_garden3.nbt		0.00	154
+m_gye_structures_castle_garden4.nbt	bastion/units/center_pieces/center_0	0.09	156
+m_gye_structures_castle_roof2.nbt	ruined_portal/portal_8	0.00	153
+m_gye_structures_castle_roof3.nbt	shipwreck/sideways_backhalf_degraded	0.09	238
+m_gye_structures_castle_room2.nbt	village/snowy/houses/snowy_cartographer_house_1	0.23	213
+m_gye_structures_castle_tower.nbt		0	553
+m_gye_structures_castle_tower2.nbt	woodland_mansion/1x1_b1	0.17	221
+m_gye_structures_castle_tower3.nbt	woodland_mansion/1x1_as1	0.29	200
+m_gye_structures_castle_wall.nbt		0	282
+m_gye_structures_castle_wall3.nbt		0	892
+m_gye_structures_castle_wallend.nbt	village/desert/zombie/houses/desert_small_house_6	0.20	219
+m_gye_structures_cat_town_hall.nbt	spring/sulfur_spring_large_2	0.33	643
+m_gye_structures_cave_room14.nbt	village/snowy/houses/snowy_small_house_3	0.29	153
+m_gye_structures_cave_room15.nbt	village/snowy/houses/snowy_shepherds_house_1	0.37	171
+m_gye_structures_center_piece6.nbt		0.00	226
+m_gye_structures_chanterelle_huge1.nbt	ancient_city/structures/barracks	0.05	1155
+m_gye_structures_chanterelle_huge2.nbt	ancient_city/structures/barracks	0.10	2027
+m_gye_structures_chanterelle_huge3.nbt	ancient_city/structures/barracks	0.01	985
+m_gye_structures_chanterelle_huge4.nbt	ancient_city/structures/barracks	0.12	1194
+m_gye_structures_chanterelle_huge5.nbt	ancient_city/structures/barracks	0.03	1054
+m_gye_structures_chanterelle_huge6.nbt		0.00	1094
+m_gye_structures_chanterelle_interior.nbt	abandoned_camp/tent/swamp/tent_swamp_6	0.07	231
+m_gye_structures_chanterelle_interior10.nbt	village/snowy/houses/snowy_tool_smith_1	0.09	230
+m_gye_structures_chanterelle_interior11.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.09	204
+m_gye_structures_chanterelle_interior12.nbt	village/snowy/houses/snowy_cartographer_house_1	0.06	224
+m_gye_structures_chanterelle_interior2.nbt	village/snowy/houses/snowy_tool_smith_1	0.13	253
+m_gye_structures_chanterelle_interior3.nbt	village/snowy/houses/snowy_cartographer_house_1	0.09	234
+m_gye_structures_chanterelle_interior4.nbt	village/snowy/houses/snowy_cartographer_house_1	0.04	222
+m_gye_structures_chanterelle_interior5.nbt	village/snowy/houses/snowy_fletcher_house_1	0.11	236
+m_gye_structures_chanterelle_interior6.nbt	abandoned_camp/tent/swamp/tent_swamp_6	0.06	240
+m_gye_structures_chanterelle_interior7.nbt	abandoned_camp/tent/swamp/tent_swamp_6	0.05	216
+m_gye_structures_chanterelle_interior8.nbt	village/snowy/houses/snowy_cartographer_house_1	0.05	210
+m_gye_structures_chanterelle_interior9.nbt	village/snowy/houses/snowy_tool_smith_1	0.10	240
+m_gye_structures_chanterelle_interior_moss.nbt	village/snowy/houses/snowy_masons_house_1	0.03	356
+m_gye_structures_chanterelle_interior_moss2.nbt	village/snowy/houses/snowy_masons_house_1	0.03	355
+m_gye_structures_chanterelle_interior_moss3.nbt	village/plains/houses/plains_weaponsmith_1	0.06	343
+m_gye_structures_chanterelle_interior_moss4.nbt	village/plains/zombie/houses/plains_small_house_5	0.05	319
+m_gye_structures_chanterelle_medium_interior.nbt	village/savanna/houses/savanna_butchers_shop_1	0.05	396
+m_gye_structures_chanterelle_medium_interior2.nbt	village/plains/houses/plains_small_house_5	0.07	439
+m_gye_structures_chanterelle_medium_interior3.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.04	362
+m_gye_structures_chanterelle_medium_interior4.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.06	358
+m_gye_structures_cobblestone_village10.nbt		0	1046
+m_gye_structures_cobblestone_village11.nbt		0	1159
+m_heavenguardian_statue_worldgen_heavenguardian.nbt		0	24282
+m_hidrismos_portalruina5.nbt	village/taiga/houses/taiga_temple_1	0.19	439
+m_hidrismos_ruina1.nbt	bastion/treasure/extensions/fire_room	0.10	434
+m_hidrismos_s2.nbt	spring/sulfur_spring_medium_1	0.15	442
+m_hidrismos_toredabatalha.nbt		0.00	12912
+m_humanoid_villagers_igloo_bottom.nbt	igloo/bottom	1.00	180
+m_hz_unbreakable_babylonian_mansion.nbt		0.00	5189
+m_hz_unbreakable_buried_library_1.nbt		0	6416
+m_hz_unbreakable_buried_library_2.nbt		0	6752
+m_hz_unbreakable_nether_portal_left.nbt		0	1432
+m_hz_unbreakable_nether_portal_middle.nbt		0	2394
+m_hz_unbreakable_nether_portal_right.nbt		0	1432
+m_hz_unbreakable_norman_castle.nbt		0	5649
+m_hz_unbreakable_qin_fortress.nbt		0	4938
+m_hz_unbreakable_sand_castle_1.nbt		0	4752
+m_hz_unbreakable_sand_castle_2.nbt		0	4986
+m_i_am_steve_twinkiebird_3.nbt	village/snowy/houses/snowy_temple_1	0.01	363
+m_i_am_steve_twinkiebird_stevetower2.nbt	village/snowy/houses/snowy_temple_1	0.01	364
+m_illusioners_keep_illusioner_tower.nbt	village/taiga/zombie/houses/taiga_medium_house_3	0.14	282
+m_instant_structures_ironfarm.nbt	bastion/treasure/corners/bottom/corner_0	0.00	190
+m_java_expanded_abandoned_outpost.nbt		0	1273
+m_jungle_villages_village_conn_farm.nbt		0	708
+m_jungle_villages_village_conn_lookout.nbt		0	593
+m_karalisb_rimi_un_maxima_maxima.nbt		0.00	3994
+m_karalisb_rimi_un_maxima_rimi.nbt		0.00	4707
+m_kogtyv_tav_desert_pyramid_big_rooms_pieuntra2_room_6_chaotiq_3.nbt	village/taiga/houses/taiga_medium_house_3	0.10	342
+m_kogtyv_tav_desert_pyramid_big_rooms_pieuntra3_room_5_chaotiq_1.nbt	village/desert/houses/desert_temple_1	0.11	525
+m_kogtyv_tav_desert_pyramid_big_rooms_pieuntra3_room_5_chaotiq_2.nbt	village/desert/houses/desert_temple_1	0.12	481
+m_kogtyv_tav_desert_pyramid_big_rooms_pieuntra3_room_5_chaotiq_3.nbt	village/desert/houses/desert_temple_1	0.11	525
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_a_spawner_1.nbt	village/plains/houses/plains_weaponsmith_1	0.29	410
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_a_spawner_2.nbt	village/plains/houses/plains_weaponsmith_1	0.31	405
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_a_spawner_3.nbt	village/desert/houses/desert_temple_1	0.31	427
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_a_woodstorage_1.nbt	village/plains/houses/plains_weaponsmith_1	0.31	480
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_chaotiq_1.nbt	village/desert/houses/desert_weaponsmith_1	0.38	273
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_chaotiq_2.nbt	village/desert/houses/desert_weaponsmith_1	0.36	288
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_chaotiq_3.nbt	village/desert/houses/desert_weaponsmith_1	0.42	288
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_chaotiq_4.nbt	village/desert/houses/desert_weaponsmith_1	0.38	273
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_conundrum_1.nbt	village/desert/houses/desert_weaponsmith_1	0.37	323
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_conundrum_2.nbt	village/desert/houses/desert_weaponsmith_1	0.38	320
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_conundrum_3.nbt	village/desert/houses/desert_weaponsmith_1	0.42	291
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_spawner_1.nbt	village/desert/houses/desert_weaponsmith_1	0.31	258
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_spawner_2.nbt	village/desert/houses/desert_weaponsmith_1	0.35	271
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_spawner_3.nbt	village/desert/houses/desert_weaponsmith_1	0.39	264
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_b_woodstorage_1.nbt	village/plains/houses/plains_weaponsmith_1	0.37	311
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_chaotiq_1.nbt		0	523
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_chaotiq_2.nbt		0	499
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_chaotiq_3.nbt		0	521
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_chaotiq_4.nbt		0	489
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_conundrum_1.nbt		0	581
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_conundrum_2.nbt		0	600
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_conundrum_3.nbt		0	528
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_spawner_1.nbt		0	501
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_spawner_2.nbt		0	511
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_spawner_3.nbt		0	492
+m_kogtyv_tav_desert_pyramid_medium_rooms_left_c_woodstorage_1.nbt		0	572
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_chaotiq_1.nbt	village/plains/houses/plains_weaponsmith_1	0.32	422
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_chaotiq_2.nbt	village/plains/houses/plains_weaponsmith_1	0.31	424
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_chaotiq_3.nbt	village/plains/houses/plains_weaponsmith_1	0.30	440
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_chaotiq_4.nbt	village/plains/houses/plains_weaponsmith_1	0.30	440
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_chaotiq_5.nbt	village/plains/houses/plains_weaponsmith_1	0.29	448
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_conundrum_1.nbt	village/plains/houses/plains_weaponsmith_1	0.28	489
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_conundrum_3.nbt	village/plains/houses/plains_weaponsmith_1	0.28	434
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_conundrum_4.nbt	village/plains/houses/plains_weaponsmith_1	0.26	528
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_woodstorage_1.nbt	village/plains/houses/plains_weaponsmith_1	0.30	539
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_a_woodstorage_2.nbt	village/plains/houses/plains_weaponsmith_1	0.29	544
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_chaotiq_1.nbt	village/desert/houses/desert_weaponsmith_1	0.38	214
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_chaotiq_2.nbt	village/desert/houses/desert_weaponsmith_1	0.38	221
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_chaotiq_3.nbt	village/desert/houses/desert_weaponsmith_1	0.38	228
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_chaotiq_4.nbt	village/desert/houses/desert_weaponsmith_1	0.36	209
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_chaotiq_5.nbt	village/desert/houses/desert_weaponsmith_1	0.38	220
+m_kogtyv_tav_desert_pyramid_medium_rooms_right_b_conundrum_1.nbt	village/desert/houses/desert_weaponsmith_1	0.38	211
+m_kogtyv_tav_village_desert_houses_library_1.nbt	trail_ruins/tower/hall_1	0.38	369
+m_kogtyv_tav_village_europe_house_corner_square_roof_blue.nbt	village/snowy/houses/snowy_shepherds_house_1	0.22	257
+m_kogtyv_tav_village_europe_house_corner_square_roof_magenta.nbt	village/snowy/houses/snowy_shepherds_house_1	0.22	255
+m_kogtyv_tav_village_europe_house_corner_square_roof_pink.nbt	village/snowy/houses/snowy_shepherds_house_1	0.22	242
+m_kogtyv_tav_village_europe_house_longer_facade_back_variant_1.nbt		0	497
+m_kogtyv_tav_village_europe_house_longer_facade_back_variant_2.nbt		0	489
+m_kogtyv_tav_village_europe_house_longer_facade_back_variant_3.nbt		0	480
+m_kogtyv_tav_village_europe_house_longer_facade_back_variant_5.nbt		0	468
+m_kogtyv_tav_village_europe_house_longer_facade_front_variant_1.nbt		0	363
+m_kogtyv_tav_village_europe_house_longer_facade_front_variant_2.nbt		0	351
+m_kogtyv_tav_village_europe_house_longer_facade_front_variant_3.nbt		0	357
+m_kogtyv_tav_village_europe_house_longer_medium_facade_back_variant_1.nbt		0	274
+m_kogtyv_tav_village_europe_house_longer_medium_facade_back_variant_2.nbt		0	270
+m_kogtyv_tav_village_europe_house_longer_roof_blue.nbt		0	754
+m_lair_bosses_olympe.nbt		0	16834
+m_lilos_starter_house_oakhousestarter.nbt	spring/sulfur_spring_extra_large_1	0.09	872
+m_lilos_starter_house_oakhousestarterv1.nbt	spring/sulfur_spring_extra_large_1	0.11	1177
+m_lushier_lush_hut.nbt	village/snowy/houses/snowy_tool_smith_1	0.19	230
+m_lushier_sacrificial_altar_copper.nbt	ancient_city/structures/camp_3	0.11	172
+m_lushier_sacrificial_altar_iron.nbt	village/desert/town_centers/desert_meeting_point_3	0.03	477
+m_magic_weapons_ultimate_romanhouse.nbt	village/snowy/houses/snowy_tannery_1	0.28	191
+m_magic_weapons_ultimate_romanstronghold.nbt	bastion/units/stages/rot/stage_1_0	0.33	162
+m_magma_craft_remastered_black_witch_house_new.nbt	bastion/units/wall_units/edge_0_large	0.36	418
+m_magma_craft_remastered_mini_outpost.nbt	bastion/hoglin_stable/large_stables/inner_3	0.22	390
+m_mana_and_artifice_more_structures_birch_magic_stump_1.nbt	woodland_mansion/2x2_a2	0.11	638
+m_mana_and_artifice_more_structures_demon_refuge_1_under.nbt	end_city/third_floor_2	0.13	325
+m_mana_and_artifice_more_structures_fire_ritual_1.nbt		0.00	655
+m_mana_and_artifice_more_structures_fire_ritual_2.nbt	ruined_portal/giant_portal_3	0.16	427
+m_mana_and_artifice_more_structures_spruce_magic_stump_2.nbt	woodland_mansion/2x2_a2	0.12	615
+m_mana_and_artifice_more_structures_undead_grasp.nbt	underwater_ruin/big_brick_2	0.04	405
+m_mana_and_artifice_more_structures_undead_inverted_tower_1.nbt	bastion/hoglin_stable/stairs/stairs_1_3	0.05	433
+m_mana_and_artifice_more_structures_villages_council_buildings_square7_4_2.nbt	village/taiga/houses/taiga_medium_house_1	0.10	296
+m_mana_and_artifice_more_structures_villages_council_buildings_square7_6_3.nbt	village/savanna/houses/savanna_armorer_1	0.15	203
+m_mana_and_artifice_more_structures_villages_council_buildings_square9_farm2.nbt	village/savanna/houses/savanna_animal_pen_3	0.38	186
+m_mana_and_artifice_more_structures_villages_council_buildings_square9_ritual_al.nbt	village/savanna/houses/savanna_animal_pen_3	0.26	220
+m_mana_and_artifice_more_structures_villages_council_buildings_square9_ritual_cl.nbt	village/savanna/houses/savanna_animal_pen_3	0.43	164
+m_mana_and_artifice_more_structures_villages_council_islands_geode.nbt	pillager_outpost/watchtower	0.01	952
+m_mana_and_artifice_more_structures_villages_undead_poi_fountain_1.nbt	bastion/treasure/extensions/fire_room	0.15	385
+m_mana_and_artifice_more_structures_villages_undead_poi_fountain_2.nbt	bastion/treasure/extensions/fire_room	0.15	378
+m_mana_and_artifice_more_structures_villages_undead_poi_fountain_3.nbt	trial_chambers/chamber/pedestal/quadrant_2	0.13	427
+m_mana_and_artifice_more_structures_villages_undead_poi_fountain_4.nbt	bastion/treasure/extensions/fire_room	0.15	458
+m_mana_and_artifice_more_structures_villages_undead_poi_statue_gargoyle.nbt	underwater_ruin/big_brick_2	0.04	325
+m_minatos_instant_building_bigloghouse.nbt	woodland_mansion/entrance	0.20	1660
+m_minatos_instant_building_modern_house_1.nbt	spring/sulfur_spring_small_4	0.21	430
+m_minecraft_structure_to_modified_op_structure_trail_ruins_buildings_group_full_.nbt	trail_ruins/buildings/group_full_1	0.52	286
+m_minecraft_structure_to_modified_op_structure_trail_ruins_buildings_large_room_.nbt	trail_ruins/buildings/large_room_1	0.48	406
+m_minecraft_structure_to_modified_op_structure_trail_ruins_buildings_one_room_4.nbt	trail_ruins/buildings/one_room_4	0.39	310
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_hall_2.nbt	trail_ruins/tower/hall_2	0.49	465
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_hall_3.nbt	trail_ruins/tower/hall_3	0.59	543
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_hall_4.nbt	trail_ruins/tower/hall_4	0.57	520
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_hall_5.nbt	trail_ruins/tower/hall_5	0.53	467
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_large_hall_1.nbt	trail_ruins/tower/large_hall_1	0.44	512
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_large_hall_2.nbt	trail_ruins/tower/large_hall_2	0.42	467
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_large_hall_3.nbt	trail_ruins/tower/large_hall_3	0.44	508
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_large_hall_4.nbt	trail_ruins/tower/large_hall_4	0.42	444
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_platform_1.nbt	trail_ruins/tower/platform_1	0.53	205
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_platform_4.nbt	trail_ruins/tower/platform_4	0.51	235
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_stable_3.nbt	trail_ruins/tower/stable_3	0.45	285
+m_minecraft_structure_to_modified_op_structure_trail_ruins_tower_stable_4.nbt	trail_ruins/tower/stable_4	0.46	292
+m_minecraft_structure_to_modified_op_structure_trial_chambers_chamber_assembly_l.nbt	trial_chambers/chamber/assembly/left_staircase_1	0.02	477
+m_minecraft_structure_to_modified_op_structure_trial_chambers_chamber_assembly_r.nbt	village/plains/houses/plains_temple_4	0.01	477
+m_minecraft_structure_to_modified_op_structure_trial_chambers_chamber_eruption_q.nbt	trial_chambers/chamber/eruption/quadrant_1	0.05	573
+m_minecraft_structure_to_modified_op_structure_trial_chambers_chamber_eruption_s.nbt	trial_chambers/chamber/eruption/slice_2	0.11	271
+m_minecraft_structure_to_modified_op_structure_trial_chambers_corridor_atrium_gr.nbt	trial_chambers/corridor/atrium/grand_staircase_1	0.14	508
+m_minecraft_structure_to_modified_op_structure_trial_chambers_corridor_atrium_sp.nbt	trial_chambers/corridor/atrium/bogged_relief	0.04	705
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_brick_2.nbt	underwater_ruin/big_brick_2	0.02	470
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_brick_3.nbt	underwater_ruin/big_brick_3	0.03	601
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_cracked_2.nbt	underwater_ruin/big_cracked_2	0.03	488
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_cracked_3.nbt	underwater_ruin/big_cracked_3	0.03	609
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_mossy_2.nbt	underwater_ruin/big_mossy_2	0.02	481
+m_minecraft_structure_to_modified_op_structure_underwater_ruin_big_mossy_3.nbt	underwater_ruin/big_mossy_3	0.02	605
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_a2.nbt	woodland_mansion/1x2_a2	0.41	239
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_a4.nbt	woodland_mansion/1x2_a4	0.46	432
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_a7.nbt	woodland_mansion/1x2_a7	0.24	262
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_a8.nbt	woodland_mansion/1x2_a8	0.42	359
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_b1.nbt	woodland_mansion/1x2_b1	0.06	352
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_b2.nbt	woodland_mansion/1x2_b2	0.06	351
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_d1.nbt	woodland_mansion/1x2_d1	0.42	216
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_d2.nbt	woodland_mansion/1x2_d2	0.28	253
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_d3.nbt	woodland_mansion/1x2_d3	0.08	254
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_1x2_s2.nbt	woodland_mansion/1x2_s2	0.30	162
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_a1.nbt	woodland_mansion/2x2_a1	0.07	923
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_a3.nbt	woodland_mansion/2x2_a3	0.50	448
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_a4.nbt	woodland_mansion/2x2_a4	0.40	426
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_b1.nbt	woodland_mansion/2x2_b1	0.26	325
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_b2.nbt	woodland_mansion/2x2_b2	0.29	346
+m_minecraft_structure_to_modified_op_structure_woodland_mansion_2x2_b4.nbt	woodland_mansion/2x2_b4	0.23	339
+m_minefortress_armorer_house_1.nbt	village/plains/houses/plains_armorer_house_1	1.00	238
+m_minefortress_butcher_shop_1.nbt	village/plains/houses/plains_butcher_shop_1	1.00	344
+m_minefortress_cartographer_1.nbt	village/plains/houses/plains_cartographer_1	1.00	236
+m_minefortress_fisher_cottage_1.nbt	village/plains/houses/plains_fisher_cottage_1	1.00	321
+m_minefortress_fletcher_house_1.nbt	village/plains/houses/plains_fletcher_house_1	0.99	268
+m_minefortress_library_1.nbt	village/plains/houses/plains_library_1	1.00	630
+m_minefortress_library_2.nbt	village/plains/houses/plains_library_2	1.00	317
+m_minefortress_lumberjack_house_guild.nbt	village/plains/houses/plains_small_house_4	0.73	166
+m_minefortress_masons_house_1.nbt	village/plains/houses/plains_masons_house_1	1.00	215
+m_minefortress_miner_house_guild.nbt	village/plains/houses/plains_small_house_1	0.72	151
+m_minefortress_small_house_2.nbt	village/plains/houses/plains_small_house_2	1.00	152
+m_minefortress_small_house_3.nbt	village/plains/houses/plains_small_house_3	1.00	150
+m_minefortress_small_house_7.nbt	village/plains/houses/plains_small_house_7	1.00	174
+m_minefortress_small_house_8.nbt	village/plains/houses/plains_small_house_8	1.00	250
+m_minefortress_tannery_1.nbt	village/plains/houses/plains_tannery_1	1.00	213
+m_minefortress_temple_3.nbt	village/plains/houses/plains_temple_3	1.00	258
+m_minefortress_temple_4.nbt	village/plains/houses/plains_temple_4	1.00	302
+m_minefortress_tool_smith_1.nbt	village/plains/houses/plains_tool_smith_1	1.00	248
+m_minefortress_weaponsmith_1.nbt	village/plains/houses/plains_weaponsmith_1	1.00	349
+m_mini_tramvays_101.nbt	spring/sulfur_spring_small_2	0.38	310
+m_mini_tramvays_c2.nbt		0	12170
+m_mini_tramvays_new_project_1.nbt		0	21513
+m_mini_tramvays_new_project_2.nbt	bastion/treasure/ramparts/top_wall	0.00	1545
+m_mitoftk_skyland3.nbt	village/taiga/houses/taiga_temple_1	0.09	366
+m_moogs_voyager_structures_1_21_0_beach_bar.nbt	village/desert/zombie/town_centers/desert_meeting_point_2	0.16	248
+m_moogs_voyager_structures_1_21_0_cartographer_tower_top.nbt		0.00	457
+m_moogs_voyager_structures_1_21_0_crystal_base.nbt		0.00	406
+m_moogs_voyager_structures_1_21_0_houses_mud_brick_house_1.nbt		0	2756
+m_moogs_voyager_structures_1_21_0_jungle_tower_top.nbt		0	457
+m_moogs_voyager_structures_1_21_0_ocean_tower.nbt		0	20137
+m_moogs_voyager_structures_1_21_0_other_decoration_campsite.nbt	village/plains/houses/plains_library_1	0.02	533
+m_moogs_voyager_structures_1_21_0_other_decoration_mine_with_campsite_lower.nbt		0	1754
+m_moogs_voyager_structures_1_21_0_other_decoration_wheat_grain_bin.nbt	trail_ruins/tower/tower_2	0.05	214
+m_moogs_voyager_structures_1_21_0_other_decoration_wooden_wheat_farm.nbt	woodland_mansion/2x2_a2	0.04	454
+m_moogs_voyager_structures_1_21_0_ruins_castle_ruins.nbt		0.00	685
+m_moogs_voyager_structures_1_21_0_ruins_log_ruin.nbt		0.00	1186
+m_moogs_voyager_structures_1_21_0_ruins_small_ruin.nbt	underwater_ruin/big_mossy_8	0.09	230
+m_moogs_voyager_structures_1_21_0_ruins_stone_pillars.nbt	end_city/third_floor_2	0.03	246
+m_moogs_voyager_structures_1_21_0_ruins_tree_monument.nbt		0	1834
+m_moogs_voyager_structures_1_21_0_shed.nbt	village/savanna/houses/savanna_temple_2	0.25	223
+m_moogs_voyager_structures_1_21_0_stall_blue_stall.nbt	village/plains/houses/plains_big_house_1	0.07	298
+m_moogs_voyager_structures_1_21_0_stall_orange_stall.nbt	village/plains/houses/plains_big_house_1	0.07	366
+m_moogs_voyager_structures_1_21_0_stall_pink_stall.nbt	village/taiga/houses/taiga_small_house_1	0.10	178
+m_moogs_voyager_structures_1_21_0_stall_red_stall.nbt	village/savanna/houses/savanna_temple_2	0.11	159
+m_more_armors_and_srtuctures_angelweev9_68.nbt		0	11137
+m_more_armors_and_srtuctures_bwolfnpv5_54.nbt		0	13173
+m_more_gear_shrike_dome.nbt		0	11864
+m_more_uses_abandonedchurch.nbt		0.00	489
+m_more_uses_biggerdungeon.nbt		0	1101
+m_morecontact_youthcenter_youthcenter.nbt		0.00	904
+m_moss_ruins_city_buildings_small_house_02.nbt	bastion/treasure/extensions/fire_room	0.30	325
+m_moss_ruins_city_buildings_small_house_03.nbt	trial_chambers/chamber/pedestal/quadrant_2	0.28	476
+m_moss_ruins_city_buildings_small_house_04.nbt	bastion/treasure/extensions/house_1	0.23	181
+m_moss_ruins_city_buildings_small_house_05.nbt	trial_chambers/chamber/slanted/quadrant_4	0.29	669
+m_moss_ruins_city_buildings_small_house_07.nbt	trial_chambers/chamber/pedestal/quadrant_2	0.27	539
+m_moss_ruins_city_buildings_small_house_08.nbt	trial_chambers/chamber/pedestal/quadrant_2	0.30	525
+m_moss_ruins_city_buildings_small_temple_01.nbt	trial_chambers/corridor/atrium/grand_staircase_1	0.25	332
+m_moss_ruins_city_buildings_small_temple_02.nbt	trial_chambers/corridor/atrium/grand_staircase_1	0.27	352
+m_moss_ruins_city_buildings_small_temple_03.nbt	ruined_portal/giant_portal_2	0.03	523
+m_moss_ruins_small_ruin_01.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.39	247
+m_moss_ruins_small_ruin_02.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.33	236
+m_moss_ruins_small_ruin_03.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.36	224
+m_muffins_structures_badlands_pyramid.nbt	trial_chambers/corridor/entrance_3	0.04	7547
+m_muffins_structures_campsite_tent_gray.nbt	village/snowy/zombie/town_centers/snowy_meeting_point_1	0.13	218
+m_muffins_structures_hut_mangrove.nbt		0.00	251
+m_muffins_structures_pagoda.nbt	village/snowy/houses/snowy_masons_house_2	0.13	573
+m_muffins_structures_pale_house.nbt	village/plains/houses/plains_medium_house_1	0.57	586
+m_muffins_structures_supply_post_spruce.nbt	woodland_mansion/1x1_a4	0.34	182
+m_muffins_structures_tower_oak_base.nbt	village/snowy/houses/snowy_fletcher_house_1	0.39	195
+m_muffins_structures_tower_oak_level_cobblestone.nbt	trail_ruins/buildings/one_room_2	0.28	171
+m_muffins_structures_tower_oak_level_planks.nbt	village/snowy/houses/snowy_fletcher_house_1	0.43	173
+m_muffins_structures_tower_oak_level_tuff.nbt	village/snowy/houses/snowy_fletcher_house_1	0.20	202
+m_muffins_structures_tower_oak_roof.nbt	village/snowy/houses/snowy_tannery_1	0.22	267
+m_muffins_structures_tower_oak_roof_mill.nbt	village/snowy/houses/snowy_tannery_1	0.29	403
+m_muffins_structures_well.nbt	trail_ruins/buildings/group_upper_4	0.28	168
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_carts_large_cart_1.nbt	village/taiga/town_centers/taiga_meeting_point_2	0.04	192
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_carts_large_cart_2.nbt	woodland_mansion/1x1_a4	0.06	170
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_cathedral_corridors_corridor_8.nbt	village/snowy/houses/snowy_fletcher_house_1	0.20	187
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_cathedral_start_corridors_corri.nbt	village/snowy/houses/snowy_small_house_7	0.21	156
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_lil_house.nbt	village/snowy/houses/snowy_temple_1	0.05	446
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_floating_islands.nbt		0.00	1527
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_large_mushroom.nbt	village/taiga/houses/taiga_temple_1	0.03	304
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_long_oak_pathway.nbt		0	279
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_acacia_tree.nbt		0.00	517
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_birch_tree.nbt		0.00	673
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_dark_oak_tree.nbt		0	2987
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_dark_oak_tree_2.nbt	woodland_mansion/entrance	0.01	1176
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_jungle_tree.nbt		0.00	667
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_oak_tree.nbt		0.00	483
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_medium_spruce_tree.nbt		0.00	297
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_mushroom_pond_mushroom_p.nbt	village/plains/houses/plains_meeting_point_4	0.06	232
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_small_acacia_tree.nbt	village/savanna/houses/savanna_shepherd_1	0.02	296
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_small_birch_tree.nbt	abandoned_camp/camp/pale_garden/campsite_pale_garden_3	0.26	355
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_small_oak_pond.nbt	village/plains/houses/plains_meeting_point_4	0.15	307
+m_mvs_moogs_voyager_structure_config_pack_1_21_0_nature_small_oak_tree.nbt	abandoned_camp/camp/pale_garden/campsite_pale_garden_3	0.30	252
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_azelea_house.nbt		0.00	1883
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_barn.nbt	ancient_city/structures/chamber_1	0.02	891
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_deepslate_house.nbt	ancient_city/walls/intact_corner_wall_1	0.04	1529
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_diorite_and_deepslate_ho.nbt	woodland_mansion/entrance	0.03	1686
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_diorite_tower.nbt		0.00	2088
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_flower_hole.nbt		0	1471
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_house.nbt	ancient_city/walls/ruined_corner_wall_1	0.02	1308
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_large_floating_island.nbt		0	2679
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_large_warped_tower.nbt		0	5047
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_prismarine_house_1.nbt		0	2055
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_prismarine_house_2.nbt		0.00	2053
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_small_swamp_house.nbt	village/plains/houses/plains_small_house_5	0.18	418
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_tall_house.nbt		0	1825
+m_mvs_moogs_voyager_structure_config_pack_1_21_4_houses_warped_house.nbt	ancient_city/structures/ice_box_1	0.02	1146
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_cathedral_base_base.nbt		0	10861
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_gallows.nbt	village/plains/zombie/houses/plains_meeting_point_5	0.07	202
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_diorite_and_deepslate_ho.nbt	woodland_mansion/entrance	0.03	1701
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_diorite_tower.nbt		0.00	2094
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_medium_igloo_1.nbt	village/snowy/zombie/houses/snowy_medium_house_2	0.05	390
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_medium_igloo_2.nbt	village/savanna/houses/savanna_animal_pen_2	0.02	508
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_mud_brick_house_1.nbt		0	2758
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_houses_small_igloo.nbt	village/snowy/houses/snowy_small_house_4	0.33	164
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_small_pillager_tower.nbt	ancient_city/city_center/walls/bottom_right_corner	0.01	1087
+m_mvs_moogs_voyager_structure_config_pack_1_21_5_sunzi_gate.nbt		0.00	915
+m_mvs_moogs_voyager_structure_config_pack_1_21_6_houses_mud_brick_house_1.nbt		0	2759
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cartographer_tower_base.nbt		0	2545
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_corridors_corridor_3.nbt	woodland_mansion/1x2_b3	0.24	227
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_special_corner_2.nbt	village/snowy/houses/snowy_shepherds_house_1	0.25	213
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_special_corner_3.nbt	woodland_mansion/2x2_a2	0.26	460
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_special_corner_4.nbt	woodland_mansion/2x2_a2	0.24	413
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_special_dead_end_2.nbt	village/snowy/houses/snowy_shepherds_house_1	0.20	220
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_special_staircase_2.nbt	village/snowy/houses/snowy_cartographer_house_1	0.27	274
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_cathedral_start_corridors_corri.nbt	village/snowy/houses/snowy_fletcher_house_1	0.22	187
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_houses_desert_house.nbt	village/savanna/houses/savanna_butchers_shop_1	0.18	362
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_houses_diorite_tower.nbt		0.00	2095
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_jungle_tower_base.nbt		0	14887
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_nature_big_oak_tree.nbt		0	2390
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_ruins_ruined_beacon.nbt		0.00	420
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_small_ship.nbt	shipwreck/rightsideup_backhalf_degraded	0.08	250
+m_mvs_moogs_voyager_structure_config_pack_1_21_9_well_rare_well_rare_well_upper.nbt	village/taiga/zombie/town_centers/taiga_meeting_point_2	0.12	254
+m_mxsxc1_lucky_fishing_set_fishinghut5.nbt		0	1498
+m_my_personality_structure_1.nbt	village/plains/houses/plains_medium_house_1	0.28	520
+m_mystic_structures_graveyard.nbt		0	2358
+m_mystic_structures_skyhouse.nbt		0	2560
+m_mystic_structures_small_tree_house.nbt		0	623
+m_notenoughdlc_bank.nbt		0.00	3116
+m_notenoughdlc_prison3.nbt		0	6306
+m_notenoughdlc_prison4.nbt		0.00	3616
+m_onecraftcool_that_housethingy.nbt	ancient_city/structures/barracks	0.24	1509
+m_outer_mines_timber_hearth.nbt		0	940
+m_outer_mines_timber_hearth_observatory.nbt	village/snowy/houses/snowy_temple_1	0.20	257
+m_pillagers_plus_pillager_shack_pillager_basement.nbt		0	910
+m_pillagers_plus_pillager_shack_pillager_shack_top.nbt		0	2608
+m_realms_reborn_official_pack_pillager_camps_pillager_camp_extension_2.nbt	village/savanna/houses/savanna_animal_pen_3	0.12	175
+m_realms_reborn_official_pack_pillager_outpost_watchtower.nbt	pillager_outpost/watchtower	0.98	1163
+m_reds_heropackaddonpack_fake_time_stone_portal_fake_time_stone_portal.nbt		0	221
+m_reds_heropackaddonpack_library_library.nbt		0.00	1645
+m_reds_heropackaddonpack_mind_stone_place_mind_stone_place.nbt	village/desert/houses/desert_temple_1	0.35	363
+m_reds_heropackaddonpack_no_teseract_tree_tree_house_no_tes.nbt		0	1616
+m_reds_heropackaddonpack_orb_keeper_fake_orb_keeper_fake.nbt	trail_ruins/tower/hall_1	0.07	324
+m_reds_heropackaddonpack_orb_keeper_orb_keeper.nbt	bastion/treasure/extensions/fire_room	0.11	334
+m_reds_heropackaddonpack_teseract_tree_tree_house.nbt		0	1614
+m_reds_heropackaddonpack_time_stone_portal_time_stone_portal.nbt		0	221
+m_relics_pyramid_base_column_right2.nbt	trail_ruins/buildings/group_room_1	0.46	151
+m_relics_pyramid_base_interior0.nbt	village/desert/houses/desert_temple_1	0.29	372
+m_relics_pyramid_base_interior1.nbt	village/desert/houses/desert_temple_1	0.29	373
+m_relics_pyramid_base_interior2.nbt	village/desert/houses/desert_temple_1	0.28	385
+m_relics_pyramid_base_interior3.nbt	village/desert/houses/desert_temple_1	0.29	374
+m_relicsartifacts_desert_tomb.nbt	woodland_mansion/2x2_a1	0.20	814
+m_relicsartifacts_ruined_watchtower.nbt	village/taiga/houses/taiga_temple_1	0.12	307
+m_relicsartifacts_the_collector.nbt		0.00	951
+m_repairsmith_village_desert_desert_repairsmith.nbt	village/desert/houses/desert_tool_smith_1	0.41	376
+m_repairsmith_village_plains_plains_repairsmith.nbt	village/plains/houses/plains_tool_smith_1	0.40	292
+m_repairsmith_village_savanna_savanna_repairsmith.nbt	village/savanna/houses/savanna_small_house_7	0.68	176
+m_repairsmith_village_snowy_snowy_repairsmith.nbt	village/snowy/houses/snowy_masons_house_2	0.39	357
+m_repairsmith_village_taiga_taiga_repairsmith.nbt	village/taiga/houses/taiga_shepherds_house_1	0.20	322
+m_rings_shipidy_discovery_clocktower.nbt		0	54908
+m_rings_shipidy_discovery_clocktower_dropper.nbt		0	6744
+m_rings_shipidy_discovery_inn.nbt	woodland_mansion/entrance	0.05	2339
+m_rings_shipidy_discovery_inn_legacy.nbt		0	3370
+m_rings_shipidy_discovery_repelling_temple.nbt		0	53312
+m_ruins_galore_badlands_ruin.nbt	underwater_ruin/warm_1	0.24	206
+m_ruins_galore_desert_ruin.nbt	village/desert/houses/desert_tannery_1	0.25	220
+m_ruins_galore_snow_ruin.nbt	bastion/treasure/corners/bottom/corner_0	0.10	269
+m_ruins_of_growsseth_cydonia_misc_cave_camp.nbt		0.00	1941
+m_ruins_of_growsseth_cydonia_misc_golem_house.nbt	village/plains/houses/plains_medium_house_1	0.26	578
+m_ruins_of_growsseth_cydonia_misc_researcher_tent.nbt		0.00	875
+m_ruins_of_growsseth_cydonia_ruins_conduit_church_maze.nbt	ancient_city/structures/ice_box_1	0.04	678
+m_ruins_of_growsseth_cydonia_ruins_conduit_church_maze_end.nbt	village/taiga/houses/taiga_temple_1	0.05	303
+m_ruins_of_growsseth_cydonia_ruins_conduit_church_secret_tunnel.nbt	woodland_mansion/1x2_d3	0.05	312
+m_ruins_of_growsseth_cydonia_ruins_enchant_tower_table.nbt	woodland_mansion/1x2_d5	0.04	154
+m_ruins_of_growsseth_cydonia_ruins_enchant_tower_tower.nbt		0	1319
+m_ruins_of_growsseth_cydonia_ruins_noteblock_lab_basement.nbt	spring/sulfur_spring_large_1	0.16	1043
+m_ruins_of_growsseth_cydonia_ruins_noteblock_lab_house.nbt	bastion/hoglin_stable/ramparts/ramparts_3	0.12	1408
+m_ruins_of_growsseth_misc_researcher_tent.nbt	woodland_mansion/entrance	0.03	1900
+m_ruins_of_growsseth_misc_researcher_tent_simple.nbt	ancient_city/structures/chamber_1	0.01	451
+m_ruins_of_growsseth_ruins_abandoned_forge_base.nbt	end_city/fat_tower_top	0.01	423
+m_ruins_of_growsseth_ruins_abandoned_forge_cave.nbt	village/plains/houses/plains_library_1	0.13	435
+m_ruins_of_growsseth_ruins_abandoned_forge_hole.nbt		0.00	676
+m_ruins_of_growsseth_ruins_conduit_church_main.nbt		0	6831
+m_ruins_of_growsseth_ruins_conduit_church_maze_end.nbt	trial_chambers/chamber/pedestal/quadrant_2	0.10	408
+m_ruins_of_growsseth_ruins_conduit_church_secret_tunnel.nbt	woodland_mansion/1x2_d3	0.05	329
+m_ruins_of_growsseth_ruins_conduit_ruins.nbt		0.00	990
+m_ruins_of_growsseth_ruins_enchant_tower_table.nbt	woodland_mansion/1x2_d5	0.05	154
+m_ruins_of_growsseth_ruins_noteblock_ship_bottom.nbt		0	262
+m_ruins_of_growsseth_ruins_noteblock_ship_top.nbt	ancient_city/structures/sauna_1	0.00	2230
+m_ruins_of_growsseth_village_desert_desert_golem_house.nbt	village/desert/houses/desert_large_farm_1	0.28	386
+m_ruins_of_growsseth_village_desert_desert_golem_house_zombie.nbt	village/desert/houses/desert_large_farm_1	0.37	365
+m_ruins_of_growsseth_village_plains_plains_golem_house_zombie.nbt	village/plains/houses/plains_medium_house_1	0.25	559
+m_ruins_of_growsseth_village_savanna_savanna_golem_house.nbt	village/savanna/houses/savanna_butchers_shop_2	0.24	472
+m_ruins_of_growsseth_village_savanna_savanna_golem_house_zombie.nbt	shipwreck/rightsideup_backhalf	0.19	440
+m_ruins_of_growsseth_village_snowy_snowy_golem_house.nbt	village/plains/houses/plains_medium_house_1	0.22	582
+m_ruins_of_growsseth_village_snowy_snowy_golem_house_zombie.nbt	village/plains/houses/plains_medium_house_1	0.21	572
+m_ruins_of_growsseth_village_taiga_taiga_golem_house.nbt	woodland_mansion/2x2_a4	0.10	614
+m_ruins_of_growsseth_village_taiga_taiga_golem_house_zombie.nbt	woodland_mansion/2x2_a4	0.10	560
+m_settlers_and_settlements_hunter_cottage.nbt	village/plains/houses/plains_library_1	0.18	628
+m_settlers_and_settlements_small_pillager_hut.nbt	village/savanna/town_centers/savanna_meeting_point_1	0.02	204
+m_shattered_kingdom_ancient_city_alter2.nbt		0	9347
+m_shattered_kingdom_ancient_city_bridge_room.nbt	ancient_city/structures/chamber_1	0.14	785
+m_shattered_kingdom_ancient_city_icebox1.nbt		0	1236
+m_shattered_kingdom_ancient_city_room1.nbt		0	2195
+m_shattered_kingdom_ancient_city_spawner1.nbt		0.00	2860
+m_shattered_kingdom_ancient_city_spawner2.nbt	village/desert/town_centers/desert_meeting_point_3	0.10	416
+m_shattered_kingdom_ancient_city_tower1.nbt	pillager_outpost/watchtower	0.07	1177
+m_shattered_kingdom_ancient_city_tower2.nbt		0.00	701
+m_shattered_kingdom_shipwreck_shipwreck.nbt		0	1311
+m_shroom_dealers_newshroomvillage.nbt		0.00	2179
+m_shroom_dealers_newshroomvillage_desert.nbt	bastion/treasure/ramparts/mid_wall_side	0.00	2211
+m_shroom_dealers_newshroomvillage_snow.nbt		0.00	1768
+m_shulkersfaithfulfactories_shulkerfactory_entrance.nbt	end_city/ship	0.02	1213
+m_shulkersfaithfulfactories_shulkerfactory_incubator.nbt	trail_ruins/tower/tower_3	0.02	350
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left.nbt	end_city/tower_top	0.02	206
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var1.nbt		0.00	257
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var2.nbt	end_city/tower_top	0.03	184
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var3.nbt	end_city/tower_top	0.02	199
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var4.nbt	village/desert/houses/desert_cartographer_house_1	0.04	288
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var5.nbt	end_city/tower_top	0.02	194
+m_shulkersfaithfulfactories_shulkerfactory_low_split_left_var7.nbt	end_city/tower_top	0.02	258
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right.nbt	end_city/tower_top	0.02	206
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var1.nbt	end_city/tower_top	0.02	201
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var2.nbt	end_city/tower_top	0.02	201
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var4.nbt	end_city/tower_top	0.03	150
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var5.nbt	end_city/tower_top	0.02	199
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var6.nbt	end_city/tower_top	0.03	237
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var7.nbt	end_city/tower_top	0.03	235
+m_shulkersfaithfulfactories_shulkerfactory_low_split_right_var8.nbt	village/desert/houses/desert_tool_smith_1	0.10	313
+m_shulkersfaithfulfactories_shulkerfactory_restaurant.nbt		0.00	1383
+m_shulkersfaithfulfactories_shulkerfactory_ruined_watch_tower_left.nbt		0.00	622
+m_shulkersfaithfulfactories_shulkerfactory_spawner_pit.nbt		0.00	2162
+m_shulkersfaithfulfactories_shulkerfactory_spawner_ramp_reinforced.nbt		0	548
+m_shulkersfaithfulfactories_shulkerfactory_spawner_tower_top.nbt		0.00	1280
+m_shulkersfaithfulfactories_shulkerfactory_support_platform_1_void_chandelier.nbt		0	383
+m_shulkersfaithfulfactories_shulkerfactory_support_room_top.nbt		0.00	2059
+m_shulkersfaithfulfactories_shulkerfactory_watch_tower_left.nbt		0.00	784
+m_silly_mod_zslimer152_anyascastle.nbt		0	6752
+m_simple_structures_caves_deepslate_medium_caves_d_medium_st_1_var1.nbt	woodland_mansion/2x2_b3	0.08	641
+m_simple_structures_caves_deepslate_small_caves_d_small_st_3_var1.nbt	ancient_city/structures/camp_1	0.11	288
+m_simple_structures_caves_stone_big_caves_big_st_1_var1.nbt		0	4916
+m_simple_structures_caves_stone_big_caves_big_st_2_var1.nbt		0.00	2025
+m_simple_structures_caves_stone_big_caves_big_st_2_var2.nbt		0.00	2062
+m_simple_structures_caves_stone_big_caves_big_st_2_var3.nbt		0.00	2053
+m_simple_structures_caves_stone_big_caves_big_st_2_var4.nbt		0.00	2034
+m_simple_structures_caves_stone_big_caves_big_st_2_var5.nbt		0.00	1897
+m_simple_structures_caves_stone_big_caves_big_st_2_var6.nbt		0.00	1914
+m_simple_structures_caves_stone_big_caves_big_st_3_var1.nbt		0.00	1467
+m_simple_structures_caves_stone_big_caves_big_st_3_var2.nbt		0.00	1442
+m_simple_structures_caves_stone_big_caves_big_st_4.nbt		0	38744
+m_simple_structures_caves_stone_big_caves_s_big_st_5_var1.nbt		0	12927
+m_simple_structures_caves_stone_medium_caves_s_medium_st_1_var1.nbt	ancient_city/city_center/walls/right	0.07	868
+m_simple_structures_caves_stone_small_caves_s_small_st_6_var1.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.31	334
+m_simple_structures_caves_stone_small_caves_s_small_st_6_var2.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.39	214
+m_simple_structures_caves_stone_small_caves_small_st_5_var1.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.32	240
+m_sky_village_islands_villages_witch_hat_buildings_integration_morevillagers_squ.nbt		0	1050
+m_sky_village_islands_villages_witch_hat_buildings_square11_butcher_bunny.nbt	trial_chambers/chamber/slanted/quadrant_4	0.12	565
+m_sky_village_islands_villages_witch_hat_buildings_square11_butcher_cow.nbt		0.00	957
+m_sky_village_islands_villages_witch_hat_buildings_square11_cartographer.nbt		0	1157
+m_sky_village_islands_villages_witch_hat_buildings_square11_enchanting.nbt		0.00	678
+m_sky_village_islands_villages_witch_hat_buildings_square11_fisherman.nbt	abandoned_camp/camp/swamp/campsite_swamp_1	0.12	434
+m_sky_village_islands_villages_witch_hat_buildings_square11_fletcher.nbt		0	1142
+m_sky_village_islands_villages_witch_hat_buildings_square11_house1.nbt	trial_chambers/chamber/slanted/quadrant_4	0.07	642
+m_sky_village_islands_villages_witch_hat_buildings_square11_house2.nbt	trial_chambers/chamber/slanted/quadrant_4	0.14	575
+m_sky_village_islands_villages_witch_hat_buildings_square11_leatherworker.nbt	trial_chambers/chamber/slanted/quadrant_4	0.13	564
+m_sky_village_islands_villages_witch_hat_buildings_square11_toolsmith.nbt		0.00	684
+m_sky_village_islands_villages_witch_hat_buildings_square7_allay.nbt	trail_ruins/buildings/group_lower_2	0.04	164
+m_sky_village_islands_villages_witch_hat_buildings_square7_coco_beans.nbt	village/savanna/houses/savanna_armorer_1	0.15	200
+m_sky_village_islands_villages_witch_hat_buildings_square7_house1.nbt	village/savanna/houses/savanna_small_house_3	0.21	181
+m_sky_village_islands_villages_witch_hat_buildings_square7_house2.nbt	village/savanna/houses/savanna_small_house_7	0.20	179
+m_sky_village_islands_villages_witch_hat_buildings_square7_library.nbt	village/savanna/houses/savanna_animal_pen_3	0.24	162
+m_sky_village_islands_villages_witch_hat_buildings_square7_potion_hut.nbt	village/savanna/houses/savanna_animal_pen_3	0.25	155
+m_sky_village_islands_villages_witch_hat_buildings_square7_torchflower.nbt	trial_chambers/hallway/straight_staircase	0.18	155
+m_sky_village_islands_villages_witch_hat_buildings_square9_bee.nbt	village/plains/houses/plains_meeting_point_5	0.15	298
+m_sky_village_islands_villages_witch_hat_buildings_square9_brewing_stand.nbt		0.00	427
+m_sky_village_islands_villages_witch_hat_buildings_square9_farm1.nbt	village/savanna/houses/savanna_large_farm_2	0.47	200
+m_sky_village_islands_villages_witch_hat_buildings_square9_farm2.nbt	village/savanna/houses/savanna_large_farm_2	0.46	187
+m_sky_village_islands_villages_witch_hat_buildings_square9_fisherman.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.12	315
+m_sky_village_islands_villages_witch_hat_buildings_square9_house1.nbt		0.00	406
+m_sky_village_islands_villages_witch_hat_buildings_square9_house2.nbt	village/savanna/houses/savanna_mason_1	0.17	283
+m_sky_village_islands_villages_witch_hat_buildings_square9_leatherworker.nbt	village/savanna/houses/savanna_mason_1	0.18	274
+m_sky_village_islands_villages_witch_hat_buildings_square9_library.nbt	abandoned_camp/camp/swamp/campsite_swamp_2	0.12	328
+m_sky_village_islands_villages_witch_hat_islands_end4.nbt		0	1658
+m_sky_village_islands_villages_witch_hat_islands_sky_tower.nbt		0	6558
+m_sky_village_islands_villages_witch_hat_islands_sky_tower_under.nbt		0.00	2319
+m_sky_village_islands_villages_witch_hat_islands_sky_tower_under_2.nbt		0.00	2253
+m_sky_village_islands_villages_witch_hat_islands_sky_tower_under_3.nbt		0.00	2224
+m_soul_incursion_soul_church2.nbt		0	15021
+m_soul_incursion_soulmonastery2.nbt		0	55501
+m_soul_incursion_soulmonastery3.nbt		0	40835
+m_soul_incursion_soulmonastery4.nbt		0	41067
+m_soul_incursion_soulmonastery5.nbt		0	41061
+m_squares_addons_endtowers.nbt		0.00	1274
+m_squares_addons_treehouse_with_villagers.nbt		0	585
+m_squares_addons_treehouse_without_villagers.nbt		0	576
+m_stonevaults_dungeon_rooms_combination_lock.nbt	ancient_city/structures/chamber_2	0.11	378
+m_stonevaults_dungeon_rooms_item_combination_lock.nbt		0.00	456
+m_stonevaults_dungeon_treasure_egg.nbt	ancient_city/structures/chamber_2	0.08	446
+m_stonevaults_magetower_floors_nether.nbt	ancient_city/structures/chamber_2	0.05	365
+m_stonevaults_magetower_floors_rainbow.nbt	ancient_city/structures/chamber_2	0.03	393
+m_stonevaults_magetower_floors_trap.nbt	ancient_city/structures/chamber_2	0.05	389
+m_stonevaults_magetower_sidetower_walkway.nbt	bastion/units/stages/stage_1_1	0.27	214
+m_stonevaults_pillager_dungeon_entrances_entrance_tower.nbt	village/desert/houses/desert_armorer_1	0.30	230
+m_stonevaults_pillager_dungeon_rooms_hallway.nbt	bastion/hoglin_stable/large_stables/inner_3	0.36	394
+m_stonevaults_pillager_dungeon_rooms_item_combination_lock.nbt	woodland_mansion/2x2_a2	0.09	582
+m_structureoverhaul_desert_pyramid.nbt		0	5076
+m_structureoverhaul_jungle_pyramid.nbt		0.00	3716
+m_structureoverhaul_pillager_outpost_watchtower.nbt	pillager_outpost/watchtower	0.20	1588
+m_survival_mode_extended_bone_temple.nbt		0	1016
+m_survival_mode_extended_outlaws_hideout.nbt	trial_chambers/chamber/eruption	0.04	6715
+m_survival_mode_extended_trappers_barn.nbt	village/savanna/houses/savanna_shepherd_1	0.26	507
+m_survival_mode_extended_trappers_workstation.nbt	woodland_mansion/entrance	0.01	1865
+m_tates_structure_reworks_bastion_treasure_ramparts_bottom_wall_1.nbt	bastion/treasure/ramparts/bottom_wall_0	0.47	2733
+m_tates_structure_reworks_nether_fortress_bridges_blaze_spawner.nbt	spring/sulfur_spring_small_2	0.37	382
+m_tates_structure_reworks_nether_fortress_corridors_blaze.nbt	village/desert/houses/desert_tannery_1	0.29	254
+m_tates_structure_reworks_nether_fortress_corridors_empty_2.nbt	village/desert/houses/desert_tannery_1	0.29	253
+m_tates_structure_reworks_nether_fortress_corridors_fence.nbt	village/desert/houses/desert_tannery_1	0.29	277
+m_tates_structure_reworks_nether_fortress_corridors_stairs.nbt	trail_ruins/tower/tower_3	0.13	317
+m_tates_structure_reworks_nether_fortress_corridors_trap.nbt	village/desert/houses/desert_tannery_1	0.27	296
+m_tates_structure_reworks_ocean_monument_boss_rooms_right_wing_1.nbt	bastion/hoglin_stable/large_stables/outer_3	0.24	345
+m_tates_structure_reworks_ocean_monument_boss_rooms_right_wing_2.nbt	bastion/hoglin_stable/large_stables/outer_3	0.21	357
+m_tates_structure_reworks_ocean_monument_boss_rooms_right_wing_3.nbt	bastion/hoglin_stable/large_stables/outer_3	0.24	357
+m_tates_structure_reworks_woodland_mansion_1x2_a6.nbt	woodland_mansion/1x2_a6	0.96	245
+m_tates_structure_reworks_woodland_mansion_1x2_a7.nbt	woodland_mansion/1x2_a7	0.87	290
+m_tates_structure_reworks_woodland_mansion_1x2_a8.nbt	woodland_mansion/1x2_a8	0.98	366
+m_tates_structure_reworks_woodland_mansion_1x2_a9.nbt	woodland_mansion/1x2_a9	0.86	335
+m_tates_structure_reworks_woodland_mansion_1x2_b2.nbt	woodland_mansion/1x2_b2	0.86	384
+m_tates_structure_reworks_woodland_mansion_1x2_b5.nbt	woodland_mansion/1x2_b5	0.65	163
+m_tates_structure_reworks_woodland_mansion_1x2_c1.nbt	woodland_mansion/1x2_c1	0.62	287
+m_tates_structure_reworks_woodland_mansion_1x2_c2.nbt	woodland_mansion/1x2_a5	0.48	243
+m_tates_structure_reworks_woodland_mansion_1x2_c3.nbt	woodland_mansion/1x2_a5	0.47	257
+m_tates_structure_reworks_woodland_mansion_1x2_c4.nbt	woodland_mansion/1x2_c4	0.65	328
+m_tates_structure_reworks_woodland_mansion_1x2_c_stairs.nbt	woodland_mansion/1x2_c_stairs	0.72	573
+m_tates_structure_reworks_woodland_mansion_1x2_d1.nbt	woodland_mansion/1x2_d1	0.67	321
+m_tates_structure_reworks_woodland_mansion_1x2_d2.nbt	woodland_mansion/1x2_d2	0.61	368
+m_tates_structure_reworks_woodland_mansion_1x2_d3.nbt	woodland_mansion/1x2_d3	0.67	371
+m_tates_structure_reworks_woodland_mansion_1x2_d4.nbt	woodland_mansion/1x2_d4	0.72	374
+m_tates_structure_reworks_woodland_mansion_1x2_d5.nbt	woodland_mansion/1x2_d5	0.66	324
+m_tates_structure_reworks_woodland_mansion_1x2_d_stairs.nbt	woodland_mansion/1x2_d_stairs	0.52	543
+m_tates_structure_reworks_woodland_mansion_1x2_s2.nbt	woodland_mansion/1x2_s2	0.88	185
+m_tates_structure_reworks_woodland_mansion_2x2_a2.nbt	woodland_mansion/2x2_a2	0.91	521
+m_tates_structure_reworks_woodland_mansion_2x2_a3.nbt	woodland_mansion/2x2_a3	0.69	645
+m_tates_structure_reworks_woodland_mansion_2x2_a4.nbt	woodland_mansion/2x2_a4	0.93	524
+m_tates_structure_reworks_woodland_mansion_2x2_b1.nbt	woodland_mansion/2x2_b4	0.44	559
+m_tates_structure_reworks_woodland_mansion_2x2_b2.nbt	woodland_mansion/2x2_b3	0.40	581
+m_tates_structure_reworks_woodland_mansion_2x2_b3.nbt	woodland_mansion/2x2_b3	0.68	748
+m_tates_structure_reworks_woodland_mansion_2x2_b4.nbt	woodland_mansion/2x2_a2	0.42	572
+m_tates_structure_reworks_woodland_mansion_2x2_b5.nbt	woodland_mansion/2x2_b5	0.63	785
+m_tates_structure_reworks_woodland_mansion_2x2_s1.nbt	woodland_mansion/2x2_s1	0.67	681
+m_tates_structure_reworks_woodland_mansion_entrance.nbt	woodland_mansion/entrance	0.86	1946
+m_tav_village_europe_house_longer_medium_facade_back_variant_3.nbt		0	270
+m_tav_village_europe_house_longer_medium_facade_front_variant_1.nbt		0	218
+m_tav_village_europe_house_longer_medium_facade_front_variant_2.nbt		0	211
+m_tav_village_europe_house_longer_medium_facade_front_variant_3.nbt		0	214
+m_tav_village_europe_house_longer_medium_facade_front_variant_7.nbt		0	217
+m_tav_village_europe_house_longer_medium_roof_blue.nbt	village/plains/houses/plains_medium_house_1	0.09	460
+m_tav_village_europe_house_square_facade_back_variant_5.nbt	woodland_mansion/wall_window	0.05	153
+m_tav_village_europe_house_square_facade_back_variant_7.nbt	woodland_mansion/wall_window	0.05	153
+m_tav_village_europe_house_square_facade_back_variant_8.nbt	woodland_mansion/wall_window	0.05	153
+m_tav_village_europe_house_square_facade_front_variant_6.nbt	bastion/treasure/extensions/roofed_bridge	0.05	151
+m_tav_village_europe_house_square_roof_blue.nbt	village/snowy/houses/snowy_shepherds_house_1	0.30	286
+m_tav_village_europe_house_three_roof_blue.nbt	village/snowy/houses/snowy_fletcher_house_1	0.31	226
+m_tav_village_europe_house_two_roof_blue.nbt	village/snowy/houses/snowy_fletcher_house_1	0.21	173
+m_tav_village_europe_parks_clasic_1_main.nbt		0	1080
+m_tav_village_europe_parks_clasic_2_main.nbt		0	2305
+m_tav_village_europe_parks_clasic_3_main.nbt		0	3636
+m_tav_village_greece_village_house_calcite_decorative_1.nbt	village/desert/zombie/houses/desert_small_house_6	0.44	319
+m_tav_village_greece_village_house_medium_calcite_7.nbt	village/desert/houses/desert_small_house_6	0.31	451
+m_tav_village_greece_village_house_shop_medium_1.nbt	village/desert/houses/desert_small_house_6	0.24	450
+m_tav_village_greece_village_house_shop_medium_2.nbt	village/desert/houses/desert_small_house_6	0.24	451
+m_tav_village_greece_village_house_shop_medium_3.nbt	village/desert/houses/desert_small_house_6	0.24	460
+m_tav_village_greece_village_house_shop_small_1.nbt	village/desert/zombie/houses/desert_small_house_6	0.36	344
+m_tav_village_greece_village_house_shop_small_2.nbt	village/desert/zombie/houses/desert_small_house_6	0.38	322
+m_tav_village_greece_village_house_shop_small_3.nbt	village/desert/zombie/houses/desert_small_house_6	0.36	342
+m_tav_village_greece_village_house_shop_small_4.nbt	village/desert/zombie/houses/desert_small_house_6	0.36	338
+m_tav_village_greece_village_house_shop_small_5.nbt	village/desert/zombie/houses/desert_small_house_6	0.36	340
+m_tav_village_greece_village_house_shop_triple_1.nbt	trail_ruins/buildings/large_room_5	0.18	863
+m_tav_village_greece_village_house_shop_triple_2.nbt	trail_ruins/buildings/large_room_5	0.18	871
+m_tav_village_greece_village_house_shop_triple_3.nbt	trail_ruins/buildings/large_room_5	0.18	865
+m_tav_village_greece_village_house_small_5.nbt	village/desert/zombie/houses/desert_small_house_6	0.33	257
+m_tav_village_greece_village_house_tapl_decor_calcite_medium_4.nbt		0.00	806
+m_tav_village_ussr_decorative_park_01.nbt		0	1493
+m_tav_village_ussr_decorative_park_02.nbt		0	1511
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_1.nbt		0	391
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_2.nbt		0	468
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_3.nbt		0	790
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_4.nbt		0	652
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_5.nbt		0	734
+m_tav_village_ussr_houses_azovstal_zavod_ploshchadka_variant_6.nbt		0	633
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_1.nbt		0	254
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_2.nbt		0	248
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_3.nbt		0	442
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_4.nbt		0	753
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_5.nbt		0	257
+m_tav_village_ussr_houses_azovstal_zavod_thrube_variant_6.nbt		0	428
+m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_1.nbt		0	2739
+m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_2.nbt		0	2645
+m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_3.nbt		0	3096
+m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_4.nbt		0	3076
+m_tav_village_ussr_houses_azovstal_zavod_zavod_variant_5.nbt		0	2500
+m_tav_village_ussr_houses_brick_red_stalin_paraped_variant_a.nbt		0	1701
+m_tav_village_ussr_houses_brick_red_stalin_paraped_variant_b.nbt		0	1677
+m_tav_village_ussr_houses_brick_red_stalin_paraped_variant_c.nbt		0	1752
+m_tav_village_ussr_houses_corgi_fifrh_plosk_paraped_variant_1.nbt		0.00	575
+m_tav_village_ussr_houses_corgi_fifrh_plosk_paraped_variant_2.nbt		0.00	567
+m_tav_village_ussr_houses_corgi_fifrh_plosk_paraped_variant_3.nbt		0.00	557
+m_tav_village_ussr_houses_corgi_fifrh_plosk_paraped_variant_4.nbt		0.00	575
+m_tav_village_ussr_houses_corgi_fifs_te_paraped_variant_1.nbt		0	661
+m_tav_village_ussr_houses_corgi_fifs_te_paraped_variant_2.nbt		0	717
+m_tav_village_ussr_houses_corgi_fifs_te_paraped_variant_3.nbt		0	703
+m_tbirds_structures_archery_center.nbt	village/plains/houses/plains_library_1	0.14	659
+m_tbirds_structures_village_aztec_buildings_dining_plaza.nbt	village/desert/houses/desert_temple_1	0.11	357
+m_tbirds_structures_village_aztec_buildings_library.nbt	village/plains/houses/plains_medium_house_1	0.21	520
+m_tbirds_structures_village_aztec_buildings_observatory.nbt	abandoned_camp/camp/swamp/campsite_swamp_1	0.15	410
+m_tbirds_structures_village_aztec_buildings_toolsmith.nbt	village/desert/houses/desert_armorer_1	0.18	203
+m_tbirds_structures_village_aztec_buildings_workshop.nbt	village/plains/houses/plains_medium_house_1	0.22	449
+m_tbirds_structures_village_aztec_extras_axolotl_statue.nbt	village/plains/houses/plains_armorer_house_1	0.13	229
+m_tbirds_structures_village_aztec_extras_head_large.nbt	village/desert/houses/desert_cartographer_house_1	0.27	214
+m_tbirds_structures_village_aztec_extras_head_short.nbt	village/savanna/houses/savanna_animal_pen_3	0.31	150
+m_tbirds_structures_village_aztec_extras_head_tall.nbt	village/savanna/houses/savanna_animal_pen_3	0.25	208
+m_tbirds_structures_village_aztec_extras_sniffer_stable.nbt	village/savanna/houses/savanna_butchers_shop_2	0.21	349
+m_tbirds_structures_village_aztec_extras_sniffer_statue.nbt	village/savanna/houses/savanna_animal_pen_3	0.30	166
+m_tbirds_structures_village_cherry_decor_extras_small_well.nbt	village/plains/houses/plains_animal_pen_2	0.23	182
+m_tbirds_structures_village_cherry_houses_profession_armorer1.nbt	village/savanna/houses/savanna_mason_1	0.21	326
+m_tbirds_structures_village_cherry_houses_profession_cleric1.nbt		0.00	866
+m_tbirds_structures_village_cherry_houses_profession_fletcher1.nbt	village/plains/houses/plains_medium_house_1	0.19	513
+m_tbirds_structures_village_cherry_houses_profession_mason1.nbt	trail_ruins/tower/large_hall_3	0.14	587
+m_tbirds_structures_village_cherry_houses_profession_weaponsmith1.nbt	village/taiga/houses/taiga_armorer_house_1	0.16	274
+m_tbirds_structures_village_cherry_houses_residence_common1_magenta.nbt	village/savanna/houses/savanna_mason_1	0.34	291
+m_tbirds_structures_village_cherry_houses_residence_common2.nbt	village/taiga/houses/taiga_butcher_shop_1	0.21	322
+m_tbirds_structures_village_cherry_houses_residence_common3.nbt	village/savanna/houses/savanna_fletcher_house_1	0.24	319
+m_tbirds_structures_village_cherry_houses_residence_common5.nbt	village/taiga/houses/taiga_small_house_1	0.15	330
+m_tbirds_structures_village_cherry_houses_residence_common6.nbt	village/savanna/houses/savanna_small_house_4	0.21	302
+m_tbirds_structures_village_cherry_houses_residence_common7.nbt	village/savanna/houses/savanna_tool_smith_1	0.24	282
+m_tbirds_structures_village_creole_buildings_house_b.nbt	village/plains/zombie/houses/plains_small_house_5	0.35	337
+m_tbirds_structures_village_creole_buildings_house_c.nbt	village/plains/houses/plains_small_house_5	0.07	457
+m_tbirds_structures_village_creole_buildings_library.nbt	village/plains/houses/plains_medium_house_1	0.22	749
+m_tbirds_structures_village_creole_buildings_voodoo_house.nbt	spring/sulfur_spring_small_4	0.20	492
+m_tbirds_structures_village_creole_buildings_white_mansion.nbt	village/plains/houses/plains_fisher_cottage_1	0.15	462
+m_tbirds_structures_village_creole_buildings_workshop.nbt	village/plains/zombie/houses/plains_small_house_5	0.13	343
+m_tbirds_structures_village_creole_paths_bridge_straight.nbt	woodland_mansion/1x2_b3	0.02	176
+m_tbirds_structures_village_greek_large_villa.nbt		0.00	3534
+m_tbirds_structures_village_greek_megaterranean_decor_berries.nbt	village/plains/houses/plains_meeting_point_4	0.20	320
+m_tbirds_structures_village_greek_megaterranean_roads_olives.nbt		0.00	480
+m_tbirds_structures_village_greek_santorini_buildings_blacksmith.nbt	woodland_mansion/1x2_b1	0.20	479
+m_tbirds_structures_village_greek_santorini_buildings_cartographer.nbt	village/desert/houses/desert_temple_1	0.20	345
+m_tbirds_structures_village_greek_santorini_buildings_greenhouse.nbt	village/plains/houses/plains_meeting_point_4	0.08	256
+m_tbirds_structures_village_greek_santorini_buildings_house_2.nbt	bastion/treasure/extensions/fire_room	0.12	369
+m_tbirds_structures_village_greek_santorini_buildings_house_3.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.28	300
+m_tbirds_structures_village_greek_santorini_buildings_librarian.nbt	abandoned_camp/camp/forest/campsite_forest_4	0.17	311
+m_tbirds_structures_village_greek_vineyard_town_extras_bath_house.nbt	spring/sulfur_spring_extra_large_1	0.09	1495
+m_tbirds_structures_village_greek_vineyard_town_extras_farm.nbt		0.00	468
+m_tbirds_structures_village_greek_vineyard_town_extras_vineyard_bushes.nbt	trail_ruins/tower/large_hall_4	0.16	415
+m_tbirds_structures_village_greek_vineyard_town_houses_villa_1.nbt	village/savanna/houses/savanna_tannery_1	0.24	289
+m_tbirds_structures_village_greek_vineyard_town_houses_villa_2.nbt	village/plains/houses/plains_library_1	0.07	560
+m_tbirds_structures_village_greek_vineyard_town_houses_villa_3.nbt	village/desert/houses/desert_weaponsmith_1	0.29	237
+m_tbirds_structures_village_greek_vineyard_town_houses_villa_4.nbt	village/taiga/houses/taiga_medium_house_2	0.26	320
+m_tbirds_structures_village_greek_vineyard_town_workshops_blacksmith.nbt	village/plains/zombie/houses/plains_stable_1	0.21	431
+m_tbirds_structures_village_greek_vineyard_town_workshops_fletcher.nbt	village/plains/houses/plains_stable_1	0.18	395
+m_tbirds_structures_village_greek_vineyard_town_workshops_leatherworker.nbt	village/plains/zombie/houses/plains_stable_1	0.20	327
+m_tbirds_structures_village_greek_vineyard_town_workshops_oikos.nbt	woodland_mansion/2x2_a1	0.20	1027
+m_tbirds_structures_village_mangrove_houses_profession_cleric1.nbt	shipwreck/rightsideup_backhalf	0.09	628
+m_tbirds_structures_village_mangrove_houses_profession_fisherman1.nbt	village/taiga/houses/taiga_fisher_cottage_1	0.07	458
+m_tbirds_structures_village_mangrove_houses_profession_leatherworker1.nbt	village/savanna/houses/savanna_cartographer_1	0.14	234
+m_tbirds_structures_village_mangrove_houses_profession_librarian1.nbt	trial_chambers/chamber/addon/walkway_with_bridge_1	0.00	689
+m_tbirds_structures_village_mangrove_houses_profession_toolsmith1.nbt	village/desert/houses/desert_fisher_1	0.13	310
+m_tbirds_structures_village_mangrove_houses_residence_common1.nbt	village/plains/houses/plains_library_2	0.17	292
+m_tbirds_structures_village_mangrove_houses_residence_common3.nbt	village/plains/houses/plains_big_house_1	0.18	313
+m_tbirds_structures_village_mangrove_houses_residence_common4.nbt	village/savanna/houses/savanna_temple_1	0.18	318
+m_tbirds_structures_workshop.nbt		0.00	353
+m_terraria_structures_ruined_house_big_1.nbt		0	2716
+m_terraria_structures_ruined_house_big_2.nbt		0	2116
+m_terraria_structures_ruined_house_big_red_1.nbt		0	2387
+m_terraria_structures_ruined_house_big_red_2.nbt		0	2539
+m_terraria_structures_sky_island_1.nbt	woodland_mansion/entrance	0.00	1640
+m_terraria_structures_sky_island_2.nbt		0.00	1008
+m_terraria_structures_sky_island_3.nbt	woodland_mansion/entrance	0.00	1671
+m_terraria_structures_sky_island_4.nbt		0	1698
+m_terraria_structures_underground_cabin_2.nbt	woodland_mansion/1x2_se1	0.21	270
+m_the_lost_friend_2014_j.nbt		0.00	859
+m_the_lost_friend_2014_kop.nbt		0.00	810
+m_threateningly_mobs_continued_castylosaurus_nest.nbt	village/desert/houses/desert_weaponsmith_1	0.26	191
+m_threateningly_mobs_continued_draco_nest2.nbt	village/desert/houses/desert_temple_1	0.23	373
+m_threateningly_mobs_continued_forestdrake_nest.nbt	village/savanna/houses/savanna_animal_pen_2	0.31	251
+m_threateningly_mobs_continued_worm_hill2.nbt	village/plains/houses/plains_temple_4	0.25	276
+m_threateningly_mobs_continued_worm_hill4.nbt	village/desert/houses/desert_medium_house_2	0.25	277
+m_threateningly_mobs_continued_zombiewarrior_outpost.nbt		0.00	2028
+m_thuns_structures_acacia_treehouse.nbt		0	437
+m_thuns_structures_bell_tower.nbt	village/taiga/houses/taiga_weaponsmith_1	0.12	162
+m_thuns_structures_campsite.nbt	village/plains/houses/plains_meeting_point_4	0.03	196
+m_thuns_structures_castle.nbt	underwater_ruin/big_brick_3	0.06	754
+m_thuns_structures_copper_mine.nbt	spring/sulfur_spring_small_2	0.36	313
+m_thuns_structures_gazebo.nbt	abandoned_camp/camp/pale_garden/campsite_pale_garden_3	0.21	414
+m_thuns_structures_graveyard.nbt		0.00	1722
+m_thuns_structures_hobbit_hole.nbt	woodland_mansion/2x2_a4	0.19	398
+m_thuns_structures_ice_castle.nbt		0.00	810
+m_thuns_structures_ice_igloo.nbt	village/savanna/town_centers/savanna_meeting_point_1	0.02	358
+m_thuns_structures_jungle_treehouse.nbt		0.00	1157
+m_thuns_structures_lighthouse.nbt		0.00	1207
+m_thuns_structures_moai.nbt	village/desert/houses/desert_fletcher_house_1	0.21	223
+m_thuns_structures_oasis.nbt		0.00	801
+m_thuns_structures_observatory.nbt	woodland_mansion/entrance	0.15	1585
+m_thuns_structures_ship.nbt	shipwreck/with_mast	0.85	827
+m_thuns_structures_windmill.nbt	underwater_ruin/big_brick_3	0.03	944
+m_thuns_structures_witch_hut.nbt	village/savanna/houses/savanna_fletcher_house_1	0.22	304
+m_titans_mod_lost_ship.nbt		0	10083
+m_trek_end_city_base_floor.nbt	end_city/base_floor	0.33	217
+m_trek_end_city_base_roof.nbt	village/desert/houses/desert_temple_1	0.09	320
+m_trek_end_city_bridge_gentle_stairs.nbt	village/taiga/zombie/houses/taiga_medium_house_2	0.02	178
+m_trek_end_city_fat_tower_middle.nbt	end_city/fat_tower_middle	0.17	312
+m_trek_end_city_fat_tower_top.nbt	underwater_ruin/big_cracked_2	0.01	666
+m_trek_end_city_second_floor_1.nbt	end_city/second_floor_1	0.18	180
+m_trek_end_city_second_floor_2.nbt	end_city/second_floor_2	0.20	172
+m_trek_end_city_second_roof.nbt	ancient_city/city_center/walls/bottom_left_corner	0.01	513
+m_trek_end_city_ship.nbt		0	1180
+m_trek_end_city_third_floor_2.nbt	end_city/second_floor_2	0.18	220
+m_trek_end_city_third_roof.nbt	end_city/fat_tower_top	0.23	685
+m_trek_end_city_tower_top.nbt		0	532
+m_trek_end_medium_end_city_end_bridge_1.nbt		0	384
+m_trek_end_medium_end_city_end_bridge_2.nbt		0	490
+m_trek_end_medium_end_city_end_bridge_3.nbt		0	354
+m_trek_end_medium_end_city_end_bridge_4.nbt		0	396
+m_trek_end_medium_end_city_end_city_base.nbt		0	3982
+m_trek_end_medium_end_city_end_city_large_house.nbt		0	4071
+m_trek_end_medium_end_city_end_city_large_house_end.nbt		0	3896
+m_trek_end_medium_end_city_end_city_medium_house.nbt	woodland_mansion/entrance	0.02	2274
+m_trek_woodland_mansion_1x1_a1.nbt	woodland_mansion/1x1_a5	0.42	169
+m_trek_woodland_mansion_1x1_a3.nbt	woodland_mansion/1x1_a4	0.31	190
+m_trek_woodland_mansion_1x1_a5.nbt	woodland_mansion/1x1_a4	0.41	170
+m_trek_woodland_mansion_1x1_as1.nbt	woodland_mansion/1x1_a4	0.47	216
+m_trek_woodland_mansion_1x1_as3.nbt	woodland_mansion/1x1_a4	0.34	204
+m_trek_woodland_mansion_1x1_b1.nbt	woodland_mansion/1x1_b1	0.52	217
+m_trek_woodland_mansion_1x1_b2.nbt	woodland_mansion/1x1_b1	0.48	205
+m_trek_woodland_mansion_1x1_b3.nbt	woodland_mansion/1x1_b1	0.46	210
+m_trek_woodland_mansion_1x1_b4.nbt	woodland_mansion/1x1_a4	0.32	277
+m_trek_woodland_mansion_1x1_b5.nbt	woodland_mansion/1x1_a4	0.20	265
+m_trek_woodland_mansion_1x2_a2.nbt	woodland_mansion/1x2_b4	0.33	424
+m_trek_woodland_mansion_1x2_a6.nbt	woodland_mansion/1x2_a9	0.42	357
+m_trek_woodland_mansion_1x2_a7.nbt	woodland_mansion/1x2_a9	0.38	375
+m_trek_woodland_mansion_1x2_a8.nbt	woodland_mansion/1x2_b4	0.36	474
+m_trek_woodland_mansion_1x2_a9.nbt	woodland_mansion/1x2_a9	0.42	413
+m_trek_woodland_mansion_1x2_b2.nbt	woodland_mansion/1x2_b2	0.65	445
+m_trek_woodland_mansion_1x2_b3.nbt	woodland_mansion/1x2_b4	0.43	331
+m_trek_woodland_mansion_1x2_b4.nbt	woodland_mansion/1x2_b4	0.57	505
+m_trek_woodland_mansion_1x2_b5.nbt	woodland_mansion/1x2_b5	0.64	243
+m_trek_woodland_mansion_1x2_c1.nbt	woodland_mansion/1x2_a3	0.30	387
+m_trek_woodland_mansion_1x2_c2.nbt	woodland_mansion/1x2_a4	0.30	411
+m_trek_woodland_mansion_1x2_c3.nbt	woodland_mansion/1x2_a4	0.28	417
+m_trek_woodland_mansion_1x2_c4.nbt	woodland_mansion/1x2_d2	0.28	411
+m_trek_woodland_mansion_1x2_c_stairs.nbt	woodland_mansion/1x2_c_stairs	0.25	649
+m_trek_woodland_mansion_1x2_d1.nbt	woodland_mansion/1x2_se1	0.28	430
+m_trek_woodland_mansion_1x2_d2.nbt	woodland_mansion/1x2_d2	0.43	419
+m_trek_woodland_mansion_1x2_d_stairs.nbt		0.00	821
+m_trek_woodland_mansion_1x2_s2.nbt	woodland_mansion/1x2_d4	0.30	418
+m_trek_woodland_mansion_1x2_se1.nbt	woodland_mansion/1x2_b4	0.15	555
+m_trek_woodland_mansion_2x2_a2.nbt	woodland_mansion/2x2_b3	0.29	793
+m_trek_woodland_mansion_2x2_a3.nbt	woodland_mansion/2x2_a1	0.28	747
+m_trek_woodland_mansion_2x2_a4.nbt	woodland_mansion/2x2_a1	0.33	948
+m_trek_woodland_mansion_2x2_b1.nbt	woodland_mansion/2x2_a2	0.32	761
+m_trek_woodland_mansion_2x2_b2.nbt	woodland_mansion/2x2_a2	0.30	772
+m_trek_woodland_mansion_2x2_b3.nbt	woodland_mansion/2x2_a1	0.24	926
+m_trek_woodland_mansion_2x2_b4.nbt	woodland_mansion/2x2_a2	0.33	742
+m_trek_woodland_mansion_2x2_b5.nbt	woodland_mansion/2x2_b5	0.48	907
+m_trek_woodland_mansion_2x2_s1.nbt	woodland_mansion/2x2_s1	0.40	731
+m_trek_woodland_mansion_entrance.nbt	woodland_mansion/entrance	0.48	2190
+m_trek_woodland_mansion_entrance_stairs_new.nbt		0.00	1797
+m_ultimate_edition_pillager_outpost_watchtower.nbt	pillager_outpost/watchtower	1.00	1157
+m_ultimate_edition_village_desert_houses_desert_mason_1.nbt	village/desert/houses/desert_mason_1	0.99	177
+m_ultimate_edition_village_snowy_houses_snowy_butchers_shop_1.nbt	village/snowy/houses/snowy_butchers_shop_1	1.00	265
+m_understructure_liminal_nostalgic_builds_lonely_wood.nbt		0.00	847
+m_vanilla_expanded_structures_log_cabin.nbt	trial_chambers/hallway/encounter_1	0.02	1188
+m_vesperquartz_reliquaries_fernkeeper_lodge.nbt	village/savanna/houses/savanna_weaponsmith_1	0.30	288
+m_vesperquartz_reliquaries_moonroot_hut.nbt	village/snowy/houses/snowy_tannery_1	0.18	265
+m_vesperquartz_reliquaries_sunken_rune_cellar.nbt	igloo/bottom	0.27	277
+m_village_revolution_earth_mage_tower.nbt		0	2529
+m_villagehere_village_birchforest_houses_birchforest_large_farm_1.nbt	village/plains/houses/plains_large_farm_1	1.00	172
+m_villagehere_village_jungle_houses_jungle_butchers_shop_1.nbt	village/savanna/houses/savanna_butchers_shop_1	0.99	277
+m_villagehere_village_jungle_houses_jungle_butchers_shop_2.nbt	village/savanna/houses/savanna_butchers_shop_2	1.00	339
+m_villagehere_village_jungle_houses_jungle_large_farm_2.nbt	village/savanna/houses/savanna_large_farm_2	1.00	192
+m_villagehere_village_jungle_houses_jungle_mason_1.nbt	village/savanna/houses/savanna_mason_1	1.00	241
+m_villagehere_village_jungle_houses_jungle_small_farm.nbt	village/savanna/houses/savanna_small_farm	1.00	153
+m_walking_spawns_structures_all_abandoned_camp_cherry_grove.nbt		0	1639
+m_walking_spawns_structures_all_abandoned_camp_dappled_forest.nbt	ancient_city/structures/barracks	0.02	1013
+m_walking_spawns_structures_all_abandoned_camp_meadow.nbt	village/plains/houses/plains_meeting_point_4	0.31	263
+m_walking_spawns_structures_all_abandoned_camp_pale_garden.nbt		0	471
+m_walking_spawns_structures_all_abandoned_camp_snowy_taiga.nbt	village/plains/houses/plains_stable_1	0.10	377
+m_walking_spawns_structures_all_ancient_city.nbt		0	55770
+m_walking_spawns_structures_all_bastion_remnant.nbt		0	37213
+m_walking_spawns_structures_all_desert_pyramid.nbt		0	3395
+m_walking_spawns_structures_all_end_city.nbt		0	3069
+m_walking_spawns_structures_all_fortress.nbt		0	164146
+m_walking_spawns_structures_all_igloo.nbt		0	383
+m_walking_spawns_structures_all_jungle_pyramid.nbt	bastion/treasure/ramparts/top_wall	0.02	1224
+m_walking_spawns_structures_all_mansion.nbt		0	46920
+m_walking_spawns_structures_all_mineshaft.nbt		0	324
+m_walking_spawns_structures_all_ocean_ruin_cold.nbt	bastion/hoglin_stable/stairs/stairs_1_3	0.04	322
+m_walking_spawns_structures_all_ocean_ruin_warm.nbt		0	2840
+m_walking_spawns_structures_all_pillager_outpost.nbt		0	1160
+m_walking_spawns_structures_all_ruined_portal.nbt	ruined_portal/portal_10	0.40	161
+m_walking_spawns_structures_all_ruined_portal_desert.nbt	pillager_outpost/watchtower	0.00	733
+m_walking_spawns_structures_all_ruined_portal_jungle.nbt		0.00	328
+m_walking_spawns_structures_all_ruined_portal_mountain.nbt	ruined_portal/giant_portal_3	0.25	485
+m_walking_spawns_structures_all_ruined_portal_nether.nbt	bastion/treasure/corners/top/corner_0	0.02	192
+m_walking_spawns_structures_all_ruined_portal_ocean.nbt		0.00	456
+m_walking_spawns_structures_all_ruined_portal_swamp.nbt		0.00	373
+m_walking_spawns_structures_all_shipwreck.nbt	shipwreck/sideways_backhalf_degraded	0.99	338
+m_walking_spawns_structures_all_shipwreck_beached.nbt	shipwreck/sideways_backhalf	0.38	386
+m_walking_spawns_structures_all_stronghold.nbt		0	2581
+m_walking_spawns_structures_all_trail_ruins.nbt		0	3397
+m_walking_spawns_structures_all_trial_chambers.nbt		0	54836
+m_walking_spawns_structures_all_village_desert.nbt		0	1169
+m_walking_spawns_structures_all_village_plains.nbt		0	3711
+m_walking_spawns_structures_all_village_savanna.nbt		0	2632
+m_walking_spawns_structures_all_village_snowy.nbt		0	2529
+m_walking_spawns_structures_all_village_taiga.nbt		0	3282
+m_wolf_pack_manager_wolf11.nbt		0.00	2103
+m_wonderous_sky_world_badland_island_badland_island_lg.nbt		0	2731
+m_wonderous_sky_world_pillager_outpost_watchtower.nbt	pillager_outpost/watchtower	1.00	1157
+m_wonderous_sky_world_pond_island_pond_island_xl.nbt		0	5230
+m_wonderous_sky_world_vanilla_airship_oak.nbt		0.00	1263
+m_wonderous_sky_world_vanilla_desert_pyramid.nbt		0	4361
+m_wonderous_sky_world_vanilla_jungle_pyramid.nbt	woodland_mansion/entrance	0.03	2080
+m_wonderous_sky_world_vanilla_ocean_monument.nbt		0	15912
+m_wonderous_sky_world_vanilla_ruined_portal.nbt	ruined_portal/portal_3	0.50	222
+m_wonderous_sky_world_vanilla_sunken_ship_oak_upright.nbt	shipwreck/with_mast	0.28	710
+m_wonderous_sky_world_vanilla_swamp_hut.nbt	village/snowy/houses/snowy_fletcher_house_1	0.28	258
+m_yazzs_redstone_golem_outcarriage_outcarriage_1.nbt	woodland_mansion/2x2_a3	0.03	302
+m_yazzs_redstone_golem_outcarriage_outcarriage_2.nbt	woodland_mansion/1x2_d1	0.05	150
+m_yazzs_redstone_golem_outcarriage_outcarriage_3.nbt	village/plains/houses/plains_tool_smith_1	0.06	185
+m_yazzs_redstone_golem_outcarriage_outcarriage_4.nbt		0.00	383
+m_yazzs_redstone_golem_outpost_outpost.nbt		0	4654
+m_yazzs_redstone_golem_outpost_pool_carriage.nbt	ancient_city/structures/camp_3	0.02	178
