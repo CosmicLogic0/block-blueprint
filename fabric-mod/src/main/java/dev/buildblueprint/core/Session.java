@@ -24,7 +24,7 @@ public final class Session {
     /** Load a blueprint so it sits in front of a player standing at (px,py,pz) facing the given yaw. */
     public void load(Blueprint bp, int px, int py, int pz, float yaw) {
         bp = withPalette(bp, fixState);
-        base = bp; turns = 0; current = bp; layer = -1; visible = true; locked = false; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
+        base = bp; turns = 0; current = bp; layer = -1; sliceAxis = 0; visible = true; locked = false; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
         int[] f = forward(yaw);
         // Centre it sideways, put its near edge a few blocks ahead, base level with the player's feet.
         ox = px + f[0] * (3 + (f[0] > 0 ? 0 : f[0] < 0 ? bp.sx - 1 : 0)) - (f[0] == 0 ? bp.sx / 2 : 0);
@@ -32,7 +32,7 @@ public final class Session {
         oy = py;
     }
 
-    public void clear() { base = null; current = null; turns = 0; layer = -1; locked = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear(); }
+    public void clear() { base = null; current = null; turns = 0; layer = -1; sliceAxis = 0; locked = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear(); }
 
     /** Unit (dx, dz) the player faces. Minecraft yaw: 0 = south, 90 = west, 180 = north, 270 = east. */
     public static int[] forward(float yaw) {
@@ -101,7 +101,7 @@ public final class Session {
     /** Rotate about its centre by quarter turns (clockwise from above if positive). */
     public void rotate(int quarter) {
         if (base == null) return;
-        remember();
+        remember(); sliceAxis = 0;   // the slices run the other way now
         Blueprint before = current;
         turns = (((turns + quarter) % 4) + 4) % 4;
         current = base.rotate(turns);
@@ -146,8 +146,28 @@ public final class Session {
     /** Restore a saved session exactly (used when you rejoin a world). */
     public void restore(Blueprint bp, int x, int y, int z, int layer, boolean locked) {
         bp = withPalette(bp, fixState);
-        base = bp; current = bp; turns = 0; ox = x; oy = y; oz = z; this.layer = layer; this.locked = locked; visible = true; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
+        base = bp; current = bp; turns = 0; ox = x; oy = y; oz = z; this.layer = layer; sliceAxis = 0; this.locked = locked; visible = true; mirrored = false; swapUndo.clear(); placeUndo.clear(); placeRedo.clear();
     }
 
-    public boolean layerShown(int y) { return layer < 0 || layer == y; }
+    /** How layers are shown: 0 = one layer, 1 = everything up to it, 2 = it and the ones right below and above. */
+    public int layerMode = 0;
+    /** Slices from the side instead of layers: 0 = off, 1 = along X, 2 = along Z; sliceAt = which one (0-based). */
+    public int sliceAxis = 0, sliceAt = 0;
+
+    public boolean layerShown(int y) {
+        if (sliceAxis != 0 || layer < 0) return true;
+        return layerMode == 1 ? y <= layer : layerMode == 2 ? Math.abs(y - layer) <= 1 : layer == y;
+    }
+    /** Is this column shown? Always, except while looking at one slice. */
+    public boolean columnShown(int x, int z) { return sliceAxis == 0 || (sliceAxis == 1 ? x : z) == sliceAt; }
+    /** How many slices there are in the direction being sliced. */
+    public int slices() { return current == null ? 0 : sliceAxis == 1 ? current.sx : sliceAxis == 2 ? current.sz : 0; }
+    /** Changes whenever other blocks should be drawn. */
+    public String viewKey() { return layer + "/" + layerMode + "/" + sliceAxis + "/" + sliceAt; }
+    /** What's shown, for the corner list and the menu. */
+    public String viewName(int at) {
+        if (sliceAxis != 0) return "Slice " + (sliceAt + 1) + " of " + slices();
+        if (layer < 0 || layerMode == 0) return "Layer " + (at + 1);
+        return layerMode == 1 ? "Layers 1 to " + (layer + 1) : "Layers " + Math.max(1, layer) + " to " + Math.min(current.sy, layer + 2);
+    }
 }

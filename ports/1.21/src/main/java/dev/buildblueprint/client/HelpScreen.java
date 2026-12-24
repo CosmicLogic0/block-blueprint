@@ -78,6 +78,7 @@ public class HelpScreen extends BBScreen {
          "key:Delete:place it / unlock it",
          "key:Home / End:go up or down a layer",
          "key:Shift + Home:go to the lowest layer with blocks missing",
+         "key:U:go to the layer you're standing on",
          "key:N:find the next block to place",
          "key:H:hide or show the ghost blocks",
          "key:K:hide or show the corner list",

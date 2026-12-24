@@ -50,7 +50,7 @@ public final class Materials {
     /** What the on-screen list should show right now, following the "Materials list" setting. */
     public static boolean showLayer() {
         String m = Settings.matMode;
-        return m.equals("layer") || (m.equals("auto") && BuildBlueprintClient.SESSION.layer >= 0);
+        return m.equals("layer") || (m.equals("auto") && BuildBlueprintClient.SESSION.layer >= 0) || BuildBlueprintClient.SESSION.sliceAxis != 0;
     }
 
     static void init() {
@@ -252,10 +252,11 @@ public final class Materials {
         L = Math.max(0, Math.min(bp.sy - 1, L));
         layer = L; layerTotal = totLayer[L]; layerPlaced = totLayer[L] - perLayer[L];
         Map<String, int[]> perL = new LinkedHashMap<>();
-        for (int z = 0; z < bp.sz; z++)
+        boolean wide = s.sliceAxis != 0 || (s.layer >= 0 && s.layerMode != 0);   // several layers, or a slice: list what's shown
+        for (int y = wide ? 0 : L; y <= (wide ? bp.sy - 1 : L); y++) if (!wide || s.layerShown(y)) for (int z = 0; z < bp.sz; z++)
             for (int x = 0; x < bp.sx; x++) {
-                int idx = bp.index(x, L, z), c = bp.cells[idx];
-                if (c == 0 || status[idx] == 0) continue;
+                int idx = bp.index(x, y, z), c = bp.cells[idx];
+                if (c == 0 || status[idx] == 0 || !s.columnShown(x, z)) continue;
                 MaterialMap.Req r = palReq[c];
                 int[] e = perL.computeIfAbsent(r.itemId(), q -> new int[2]);
                 e[1] += r.count();

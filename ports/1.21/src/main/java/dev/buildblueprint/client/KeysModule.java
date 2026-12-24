@@ -23,7 +23,7 @@ public final class KeysModule {
     private KeysModule() {}
 
     private static final String CATEGORY = "key.category.buildblueprint.main";
-    private static KeyMapping left, right, forward, back, vertical, rotate, menu, layerUp, layerDown, copy, place, up, down, fast, shrink, ghosts, list, find, undo, redo;
+    private static KeyMapping left, right, forward, back, vertical, rotate, menu, layerUp, layerDown, copy, place, up, down, fast, shrink, ghosts, list, find, undo, redo, feet;
     private static final int REPEAT_DELAY = 8, REPEAT_EVERY = 2; // ticks: holding a key keeps moving it
     private static final int[] held = new int[9];
     private static int nameTick = 0;
@@ -60,6 +60,7 @@ public final class KeysModule {
         find = reg("r_find", org.lwjgl.glfw.GLFW.GLFW_KEY_N);
         undo = regNone("s_undo");       // not set = Ctrl+Z
         redo = regNone("t_redo");       // not set = Ctrl+Y
+        feet = reg("u_feet", org.lwjgl.glfw.GLFW.GLFW_KEY_U);
         Modules.menuKey = menu;
         ClientTickEvents.END_CLIENT_TICK.register(mc -> Safe.run("keys", () -> tick(mc)));
     }
@@ -96,7 +97,7 @@ public final class KeysModule {
         KeyNames.up = name(up, null); KeyNames.down = name(down, null); KeyNames.vertical = name(vertical, "Ctrl");
         KeyNames.rotate = name(rotate, null); KeyNames.menu = name(menu, null); KeyNames.layerUp = name(layerUp, null); KeyNames.layerDown = name(layerDown, null);
         KeyNames.copy = name(copy, null); KeyNames.place = name(place, null); KeyNames.fast = name(fast, "Shift"); KeyNames.shrink = name(shrink, "Alt");
-        KeyNames.ghosts = name(ghosts, null); KeyNames.list = name(list, null); KeyNames.find = name(find, null); KeyNames.undo = name(undo, "Ctrl + Z"); KeyNames.redo = name(redo, "Ctrl + Y");
+        KeyNames.ghosts = name(ghosts, null); KeyNames.list = name(list, null); KeyNames.find = name(find, null); KeyNames.undo = name(undo, "Ctrl + Z"); KeyNames.redo = name(redo, "Ctrl + Y"); KeyNames.feet = name(feet, null);
     }
 
     private static boolean ctrl() { return hold(vertical, org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT_CONTROL, org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT_CONTROL); }
@@ -127,7 +128,7 @@ public final class KeysModule {
         while (copy.consumeClick()) cp = true;
         boolean openMenu = false;
         while (menu.consumeClick()) openMenu = true;
-        boolean gh = hit(ghosts), li = hit(list), fi = hit(find), un = hit(undo), re = hit(redo);
+        boolean gh = hit(ghosts), li = hit(list), fi = hit(find), un = hit(undo), re = hit(redo), ft = hit(feet);
         if (!noScreen) return;
         if (openMenu) { BuildBlueprintClient.openMenuOrList(); return; }
         if (li) { Settings.hudShow = !Settings.hudShow; Settings.save(); Chat.bar(Settings.hudShow ? "Corner list shown" : "Corner list hidden  ·  " + KeyNames.list + " = show it"); }
@@ -164,6 +165,7 @@ public final class KeysModule {
             Chat.bar(ok ? (doUndo ? "Undid the last move / turn  ·  " + KeyNames.redo + " = redo" : "Redid it  ·  " + KeyNames.undo + " = undo") : (doUndo ? "Nothing to undo" : "Nothing to redo"));
             return;
         }
+        if (ft) { Layers.toFeet(); return; }
         if (lu && shift()) Layers.jumpUnfinished();   // Shift+Home: the lowest layer with blocks missing
         else if (lu) Layers.step(1);
         if (ld) Layers.step(-1);

@@ -184,7 +184,7 @@ public final class HudModule {
             g.drawString(font, Tr.t("PgUp > Remove to clear it"), x, ly, 0xFF999999, false); ly += 10;
         }
         else {
-            String head = layerMode ? "Layer " + (Materials.layer() + 1) + " needs:" : "Whole build needs:";
+            String head = layerMode ? s.viewName(Materials.layer()) + " needs:" : "Whole build needs:";
             g.drawString(font, Tr.t(head), x, ly + 1, 0xFFAAAAFF, true);
             String hv = "have/need";
             g.drawString(font, Tr.t(hv), x + W - font.width(Tr.t(hv)), ly + 1, 0xFF888888, false);

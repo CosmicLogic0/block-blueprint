@@ -19,5 +19,6 @@
   "key.buildblueprint.q_list": "Hide / show the corner list",
   "key.buildblueprint.r_find": "Find the next block",
   "key.buildblueprint.s_undo": "Undo move / turn (empty = Ctrl+Z)",
-  "key.buildblueprint.t_redo": "Redo move / turn (empty = Ctrl+Y)"
+  "key.buildblueprint.t_redo": "Redo move / turn (empty = Ctrl+Y)",
+  "key.buildblueprint.u_feet": "Layer you're standing on"
 }

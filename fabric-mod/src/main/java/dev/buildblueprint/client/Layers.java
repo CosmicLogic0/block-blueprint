@@ -34,9 +34,40 @@ public final class Layers {
         Chat.bar("Layer " + (y + 1) + " of " + s.blueprint().sy + " still has " + (prev != null && y < prev.length ? prev[y] + " " : "") + "blocks missing");
     }
 
+    /** The layer at the height you're standing. */
+    public static void toFeet() {
+        Session s = BuildBlueprintClient.SESSION;
+        if (!s.loaded()) return;
+        if (s.sliceAxis != 0) { sliceHere(s); say(s); return; }
+        int y = Math.max(0, Math.min(s.blueprint().sy - 1, PlayerInfo.y() - s.oy));
+        s.layer = y;
+        Materials.refresh();
+        Chat.bar("Layer " + (y + 1) + " of " + s.blueprint().sy + " - where you're standing");
+    }
+
+    private static final String[] VIEWS = {"One layer", "Up to here", "3 layers", "Side slice", "Front slice"};
+    private static int view(Session s) { return s.sliceAxis == 1 ? 3 : s.sliceAxis == 2 ? 4 : s.layerMode; }
+    public static String viewLabel() { return VIEWS[view(BuildBlueprintClient.SESSION)]; }
+
+    /** The next way of looking at the build: one layer, all up to it, three layers, or slices from two sides. */
+    public static void nextView() {
+        Session s = BuildBlueprintClient.SESSION;
+        if (!s.loaded()) return;
+        int v = (view(s) + 1) % VIEWS.length;
+        s.layerMode = v < 3 ? v : 0;
+        s.sliceAxis = v == 3 ? 1 : v == 4 ? 2 : 0;
+        if (s.sliceAxis != 0) sliceHere(s);
+        else if (s.layer < 0) s.layer = firstUnfinished();
+        Materials.refresh();
+        say(s);
+    }
+    private static void sliceHere(Session s) { s.sliceAt = Math.max(0, Math.min(s.slices() - 1, s.sliceAxis == 1 ? PlayerInfo.x() - s.ox : PlayerInfo.z() - s.oz)); }
+    private static void say(Session s) { Chat.bar(s.sliceAxis != 0 ? "Slice " + (s.sliceAt + 1) + " of " + s.slices() + "  ·  " + KeyNames.layerUp + " / " + KeyNames.layerDown + " = next slice" : s.viewName(s.layer)); }
+
     public static void step(int d) {
         Session s = BuildBlueprintClient.SESSION;
         if (!s.loaded()) return;
+        if (s.sliceAxis != 0) { s.sliceAt = Math.max(0, Math.min(s.slices() - 1, s.sliceAt + d)); Materials.refresh(); say(s); return; }
         int top = s.blueprint().sy - 1;
         if (s.layer < 0) s.layer = d > 0 ? 0 : top;
         else { s.layer += d; if (s.layer > top) s.layer = -1; else if (s.layer < 0) s.layer = 0; }
@@ -46,7 +77,7 @@ public final class Layers {
             if (s.layer > top) s.layer = -1;
             else if (s.layer < 0) { s.layer = -1; break; }
         }
-        Chat.bar(s.layer < 0 ? "Showing all layers" : "Layer " + (s.layer + 1) + " of " + (top + 1));
+        Chat.bar(s.layer < 0 ? "Showing all layers" : s.viewName(s.layer) + " of " + (top + 1));
     }
 
     /** Called after each recount with how many blocks are still missing on every layer. */
@@ -65,7 +96,7 @@ public final class Layers {
         }
         int[] before = prev;
         prev = left.clone();
-        if (s.layer < 0 || !Settings.autoLayer) return;
+        if (s.layer < 0 || s.sliceAxis != 0 || !Settings.autoLayer) return;
         int cur = Math.min(s.layer, left.length - 1);
         // 1) a lower layer that was finished just lost a block -> go fix it
         for (int y = 0; y < cur; y++)
