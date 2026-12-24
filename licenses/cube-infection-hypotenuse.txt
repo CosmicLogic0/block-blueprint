@@ -1,0 +1,5 @@
+Cube infection by Hypotenuse
+https://modrinth.com/mod/cube-infection-hypotenuse
+License: Apache-2.0
+
+(no license file in the download; license as listed on Modrinth)

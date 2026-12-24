@@ -1,0 +1,5 @@
+Simple Structures: Caves by Kononets
+https://modrinth.com/datapack/simple-structures-caves
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

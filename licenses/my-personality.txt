@@ -1,0 +1,5 @@
+MYPer by MinaYamamura
+https://modrinth.com/mod/my-personality
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

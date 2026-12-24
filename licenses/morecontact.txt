@@ -1,0 +1,5 @@
+MoreContact by Qwatrum
+https://modrinth.com/mod/morecontact
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

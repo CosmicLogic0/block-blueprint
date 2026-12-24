@@ -1,0 +1,5 @@
+Repairsmith by Minigee
+https://modrinth.com/mod/repairsmith
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

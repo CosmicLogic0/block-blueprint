@@ -1,0 +1,5 @@
+MineFortress by remmintan
+https://modrinth.com/mod/minefortress
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)

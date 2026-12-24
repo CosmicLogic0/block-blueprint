@@ -1,0 +1,5 @@
+Settlers & Settlements by chipcord
+https://modrinth.com/mod/settlers-and-settlements
+License: Apache-2.0
+
+(no license file in the download; license as listed on Modrinth)

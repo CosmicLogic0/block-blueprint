@@ -1,0 +1,5 @@
+Survival Mode Extended by terrainlab
+https://modrinth.com/mod/survival-mode-extended
+License: MIT
+
+(no license file in the download; license as listed on Modrinth)
