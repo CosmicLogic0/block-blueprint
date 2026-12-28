@@ -4,7 +4,16 @@
 
 Ever tried to copy a build from a picture or a video and lost count halfway through? **Build Blueprint** puts the whole build into your world as **see-through ghost blocks**. You place the real blocks right where the ghosts are, one layer at a time, until it's done.
 
-**📂 Works with schematic files:** .litematic, .schem and .nbt
+**📂 Works with schematic files:** .litematic, .schem, .schematic, .nbt and Bedrock's .mcstructure
+
+### 🚀 How to start
+
+1. Put the mod in your mods folder (on Fabric and Quilt, add Fabric API too) and join a world. There is nothing to turn on.
+2. Press **B** to open the menu, then **Get free builds**, and pick one.
+3. Load it from **Saved builds**. Move it with the **arrow keys** and turn it with **Page Down**.
+4. Press **Delete** to lock it in place, then put real blocks where the ghost blocks are.
+
+B does nothing? Look for the Build Blueprint keys in Options > Controls > Key Binds.
 
 ---
 
@@ -12,6 +21,9 @@ Ever tried to copy a build from a picture or a video and lost count halfway thro
 
 **👻 See it before you build it**<br>
 The full build appears as ghost blocks in your world. Move it, turn it, mirror it or drop it onto the ground until it's exactly where you want it. Then press **Delete** to lock it in place.
+
+**🏠 Hundreds of free builds in the game**<br>
+Houses, castles, ships, farms, towers, Christmas builds and more, each one looked at by hand. Press **B**, then **Get free builds**. The creator and license are shown on every one.
 
 **🧱 Build layer by layer**<br>
 Start at the bottom. The mod shows one layer at a time and moves you up when you finish it. If you break a block in a layer you already finished, it takes you back to fix it.
@@ -51,7 +63,25 @@ Blocks in shulker boxes you carry and in your ender chest count toward what you 
 Wander more than 32 blocks away and an arrow in the corner list points you back. The build timer also guesses how long the rest of the build will take at your speed.
 
 **💾 It remembers**<br>
-Leave the world and come back, and your blueprint is still there, right where you left it.
+Leave the world and come back, and your blueprint is still there, right where you left it. **Saved builds** shows how far along each build is. Star your favorites to keep them at the top.
+
+**🏘️ More than one build per world**<br>
+Load another build and the first one stays, with its own spot, layer and progress. **Builds here** lists them all, and **Another copy** puts the same build down again, for a row of houses.
+
+**🖼️ Turn a picture into a build**<br>
+Drop a PNG or JPG on the game window and it becomes a wall or floor of blocks. **Map art** works too, from 1x1 up to 4x4 maps.
+
+**🔎 Find the last blocks**<br>
+Down to the last 32 blocks? Sparkles rise from every one that's missing. Press **N** at any time to be pointed at the nearest block to place.
+
+**💧 Water, redstone, signs and more**<br>
+Water and lava show as real water and lava ghosts. Repeaters, comparators and note blocks are checked for the right setting. Signs, chests, banners, item frames, paintings, armor stands, boats and minecarts from schematics are kept.
+
+**🎬 Watch your build go up**<br>
+**Replay** plays your build block by block, in the order you placed it, like a timelapse.
+
+**↩️ Undo**<br>
+Moved or turned the build by mistake? **Ctrl+Z** puts it back and **Ctrl+Y** redoes it.
 
 ---
 
@@ -65,6 +95,9 @@ Leave the world and come back, and your blueprint is still there, right where yo
 | **Delete** | Place it and start building |
 | **Home / End** | Go up or down a layer |
 | **Insert** | Copy a build from your world |
+| **N** | Point at the nearest block still to place |
+| **H** / **K** | Hide or show the ghost blocks / the corner list |
+| **Ctrl+Z** / **Ctrl+Y** | Undo / redo a move or turn |
 | **Middle-click** | Hold the ghost block you're looking at |
 
 Change any key in **Options → Controls**.
@@ -73,9 +106,10 @@ Change any key in **Options → Controls**.
 
 ### 📦 Requirements
 
-- **Fabric:** Minecraft 1.15.2, and 1.16.1 to 26.3 (needs Fabric Loader and Fabric API)
-- **Forge:** Minecraft 1.15.2, and 1.16.1 to 26.3
-- **NeoForge:** Minecraft 1.20.2 to 26.3
+- **Fabric:** Minecraft 1.15.2, and 1.16.1 to 26.4.1 (needs Fabric Loader and Fabric API)
+- **Quilt:** Minecraft 1.15.2 to 1.16.5, 1.18.2 to 1.21.11, and 26.1 to 26.3 (use the Fabric file, with Fabric API)
+- **Forge:** Minecraft 1.15.2, and 1.16.1 to 26.4.1
+- **NeoForge:** Minecraft 1.20.2 to 26.4.1
 - Pick the file for your Minecraft version and loader on the **Versions** tab.
 - Client-side only, so it works in single-player and on any server.
 
