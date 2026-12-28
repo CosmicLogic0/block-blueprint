@@ -1,5 +1,3 @@
-<img src="https://media.forgecdn.net/attachments/description/1762212/description_a562d5ad-4e53-4b8d-adde-a1dced07a06e.png" alt="Build Blueprint" width="850">
-
 #### Stop guessing. Start building.
 
 Ever tried to copy a build from a picture or a video and lost count halfway through? **Build Blueprint** puts the whole build into your world as **see-through ghost blocks**. You place the real blocks right where the ghosts are, one layer at a time, until it's done.
@@ -115,8 +113,6 @@ Change any key in **Options → Controls**.
 
 ---
 
-<img src="https://media.forgecdn.net/attachments/description/1762212/description_97512a5f-995a-48d2-9401-dfdedf2d9e21.png" alt="The free Block Blueprint app with building templates" width="836">
-
 **Companion app - free building templates**<br>
 Get the free **Block Blueprint** app for Windows and start from a **ready-made template**: a giant sailing ship, smaller boats, a cozy house, a robot and more. Pick one, tweak it if you want, and press **Send to Minecraft**. It shows up in the mod's **Saved builds**, ready to place as a blueprint in your world.
 
@@ -132,15 +128,13 @@ Download it here: https://github.com/CosmicLogic0/block-blueprint
 
 ### ❤️ Support the mod
 
-<img src="https://media.forgecdn.net/attachments/description/1762212/description_2c803121-983b-433c-9063-f7d7ec380b2d.png" alt="Help keep this mod alive - donate with PayPal" width="850">
-
 Build Blueprint and the Block Blueprint app are free. Donations keep the mod up to date with fixes, new Minecraft versions and new features. Use the **Donate** link on this page - any amount helps. Thank you!
 
 ### 🤝 Invite friends in game (server part)
 
 Put Build Blueprint on the server too and players can invite each other in game - no codes to send. Open the menu > **Build with friends** > **Invite & join on this server**: invite anyone on the server who has the mod, and they join your placed build in one click. Builds other players share show up there too.
 
-- **Paper / Spigot / Purpur servers:** add the Build Blueprint server plugin (`buildblueprint-server-<version>.jar`, Minecraft 1.15 and newer) to the plugins folder.
+- **Paper / Spigot / Purpur servers:** add the Build Blueprint server plugin (`buildblueprint-server-<version>.jar`, Minecraft 1.15 and newer; download it from this page's Versions tab, filtered to Paper) to the plugins folder.
 - **Fabric, Forge and NeoForge servers:** put this same mod file in the server's mods folder.
 - It never changes the world, and players without the mod notice nothing. Don't want your build shared? Settings > Extras > Share my build: OFF.
 
