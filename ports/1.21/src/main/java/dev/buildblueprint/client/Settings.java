@@ -56,6 +56,7 @@ public final class Settings {
     public static boolean ghostHand = false;   // placing on a ghost puts the right block in your hand first
     public static boolean signFill = true;     // the text of a build's signs is written for you
     public static boolean sparkles = true;     // sparkles over the last few blocks of a build
+    public static String lang = "";          // the mod's language ("" = the same as the game), see Tr.CHOICES
     public static int colorHelp = 0;           // 0 usual colors, 1 blue and orange instead of green and red, 2 strong contrast
     public static int dayGoal = 0;             // blocks a day you want to place (0 = no goal), see My building
     // "About 2h 10m left at your speed" under the build timer
@@ -105,12 +106,13 @@ public final class Settings {
         tourDone = b(p, "tourDone", true);   // a settings file from before the tour: they already know the mod
         menuOpened = b(p, "menuOpened", true);   // ...and how to open it
         welcomeShown = i(p, "welcomeShown", 0); dayGoal = Math.max(0, i(p, "dayGoal", 0)); colorHelp = Math.max(0, Math.min(2, i(p, "colorHelp", 0)));
+        lang = java.util.Arrays.asList(Tr.CHOICES).contains(p.getProperty("lang", "")) ? p.getProperty("lang", "") : "";
         mapArt = p.getProperty("mapArt", ""); challengeBuild = p.getProperty("challengeBuild", "");
     }
 
     public static void save() {
         Properties p = new Properties();
-        p.setProperty("settingsVersion", "2"); p.setProperty("dayGoal", "" + dayGoal); p.setProperty("colorHelp", "" + colorHelp);
+        p.setProperty("settingsVersion", "2"); p.setProperty("dayGoal", "" + dayGoal); p.setProperty("colorHelp", "" + colorHelp); p.setProperty("lang", lang);
         p.setProperty("hudShow", "" + hudShow); p.setProperty("hudRight", "" + hudRight); p.setProperty("hudScale", "" + hudScale);
         p.setProperty("hudX", "" + hudX); p.setProperty("hudY", "" + hudY); p.setProperty("hudCompact", "" + hudCompact); p.setProperty("hudMarks", "" + hudMarks);
         p.setProperty("hudLines", "" + hudLines); p.setProperty("hudBar", "" + hudBar); p.setProperty("hudHints", "" + hudHints);

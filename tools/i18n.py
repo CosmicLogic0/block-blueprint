@@ -17,8 +17,9 @@ SKIP = {'UiTest.java'}
 def files():
     out = [p for p in sorted(MENU.glob('*.java')) if p.name not in SKIP]
     out += [MAIN / n for n in ['Chat.java', 'Materials.java', 'Mistakes.java', 'Layers.java', 'Stats.java', 'Swapper.java', 'Copier.java',
-                               'BuildBlueprintClient.java', 'AutoBuild.java', 'UpdateCheck.java', 'Coop.java', 'Hint.java', 'SavedBuilds.java', 'Chests.java', 'GhostPick.java', 'SessionStore.java', 'CreatorServer.java', 'AutoSwap.java', 'Welcome.java', 'MapHelp.java', 'Replay.java']]
-    out.append(ROOT / 'fabric-mod/src/main/java/dev/buildblueprint/core/Orient.java')
+                               'BuildBlueprintClient.java', 'AutoBuild.java', 'UpdateCheck.java', 'Coop.java', 'Hint.java', 'SavedBuilds.java', 'Chests.java', 'GhostPick.java', 'SessionStore.java', 'CreatorServer.java', 'AutoSwap.java', 'Welcome.java', 'MapHelp.java', 'Replay.java',
+                               'Trip.java', 'SpaceCheck.java', 'Finder.java', 'BuildDiary.java', 'HeadsUp.java', 'LastBlocks.java', 'Details.java', 'ChestTake.java', 'Grab.java', 'SignFill.java']]
+    out += [ROOT / 'fabric-mod/src/main/java/dev/buildblueprint/core' / n for n in ['Orient.java', 'BlockDetails.java', 'Session.java']]
     return [p for p in out if p.exists()]
 
 # ---------------------------------------------------------------- a tiny Java expression scanner

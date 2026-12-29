@@ -50,7 +50,7 @@ public class DiaryScreen extends BBScreen {
 
     private static String num(long n) { return String.format(java.util.Locale.ROOT, "%,d", n); }
     private static String hours(long ms) { long m = ms / 60000; return m >= 60 ? m / 60 + "h " + m % 60 + "m" : m + "m"; }
-    private static String date(long day) { LocalDate d = LocalDate.ofEpochDay(day); return d.getDayOfMonth() + " " + new String[]{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}[d.getMonthValue() - 1]; }
+    private static String date(long day) { LocalDate d = LocalDate.ofEpochDay(day); if (Tr.lang().equals("zh")) return d.getMonthValue() + "\u6708" + d.getDayOfMonth() + "\u65e5"; return d.getDayOfMonth() + " " + Tr.t(new String[]{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}[d.getMonthValue() - 1]); }
 
     private void stat(GuiGraphics g, String value, String label, int x, int y, int w, int color) {
         g.fill(x, y, x + w, y + 28, 0x20FFFFFF);

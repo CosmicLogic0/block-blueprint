@@ -26,7 +26,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "u-copy", "u-fit", "v-diary", "v-done", "w-search", "w-help", "w-setup", "w-blue", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "u-copy", "u-fit", "v-diary", "v-done", "w-search", "w-help", "w-setup", "w-blue", "x-list", "x-edit", "x-style", "x-diary", "x-space", "x-setup", "x-lang", "x-end", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -414,6 +414,14 @@ public final class UiTest {
                 System.out.println("BBUITEST setup: simple " + a + ", usual " + Settings.hudLines + " " + Settings.hudStats + " " + Settings.ghostHand);
                 Mc.setScreen(new MaterialsScreen(true));
             }
+            case "x-list" -> { Settings.lang = "de"; Mc.setScreen(new MaterialsScreen(true)); }   // 1.37: the new screens in other languages
+            case "x-edit" -> { Settings.lang = "fr"; Mc.setScreen(new EditScreen(null)); }
+            case "x-style" -> { Settings.lang = "ru"; Mc.setScreen(new StyleScreen(null)); }
+            case "x-diary" -> { Settings.lang = "es"; Mc.setScreen(new DiaryScreen(null)); }
+            case "x-space" -> { Settings.lang = "zh"; Mc.setScreen(new SpaceScreen(null)); }
+            case "x-setup" -> { Settings.lang = "pt"; Mc.setScreen(new SetupScreen(null)); }
+            case "x-lang" -> { Settings.lang = "de"; Mc.setScreen(new SettingsScreen(null)); System.out.println("BBUITEST lang: " + Tr.lang() + ", after it " + Tr.next("de") + ", last " + Tr.next("zh") + "| " + Tr.t("Layer 3 needs:") + " | " + Tr.t("Quick setup: Simple")); }
+            case "x-end" -> { Settings.lang = ""; Mc.setScreen(null); }
             case "world-copy" -> {
                 Colors.help(0); UiKit.sync();
                 if (Settings.dayGoal == 250) { Settings.dayGoal = 0; DiaryScreen.testDone(false); BuildDiary.forgetDemo(); }

@@ -13,6 +13,10 @@ You're not on the board yet: place the build and start building.	Du bist noch ni
 You: place {0}, {1}% done	Du: Platz {0}, {1}% fertig
 Build Blueprint: your build needs the block in green	Build Blueprint: dein Bau braucht den grün markierten Block
 Build Blueprint: your build needs the blocks in green	Build Blueprint: dein Bau braucht die grün markierten Blöcke
+Goes in here	Kommt hier rein
++{0} more	+{0} weitere
+Taking...	Nehme...
+Take	Nehmen
 Build with friends	Mit Freunden bauen
 Copy co-op code	Koop-Code kopieren
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.	Schick diesen Code deinen Freunden. Sie fügen ihn unter Gespeicherte Bauten > Einfügen ein, und der Bau erscheint auch bei ihnen genau an dieser Stelle.
@@ -33,8 +37,10 @@ Split: side by side	Aufteilung: nebeneinander
 Load a build first.	Lade zuerst einen Bau.
 Place the build first (Delete), so friends get it in the same spot.	Platziere den Bau zuerst (Entf), damit deine Freunde ihn an derselben Stelle bekommen.
 Copied! Send it to your friends.	Kopiert! Schick ihn deinen Freunden.
+Co-op build	Gemeinsamer Bau
 Co-op build placed where your friend has it. Pick which builder you are.	Koop-Bau dort platziert, wo dein Freund ihn hat. Wähl, welcher Bauer du bist.
 Couldn't load that build: {0}	Konnte diesen Bau nicht laden: {0}
+the co-op screen	die Koop-Seite
 1. Send them the build. It appears in this exact spot.	1. Schick ihnen den Bau. Er erscheint genau an dieser Stelle.
 2. Split the work. Everyone picks the same number of	2. Teilt die Arbeit auf. Alle wählen dieselbe Anzahl
    builders, and a different builder number.	   Bauer und eine andere Bauer-Nummer.
@@ -43,6 +49,7 @@ You build {0}. You only see your part.	Du baust {0}. Du siehst nur deinen Teil.
 Everyone sees the whole build.	Alle sehen den ganzen Bau.
 Copied	Kopiert
 Copy build	Bau kopieren
+My copied build	Mein kopierter Bau
 Name	Name
 Leave out the dirt, grass and natural stone the build stands on.	Lässt Erde, Gras und natürlichen Stein weg, auf dem der Bau steht.
 Leave out trees, leaves, grass and flowers around the build.	Lässt Bäume, Blätter, Gras und Blumen um den Bau herum weg.
@@ -50,14 +57,91 @@ Save build	Bau speichern
 Adjust the box	Box anpassen
 Go back and change the box: arrows grow it, Alt + arrows shrink it, Page Down stretches it to where you look. Then press Insert again.	Geh zurück und ändere die Box: Pfeiltasten vergrößern sie, Alt + Pfeiltasten verkleinern sie, Bild ab zieht sie bis dorthin, wo du hinschaust. Dann drück wieder Einfg.
 Cancel copy	Kopieren abbrechen
+Fit to the build	An Bau anpassen
+Makes the box fit the whole build by itself: it follows every block that touches the ones in the box now, and stops at the ground and at plants.	Passt die Box von selbst an den ganzen Bau an: Sie folgt jedem Block, der einen Block in der Box berührt, und hört am Boden und bei Pflanzen auf.
 Ground: {0}	Boden: {0}
 left out	weggelassen
 Trees: {0}	Bäume: {0}
 Save this build	Diesen Bau speichern
 {0} x {1} x {2} box  ·  {3} blocks	Box {0} x {1} x {2}  ·  {3} Blöcke
 Name:	Name:
+Goes along: {0}	Kommt mit: {0}
 Nothing left in the box - adjust it or keep the ground.	Nichts mehr in der Box - pass sie an oder behalte den Boden.
 Saves to Saved builds and copies its code to your clipboard.	Speichert unter Gespeicherte Bauten und kopiert den Code in die Zwischenablage.
+My building	Mein Bauen
+Days and blocks	Tage und Blöcke
+Finished builds	Fertige Bauten
+How many blocks you want to place in a day. The mod tells you when you get there.	Wie viele Blöcke du am Tag setzen willst. Die Mod sagt dir, wenn du es geschafft hast.
+Goal per day: off	Tagesziel: aus
+Goal per day: {0}	Tagesziel: {0}
+Jan	Jan.
+Feb	Feb.
+Mar	März
+Apr	Apr.
+May	Mai
+Jun	Juni
+Jul	Juli
+Aug	Aug.
+Sep	Sept.
+Oct	Okt.
+Nov	Nov.
+Dec	Dez.
+All worlds together. Auto-build doesn't count.	Alle Welten zusammen. Auto-Bau zählt nicht.
+1 build finished	1 Bau fertig
+{0} builds finished	{0} Bauten fertig
+{0} blocks	{0} Blöcke
+Finish a build and it shows up here.	Stell einen Bau fertig, dann steht er hier.
+blocks placed	Blöcke gesetzt
+building time	Bauzeit
+builds finished	Bauten fertig
+days in a row	Tage am Stück
+Blocks per day, last 30 days	Blöcke pro Tag, letzte 30 Tage
+today: {0}	heute: {0}
+A million blocks. Wow!	Eine Million Blöcke. Wow!
+Next: {0} blocks  ({1} to go)	Nächstes Ziel: {0} Blöcke  (noch {1})
+Best day: {0} on {1}	Bester Tag: {0} am {1}
+Most used:	Am meisten benutzt:
+Width	Breite
+Floors	Etagen
+Depth	Tiefe
+Pick a stretch of the build's width.	Wähle ein Stück der Breite.
+Pick layers, from the bottom up.	Wähle Schichten, von unten nach oben.
+Pick a stretch of the build's depth.	Wähle ein Stück der Tiefe.
+Edit build	Bau bearbeiten
+Back to the build menu.	Zurück zum Baumenü.
+Keep only this part	Nur diesen Teil behalten
+Everything else goes.	Alles andere kommt weg.
+Kept only that part	Nur dieser Teil ist noch da
+Take this part out	Diesen Teil entfernen
+The rest moves together to close the gap.	Der Rest rückt zusammen und schließt die Lücke.
+Took that part out	Dieser Teil ist weg
+Repeat it once	Einmal wiederholen
+Repeat it {0} times	{0}-mal wiederholen
+Puts the same part in again right after itself: one more floor, or a longer hall.	Setzt denselben Teil direkt dahinter noch einmal ein: ein Stockwerk mehr oder eine längere Halle.
+Repeated that part	Teil wiederholt
+One time less	Einmal weniger
+One time more	Einmal mehr
+Undo	Rückgängig
+Takes the last change back (Ctrl+Z).	Nimmt die letzte Änderung zurück (Strg+Z).
+Undone.	Rückgängig gemacht.
+Save as new build	Als neuen Bau speichern
+Puts the build as it is now in Saved builds, under a new name.	Legt den Bau, wie er jetzt ist, unter neuem Namen in Meine Bauten ab.
+Move where the part starts.	Verschiebt den Anfang des Teils.
+Move where the part ends.	Verschiebt das Ende des Teils.
+Nothing would be left.	Dann wäre nichts mehr übrig.
+That would get too big.	Das würde zu groß.
+{0}: now {1} x {2} x {3}.	{0}: jetzt {1} x {2} x {3}.
+{0} (edited)	{0} (bearbeitet)
+Build	Bau
+Saved as "{0}".	Gespeichert als "{0}".
+Couldn't save: {0}	Konnte nicht speichern: {0}
+Load a build first (Saved builds).	Lade zuerst einen Bau (Gespeicherte Bauten).
+The part (1 to {0}):	Der Teil (1 bis {0}):
+From: layer {0}	Von: Schicht {0}
+From: slice {0}	Von: Scheibe {0}
+To: layer {0}	Bis: Schicht {0}
+To: slice {0}	Bis: Scheibe {0}
+The picked part is in color  ·  click the picture to turn it	Der gewählte Teil ist farbig  ·  klick aufs Bild, um es zu drehen
 Get a build	Bau holen
 Move and turn	Bewegen, drehen
 Place it	Platzieren
@@ -113,7 +197,7 @@ Settings lets you change how see-through the ghosts are, the corner list and mor
 Every key can be changed in Settings -> Key binds (or Options > Controls > Key Binds > Build Blueprint).	Jede Taste lässt sich unter Einstellungen -> Tastenbelegung ändern (oder Optionen > Steuerung > Tastenbelegung > Build Blueprint).
 Build with friends: Co-op in the build menu gives you a code for your friends. The build appears in the same spot for them, and each of you builds your own part.	Mit Freunden bauen: Koop im Bau-Menü gibt dir einen Code für deine Freunde. Der Bau erscheint bei ihnen an derselben Stelle, und jeder baut seinen eigenen Teil.
 Something placed wrong? The build menu shows how many to fix at the top. Click it to be shown each one, and click Stop fixing to stop.	Etwas falsch platziert? Das Baumenü zeigt oben, wie viele zu reparieren sind. Klick darauf, um jeden einzeln gezeigt zu bekommen, und auf Reparieren beenden, um aufzuhören.
-Saved builds > Get free builds has 1,300+ free builds from the Minecraft community.	Gespeicherte Bauten > Kostenlose Bauten hat über 1.300 kostenlose Bauten aus der Minecraft-Community.
+Saved builds > Get free builds has hundreds of free builds from the Minecraft community.	Meine Bauten > Kostenlose Bauten hat Hunderte kostenlose Bauten aus der Minecraft-Community.
 Settings > Extras has more helpers you can turn on: raw materials, a map of the layer you're on, and scaffold hints.	Einstellungen > Extras hat weitere Helfer zum Einschalten: Rohstoffe, eine Karte deiner Schicht und Gerüst-Hinweise.
 The mod follows your game language: English, Spanish, Portuguese, German, French, Russian and Chinese.	Der Mod folgt deiner Spielsprache: Englisch, Spanisch, Portugiesisch, Deutsch, Französisch, Russisch und Chinesisch.
 Holding a block lights up the spots near you that still need it (Settings: Spots for held block).	Hältst du einen Block, leuchten die Stellen in deiner Nähe auf, die ihn noch brauchen (Einstellungen: Stellen für gehaltenen Block).
@@ -122,6 +206,16 @@ Want to play with the person who made this mod? Logic Survival is their survival
 Every Build Blueprint key, as they are set now:	Alle Build-Blueprint-Tasten, so wie sie gerade eingestellt sind:
 move the build (hold Shift for 5 blocks)	Bauwerk bewegen (Shift halten für 5 Blöcke)
 place it / unlock it	platzieren / entsperren
+Shift + Home	Umschalt + Pos1
+go to the lowest layer with blocks missing	zur untersten Schicht, in der noch Blöcke fehlen
+go to the layer you're standing on	zur Schicht, auf der du stehst
+find the next block to place	den nächsten Block zum Setzen finden
+hide or show the ghost blocks	Geisterblöcke zeigen oder verstecken
+hide or show the corner list	Eckliste zeigen oder verstecken
+Ctrl + Z	Strg + Z
+undo a move or turn	Bewegung oder Drehung zurücknehmen
+Ctrl + Y	Strg + Y
+redo it	wiederherstellen
 start or save a copy box	Kopierbox starten oder speichern
 Alt + arrows	Alt + Pfeiltasten
 make the copy box smaller	Kopierbox verkleinern
@@ -155,7 +249,6 @@ save it	speichern
 Copying a build	Bau wird kopiert
 {0} x {1} x {2} box	Box {0} x {1} x {2}
 big box	große Box
-{0} blocks	{0} Blöcke
 Make the box as big as your build	Mach die Box so groß wie deinen Bau
 Co-op: {0}	Koop: {0}
 Everyone together: {0}% done	Alle zusammen: {0}% fertig
@@ -171,7 +264,7 @@ Next: {0}	Nächster: {0}
   (in hand)	  (in der Hand)
 Build complete!	Bau fertig!
 PgUp > Remove to clear it	Bild auf > Entfernen zum Löschen
-Layer {0} needs:	Schicht {0} braucht:
+{0} needs:	{0} braucht:
 Whole build needs:	Ganzer Bau braucht:
 +{0} more  (Page Up)	+{0} mehr  (Bild auf)
 Layer done!	Schicht fertig!
@@ -181,11 +274,23 @@ Layer {0} from above	Schicht {0} von oben
 {0} blocks  ·  {1}	{0} Blöcke  ·  {1}
 Page Up > Replay to watch it go up	Page Up > Wiederholung, um sie wachsen zu sehen
 Page Up > Remove to clear it	Bild auf > Entfernen zum Löschen
-Build	Bau
+Move the list	Liste verschieben
+Back to the corner	Zurück in die Ecke
+Corner list	Eckliste
+Drag the box to where you want the list	Zieh die Box dorthin, wo die Liste sein soll
+Missing first	Fehlende zuerst
+A to Z	A bis Z
+Most first	Meiste zuerst
+Grab	Greifen
+Carry the build: it follows the spot you look at. Click to set it down.	Trag den Bau: Er folgt der Stelle, die du ansiehst. Klick, um ihn abzusetzen.
+Move to	Bewegen
+Type the exact X, Y and Z to put the build at.	Gib das genaue X, Y und Z für den Bau ein.
 Mirror	Spiegeln
 Flip the build left <-> right, like in a mirror. Handy for matching houses on both sides of a street.	Dreht den Bau links <-> rechts, wie in einem Spiegel. Praktisch für passende Häuser auf beiden Straßenseiten.
 To ground	Zum Boden
 Move the build up or down so it sits right on the ground under it.	Bewegt den Bau hoch oder runter, damit er genau auf dem Boden darunter steht.
+Edit	Bearbeiten
+Cut parts off the build or repeat them: one more floor, a longer hall, or just the roof.	Schneide Teile vom Bau ab oder wiederhole sie: ein Stockwerk mehr, eine längere Halle oder nur das Dach.
 Auto-build	Auto-Bau
 Creative only: places the whole build for you, bottom layer first. Blocks in the way are replaced (chests are left alone).	Nur Kreativ: setzt den ganzen Bau für dich, unterste Schicht zuerst. Blöcke im Weg werden ersetzt (Truhen bleiben in Ruhe).
 Build layer	1 Schicht
@@ -198,8 +303,15 @@ Co-op	Koop
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Bau das mit Freunden: schick ihnen einen Code, der ihn genau an diese Stelle setzt, und teilt ihn auf, damit jeder seinen Teil baut.
 Replay	Wiederholung
 Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	Sieh deinem Bau zu, wie er Block für Block wächst, in der Reihenfolge, in der du sie gesetzt hast. Nimm den Bildschirm auf, um ihn zu teilen.
+How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.	Wie der Bau gezeigt wird. Klick zum Wechseln: eine Schicht, alles bis dorthin, 3 Schichten auf einmal oder Scheiben von der Seite oder von vorne (gut für Wände). Pos1 und Ende gehen zur nächsten Schicht oder Scheibe.
 Shopping list	Einkaufsliste
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe, die du geöffnet hast, in Stapeln. Kopiere sie zum Einfügen oder Drucken.
+Space check	Platz prüfen
+Is there room for the build here? Shows what you have to dig away and where the bottom hangs in the air.	Ist hier Platz für den Bau? Zeigt, was du abbauen musst und wo der Boden in der Luft hängt.
+Change style	Stil ändern
+Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.	Nimm für den ganzen Bau anderes Holz, anderen Stein oder eine andere Farbe: Bretter, Treppen, Türen und der Rest wechseln zusammen.
+Builds here	Bauten hier
+The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.	Deine Bauten in dieser Welt. Wechsle zwischen ihnen (jeder behält Platz und Fortschritt) oder setz noch eine Kopie.
 Remove	Entfernen
 Take this build out of your world view. It stays in Saved builds, so you can load it again.	Nimmt diesen Bau aus deiner Welt. Er bleibt in Gespeicherte Bauten, du kannst ihn also wieder laden.
 Whole build	Ganzer Bau
@@ -208,6 +320,9 @@ Layer down (End key)	Schicht runter (Ende-Taste)
 Layer	Schicht
 Just the layer you're building now.	Nur die Schicht, die du gerade baust.
 Layer up (Home key). Past the top shows all layers.	Schicht hoch (Pos1-Taste). Über der obersten werden alle Schichten gezeigt.
+Search	Suchen
+Search blocks...	Blöcke suchen...
+How the block list is sorted.	Wie die Blockliste sortiert ist.
 Unlock	Lösen
 Unlock it so you can move or turn it again.	Lös ihn, damit du ihn wieder bewegen oder drehen kannst.
 Lock the build where it is and start building, layer by layer (Delete key).	Fixiert den Bau, wo er ist, und startet das Bauen, Schicht für Schicht (Entf-Taste).
@@ -222,9 +337,12 @@ Showing every block again	Alle Blöcke werden wieder gezeigt
 Hid {0}  ·  {1} hidden	{0} versteckt  ·  {1} versteckt
 Showing {0}  ·  {1} hidden	{0} wird gezeigt  ·  {1} versteckt
 Showing {0}	{0} wird gezeigt
+layer {0}	Schicht {0}
 whole build	ganzer Bau
+Raw materials to gather:	Rohstoffe zum Sammeln:
+Still to place (have / need):	Noch zu setzen (hast du / brauchst du):
 Copied the list - paste it anywhere (Ctrl+V)	Liste kopiert - füg sie überall ein (Strg+V)
-Layer {0} of {1}	Schicht {0} von {1}
+ of {0}	 von {0}
 No build loaded	Kein Bau geladen
 not placed yet	noch nicht platziert
 Stop fixing	Reparieren beenden
@@ -236,7 +354,7 @@ Copy	Kopieren
 Blocks	Blöcke
 to place	zu setzen
 not in game	nicht im Spiel
-Load a build first (Saved builds).	Lade zuerst einen Bau (Gespeicherte Bauten).
+No block matches your search.	Kein Block passt zu deiner Suche.
 This layer is done!	Diese Schicht ist fertig!
 Nothing left to place - the build is done!	Nichts mehr zu setzen - der Bau ist fertig!
 1 block in this build isn't in Minecraft {0}  ·  click it to swap it	1 Block in diesem Bau gibt es nicht in Minecraft {0}  ·  klick ihn an, um ihn zu tauschen
@@ -266,8 +384,18 @@ What to gather for the blocks you still need  ·  (furnace) = smelt some of it	W
 For: {0}	Für: {0}
 Smelt some of it in a furnace first	Schmilz zuerst einen Teil davon im Ofen
 Crafting table amounts - a stonecutter needs less for stone stairs and slabs	Werkbank-Mengen - eine Steinsäge braucht weniger für Steintreppen und -stufen
+Move it	Bewegen
+Type whole numbers, like -120	Gib ganze Zahlen ein, zum Beispiel -120
+That's outside the world	Das liegt außerhalb der Welt
+Moved to {0}, {1}, {2}	Bewegt nach {0}, {1}, {2}
+Move the build to	Bau bewegen zu
+The corner with the lowest X, Y and Z goes here.	Hier kommt die Ecke mit dem kleinsten X, Y und Z hin.
+You are at {0}, {1}, {2}	Du bist bei {0}, {1}, {2}
+You have {0}% of the blocks (carried or in chests nearby)	Du hast {0}% der Blöcke (dabei oder in Truhen in der Nähe)
+The blocks this build takes	Die Blöcke für diesen Bau
 My picture	Mein Bild
 Build from a picture	Aus einem Bild bauen
+{0} kinds	{0} Sorten
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.	Stehend: eine Wand vor dir. Liegend: auf dem Boden. Map-Art: damit eine Karte des Ortes das Bild zeigt.
 How many blocks across the long side of the picture is (up to 256).	Wie viele Blöcke die lange Seite des Bildes hat (bis 256).
 Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.	Teppiche sind billig und schnell (16 Farben). Jede Kartenfarbe nutzt alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche selten. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
@@ -330,10 +458,10 @@ Load and place a build to watch its replay.	Lade und setze einen Bau, um seine W
 Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	Für diesen Bau ist noch nichts aufgezeichnet: Schicht für Schicht gezeigt. Bau ihn mit dem Mod, dann folgt die Wiederholung dir.
 {0} blocks in the order you placed them, the rest layer by layer	{0} Blöcke in deiner Reihenfolge, der Rest Schicht für Schicht
 {0} blocks in the order you placed them	{0} Blöcke in deiner Reihenfolge
-Search	Suchen
 Search...	Suchen...
+Sort the list: newest first, by name (A-Z) or by kind. Starred builds always come first.	Sortiert die Liste: neueste, nach Name (A-Z) oder nach Art. Bauten mit Stern stehen immer oben.
 Get free builds	Kostenlose Bauten
-1,300+ free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	Über 1.300 kostenlose Bauten aus der Minecraft-Community: Häuser, Türme, Schiffe, Burgen... Lade einen herunter, und er ist in deinen Gespeicherten Bauten.
+Hundreds of free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	Hunderte kostenlose Bauten aus der Minecraft-Community: Häuser, Türme, Schiffe, Burgen... Lade einen herunter, dann ist er in Meine Bauten.
 From picture	Aus Bild
 Turn a picture into a build: pixel art standing up, or lying flat like map art.	Mach aus einem Bild ein Bauwerk: Pixel-Art stehend oder liegend wie Map-Art.
 + Paste build	+ Bau einfügen
@@ -342,8 +470,14 @@ Copy from world	Aus der Welt kopieren
 Save a build that's already in your world: a box starts on the block you look at - make it as big as the build with the arrow keys, then press Insert.	Speichere einen Bau, der schon in deiner Welt steht: eine Box startet auf dem Block, den du ansiehst - mach sie mit den Pfeiltasten so groß wie den Bau, dann drück Einfg.
 Current build	Aktueller Bau
 Back to the build you have loaded (materials list).	Zurück zum geladenen Bau (Materialliste).
+Star this build: starred builds stay at the top of the list.	Gib dem Bau einen Stern: Bauten mit Stern bleiben oben in der Liste.
 Fit	Einpassen
 Show the whole build again (scroll to zoom, drag to move).	Zeigt wieder den ganzen Bau (Mausrad zum Zoomen, ziehen zum Bewegen).
+The blocks this build needs and how many you already have, before you load it.	Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn lädst.
+Folder	Ordner
+Put .schem, .litematic or .nbt files in this folder and they show up here.	Leg .schem-, .litematic- oder .nbt-Dateien in diesen Ordner, dann stehen sie hier.
+Couldn't open it. The folder is {0}	Ging nicht auf. Der Ordner ist {0}
+Open the folder with your builds. Schematic files you put there (.schem, .litematic, .nbt) show up in this list.	Öffnet den Ordner mit deinen Bauten. Dateien, die du dort ablegst (.schem, .litematic, .nbt), stehen in dieser Liste.
 Load	Laden
 Load into world	In die Welt laden
 Show this build in front of you as ghost blocks (double-click or Enter does the same).	Zeigt diesen Bau vor dir als Geisterblöcke (Doppelklick oder Enter tut dasselbe).
@@ -352,25 +486,32 @@ Delete this build from this computer. Click twice to be sure.	Löscht diesen Bau
 Code	Code
 Copy code	Code kopieren
 Puts this build's BB1: code on your clipboard, to import in the Block Blueprint app or send to a friend.	Legt den BB1:-Code dieses Baus in deine Zwischenablage, zum Importieren in die Block Blueprint App oder zum Schicken an einen Freund.
-Save .schem	.schem speichern
-Save this build as a .schem file (BlockBlueprint/schematics in your user folder) for WorldEdit, Litematica, Axiom...	Speichert diesen Bau als .schem-Datei (BlockBlueprint/schematics in deinem Benutzerordner) für WorldEdit, Litematica, Axiom...
+Save this build as a file (BlockBlueprint/schematics in your user folder): .schem for WorldEdit, .litematic for Litematica, .nbt for structure blocks. The small button next to it picks which.	Speichert den Bau als Datei (BlockBlueprint/schematics in deinem Benutzerordner): .schem für WorldEdit, .litematic für Litematica, .nbt für Konstruktionsblöcke. Der kleine Knopf daneben wählt aus.
+Switch the file type: .schem, .litematic or .nbt	Dateityp wechseln: .schem, .litematic oder .nbt
 Save	Speichern
 New build arrived: "{0}"	Neuer Bau angekommen: "{0}"
+A-Z	A-Z
+Kind	Art
+Starred "{0}": it stays at the top.	"{0}" hat einen Stern und bleibt oben.
+Unstarred "{0}".	"{0}" hat keinen Stern mehr.
 free build	kostenlos
 View: 3D	Ansicht: 3D
 View: Top	Ansicht: oben
 View: Front	Ansicht: vorne
 You already saved this build.	Diesen Bau hast du schon gespeichert.
+My build	Mein Bau
 Saved "{0}" on this computer.	"{0}" auf diesem Computer gespeichert.
 Could not read the clipboard.	Die Zwischenablage konnte nicht gelesen werden.
 Downloading the build...	Bauwerk wird heruntergeladen...
+too big	zu groß
 {0}: couldn't read it.	{0}: konnte nicht gelesen werden.
 {0} is too big.	{0} ist zu groß.
 couldn't read it.	konnte nicht gelesen werden.
 Saved {0} builds on this computer.	{0} Bauwerke auf diesem Computer gespeichert.
 Code for "{0}" copied - paste it in the app (Templates > Import code).	Code für "{0}" kopiert - füg ihn in der App ein (Templates > Import code).
+Save {0}	{0} speichern
 Saved {0} in BlockBlueprint/schematics (your user folder).	{0} in BlockBlueprint/schematics gespeichert (dein Benutzerordner).
-Couldn't save the .schem file: {0}	Die .schem-Datei konnte nicht gespeichert werden: {0}
+Couldn't save the file: {0}	Datei konnte nicht gespeichert werden: {0}
 Loaded "{0}" in front of you, fully built. Arrows move it (Shift = 5 blocks), Page Down turns it, Delete places it.	"{0}" vor dir geladen, komplett gebaut. Pfeile bewegen ihn (Umschalt = 5 Blöcke), Bild ab dreht ihn, Entf platziert ihn.
 Renamed to "{0}".	Umbenannt in "{0}".
 Sure?	Sicher?
@@ -395,6 +536,9 @@ paste a link to one.	einen Link einfügen.
 .schematic .mcstructure)	.schematic .mcstructure)
 {0} x {1} x {2} · {3} blocks · {4} layers	{0} x {1} x {2} · {3} Blöcke · {4} Schichten
 drag to move · scroll to zoom	ziehen zum Bewegen · Mausrad zum Zoomen
+{0} in {1} · {2} building	{0} in {1} · {2} gebaut
+Finished	Fertig
+{0}% done	{0}% fertig
 Can't read this build: {0}	Dieser Bau kann nicht gelesen werden: {0}
 Paste a build to see it here	Füg einen Bau ein, um ihn hier zu sehen
 On this server	Auf diesem Server
@@ -415,9 +559,15 @@ Server builds	Server-Bauwerke
 None yet.	Noch keine.
 Nobody else here has the mod yet.	Sonst hat hier noch niemand den Mod.
 No shared builds yet.	Noch keine geteilten Bauten.
+Invited	Eingeladen
+Added	Hinzugefügt
 Build Blueprint settings	Build Blueprint Einstellungen
 ON	AN
 OFF	AUS
+Color help: {0}	Farbhilfe: {0}
+blue and orange	Blau und Orange
+strong contrast	starker Kontrast
+Blue and orange instead of green and red, everywhere in the mod, if those are hard to tell apart. Strong contrast makes text and panels clearer.	Blau und Orange statt Grün und Rot in der ganzen Mod, falls du die schwer unterscheiden kannst. Starker Kontrast macht Texte und Felder klarer.
 Ghost color: {0}	Geisterfarbe: {0}
 Tint the see-through ghost blocks. Normal keeps each block's own colors.	Färbt die durchsichtigen Geisterblöcke. Normal behält die eigenen Farben jedes Blocks.
 Mistake boxes: {0}	Fehlerrahmen: {0}
@@ -450,12 +600,24 @@ Nearby layers only: {0}	Nur nahe Schichten: {0}
 Before you place a build, only draw the layers around your height (3 below your feet to 4 above) instead of all of it. Lighter for big builds, and you can see inside.	Bevor du ein Bauwerk platzierst, werden nur die Schichten um deine Höhe gezeichnet (3 unter deinen Füßen bis 4 darüber) statt allem. Leichter für große Bauwerke, und du siehst hinein.
 Auto-swap blocks: {0}	Auto-Tausch: {0}
 When the stack in your hand runs out, the next block the build needs moves into your hand: more of the same first, then the next block to place.	Wenn der Stapel in deiner Hand leer ist, kommt der nächste Block, den der Bau braucht, in deine Hand: erst mehr vom gleichen, dann der nächste zu setzende Block.
+Right block in hand: {0}	Richtiger Block in der Hand: {0}
+Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.	Wenn du auf einen Geisterblock setzt, kommt zuerst der passende Block in deine Hand. Immer noch ein Klick pro Block.
+Low blocks message: {0}	Hinweis bei wenig Blöcken: {0}
+Says when you have 5 or fewer of the block in your hand and the build needs more.	Sagt Bescheid, wenn du höchstens 5 vom Block in deiner Hand hast und der Bau mehr braucht.
+Fill in signs: {0}	Schilder ausfüllen: {0}
+When you place a sign that has text in the build, its text is written for you.	Setzt du ein Schild, das im Bau Text hat, wird der Text für dich geschrieben.
 Arrow to build: {0}	Pfeil zum Bau: {0}
 When you're more than 32 blocks from your build, the corner list shows an arrow pointing back to it and how far it is.	Bist du mehr als 32 Blöcke von deinem Bau entfernt, zeigt die Eckliste einen Pfeil dorthin und wie weit er weg ist.
+Last block sparkles: {0}	Funkeln am Ende: {0}
+Sparkles over the last few blocks of a build, so they're easy to find.	Funkeln über den letzten Blöcken eines Baus, damit du sie leicht findest.
 Share my build: {0}	Meinen Bau teilen: {0}
 On a server with the Build Blueprint server part, other players with the mod can see and join your placed build.	Auf einem Server mit dem Build-Blueprint-Serverteil können andere Spieler mit dem Mod deinen platzierten Bau sehen und beitreten.
 Time left: {0}	Restzeit: {0}
 Under the build timer: a guess of how long the rest of the build will take at your speed. Shows after you've built for a minute.	Unter dem Bau-Timer: eine Schätzung, wie lange der Rest des Baus bei deinem Tempo dauert. Erscheint nach einer Minute Bauen.
+Language: {0}	Sprache: {0}
+The language of Build Blueprint. Normally the same as your game.	Die Sprache von Build Blueprint. Normalerweise dieselbe wie im Spiel.
+Quick setup...	Schnelleinrichtung...
+Set everything at once: simple, the usual settings, or every helper on.	Stellt alles auf einmal ein: einfach, wie üblich oder alle Helfer an.
 Ghost blocks: {0}% solid	Geisterblöcke: {0}% fest
 How see-through the preview blocks are.	Wie durchsichtig die Vorschau-Blöcke sind.
 Show preview: {0}	Vorschau zeigen: {0}
@@ -466,6 +628,8 @@ Corner: {0}	Ecke: {0}
 top right	oben rechts
 top left	oben links
 Which top corner of the screen the list sits in.	In welcher oberen Ecke des Bildschirms die Liste sitzt.
+Move the list...	Liste verschieben...
+Drag the corner list anywhere on the screen, for example out from under a minimap.	Zieh die Eckliste irgendwohin, zum Beispiel unter einer Minikarte hervor.
 List size: {0}%	Listengröße: {0}%
 Make the corner list smaller or bigger.	Macht die Eckliste kleiner oder größer.
 Next block: {0}	Nächster Block: {0}
@@ -486,6 +650,10 @@ this layer	diese Schicht
 Auto: the layer you're on while building layer by layer, otherwise the whole build.	Auto: die Schicht, auf der du bist, beim schichtweisen Bauen, sonst den ganzen Bau.
 Blocks in list: {0}	Blöcke in der Liste: {0}
 How many block types the corner list shows before "+ more".	Wie viele Blocksorten die Eckliste vor "+ mehr" zeigt.
+Short list: {0}	Kurze Liste: {0}
+The corner list without block pictures, so more fits in less room.	Die Eckliste ohne Blockbilder, damit mehr auf weniger Platz passt.
+Check marks: {0}	Häkchen: {0}
+A check mark on blocks you have enough of, so you don't have to tell red from green.	Ein Häkchen an Blöcken, von denen du genug hast, damit du nicht auf Rot und Grün angewiesen bist.
 Progress bars: {0}	Fortschrittsbalken: {0}
 Green bar = whole build, blue bar = the layer you're on.	Grüner Balken = ganzer Bau, blauer Balken = die Schicht, auf der du bist.
 Build timer: {0}	Bau-Timer: {0}
@@ -496,16 +664,19 @@ Draw distance: {0}	Sichtweite: {0}
 How far away ghost blocks are still drawn. Lower = faster.	Wie weit weg Geisterblöcke noch gezeichnet werden. Weniger = schneller.
 Red boxes: {0}	Rote Boxen: {0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	Roter Rahmen um Blöcke, die dem Bauwerk im Weg sind oder falsch herum stehen, und die Anzahl „zu reparieren" im Baumenü.
+Wrong block message: {0}	Hinweis bei falschem Block: {0}
+Says so right after you place a different block than the build wants.	Sagt sofort Bescheid, wenn du einen anderen Block setzt, als der Bau will.
 Broken block alert: {0}	Warnung bei abgebautem Block: {0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Wenn ein schon fertiger Block deines Baus abgebaut wird, sagt es dir das und der Hilfsrahmen zeigt darauf, bis er wieder da ist.
 Check direction: {0}	Richtung prüfen: {0}
-Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Blöcke zählen nur als fertig, wenn sie richtig herum stehen: Treppen, Stufen (oben oder unten), Stämme, Türen, Knöpfe... Ein falsch herum gesetzter Block bekommt eine rote Box.
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Blöcke zählen nur, wenn sie richtig herum stehen (Treppen, Stufen, Stämme, Türen, Knöpfe...) und richtig eingestellt sind (Verstärker, Komparator, Notenblock). Ein falsch gesetzter Block bekommt eine rote Box.
 Pick from ghost: {0}	Aus dem Geist nehmen: {0}
 Middle-click a ghost block to put that block in your hand.	Mittelklick auf einen Geisterblock legt dir diesen Block in die Hand.
 Build picture: {0}	Baubild: {0}
 The picture of a build in Saved builds. Turn it off if the menu gets slow.	Das Bild eines Baus in Meine Bauten. Schalte es aus, wenn das Menü langsam wird.
 Placed: start at layer 1: {0}	Beim Platzieren: bei Schicht 1 starten: {0}
 A new build shows fully built so you can move it. When you place it, it switches to layer 1 so you can start building.	Ein neuer Bau wird komplett gezeigt, damit du ihn bewegen kannst. Beim Platzieren wechselt er zu Schicht 1, damit du anfangen kannst.
+Find a setting...	Option suchen...
 Basics	Grundlagen
 More	Mehr
 Extras	Extras
@@ -520,12 +691,29 @@ Page opened	Seite geöffnet
 The details are filled in on the GitHub page (and copied). Add what happened, then press Create.	Die Angaben stehen schon auf der GitHub-Seite (und sind kopiert). Schreib, was passiert ist, und drück Create.
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	Angaben kopiert. Füge sie ein auf github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	Öffnet eine Fehlermeldung auf GitHub, in der deine Minecraft-Version, die Mod-Version und das letzte Problem schon stehen. Nichts wird gesendet, bis du auf der Seite Create drückst.
+No setting matches your search.	Keine Option passt zu deiner Suche.
 Hover a button to see what it does.	Fahr mit der Maus über einen Knopf, um zu sehen, was er tut.
+Simple	Einfach
+Just the ghost blocks, the next block and a short list.	Geisterblöcke, nächster Block, kurze Liste.
+The right block jumps into your hand by itself. Good for kids and new players.	Der richtige Block kommt von selbst in deine Hand. Gut für Kinder und neue Spieler.
+The usual	Wie üblich
+The mod's own settings.	Die eigenen Einstellungen der Mod.
+Timer, key hints, arrow to your build, and boxes on every spot for the block you hold.	Zeit, Tastenhilfe, Pfeil zum Bau und Boxen an jeder Stelle für den Block in deiner Hand.
+Everything	Alles
+Every helper on.	Alle Helfer an.
+Also raw materials, a map of the layer and scaffold hints.	Dazu Rohstoffe, eine Karte der Schicht und Gerüst-Hinweise.
+Quick setup	Schnelleinrichtung
+Quick setup: {0}	Schnelleinrichtung: {0}
+Your colors, sounds and where the list sits stay as they are.	Farben, Töne und der Platz der Liste bleiben, wie sie sind.
+For: whole build	Für: ganzer Bau
+For: this layer	Für: diese Schicht
+For: next {0} layers	Für: nächste {0} Schichten
 Everything is packed!	Alles eingepackt!
 To carry: 1 stack - fits in your inventory	Mitzunehmen: 1 Stapel - passt ins Inventar
 To carry: {0} stacks - fits in your inventory	Mitzunehmen: {0} Stapel - passt ins Inventar
 To carry: {0} stacks - 1 shulker box	Mitzunehmen: {0} Stapel - 1 Shulkerkiste
 To carry: {0} stacks - {1} shulker boxes	Mitzunehmen: {0} Stapel - {1} Shulkerkisten
+What to pack for: the whole build, the layer you're on, or the next few layers for one trip.	Wofür du packst: den ganzen Bau, die aktuelle Schicht oder die nächsten Schichten für einen Weg.
 Copy list	Liste kopieren
 Copy the list as text, to paste in a chat or a note, or to print.	Kopiert die Liste als Text, zum Einfügen in einen Chat oder eine Notiz, oder zum Drucken.
 1 stack + {0}	1 Stapel + {0}
@@ -537,7 +725,7 @@ Already got (carried or in chests):	Schon da (dabei oder in Truhen):
 Nothing left to get!	Nichts mehr zu besorgen!
 Copied - paste it anywhere (Ctrl+V)	Kopiert – überall einfügen (Strg+V)
 What you still have to get, after what you carry and the chests you've opened nearby.	Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe.
-Layer {0}	Schicht {0}
+You carry	Du trägst
 in chests	in Truhen
 all packed	eingepackt
 got it	da
@@ -547,6 +735,43 @@ Click to tick it off when it's packed.	Klicken zum Abhaken, wenn es eingepackt i
 {0} in {1} chests near you	{0} in {1} Truhen in der Nähe
 Open your chests once so their blocks are counted.	Öffne deine Truhen einmal, damit ihre Blöcke gezählt werden.
 Chests within 48 blocks are counted.	Truhen im Umkreis von 48 Blöcken werden gezählt.
+Hide the boxes	Boxen verstecken
+Show in the world	In der Welt zeigen
+Purple boxes around the blocks that have to go (the nearest 400). They disappear as you dig.	Lila Boxen um die Blöcke, die weg müssen (die nächsten 400). Sie verschwinden beim Abbauen.
+Best height	Beste Höhe
+Unlock the build first, then it can move.	Löse zuerst den Bau, dann kann er sich bewegen.
+Moves the build up or down to where you have the least to dig and to fill.	Bewegt den Bau dorthin, wo du am wenigsten abbauen und auffüllen musst.
+Check again	Nochmal prüfen
+This is the best height already.	Das ist schon die beste Höhe.
+Moved up {0}  ·  Ctrl+Z puts it back	{0} nach oben  ·  Strg+Z macht es rückgängig
+Moved down {0}  ·  Ctrl+Z puts it back	{0} nach unten  ·  Strg+Z macht es rückgängig
+This build is too big to check.	Dieser Bau ist zu groß zum Prüfen.
+Nothing is in the way.	Nichts ist im Weg.
+1 block to dig away	1 Block abzubauen
+{0} blocks to dig away	{0} Blöcke abzubauen
+The whole bottom stands on something.	Der ganze Boden steht auf etwas.
+{0} of {1} bottom blocks hang in the air{2}	{0} von {1} Bodenblöcken hängen in der Luft{2}
+, up to {0} deep	, bis zu {0} tief
+Part of it is too far away to see.	Ein Teil ist zu weit weg.
+Wood	Holz
+Stone	Stein
+Color	Farbe
+Planks, logs, stairs, slabs, fences, doors, signs and leaves of a wood.	Bretter, Stämme, Treppen, Stufen, Zäune, Türen, Schilder und Laub einer Holzart.
+A stone or brick with its stairs, slabs and walls.	Ein Stein oder Ziegel mit Treppen, Stufen und Mauern.
+Wool, concrete, terracotta, glass, carpets, beds and the rest of a color.	Wolle, Beton, Keramik, Glas, Teppiche, Betten und alles andere in einer Farbe.
+Change it	Ändern
+Undo last swap	Letzten Tausch rückgängig
+Last swap undone.	Letzter Tausch rückgängig gemacht.
+Pick what it should become first.	Wähle zuerst, was daraus werden soll.
+Changed {0} blocks to {1}.	{0} Blöcke geändert zu {1}.
+Change a whole wood, stone or color at once	Ändere eine ganze Holzart, Steinart oder Farbe auf einmal
+In your build	In deinem Bau
+Becomes	Wird zu
+None here	Hier nichts
+Pick what it becomes  ·  Shift-click on the left picks more than one	Wähle, was daraus wird  ·  Umschalt-Klick links wählt mehrere
+Pick what it becomes	Wähle, was daraus wird
+{0} blocks change{1}	{0} Blöcke ändern sich{1}
+  ·  these stay: {0}	  ·  diese bleiben: {0}
 Swap blocks	Blöcke tauschen
 How swapping works	So funktioniert das Tauschen
 Remove from build	Aus dem Bau entfernen
@@ -560,8 +785,6 @@ From mods ({0})	Aus Mods ({0})
 Blocks added by the other mods you have installed.	Blöcke aus den anderen Mods, die du installiert hast.
 Swap	Tauschen
 Swap every block of this kind in the build (Enter).	Tauscht jeden Block dieser Art im Bau (Enter).
-Undo last swap	Letzten Tausch rückgängig
-Last swap undone.	Letzter Tausch rückgängig gemacht.
 Pick a block from the list first.	Wähl zuerst einen Block aus der Liste.
 Nothing to change.	Nichts zu ändern.
 Swapped {0} {1} to {2}  ·  Undo: click Undo swap in the build menu	{0} {1} gegen {2} getauscht  ·  Rückgängig: klick im Bau-Menü auf Tausch rückgängig
@@ -595,19 +818,23 @@ Random build	Zufällig
 Pick a random build from the list, to find something new.	Wählt ein zufälliges Bauwerk aus der Liste, um etwas Neues zu finden.
 Get it	Holen
 Download it into Saved builds.	In Gespeicherte Bauten herunterladen.
+The blocks this build needs and how many you already have, before you get it.	Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn holst.
 Small (under 500)	Klein (unter 500)
 Medium (500 to 3,000)	Mittel (500 bis 3.000)
 Big (3,000+)	Groß (3.000+)
 Any size	Jede Größe
 Sort: fewest blocks	Sortierung: wenigste Blöcke
 Sort: most blocks	Sortierung: meiste Blöcke
+Sort: I have the blocks	Sortiert: habe die Blöcke
 Sort: A to Z	Sortierung: A bis Z
 All kinds	Alle Arten
 Couldn't reach the build list - check your internet connection.	Die Liste konnte nicht geladen werden - prüf deine Internetverbindung.
+{0} - by {1}	{0} - von {1}
 Got it! "{0}" is in Saved builds.	Geschafft! "{0}" ist in Gespeicherte Bauten.
 Download failed - check your internet connection.	Download fehlgeschlagen - prüf deine Internetverbindung.
 {0} free builds from the Minecraft community	{0} kostenlose Bauten aus der Minecraft-Community
 Loading the list...	Liste wird geladen...
+you have {0}%  ·  {1} blocks	du hast {0}%  ·  {1} Blöcke
 {0}  ·  {1} blocks	{0}  ·  {1} Blöcke
 No build matches.	Kein Bau passt.
 Got it	Holen
@@ -619,6 +846,20 @@ Click a build to see it here	Klicke auf ein Bauwerk, um es hier zu sehen
 Couldn't load the picture.	Das Bild konnte nicht geladen werden.
 Loading the picture...	Bild wird geladen...
 Click the picture to turn it	Klicke auf das Bild, um es zu drehen
+Builds in this world	Bauten in dieser Welt
+Another copy	Noch eine Kopie
+Put the build you're on down again somewhere else, for a row of the same house. The first one stays.	Setzt den aktuellen Bau woanders noch einmal, für eine Reihe gleicher Häuser. Der erste bleibt.
+Blocks per day, building time, milestones and every build you finished.	Blöcke pro Tag, Bauzeit, Ziele und jeder fertige Bau.
+Add a build	Bau dazu
+Pick another build from Saved builds. The placed one stays in this world.	Wähle einen anderen Bau aus Meine Bauten. Der platzierte bleibt in dieser Welt.
+Place this one first, then make another copy	Platziere erst diesen, dann mach noch eine Kopie
+Another copy is in front of you - move it, then place it	Noch eine Kopie steht vor dir: beweg sie und platziere sie
+building now  {0}%	gerade im Bau  {0}%
+Click a build to go on with it.	Klick einen Bau an, um dort weiterzumachen.
+Your other builds	Deine anderen Bauten
+{0}% done  ·  {1} blocks away  ({2}, {3}, {4})	{0}% fertig  ·  {1} Blöcke weit weg  ({2}, {3}, {4})
+No other builds here. Load another one and the placed one stays.	Keine anderen Bauten hier. Lade noch einen, der platzierte bleibt.
+Take it out of this world. It stays in Saved builds, but its spot and progress here are gone.	Nimmt ihn aus dieser Welt. In Meine Bauten bleibt er, aber Platz und Fortschritt hier sind weg.
 Orb	Kugel
 Bell	Glocke
 Sparkle	Funkeln
@@ -638,6 +879,15 @@ a {0} shouldn't be here - break it	hier gehört kein {0} hin - abbauen
 a {0} is where {1} goes - break it	ein {0} ist da, wo {1} hingehört - abbauen
 Put back: {0}	Zurücksetzen: {0}
 Fix: {0}	Reparieren: {0}
+Every layer is finished	Alle Schichten sind fertig
+Layer {0} of {1} still has {2}blocks missing	In Schicht {0} von {1} fehlen noch {2}Blöcke
+Layer {0} of {1} - where you're standing	Schicht {0} von {1} - wo du stehst
+One layer	Eine Schicht
+Up to here	Bis hier
+3 layers	3 Schichten
+Side slice	Seitliche Scheibe
+Front slice	Vordere Scheibe
+Slice {0} of {1}  ·  {2} / {3} = next slice	Scheibe {0} von {1}  ·  {2} / {3} = nächste Scheibe
 Showing all layers	Alle Schichten werden gezeigt
 A block in layer {0} was broken - back to layer {1}	Ein Block in Schicht {0} wurde abgebaut - zurück zu Schicht {1}
 Layer {0} done! Now layer {1}	Schicht {0} fertig! Jetzt Schicht {1}
@@ -657,17 +907,32 @@ The box can't get any smaller that way	Die Box kann in diese Richtung nicht klei
 That's as big as a copy can be ({0} per side)	Größer kann eine Kopie nicht sein ({0} pro Seite)
 Shrunk {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	Verkleinert nach {0}  ·  Box {1} x {2} x {3}  ·  Einfg = speichern, Entf = abbrechen
 Grew {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	Vergrößert nach {0}  ·  Box {1} x {2} x {3}  ·  Einfg = speichern, Entf = abbrechen
+the text of 1 sign	der Text von 1 Schild
+the text of {0} signs	der Text von {0} Schildern
+what is in 1 chest	der Inhalt von 1 Truhe
+what is in {0} chests	der Inhalt von {0} Truhen
+1 decoration	1 Dekoration
+{0} decorations	{0} Dekorationen
+Nothing to fit to: start the box on a block of your build	Nichts zum Anpassen: Beginne die Box auf einem Block deines Baus
+This build is very big: check the box before you save	Dieser Bau ist sehr groß: Prüfe die Box vor dem Speichern
+Fitted to {0} joined blocks  ·  box {1} x {2} x {3}	Angepasst an {0} verbundene Blöcke  ·  Box {1} x {2} x {3}
+Copied build	Kopierter Bau
 There are no blocks inside that box.	In dieser Box sind keine Blöcke.
 Saved "{0}" ({1} blocks, {2} x {3} x {4}) to your Saved builds.	"{0}" ({1} Blöcke, {2} x {3} x {4}) in deinen Gespeicherten Bauten gespeichert.
+Copied with it: {0}.	Mitkopiert: {0}.
 Its build code is on your clipboard - paste it in the Block Blueprint app (Templates > Import code) or send it to someone.	Der Bau-Code ist in deiner Zwischenablage - füg ihn in die Block Blueprint App ein (Templates > Import code) oder schick ihn jemandem.
-Couldn't save: {0}	Konnte nicht speichern: {0}
 Start a copy first: look at your build and press Insert (or /buildblueprint copy).	Starte zuerst eine Kopie: schau deinen Bau an und drück Einfg (oder /buildblueprint copy).
+Purple boxes show what is in the way	Lila Boxen zeigen, was im Weg ist
+Boxes off	Boxen aus
 Building time {0} · {1} blocks placed · {2} a minute	Bauzeit {0} · {1} Blöcke gesetzt · {2} pro Minute
 Preview shown.	Vorschau sichtbar.
 Preview hidden.	Vorschau versteckt.
 Blueprint cleared.	Bau entfernt.
-Saved as a .schem file: {0}	Als .schem-Datei gespeichert: {0}
+Saved as a .{0} file: {1}	Als .{0}-Datei gespeichert: {1}
+Open it with Litematica (copy it to .minecraft/schematics).	Öffne sie mit Litematica (kopiere sie nach .minecraft/schematics).
+Load it with a structure block (copy it to your world's generated/minecraft/structures folder).	Lade sie mit einem Konstruktionsblock (kopiere sie in den Ordner generated/minecraft/structures deiner Welt).
 Open it with WorldEdit (copy it to config/worldedit/schematics), Litematica, Axiom or any other schematic tool.	Öffne sie mit WorldEdit (nach config/worldedit/schematics kopieren), Litematica, Axiom oder einem anderen Schematic-Tool.
+Couldn't save the .{0} file: {1}	Die .{0}-Datei konnte nicht gespeichert werden: {1}
 No blueprint loaded. Paste the lines from the app first (see /buildblueprint help).	Kein Bau geladen. Füg zuerst die Zeilen aus der App ein (siehe /buildblueprint help).
 Got part {0} of {1}. Keep pasting the rest.	Teil {0} von {1} erhalten. Füg den Rest weiter ein.
 Got part {0} of {1}.	Teil {0} von {1} erhalten.
@@ -675,6 +940,7 @@ Loaded "{0}": {1} blocks, {2} x {3} x {4}.	"{0}" geladen: {1} Blöcke, {2} x {3}
 It's shown in front of you, fully built. Move it into place, then press Delete (or Page Up > Place it) to start building layer by layer.	Er wird vor dir gezeigt, komplett gebaut. Beweg ihn an seinen Platz, dann drück Entf (oder Bild auf > Platzieren), um Schicht für Schicht zu bauen.
 Keys: arrows move it (Up = forward, Down = back), = and - move it up and down, Page Down rotates, Page Up opens the build menu. Change keys in Options > Controls > Key Binds.	Tasten: Pfeile bewegen es (Hoch = vor, Runter = zurück), = und - nach oben und unten, Bild ab dreht, Bild auf öffnet das Baumenü. Tasten ändern unter Optionen > Steuerung > Tastenbelegung.
 The blueprint is placed (locked). Unlock it first: Page Up > Unlock, or /buildblueprint unlock.	Der Bau ist platziert (fixiert). Löse ihn zuerst: Bild auf > Lösen, oder /buildblueprint unlock.
+Placed! {0}  ·  Space check in the build menu shows them	Platziert! {0}  ·  Platz prüfen im Baumenü zeigt sie
 Placed! {0}	Platziert! {0}
 Layer {0} of {1} - Home/End to change layer	Schicht {0} von {1} - Pos1/Ende zum Schichtwechsel
 It won't move or rotate now	Er bewegt oder dreht sich jetzt nicht mehr
@@ -739,7 +1005,9 @@ the middle	die Mitte
 {0} up	{0} oben
 {0} down	{0} unten
 right here	genau hier
+Imported build	Importierter Bau
 That file has no blocks in it.	Die Datei enthält keine Blöcke.
+Schematic	Schematic
 That schematic file is too big.	Diese Schematic-Datei ist zu groß.
 Couldn't read {0}.	{0} konnte nicht gelesen werden.
 That build is too big for the memory Minecraft has. Give Minecraft more memory (RAM) in your launcher, then try again.	Dieses Bauwerk ist zu groß für den Speicher, den Minecraft hat. Gib Minecraft im Launcher mehr Arbeitsspeicher (RAM) und versuch es noch einmal.
@@ -755,9 +1023,16 @@ That file belongs to WorldEdit or Litematica. Delete it from {0} instead.	Diese 
 Holding {0}	Du hältst {0}
 Holding {0} (from your inventory)	Du hältst {0} (aus deinem Inventar)
 You don't have any {0} - check the chest finder (green boxes)	Du hast kein {0} - schau beim Truhen-Finder (grüne Boxen)
+Build Blueprint: the blueprint you were building here	Build Blueprint: der Bauplan, an dem du hier gebaut hast
+There are already {0} builds in this world. Remove one first (build menu > Builds here).	In dieser Welt sind schon {0} Bauten. Entferne zuerst einen (Baumenü > Bauten hier).
+Couldn't put "{0}" aside, so the other build wasn't loaded.	"{0}" konnte nicht zur Seite gelegt werden, darum wurde der andere Bau nicht geladen.
+"{0}" is still in this world: build menu > Builds here to go back to it.	"{0}" ist noch in dieser Welt: Baumenü > Bauten hier bringt dich zurück.
+Couldn't save the build you're on, so nothing was switched.	Der aktuelle Bau konnte nicht gespeichert werden, darum wurde nichts gewechselt.
+Couldn't open that build.	Dieser Bau ließ sich nicht öffnen.
+Now building "{0}"{1}	Du baust jetzt "{0}"{1}
+ - move it, then Place it.	 - beweg ihn, dann platzier ihn.
 Welcome back! Your blueprint "{0}" is still here{1} Page Up for the menu.	Willkommen zurück! Dein Bau "{0}" ist noch da{1} Bild auf für das Menü.
  (placed).	 (platziert).
- - move it, then Place it.	 - beweg ihn, dann platzier ihn.
 Couldn't bring back the blueprint you had here last time.	Der Bau, den du letztes Mal hier hattest, konnte nicht wiederhergestellt werden.
 Logic Survival	Logic Survival
 Logic Survival is already in your server list.	Logic Survival ist schon in deiner Serverliste.
@@ -772,6 +1047,44 @@ Map art: you're on map {0} of {1}	Kartenkunst: du stehst auf Karte {0} von {1}
 Use an empty map here to make it	Benutze hier eine leere Karte
 Make a map here, then zoom it out once	Mach hier eine Karte und vergrößere sie dann einmal
 Make a map here, then zoom it out {0} times	Mach hier eine Karte und vergrößere sie dann {0} Mal
+Not enough on you to finish layer {0} yet	Du hast noch nicht genug dabei, um Schicht {0} fertig zu bauen
+You carry enough to finish the build	Du hast genug dabei, um den Bau fertig zu bauen
+You carry enough for layer {0}	Du hast genug für Schicht {0} dabei
+You carry enough for layers {0} to {1}	Du hast genug für Schicht {0} bis {1} dabei
+Next layers	Nächste Schichten
+Layer {0}	Schicht {0}
+Layers {0} to {1}	Schicht {0} bis {1}
+1 block is in the way	1 Block ist im Weg
+{0} blocks are in the way	{0} Blöcke sind im Weg
+Nothing is in the way any more	Nichts ist mehr im Weg
+Load a build first	Lade zuerst einen Bau
+Place the build first ({0}), then I can find the next block	Platziere zuerst den Bau ({0}), dann finde ich den nächsten Block
+Still checking the build - try again in a second	Der Bau wird noch geprüft: Versuch es gleich nochmal
+Nothing left to place - every block is done	Nichts mehr zu setzen: Jeder Block ist fertig
+Nearest block to place	Nächster Block zum Setzen
+Nearest block to turn the right way	Nächster Block zum Drehen
+Nearest wrong block	Nächster falscher Block
+{0}: {1} · {2}  ({3} left in the whole build)	{0}: {1} · {2}  (noch {3} im ganzen Bau)
+You have placed {0} blocks with Build Blueprint!	Du hast mit Build Blueprint schon {0} Blöcke gesetzt!
+Goal for today reached: {0} blocks!	Tagesziel geschafft: {0} Blöcke!
+That is build number {0} finished!	Das ist schon Bau Nummer {0}, den du fertig hast!
+Wrong block: {0}	Falscher Block: {0}
+Only {0} {1} left on you - the build needs {2}	Nur noch {0} {1} dabei: Der Bau braucht {2}
+{0}: follow the sparkles  ·  nearest: {1}	{0}: folge dem Funkeln  ·  am nächsten: {1}
+Last block	Letzter Block
+{0} blocks left	Noch {0} Blöcke
+Only {0} blocks left - look for the sparkles	Nur noch {0} Blöcke: such das Funkeln
+Took {0} blocks - your inventory is full	{0} Blöcke genommen: Dein Inventar ist voll
+Nothing here the build needs	Hier ist nichts, was der Bau braucht
+Took {0} blocks for your build	{0} Blöcke für deinen Bau genommen
+Unlock the build first, then you can carry it	Löse zuerst den Bau, dann kannst du ihn tragen
+Carrying the build: look where you want it, click to set it down	Du trägst den Bau: Schau, wo er hin soll, und klick zum Absetzen
+Set down. {0} = place it here, or keep moving it with the arrow keys	Abgesetzt. {0} = hier platzieren, oder beweg ihn weiter mit den Pfeiltasten
+{0} further  ·  	{0} weiter weg  ·  
+On the ground	Am Boden
+{0} higher	{0} höher
+Wrote the sign for you{0}	Das Schild wurde für dich beschrieben{0}
+  ·  its back has text too: right-click the back	  ·  hinten steht auch Text: Rechtsklick auf die Rückseite
 is the wrong way round	ist falsch herum
 should {0}	sollte {0}
 face up	nach oben zeigen
@@ -792,7 +1105,22 @@ be on a wall	an einer Wand sein
 have its hinge on the {0}	das Scharnier {0} haben
 hang from the block above	am Block darüber hängen
 stand on the block below	auf dem Block darunter stehen
+be set to {0} ticks (right-click to change)	auf {0} Ticks stehen (Rechtsklick zum Ändern)
+be in subtract mode (front torch on)	im Subtraktionsmodus sein (vordere Fackel an)
+be in compare mode (front torch off)	im Vergleichsmodus sein (vordere Fackel aus)
+play note {0} (right-click to tune)	Note {0} spielen (Rechtsklick zum Stimmen)
+be inverted (night mode)	umgekehrt sein (Nachtmodus)
+not be inverted (day mode)	nicht umgekehrt sein (Tagmodus)
 have {0} {1}	{0} {1} haben
+light blue	hellblau
+light gray	hellgrau
+Sign: 	Schild: 
+  |  back: 	  |  hinten: 
+Put in: 	Hinein kommt: 
+ more	 weitere
+Banner: 	Banner: 
+Slice {0} of {1}	Scheibe {0} von {1}
+Layers 1 to {0}	Schicht 1 bis {0}
 north	Norden
 south	Süden
 east	Osten

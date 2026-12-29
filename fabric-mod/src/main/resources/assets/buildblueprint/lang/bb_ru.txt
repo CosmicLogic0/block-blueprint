@@ -13,6 +13,10 @@ You're not on the board yet: place the build and start building.	Тебя ещё
 You: place {0}, {1}% done	Ты: место {0}, готово {1}%
 Build Blueprint: your build needs the block in green	Build Blueprint: твоей постройке нужен блок, выделенный зелёным
 Build Blueprint: your build needs the blocks in green	Build Blueprint: твоей постройке нужны блоки, выделенные зелёным
+Goes in here	Сюда кладут
++{0} more	+ещё {0}
+Taking...	Беру...
+Take	Взять
 Build with friends	Строить с друзьями
 Copy co-op code	Скопировать код совместной стройки
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.	Отправь этот код друзьям. Они вставят его в Сохранённые постройки > Вставить, и постройка появится у них на этом же месте.
@@ -33,8 +37,10 @@ Split: side by side	Деление: рядом
 Load a build first.	Сначала загрузи постройку.
 Place the build first (Delete), so friends get it in the same spot.	Сначала закрепи постройку (Delete), чтобы у друзей она была на том же месте.
 Copied! Send it to your friends.	Скопировано! Отправь друзьям.
+Co-op build	Совместная постройка
 Co-op build placed where your friend has it. Pick which builder you are.	Совместная постройка поставлена там же, где у друга. Выбери, какой ты строитель.
 Couldn't load that build: {0}	Не удалось загрузить постройку: {0}
+the co-op screen	экран совместной игры
 1. Send them the build. It appears in this exact spot.	1. Отправь им постройку. Она появится на этом же месте.
 2. Split the work. Everyone picks the same number of	2. Поделите работу. Все выбирают одинаковое число
    builders, and a different builder number.	   строителей и разные номера строителя.
@@ -43,6 +49,7 @@ You build {0}. You only see your part.	Ты строишь {0}. Ты видиш�
 Everyone sees the whole build.	Все видят всю постройку.
 Copied	Скопировано
 Copy build	Скопировать постройку
+My copied build	Моя скопированная постройка
 Name	Название
 Leave out the dirt, grass and natural stone the build stands on.	Не брать землю, траву и камень, на которых стоит постройка.
 Leave out trees, leaves, grass and flowers around the build.	Не брать деревья, листву, траву и цветы вокруг постройки.
@@ -50,14 +57,91 @@ Save build	Сохранить постройку
 Adjust the box	Изменить рамку
 Go back and change the box: arrows grow it, Alt + arrows shrink it, Page Down stretches it to where you look. Then press Insert again.	Вернись и измени рамку: стрелки увеличивают её, Alt + стрелки уменьшают, Page Down растягивает до места, куда смотришь. Потом снова нажми Insert.
 Cancel copy	Отменить копирование
+Fit to the build	По размеру постройки
+Makes the box fit the whole build by itself: it follows every block that touches the ones in the box now, and stops at the ground and at plants.	Рамка сама подстраивается под всю постройку: идёт по всем блокам, которые касаются блоков в рамке, и останавливается у земли и растений.
 Ground: {0}	Земля: {0}
 left out	не берётся
 Trees: {0}	Деревья: {0}
 Save this build	Сохранить эту постройку
 {0} x {1} x {2} box  ·  {3} blocks	Рамка {0} x {1} x {2}  ·  блоков: {3}
 Name:	Название:
+Goes along: {0}	Копируется вместе: {0}
 Nothing left in the box - adjust it or keep the ground.	В рамке ничего не осталось - измени её или оставь землю.
 Saves to Saved builds and copies its code to your clipboard.	Сохраняет в Сохранённые постройки и копирует её код в буфер обмена.
+My building	Мои стройки
+Days and blocks	Дни и блоки
+Finished builds	Законченные
+How many blocks you want to place in a day. The mod tells you when you get there.	Сколько блоков ты хочешь ставить в день. Мод скажет, когда получится.
+Goal per day: off	Цель на день: нет
+Goal per day: {0}	Цель на день: {0}
+Jan	янв.
+Feb	февр.
+Mar	марта
+Apr	апр.
+May	мая
+Jun	июня
+Jul	июля
+Aug	авг.
+Sep	сент.
+Oct	окт.
+Nov	нояб.
+Dec	дек.
+All worlds together. Auto-build doesn't count.	Все миры вместе. Автостройка не считается.
+1 build finished	Закончена 1 постройка
+{0} builds finished	Закончено построек: {0}
+{0} blocks	блоков: {0}
+Finish a build and it shows up here.	Закончи постройку, и она появится здесь.
+blocks placed	блоков поставлено
+building time	время стройки
+builds finished	закончено построек
+days in a row	дней подряд
+Blocks per day, last 30 days	Блоков в день, последние 30 дней
+today: {0}	сегодня: {0}
+A million blocks. Wow!	Миллион блоков. Ого!
+Next: {0} blocks  ({1} to go)	Дальше: {0} блоков  (осталось {1})
+Best day: {0} on {1}	Лучший день: {0}, {1}
+Most used:	Чаще всего:
+Width	Ширина
+Floors	Этажи
+Depth	Глубина
+Pick a stretch of the build's width.	Выбери часть ширины постройки.
+Pick layers, from the bottom up.	Выбери слои, снизу вверх.
+Pick a stretch of the build's depth.	Выбери часть глубины постройки.
+Edit build	Изменить постройку
+Back to the build menu.	Назад в меню постройки.
+Keep only this part	Оставить только эту часть
+Everything else goes.	Всё остальное убирается.
+Kept only that part	Осталась только эта часть
+Take this part out	Убрать эту часть
+The rest moves together to close the gap.	Остальное сдвинется и закроет промежуток.
+Took that part out	Эта часть убрана
+Repeat it once	Повторить один раз
+Repeat it {0} times	Повторить: {0} раз
+Puts the same part in again right after itself: one more floor, or a longer hall.	Ставит ту же часть ещё раз сразу за ней: ещё один этаж или зал подлиннее.
+Repeated that part	Часть повторена
+One time less	На раз меньше
+One time more	На раз больше
+Undo	Отменить
+Takes the last change back (Ctrl+Z).	Отменяет последнее изменение (Ctrl+Z).
+Undone.	Отменено.
+Save as new build	Сохранить как новую
+Puts the build as it is now in Saved builds, under a new name.	Кладёт постройку, какая она сейчас, в Сохранённые под новым именем.
+Move where the part starts.	Сдвигает начало части.
+Move where the part ends.	Сдвигает конец части.
+Nothing would be left.	Ничего бы не осталось.
+That would get too big.	Получится слишком большая.
+{0}: now {1} x {2} x {3}.	{0}: теперь {1} x {2} x {3}.
+{0} (edited)	{0} (изменена)
+Build	Постройка
+Saved as "{0}".	Сохранено как "{0}".
+Couldn't save: {0}	Не удалось сохранить: {0}
+Load a build first (Saved builds).	Сначала загрузи постройку (Сохранённые постройки).
+The part (1 to {0}):	Часть (от 1 до {0}):
+From: layer {0}	С: слой {0}
+From: slice {0}	С: срез {0}
+To: layer {0}	По: слой {0}
+To: slice {0}	По: срез {0}
+The picked part is in color  ·  click the picture to turn it	Выбранная часть цветная  ·  нажми на картинку, чтобы повернуть
 Get a build	Постройки
 Move and turn	Сдвиг, поворот
 Place it	Закрепить
@@ -113,7 +197,7 @@ Settings lets you change how see-through the ghosts are, the corner list and mor
 Every key can be changed in Settings -> Key binds (or Options > Controls > Key Binds > Build Blueprint).	Любую клавишу можно сменить в Настройках -> Клавиши (или Настройки > Управление > Привязка клавиш > Build Blueprint).
 Build with friends: Co-op in the build menu gives you a code for your friends. The build appears in the same spot for them, and each of you builds your own part.	Стройка с друзьями: кнопка Совместно в меню постройки даёт код для друзей. Постройка появится у них на том же месте, и каждый строит свою часть.
 Something placed wrong? The build menu shows how many to fix at the top. Click it to be shown each one, and click Stop fixing to stop.	Что-то поставлено не так? Меню постройки вверху показывает, сколько нужно исправить. Нажмите, чтобы вам показали каждую ошибку, и «Хватит исправлять», чтобы остановиться.
-Saved builds > Get free builds has 1,300+ free builds from the Minecraft community.	Сохранённые постройки > Бесплатные постройки: больше 1300 бесплатных построек от сообщества Minecraft.
+Saved builds > Get free builds has hundreds of free builds from the Minecraft community.	В Сохранённые > Бесплатные постройки есть сотни бесплатных построек от сообщества Minecraft.
 Settings > Extras has more helpers you can turn on: raw materials, a map of the layer you're on, and scaffold hints.	Настройки > Дополнительно: ещё помощники, которые можно включить: сырьё, карта слоя и подсказки лесов.
 The mod follows your game language: English, Spanish, Portuguese, German, French, Russian and Chinese.	Мод использует язык игры: английский, испанский, португальский, немецкий, французский, русский и китайский.
 Holding a block lights up the spots near you that still need it (Settings: Spots for held block).	Если держать блок, подсвечиваются ближайшие места, где он ещё нужен (Настройки: Места для блока в руке).
@@ -122,6 +206,16 @@ Want to play with the person who made this mod? Logic Survival is their survival
 Every Build Blueprint key, as they are set now:	Все клавиши Build Blueprint, как они настроены сейчас:
 move the build (hold Shift for 5 blocks)	двигать постройку (с Shift — на 5 блоков)
 place it / unlock it	поставить / открепить
+Shift + Home	Shift + Home
+go to the lowest layer with blocks missing	к самому нижнему слою, где не хватает блоков
+go to the layer you're standing on	к слою, на котором ты стоишь
+find the next block to place	найти следующий блок
+hide or show the ghost blocks	показать или спрятать блоки-призраки
+hide or show the corner list	показать или спрятать список в углу
+Ctrl + Z	Ctrl + Z
+undo a move or turn	отменить сдвиг или поворот
+Ctrl + Y	Ctrl + Y
+redo it	вернуть
 start or save a copy box	начать или сохранить рамку копирования
 Alt + arrows	Alt + стрелки
 make the copy box smaller	уменьшить рамку копирования
@@ -155,7 +249,6 @@ save it	сохранить
 Copying a build	Копирование постройки
 {0} x {1} x {2} box	Рамка {0} x {1} x {2}
 big box	большая рамка
-{0} blocks	блоков: {0}
 Make the box as big as your build	Сделай рамку размером с постройку
 Co-op: {0}	Совместно: {0}
 Everyone together: {0}% done	Все вместе: готово {0}%
@@ -171,7 +264,7 @@ Next: {0}	Далее: {0}
   (in hand)	  (в руке)
 Build complete!	Постройка готова!
 PgUp > Remove to clear it	PgUp > Убрать, чтобы очистить
-Layer {0} needs:	Слою {0} нужно:
+{0} needs:	{0}, нужно:
 Whole build needs:	Всей постройке нужно:
 +{0} more  (Page Up)	+ещё {0}  (Page Up)
 Layer done!	Слой готов!
@@ -181,11 +274,23 @@ Layer {0} from above	Слой {0} сверху
 {0} blocks  ·  {1}	блоков: {0}  ·  {1}
 Page Up > Replay to watch it go up	Page Up > Повтор, чтобы посмотреть, как она растёт
 Page Up > Remove to clear it	Page Up > Убрать, чтобы очистить
-Build	Постройка
+Move the list	Передвинуть список
+Back to the corner	Назад в угол
+Corner list	Список в углу
+Drag the box to where you want the list	Перетащи рамку туда, где нужен список
+Missing first	Сначала нехватка
+A to Z	От А до Я
+Most first	Сначала много
+Grab	Взять в руки
+Carry the build: it follows the spot you look at. Click to set it down.	Неси постройку: она следует за точкой, куда ты смотришь. Нажми, чтобы поставить.
+Move to	Сдвинуть
+Type the exact X, Y and Z to put the build at.	Введи точные X, Y и Z для постройки.
 Mirror	Отразить
 Flip the build left <-> right, like in a mirror. Handy for matching houses on both sides of a street.	Переворачивает постройку лево <-> право, как в зеркале. Удобно для одинаковых домов по обе стороны улицы.
 To ground	На землю
 Move the build up or down so it sits right on the ground under it.	Поднимает или опускает постройку, чтобы она стояла прямо на земле.
+Edit	Изменить
+Cut parts off the build or repeat them: one more floor, a longer hall, or just the roof.	Отрезай части постройки или повторяй их: ещё этаж, зал подлиннее или только крыша.
 Auto-build	Построить
 Creative only: places the whole build for you, bottom layer first. Blocks in the way are replaced (chests are left alone).	Только в творческом: ставит всю постройку за тебя, начиная с нижнего слоя. Мешающие блоки заменяются (сундуки не трогаются).
 Build layer	1 слой
@@ -198,8 +303,15 @@ Co-op	Совместно
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	Строй с друзьями: отправь им код, который ставит постройку точно на это место, и разделите её, чтобы каждый строил свою часть.
 Replay	Повтор
 Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	Смотри, как постройка растёт блок за блоком в том порядке, в каком ты их ставил. Запиши экран, чтобы поделиться.
+How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.	Как показана постройка. Нажимай, чтобы сменить: один слой, всё до него, 3 слоя сразу или срезы сбоку и спереди (удобно для стен). Home и End переходят к следующему слою или срезу.
 Shopping list	Список покупок
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	Что ещё нужно добыть с учётом того, что у вас с собой, и открытых сундуков рядом, в стаках. Скопируйте, чтобы вставить или распечатать.
+Space check	Проверить место
+Is there room for the build here? Shows what you have to dig away and where the bottom hangs in the air.	Поместится ли постройка? Показывает, что нужно выкопать и где низ висит в воздухе.
+Change style	Сменить стиль
+Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.	Другое дерево, камень или цвет для всей постройки: доски, ступеньки, двери и остальное меняются вместе.
+Builds here	Постройки здесь
+The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.	Твои постройки в этом мире. Переключайся между ними (место и прогресс сохраняются) или поставь ещё одну копию.
 Remove	Убрать
 Take this build out of your world view. It stays in Saved builds, so you can load it again.	Убирает эту постройку из твоего мира. Она остаётся в Сохранённых постройках, её можно загрузить снова.
 Whole build	Вся постройка
@@ -208,6 +320,9 @@ Layer down (End key)	Слой вниз (клавиша End)
 Layer	Слой
 Just the layer you're building now.	Только слой, который ты строишь сейчас.
 Layer up (Home key). Past the top shows all layers.	Слой вверх (клавиша Home). Выше верхнего показываются все слои.
+Search	Поиск
+Search blocks...	Искать блоки...
+How the block list is sorted.	Как отсортирован список блоков.
 Unlock	Открепить
 Unlock it so you can move or turn it again.	Открепи её, чтобы снова двигать или поворачивать.
 Lock the build where it is and start building, layer by layer (Delete key).	Закрепляет постройку на месте и начинает стройку, слой за слоем (клавиша Delete).
@@ -222,9 +337,12 @@ Showing every block again	Снова показаны все блоки
 Hid {0}  ·  {1} hidden	Скрыт {0}  ·  скрыто: {1}
 Showing {0}  ·  {1} hidden	Показан {0}  ·  скрыто: {1}
 Showing {0}	Показан {0}
+layer {0}	слой {0}
 whole build	вся постройка
+Raw materials to gather:	Сырьё, которое нужно собрать:
+Still to place (have / need):	Осталось поставить (есть / нужно):
 Copied the list - paste it anywhere (Ctrl+V)	Список скопирован - вставь куда угодно (Ctrl+V)
-Layer {0} of {1}	Слой {0} из {1}
+ of {0}	 из {0}
 No build loaded	Постройка не загружена
 not placed yet	ещё не закреплена
 Stop fixing	Хватит исправлять
@@ -236,7 +354,7 @@ Copy	Копировать
 Blocks	Блоки
 to place	поставить
 not in game	нет в игре
-Load a build first (Saved builds).	Сначала загрузи постройку (Сохранённые постройки).
+No block matches your search.	Такого блока не нашлось.
 This layer is done!	Этот слой готов!
 Nothing left to place - the build is done!	Ставить больше нечего - постройка готова!
 1 block in this build isn't in Minecraft {0}  ·  click it to swap it	1 блока из этой постройки нет в Minecraft {0}  ·  нажми на него, чтобы заменить
@@ -266,8 +384,18 @@ What to gather for the blocks you still need  ·  (furnace) = smelt some of it	�
 For: {0}	Для: {0}
 Smelt some of it in a furnace first	Сначала переплавь часть в печи
 Crafting table amounts - a stonecutter needs less for stone stairs and slabs	Количество для верстака - камнерезу нужно меньше для каменных ступенек и плит
+Move it	Переместить
+Type whole numbers, like -120	Введи целые числа, например -120
+That's outside the world	Это за пределами мира
+Moved to {0}, {1}, {2}	Перемещено в {0}, {1}, {2}
+Move the build to	Переместить постройку в
+The corner with the lowest X, Y and Z goes here.	Сюда встанет угол с наименьшими X, Y и Z.
+You are at {0}, {1}, {2}	Ты в точке {0}, {1}, {2}
+You have {0}% of the blocks (carried or in chests nearby)	У тебя {0}% блоков (с собой или в сундуках рядом)
+The blocks this build takes	Блоки для этой постройки
 My picture	Моя картинка
 Build from a picture	Постройка из картинки
+{0} kinds	видов: {0}
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.	Стоя: стена перед вами. Лёжа: на земле. Арт для карты: чтобы карта этого места показывала картинку.
 How many blocks across the long side of the picture is (up to 256).	Сколько блоков по длинной стороне картинки (до 256).
 Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.	Ковры дешёвые и быстрые (16 цветов). Все цвета карты - все блоки, которые может показать карта (около 60 цветов), некоторые редкие. Только мои - только блоки у тебя в инвентаре или в сундуках рядом.
@@ -330,10 +458,10 @@ Load and place a build to watch its replay.	Загрузи и поставь п�
 Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	Для этой постройки ещё ничего не записано: показ по слоям. Строй с модом, и повтор будет как у тебя.
 {0} blocks in the order you placed them, the rest layer by layer	{0} блоков в твоём порядке, остальные по слоям
 {0} blocks in the order you placed them	{0} блоков в твоём порядке
-Search	Поиск
 Search...	Поиск...
+Sort the list: newest first, by name (A-Z) or by kind. Starred builds always come first.	Сортировка: сначала новые, по имени (А-Я) или по типу. Постройки со звездой всегда сверху.
 Get free builds	Бесплатные постройки
-1,300+ free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	Больше 1300 бесплатных построек от сообщества Minecraft: дома, башни, корабли, замки... Скачай одну, и она будет в Сохранённых постройках.
+Hundreds of free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	Сотни бесплатных построек от сообщества Minecraft: дома, башни, корабли, замки... Скачай любую, и она появится в Сохранённых.
 From picture	Из картинки
 Turn a picture into a build: pixel art standing up, or lying flat like map art.	Превратите картинку в постройку: пиксель-арт стоя или лёжа, как арт для карты.
 + Paste build	+ Вставить постройку
@@ -342,8 +470,14 @@ Copy from world	Скопировать из мира
 Save a build that's already in your world: a box starts on the block you look at - make it as big as the build with the arrow keys, then press Insert.	Сохрани постройку, которая уже есть в мире: рамка начинается на блоке, на который смотришь - сделай её размером с постройку стрелками, затем нажми Insert.
 Current build	Текущая постройка
 Back to the build you have loaded (materials list).	Назад к загруженной постройке (список материалов).
+Star this build: starred builds stay at the top of the list.	Поставь звезду: постройки со звездой всегда сверху списка.
 Fit	Вписать
 Show the whole build again (scroll to zoom, drag to move).	Снова показать всю постройку (колесо - масштаб, перетаскивание - сдвиг).
+The blocks this build needs and how many you already have, before you load it.	Какие блоки нужны и сколько у тебя уже есть, ещё до загрузки.
+Folder	Папка
+Put .schem, .litematic or .nbt files in this folder and they show up here.	Положи файлы .schem, .litematic или .nbt в эту папку, и они появятся здесь.
+Couldn't open it. The folder is {0}	Не удалось открыть. Папка: {0}
+Open the folder with your builds. Schematic files you put there (.schem, .litematic, .nbt) show up in this list.	Открывает папку с твоими постройками. Файлы, которые ты туда положишь (.schem, .litematic, .nbt), появятся в этом списке.
 Load	Загрузить
 Load into world	Загрузить в мир
 Show this build in front of you as ghost blocks (double-click or Enter does the same).	Показывает эту постройку перед тобой блоками-призраками (двойной клик или Enter делают то же).
@@ -352,25 +486,32 @@ Delete this build from this computer. Click twice to be sure.	Удаляет э�
 Code	Код
 Copy code	Скопировать код
 Puts this build's BB1: code on your clipboard, to import in the Block Blueprint app or send to a friend.	Копирует код BB1: этой постройки в буфер обмена, чтобы импортировать в приложение Block Blueprint или отправить другу.
-Save .schem	Сохранить .schem
-Save this build as a .schem file (BlockBlueprint/schematics in your user folder) for WorldEdit, Litematica, Axiom...	Сохраняет постройку файлом .schem (BlockBlueprint/schematics в твоей папке пользователя) для WorldEdit, Litematica, Axiom...
+Save this build as a file (BlockBlueprint/schematics in your user folder): .schem for WorldEdit, .litematic for Litematica, .nbt for structure blocks. The small button next to it picks which.	Сохраняет постройку в файл (BlockBlueprint/schematics в папке пользователя): .schem для WorldEdit, .litematic для Litematica, .nbt для структурных блоков. Маленькая кнопка рядом выбирает тип.
+Switch the file type: .schem, .litematic or .nbt	Сменить тип файла: .schem, .litematic или .nbt
 Save	Сохранить
 New build arrived: "{0}"	Пришла новая постройка: «{0}»
+A-Z	А-Я
+Kind	Тип
+Starred "{0}": it stays at the top.	У "{0}" теперь звезда: она останется сверху.
+Unstarred "{0}".	У "{0}" больше нет звезды.
 free build	бесплатная
 View: 3D	Вид: 3D
 View: Top	Вид: сверху
 View: Front	Вид: спереди
 You already saved this build.	Ты уже сохранил эту постройку.
+My build	Моя постройка
 Saved "{0}" on this computer.	«{0}» сохранена на этом компьютере.
 Could not read the clipboard.	Не удалось прочитать буфер обмена.
 Downloading the build...	Загрузка постройки...
+too big	слишком большой
 {0}: couldn't read it.	{0}: не удалось прочитать.
 {0} is too big.	{0} слишком большой.
 couldn't read it.	не удалось прочитать.
 Saved {0} builds on this computer.	Сохранено построек на этом компьютере: {0}.
 Code for "{0}" copied - paste it in the app (Templates > Import code).	Код «{0}» скопирован - вставь его в приложение (Templates > Import code).
+Save {0}	Сохранить {0}
 Saved {0} in BlockBlueprint/schematics (your user folder).	{0} сохранён в BlockBlueprint/schematics (твоя папка пользователя).
-Couldn't save the .schem file: {0}	Не удалось сохранить файл .schem: {0}
+Couldn't save the file: {0}	Не удалось сохранить файл: {0}
 Loaded "{0}" in front of you, fully built. Arrows move it (Shift = 5 blocks), Page Down turns it, Delete places it.	«{0}» загружена перед тобой целиком. Стрелки двигают (Shift = 5 блоков), Page Down поворачивает, Delete закрепляет.
 Renamed to "{0}".	Переименовано в «{0}».
 Sure?	Точно?
@@ -395,6 +536,9 @@ paste a link to one.	вставьте ссылку.
 .schematic .mcstructure)	.schematic .mcstructure)
 {0} x {1} x {2} · {3} blocks · {4} layers	{0} x {1} x {2} · блоков: {3} · слоёв: {4}
 drag to move · scroll to zoom	перетаскивай - сдвиг · колесо - масштаб
+{0} in {1} · {2} building	{0} в {1} · {2} стройки
+Finished	Закончена
+{0}% done	Готово на {0}%
 Can't read this build: {0}	Не удаётся прочитать постройку: {0}
 Paste a build to see it here	Вставь постройку, чтобы увидеть её здесь
 On this server	На этом сервере
@@ -415,9 +559,15 @@ Server builds	Постройки сервера
 None yet.	Пока нет.
 Nobody else here has the mod yet.	Больше ни у кого здесь нет мода.
 No shared builds yet.	Пока нет общих построек.
+Invited	Приглашён
+Added	Добавлена
 Build Blueprint settings	Настройки Build Blueprint
 ON	ВКЛ
 OFF	ВЫКЛ
+Color help: {0}	Помощь с цветами: {0}
+blue and orange	синий и оранжевый
+strong contrast	сильный контраст
+Blue and orange instead of green and red, everywhere in the mod, if those are hard to tell apart. Strong contrast makes text and panels clearer.	Синий и оранжевый вместо зелёного и красного во всём моде, если их трудно различать. Сильный контраст делает текст и панели чётче.
 Ghost color: {0}	Цвет призраков: {0}
 Tint the see-through ghost blocks. Normal keeps each block's own colors.	Окрашивает прозрачные блоки-призраки. «Обычный» оставляет родные цвета блоков.
 Mistake boxes: {0}	Рамки ошибок: {0}
@@ -450,12 +600,24 @@ Nearby layers only: {0}	Только ближние слои: {0}
 Before you place a build, only draw the layers around your height (3 below your feet to 4 above) instead of all of it. Lighter for big builds, and you can see inside.	Пока постройка не размещена, рисуются только слои рядом с вашей высотой (от 3 ниже ног до 4 выше), а не вся она. Легче для больших построек, и видно, что внутри.
 Auto-swap blocks: {0}	Автозамена блоков: {0}
 When the stack in your hand runs out, the next block the build needs moves into your hand: more of the same first, then the next block to place.	Когда стак в руке заканчивается, в руку переходит следующий нужный блок: сначала такой же, затем следующий для установки.
+Right block in hand: {0}	Нужный блок в руке: {0}
+Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.	Когда ставишь на блок-призрак, сначала в руку попадает нужный блок. По-прежнему один клик на блок.
+Low blocks message: {0}	Мало блоков: {0}
+Says when you have 5 or fewer of the block in your hand and the build needs more.	Предупреждает, когда блока в руке осталось 5 или меньше, а постройке нужно больше.
+Fill in signs: {0}	Заполнять таблички: {0}
+When you place a sign that has text in the build, its text is written for you.	Когда ставишь табличку, у которой в постройке есть текст, он пишется сам.
 Arrow to build: {0}	Стрелка к постройке: {0}
 When you're more than 32 blocks from your build, the corner list shows an arrow pointing back to it and how far it is.	Если ты дальше 32 блоков от постройки, список в углу показывает стрелку к ней и расстояние.
+Last block sparkles: {0}	Искры в конце: {0}
+Sparkles over the last few blocks of a build, so they're easy to find.	Искры над последними блоками постройки, чтобы их было легко найти.
 Share my build: {0}	Делиться постройкой: {0}
 On a server with the Build Blueprint server part, other players with the mod can see and join your placed build.	На сервере с серверной частью Build Blueprint другие игроки с модом могут видеть твою постройку и присоединяться.
 Time left: {0}	Оставшееся время: {0}
 Under the build timer: a guess of how long the rest of the build will take at your speed. Shows after you've built for a minute.	Под таймером: примерная оценка, сколько займёт остаток постройки в твоём темпе. Появляется после минуты стройки.
+Language: {0}	Язык: {0}
+The language of Build Blueprint. Normally the same as your game.	Язык Build Blueprint. Обычно такой же, как в игре.
+Quick setup...	Быстрая настройка...
+Set everything at once: simple, the usual settings, or every helper on.	Настроить всё сразу: просто, как обычно или все помощники.
 Ghost blocks: {0}% solid	Блоки-призраки: {0}% плотности
 How see-through the preview blocks are.	Насколько прозрачны блоки предпросмотра.
 Show preview: {0}	Показывать предпросмотр: {0}
@@ -466,6 +628,8 @@ Corner: {0}	Угол: {0}
 top right	сверху справа
 top left	сверху слева
 Which top corner of the screen the list sits in.	В каком верхнем углу экрана будет список.
+Move the list...	Передвинуть список...
+Drag the corner list anywhere on the screen, for example out from under a minimap.	Перетащи список в углу куда угодно, например из-под мини-карты.
 List size: {0}%	Размер списка: {0}%
 Make the corner list smaller or bigger.	Делает список в углу меньше или больше.
 Next block: {0}	Следующий блок: {0}
@@ -486,6 +650,10 @@ this layer	этот слой
 Auto: the layer you're on while building layer by layer, otherwise the whole build.	Авто: слой, на котором ты, при стройке по слоям, иначе всю постройку.
 Blocks in list: {0}	Блоков в списке: {0}
 How many block types the corner list shows before "+ more".	Сколько видов блоков показывает список в углу до «+ ещё».
+Short list: {0}	Короткий список: {0}
+The corner list without block pictures, so more fits in less room.	Список в углу без картинок, чтобы больше помещалось.
+Check marks: {0}	Галочки: {0}
+A check mark on blocks you have enough of, so you don't have to tell red from green.	Галочка у блоков, которых уже хватает, чтобы не различать красный и зелёный.
 Progress bars: {0}	Полоски прогресса: {0}
 Green bar = whole build, blue bar = the layer you're on.	Зелёная полоска = вся постройка, синяя = слой, на котором ты.
 Build timer: {0}	Таймер стройки: {0}
@@ -496,16 +664,19 @@ Draw distance: {0}	Дальность отрисовки: {0}
 How far away ghost blocks are still drawn. Lower = faster.	Как далеко ещё рисуются блоки-призраки. Меньше = быстрее.
 Red boxes: {0}	Красные рамки: {0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	Красная рамка вокруг блоков, которые мешают постройке или стоят не той стороной, и счётчик «исправить» в меню постройки.
+Wrong block message: {0}	Не тот блок: {0}
+Says so right after you place a different block than the build wants.	Сразу говорит, если ты поставил не тот блок.
 Broken block alert: {0}	Сломанный блок: {0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	Если уже готовый блок постройки сломан, мод скажет об этом и рамка-подсказка будет указывать на него, пока он не вернётся.
 Check direction: {0}	Проверять направление: {0}
-Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Блоки засчитываются, только если стоят правильной стороной: ступеньки, плиты (верх или низ), брёвна, двери, кнопки... Блок, стоящий не той стороной, получает красную рамку.
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	Блоки считаются, только если повёрнуты правильно (ступеньки, плиты, брёвна, двери, кнопки...) и правильно настроены (задержка повторителя, режим компаратора, нота). Неправильно поставленный блок получает красную рамку.
 Pick from ghost: {0}	Брать из призрака: {0}
 Middle-click a ghost block to put that block in your hand.	Средняя кнопка мыши по блоку-призраку даёт этот блок в руку.
 Build picture: {0}	Картинка постройки: {0}
 The picture of a build in Saved builds. Turn it off if the menu gets slow.	Картинка постройки в Сохранённых. Выключи, если меню тормозит.
 Placed: start at layer 1: {0}	После закрепления начинать со слоя 1: {0}
 A new build shows fully built so you can move it. When you place it, it switches to layer 1 so you can start building.	Новая постройка показана целиком, чтобы её можно было двигать. Когда закрепишь, она переключится на слой 1, чтобы начать стройку.
+Find a setting...	Найти настройку...
 Basics	Основное
 More	Ещё
 Extras	Дополнительно
@@ -520,12 +691,29 @@ Page opened	Страница открыта
 The details are filled in on the GitHub page (and copied). Add what happened, then press Create.	Данные уже заполнены на странице GitHub (и скопированы). Опишите, что случилось, и нажмите Create.
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	Данные скопированы. Вставьте их на github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	Открывает отчёт об ошибке на GitHub, где уже указаны версия Minecraft, версия мода и последняя проблема. Ничего не отправляется, пока вы не нажмёте Create на странице.
+No setting matches your search.	Такой настройки не нашлось.
 Hover a button to see what it does.	Наведи на кнопку, чтобы узнать, что она делает.
+Simple	Просто
+Just the ghost blocks, the next block and a short list.	Призраки, следующий блок и короткий список.
+The right block jumps into your hand by itself. Good for kids and new players.	Нужный блок сам попадает в руку. Хорошо для детей и новичков.
+The usual	Как обычно
+The mod's own settings.	Собственные настройки мода.
+Timer, key hints, arrow to your build, and boxes on every spot for the block you hold.	Время, подсказки клавиш, стрелка к постройке и рамки на всех местах для блока в руке.
+Everything	Всё
+Every helper on.	Все помощники включены.
+Also raw materials, a map of the layer and scaffold hints.	А ещё сырьё, карта слоя и подсказки лесов.
+Quick setup	Быстрая настройка
+Quick setup: {0}	Быстрая настройка: {0}
+Your colors, sounds and where the list sits stay as they are.	Цвета, звуки и место списка не меняются.
+For: whole build	Для: вся постройка
+For: this layer	Для: этот слой
+For: next {0} layers	Для: следующие слои, {0}
 Everything is packed!	Всё собрано!
 To carry: 1 stack - fits in your inventory	Нести: 1 стак - влезет в инвентарь
 To carry: {0} stacks - fits in your inventory	Нести: {0} стаков - влезет в инвентарь
 To carry: {0} stacks - 1 shulker box	Нести: {0} стаков - 1 шалкер
 To carry: {0} stacks - {1} shulker boxes	Нести: {0} стаков - шалкеров: {1}
+What to pack for: the whole build, the layer you're on, or the next few layers for one trip.	На что собирать: вся постройка, текущий слой или несколько следующих за один поход.
 Copy list	Копировать список
 Copy the list as text, to paste in a chat or a note, or to print.	Копирует список текстом, чтобы вставить в чат или заметку или распечатать.
 1 stack + {0}	1 стак + {0}
@@ -537,7 +725,7 @@ Already got (carried or in chests):	Уже есть (с собой или в с�
 Nothing left to get!	Больше ничего не нужно!
 Copied - paste it anywhere (Ctrl+V)	Скопировано — вставьте куда угодно (Ctrl+V)
 What you still have to get, after what you carry and the chests you've opened nearby.	Что ещё нужно добыть с учётом того, что у вас с собой, и открытых сундуков рядом.
-Layer {0}	Слой {0}
+You carry	У тебя с собой
 in chests	в сундуках
 all packed	собрано
 got it	есть
@@ -547,6 +735,43 @@ Click to tick it off when it's packed.	Нажми, чтобы отметить, 
 {0} in {1} chests near you	{0} в {1} сундуках рядом
 Open your chests once so their blocks are counted.	Откройте сундуки один раз, чтобы их блоки посчитались.
 Chests within 48 blocks are counted.	Учитываются сундуки в пределах 48 блоков.
+Hide the boxes	Спрятать рамки
+Show in the world	Показать в мире
+Purple boxes around the blocks that have to go (the nearest 400). They disappear as you dig.	Фиолетовые рамки вокруг блоков, которые нужно убрать (ближайшие 400). Исчезают, когда копаешь.
+Best height	Лучшая высота
+Unlock the build first, then it can move.	Сначала открепи постройку, тогда её можно двигать.
+Moves the build up or down to where you have the least to dig and to fill.	Поднимает или опускает постройку туда, где меньше всего копать и засыпать.
+Check again	Проверить ещё раз
+This is the best height already.	Это уже лучшая высота.
+Moved up {0}  ·  Ctrl+Z puts it back	Поднято на {0}  ·  Ctrl+Z вернёт обратно
+Moved down {0}  ·  Ctrl+Z puts it back	Опущено на {0}  ·  Ctrl+Z вернёт обратно
+This build is too big to check.	Эта постройка слишком большая для проверки.
+Nothing is in the way.	Ничего не мешает.
+1 block to dig away	Нужно выкопать 1 блок
+{0} blocks to dig away	Нужно выкопать блоков: {0}
+The whole bottom stands on something.	Весь низ на чём-то стоит.
+{0} of {1} bottom blocks hang in the air{2}	{0} из {1} нижних блоков висят в воздухе{2}
+, up to {0} deep	, глубина до {0}
+Part of it is too far away to see.	Часть слишком далеко, её не видно.
+Wood	Дерево
+Stone	Камень
+Color	Цвет
+Planks, logs, stairs, slabs, fences, doors, signs and leaves of a wood.	Доски, брёвна, ступеньки, плиты, заборы, двери, таблички и листва одного дерева.
+A stone or brick with its stairs, slabs and walls.	Камень или кирпич со ступеньками, плитами и оградами.
+Wool, concrete, terracotta, glass, carpets, beds and the rest of a color.	Шерсть, бетон, терракота, стекло, ковры, кровати и всё остальное одного цвета.
+Change it	Изменить
+Undo last swap	Отменить замену
+Last swap undone.	Последняя замена отменена.
+Pick what it should become first.	Сначала выбери, чем это станет.
+Changed {0} blocks to {1}.	Изменено блоков: {0}. Теперь это {1}.
+Change a whole wood, stone or color at once	Смени целое дерево, камень или цвет сразу
+In your build	В постройке
+Becomes	Станет
+None here	Здесь пусто
+Pick what it becomes  ·  Shift-click on the left picks more than one	Выбери, чем станет  ·  Shift+клик слева выбирает несколько
+Pick what it becomes	Выбери, чем станет
+{0} blocks change{1}	Изменится блоков: {0}{1}
+  ·  these stay: {0}	  ·  останутся: {0}
 Swap blocks	Заменить блоки
 How swapping works	Как работает замена
 Remove from build	Убрать из постройки
@@ -560,8 +785,6 @@ From mods ({0})	Из модов ({0})
 Blocks added by the other mods you have installed.	Блоки из других установленных у тебя модов.
 Swap	Заменить
 Swap every block of this kind in the build (Enter).	Заменяет все блоки этого вида в постройке (Enter).
-Undo last swap	Отменить последнюю замену
-Last swap undone.	Последняя замена отменена.
 Pick a block from the list first.	Сначала выбери блок в списке.
 Nothing to change.	Нечего менять.
 Swapped {0} {1} to {2}  ·  Undo: click Undo swap in the build menu	Заменено: {0} {1} на {2}  ·  Отмена: нажми Отменить замену в меню постройки
@@ -595,19 +818,23 @@ Random build	Случайная
 Pick a random build from the list, to find something new.	Выбирает случайную постройку из списка, чтобы найти что-то новое.
 Get it	Получить
 Download it into Saved builds.	Скачать в Сохранённые постройки.
+The blocks this build needs and how many you already have, before you get it.	Какие блоки нужны и сколько у тебя уже есть, ещё до скачивания.
 Small (under 500)	Маленькие (до 500)
 Medium (500 to 3,000)	Средние (500–3000)
 Big (3,000+)	Большие (3000+)
 Any size	Любой размер
 Sort: fewest blocks	Сортировка: меньше блоков
 Sort: most blocks	Сортировка: больше блоков
+Sort: I have the blocks	Сорт.: блоки у меня есть
 Sort: A to Z	Сортировка: А–Я
 All kinds	Все виды
 Couldn't reach the build list - check your internet connection.	Не удалось загрузить список - проверь подключение к интернету.
+{0} - by {1}	{0} - автор {1}
 Got it! "{0}" is in Saved builds.	Готово! «{0}» в Сохранённых постройках.
 Download failed - check your internet connection.	Не удалось скачать - проверь подключение к интернету.
 {0} free builds from the Minecraft community	Бесплатных построек от сообщества Minecraft: {0}
 Loading the list...	Загрузка списка...
+you have {0}%  ·  {1} blocks	у тебя {0}%  ·  блоков: {1}
 {0}  ·  {1} blocks	{0}  ·  блоков: {1}
 No build matches.	Ни одна постройка не подходит.
 Got it	Получено
@@ -619,6 +846,20 @@ Click a build to see it here	Нажмите на постройку, чтобы 
 Couldn't load the picture.	Не удалось загрузить картинку.
 Loading the picture...	Загрузка картинки...
 Click the picture to turn it	Нажмите на картинку, чтобы повернуть её
+Builds in this world	Постройки в этом мире
+Another copy	Ещё одна копия
+Put the build you're on down again somewhere else, for a row of the same house. The first one stays.	Ставит эту постройку ещё раз в другом месте, для ряда одинаковых домов. Первая остаётся.
+Blocks per day, building time, milestones and every build you finished.	Блоки по дням, время, рубежи и все законченные постройки.
+Add a build	Добавить
+Pick another build from Saved builds. The placed one stays in this world.	Выбери другую постройку в Сохранённых. Закреплённая останется в этом мире.
+Place this one first, then make another copy	Сначала закрепи эту, потом делай копию
+Another copy is in front of you - move it, then place it	Ещё одна копия перед тобой: передвинь и закрепи её
+building now  {0}%	сейчас строится  {0}%
+Click a build to go on with it.	Нажми на постройку, чтобы продолжить.
+Your other builds	Другие постройки
+{0}% done  ·  {1} blocks away  ({2}, {3}, {4})	Готово на {0}%  ·  до неё {1} блоков  ({2}, {3}, {4})
+No other builds here. Load another one and the placed one stays.	Других построек нет. Загрузи ещё одну, закреплённая останется.
+Take it out of this world. It stays in Saved builds, but its spot and progress here are gone.	Убирает её из этого мира. В Сохранённых она останется, но место и прогресс здесь пропадут.
 Orb	Сфера опыта
 Bell	Колокол
 Sparkle	Искры
@@ -638,6 +879,15 @@ a {0} shouldn't be here - break it	здесь не должно быть {0} - �
 a {0} is where {1} goes - break it	{0} стоит там, где должен быть {1} - сломай
 Put back: {0}	Вернуть: {0}
 Fix: {0}	Исправить: {0}
+Every layer is finished	Все слои готовы
+Layer {0} of {1} still has {2}blocks missing	В слое {0} из {1} не хватает ещё {2}блоков
+Layer {0} of {1} - where you're standing	Слой {0} из {1} - где ты стоишь
+One layer	Один слой
+Up to here	До этого слоя
+3 layers	3 слоя
+Side slice	Срез сбоку
+Front slice	Срез спереди
+Slice {0} of {1}  ·  {2} / {3} = next slice	Срез {0} из {1}  ·  {2} / {3} = следующий срез
 Showing all layers	Показаны все слои
 A block in layer {0} was broken - back to layer {1}	Сломан блок в слое {0} - назад к слою {1}
 Layer {0} done! Now layer {1}	Слой {0} готов! Теперь слой {1}
@@ -657,17 +907,32 @@ The box can't get any smaller that way	Рамка не может стать м�
 That's as big as a copy can be ({0} per side)	Больше копия быть не может ({0} по стороне)
 Shrunk {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	Уменьшено: {0}  ·  рамка {1} x {2} x {3}  ·  Insert = сохранить, Delete = отмена
 Grew {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	Увеличено: {0}  ·  рамка {1} x {2} x {3}  ·  Insert = сохранить, Delete = отмена
+the text of 1 sign	текст 1 таблички
+the text of {0} signs	текст табличек: {0}
+what is in 1 chest	содержимое 1 сундука
+what is in {0} chests	содержимое сундуков: {0}
+1 decoration	1 украшение
+{0} decorations	украшений: {0}
+Nothing to fit to: start the box on a block of your build	Не к чему подстроиться: начни рамку на блоке своей постройки
+This build is very big: check the box before you save	Постройка очень большая: проверь рамку перед сохранением
+Fitted to {0} joined blocks  ·  box {1} x {2} x {3}	Подстроено под {0} связанных блоков  ·  рамка {1} x {2} x {3}
+Copied build	Скопированная постройка
 There are no blocks inside that box.	В этой рамке нет блоков.
 Saved "{0}" ({1} blocks, {2} x {3} x {4}) to your Saved builds.	«{0}» сохранена (блоков: {1}, {2} x {3} x {4}) в Сохранённые постройки.
+Copied with it: {0}.	Скопировано вместе: {0}.
 Its build code is on your clipboard - paste it in the Block Blueprint app (Templates > Import code) or send it to someone.	Её код в буфере обмена - вставь его в приложение Block Blueprint (Templates > Import code) или отправь кому-нибудь.
-Couldn't save: {0}	Не удалось сохранить: {0}
 Start a copy first: look at your build and press Insert (or /buildblueprint copy).	Сначала начни копирование: посмотри на постройку и нажми Insert (или /buildblueprint copy).
+Purple boxes show what is in the way	Фиолетовые рамки показывают, что мешает
+Boxes off	Рамки выключены
 Building time {0} · {1} blocks placed · {2} a minute	Время стройки {0} · поставлено блоков: {1} · {2} в минуту
 Preview shown.	Предпросмотр показан.
 Preview hidden.	Предпросмотр скрыт.
 Blueprint cleared.	Постройка убрана.
-Saved as a .schem file: {0}	Сохранено как файл .schem: {0}
+Saved as a .{0} file: {1}	Сохранено как файл .{0}: {1}
+Open it with Litematica (copy it to .minecraft/schematics).	Открой в Litematica (скопируй в .minecraft/schematics).
+Load it with a structure block (copy it to your world's generated/minecraft/structures folder).	Загрузи структурным блоком (скопируй в папку generated/minecraft/structures своего мира).
 Open it with WorldEdit (copy it to config/worldedit/schematics), Litematica, Axiom or any other schematic tool.	Открой его в WorldEdit (скопируй в config/worldedit/schematics), Litematica, Axiom или любом другом инструменте для схем.
+Couldn't save the .{0} file: {1}	Не удалось сохранить файл .{0}: {1}
 No blueprint loaded. Paste the lines from the app first (see /buildblueprint help).	Постройка не загружена. Сначала вставь строки из приложения (см. /buildblueprint help).
 Got part {0} of {1}. Keep pasting the rest.	Получена часть {0} из {1}. Продолжай вставлять остальное.
 Got part {0} of {1}.	Получена часть {0} из {1}.
@@ -675,6 +940,7 @@ Loaded "{0}": {1} blocks, {2} x {3} x {4}.	«{0}» загружена: блок�
 It's shown in front of you, fully built. Move it into place, then press Delete (or Page Up > Place it) to start building layer by layer.	Она показана перед тобой целиком. Поставь её на место, затем нажми Delete (или Page Up > Закрепить), чтобы строить по слоям.
 Keys: arrows move it (Up = forward, Down = back), = and - move it up and down, Page Down rotates, Page Up opens the build menu. Change keys in Options > Controls > Key Binds.	Клавиши: стрелки двигают (Вверх = вперёд, Вниз = назад), = и - поднимают и опускают, Page Down поворачивает, Page Up открывает меню. Клавиши меняются в Настройки > Управление > Привязка клавиш.
 The blueprint is placed (locked). Unlock it first: Page Up > Unlock, or /buildblueprint unlock.	Постройка закреплена. Сначала открепи её: Page Up > Открепить или /buildblueprint unlock.
+Placed! {0}  ·  Space check in the build menu shows them	Закреплено! {0}  ·  Проверить место в меню покажет где
 Placed! {0}	Закреплено! {0}
 Layer {0} of {1} - Home/End to change layer	Слой {0} из {1} - Home/End для смены слоя
 It won't move or rotate now	Теперь она не сдвинется и не повернётся
@@ -739,7 +1005,9 @@ the middle	середина
 {0} up	{0} выше
 {0} down	{0} ниже
 right here	прямо здесь
+Imported build	Импортированная постройка
 That file has no blocks in it.	В этом файле нет блоков.
+Schematic	Схема
 That schematic file is too big.	Этот файл схемы слишком большой.
 Couldn't read {0}.	Не удалось прочитать {0}.
 That build is too big for the memory Minecraft has. Give Minecraft more memory (RAM) in your launcher, then try again.	Эта постройка слишком большая для памяти Minecraft. Выделите Minecraft больше памяти (RAM) в лаунчере и попробуйте снова.
@@ -755,9 +1023,16 @@ That file belongs to WorldEdit or Litematica. Delete it from {0} instead.	Это
 Holding {0}	В руке: {0}
 Holding {0} (from your inventory)	В руке: {0} (из инвентаря)
 You don't have any {0} - check the chest finder (green boxes)	У тебя нет {0} - смотри поиск сундуков (зелёные рамки)
+Build Blueprint: the blueprint you were building here	Build Blueprint: чертёж, который ты здесь строил
+There are already {0} builds in this world. Remove one first (build menu > Builds here).	В этом мире уже {0} построек. Сначала убери одну (меню > Постройки здесь).
+Couldn't put "{0}" aside, so the other build wasn't loaded.	Не удалось отложить "{0}", поэтому другая не загружена.
+"{0}" is still in this world: build menu > Builds here to go back to it.	"{0}" всё ещё в этом мире: меню > Постройки здесь, чтобы вернуться.
+Couldn't save the build you're on, so nothing was switched.	Не удалось сохранить текущую постройку, поэтому ничего не сменилось.
+Couldn't open that build.	Не удалось открыть эту постройку.
+Now building "{0}"{1}	Теперь строится "{0}"{1}
+ - move it, then Place it.	 - передвинь её, затем закрепи.
 Welcome back! Your blueprint "{0}" is still here{1} Page Up for the menu.	С возвращением! Твоя постройка «{0}» всё ещё здесь{1} Page Up - меню.
  (placed).	 (закреплена).
- - move it, then Place it.	 - передвинь её, затем закрепи.
 Couldn't bring back the blueprint you had here last time.	Не удалось вернуть постройку, которая была здесь в прошлый раз.
 Logic Survival	Logic Survival
 Logic Survival is already in your server list.	Logic Survival уже есть в твоём списке серверов.
@@ -772,6 +1047,44 @@ Map art: you're on map {0} of {1}	Арт на карте: ты на карте {
 Use an empty map here to make it	Используй здесь пустую карту
 Make a map here, then zoom it out once	Сделай карту здесь и один раз увеличь масштаб
 Make a map here, then zoom it out {0} times	Сделай карту здесь и увеличь масштаб {0} раза
+Not enough on you to finish layer {0} yet	Пока не хватает, чтобы закончить слой {0}
+You carry enough to finish the build	У тебя хватит, чтобы закончить постройку
+You carry enough for layer {0}	У тебя хватит на слой {0}
+You carry enough for layers {0} to {1}	У тебя хватит на слои с {0} по {1}
+Next layers	Следующие слои
+Layer {0}	Слой {0}
+Layers {0} to {1}	Слои с {0} по {1}
+1 block is in the way	1 блок мешает
+{0} blocks are in the way	Мешает блоков: {0}
+Nothing is in the way any more	Больше ничего не мешает
+Load a build first	Сначала загрузи постройку
+Place the build first ({0}), then I can find the next block	Сначала закрепи постройку ({0}), тогда найду следующий блок
+Still checking the build - try again in a second	Постройка ещё проверяется: попробуй через секунду
+Nothing left to place - every block is done	Ставить больше нечего: все блоки на месте
+Nearest block to place	Ближайший блок, который нужно поставить
+Nearest block to turn the right way	Ближайший блок, который нужно повернуть
+Nearest wrong block	Ближайший неправильный блок
+{0}: {1} · {2}  ({3} left in the whole build)	{0}: {1} · {2}  (во всей постройке осталось {3})
+You have placed {0} blocks with Build Blueprint!	Ты поставил уже {0} блоков с Build Blueprint!
+Goal for today reached: {0} blocks!	Цель на сегодня выполнена, блоков: {0}!
+That is build number {0} finished!	Это уже законченная постройка номер {0}!
+Wrong block: {0}	Не тот блок: {0}
+Only {0} {1} left on you - the build needs {2}	Осталось всего {0}: {1}. Постройке нужно {2}
+{0}: follow the sparkles  ·  nearest: {1}	{0}: иди на искры  ·  ближайший: {1}
+Last block	Последний блок
+{0} blocks left	Осталось блоков: {0}
+Only {0} blocks left - look for the sparkles	Осталось всего {0} блоков: ищи искры
+Took {0} blocks - your inventory is full	Взято блоков: {0}. Инвентарь полон
+Nothing here the build needs	Здесь нет ничего нужного для постройки
+Took {0} blocks for your build	Взято блоков для постройки: {0}
+Unlock the build first, then you can carry it	Сначала открепи постройку, тогда её можно нести
+Carrying the build: look where you want it, click to set it down	Ты несёшь постройку: смотри, куда поставить, и нажми
+Set down. {0} = place it here, or keep moving it with the arrow keys	Поставлено. {0} = закрепить здесь, или двигай дальше стрелками
+{0} further  ·  	дальше на {0}  ·  
+On the ground	На земле
+{0} higher	выше на {0}
+Wrote the sign for you{0}	Табличка заполнена за тебя{0}
+  ·  its back has text too: right-click the back	  ·  сзади тоже есть текст: нажми правой кнопкой на обратную сторону
 is the wrong way round	стоит не той стороной
 should {0}	должен {0}
 face up	смотреть вверх
@@ -792,7 +1105,22 @@ be on a wall	быть на стене
 have its hinge on the {0}	иметь петли {0}
 hang from the block above	висеть на блоке сверху
 stand on the block below	стоять на блоке снизу
+be set to {0} ticks (right-click to change)	стоять на {0} тиках (правый клик, чтобы сменить)
+be in subtract mode (front torch on)	быть в режиме вычитания (передний факел горит)
+be in compare mode (front torch off)	быть в режиме сравнения (передний факел не горит)
+play note {0} (right-click to tune)	играть ноту {0} (правый клик, чтобы настроить)
+be inverted (night mode)	быть перевёрнутым (ночной режим)
+not be inverted (day mode)	не быть перевёрнутым (дневной режим)
 have {0} {1}	иметь {0} {1}
+light blue	голубой
+light gray	светло-серый
+Sign: 	Табличка: 
+  |  back: 	  |  сзади: 
+Put in: 	Положить внутрь: 
+ more	 ещё
+Banner: 	Знамя: 
+Slice {0} of {1}	Срез {0} из {1}
+Layers 1 to {0}	Слои с 1 по {0}
 north	север
 south	юг
 east	восток

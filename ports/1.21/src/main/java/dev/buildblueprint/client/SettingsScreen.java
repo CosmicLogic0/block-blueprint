@@ -96,6 +96,7 @@ public class SettingsScreen extends BBScreen {
             opt(() -> "Time left: " + onOff(Settings.timeLeft), () -> Settings.timeLeft = !Settings.timeLeft,
                     "Under the build timer: a guess of how long the rest of the build will take at your speed. Shows after you've built for a minute.");
         } else if (page == 0) {
+            opt(() -> "Language: " + Tr.name(Settings.lang), () -> { Settings.lang = Tr.next(Settings.lang); Settings.save(); Mc.setScreen(new SettingsScreen(parent)); }, "The language of Build Blueprint. Normally the same as your game.");
             opt(() -> "Quick setup...", () -> Mc.setScreen(new SetupScreen(this)), "Set everything at once: simple, the usual settings, or every helper on.");
             opt(() -> "Ghost blocks: " + Settings.ghostAlpha + "% solid", () -> Settings.ghostAlpha = next(Settings.ghostAlpha, 25, 40, 55, 70, 85), "How see-through the preview blocks are.");
             opt(() -> "Show preview: " + onOff(BuildBlueprintClient.SESSION.visible), () -> BuildBlueprintClient.SESSION.visible = !BuildBlueprintClient.SESSION.visible, "Hide or show the ghost blocks.");

@@ -42,13 +42,14 @@ public class StyleScreen extends BbScreen {
     private int listW() { return Math.min(140, (pw() - 8) / 3); }
     private int listTop() { return 64; }
     private int rows() { return Math.max(3, (height - 48 - listTop()) / 20); }
+    private static final String[] KINDS = {"Wood", "Stone", "Color"};
     private static net.minecraft.client.gui.components.Tooltip tip(String t) { return Tooltip.create(Component.literal(Tr.t(t))); }
 
     @Override protected void init() {
         int x = px(), w = pw(), tw = Math.min(90, (w - 8) / 3);
         for (int i = 0; i < 3; i++) {
             final int k = i;
-            tabs[i] = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, Families.KIND_NAMES[i], tw - 8)), b -> setKind(k)).bounds(x + i * (tw + 4), 24, tw, 20)
+            tabs[i] = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, KINDS[i], tw - 8)), b -> setKind(k)).bounds(x + i * (tw + 4), 24, tw, 20)
                     .tooltip(tip(i == 0 ? "Planks, logs, stairs, slabs, fences, doors, signs and leaves of a wood." : i == 1 ? "A stone or brick with its stairs, slabs and walls." : "Wool, concrete, terracotta, glass, carpets, beds and the rest of a color.")).build());
         }
         int by = height - 24, bw = (w - 8) / 3;
@@ -100,7 +101,7 @@ public class StyleScreen extends BbScreen {
         if (to == null || from.isEmpty()) { msg = "Pick what it should become first."; return; }
         Map<String, String> m = Families.plan(Swapper.counts().keySet(), from, to, Swapper::exists);
         int n = Swapper.apply(m);
-        msg = "Changed " + n + " blocks to " + to.name + ".";
+        msg = "Changed " + n + " blocks to " + nameOf(to) + ".";
         from.clear(); from.add(to); to = null;
         refill();
     }); }
@@ -186,9 +187,15 @@ public class StyleScreen extends BbScreen {
         go.active = to != null; undo.active = BuildBlueprintClient.SESSION.canUndoSwap();
         drawWidgets(g, mouseX, mouseY, delta);
     }
+    /** English: "Stone bricks". Other languages: the game's own name of its main block, already translated. */
+    private static String nameOf(Families.Family f) {
+        if (Tr.lang().equals("en")) return f.name;
+        net.minecraft.world.item.ItemStack icon = Materials.stackFor(f.iconId());
+        return icon.isEmpty() ? f.name : icon.getHoverName().getString();
+    }
     private static String names(List<String> ids) {
         StringBuilder b = new StringBuilder();
-        for (int i = 0; i < ids.size() && i < 3; i++) { if (i > 0) b.append(", "); b.append(PlayerInfo.pretty(ids.get(i))); }
+        for (int i = 0; i < ids.size() && i < 3; i++) { if (i > 0) b.append(", "); net.minecraft.world.item.ItemStack st = Materials.stackFor(ids.get(i)); b.append(st.isEmpty() ? PlayerInfo.pretty(ids.get(i)) : st.getHoverName().getString()); }
         return ids.size() > 3 ? b + "..." : b.toString();
     }
     private void row(GuiGraphicsExtractor g, Families.Family f, int x, int y, int w, boolean on, int mouseX, int mouseY, int count) {
@@ -199,7 +206,7 @@ public class StyleScreen extends BbScreen {
         if (!icon.isEmpty()) g.item(icon, x + 1, y + 1);
         String n = count < 0 ? "" : String.valueOf(count);
         int nw = n.isEmpty() ? 0 : font.width(n) + 6;
-        g.text(font, Tr.t(UiKit.fit(font, f.name, w - 24 - nw)), x + 20, y + 6, on ? UiKit.WHITE : UiKit.TEXT, false);
+        g.text(font, Tr.t(UiKit.fit(font, nameOf(f), w - 24 - nw)), x + 20, y + 6, on ? UiKit.WHITE : UiKit.TEXT, false);
         if (nw > 0) g.text(font, n, x + w - nw + 1, y + 6, UiKit.MUTED, false);
     }
     private void bar(GuiGraphicsExtractor g, int x, int top, int bot, int size, int at) {

@@ -13,6 +13,10 @@ You're not on the board yet: place the build and start building.	你还不在榜
 You: place {0}, {1}% done	你：第 {0} 名，完成 {1}%
 Build Blueprint: your build needs the block in green	Build Blueprint：你的建筑需要绿色标出的方块
 Build Blueprint: your build needs the blocks in green	Build Blueprint：你的建筑需要绿色标出的方块
+Goes in here	放在这里
++{0} more	还有 {0} 种
+Taking...	拿取中...
+Take	拿取
 Build with friends	和朋友一起建造
 Copy co-op code	复制合作代码
 Send this code to your friends. They paste it in Saved builds > Paste, and the build appears in this exact spot for them too.	把这个代码发给朋友。他们在“已保存的建筑 > 粘贴”里粘贴后，建筑也会出现在他们那边的同一个位置。
@@ -33,8 +37,10 @@ Split: side by side	分工：并排
 Load a build first.	请先加载一个建筑。
 Place the build first (Delete), so friends get it in the same spot.	请先放置建筑（Delete），这样朋友们会在同一个位置得到它。
 Copied! Send it to your friends.	已复制！发给你的朋友吧。
+Co-op build	合作建筑
 Co-op build placed where your friend has it. Pick which builder you are.	合作建筑已放在你朋友那边的位置。选择你是第几个建造者。
 Couldn't load that build: {0}	无法加载这个建筑：{0}
+the co-op screen	合作界面
 1. Send them the build. It appears in this exact spot.	1. 把建筑发给他们。它会出现在这个位置。
 2. Split the work. Everyone picks the same number of	2. 分配工作。每个人选同样的建造者
    builders, and a different builder number.	   人数，以及不同的建造者编号。
@@ -43,6 +49,7 @@ You build {0}. You only see your part.	你负责建造{0}。你只能看到自�
 Everyone sees the whole build.	所有人都能看到整个建筑。
 Copied	已复制
 Copy build	复制建筑
+My copied build	我复制的建筑
 Name	名称
 Leave out the dirt, grass and natural stone the build stands on.	不包括建筑下面的泥土、草和天然石头。
 Leave out trees, leaves, grass and flowers around the build.	不包括建筑周围的树、树叶、草和花。
@@ -50,14 +57,91 @@ Save build	保存建筑
 Adjust the box	调整范围框
 Go back and change the box: arrows grow it, Alt + arrows shrink it, Page Down stretches it to where you look. Then press Insert again.	返回修改范围框：方向键扩大，Alt + 方向键缩小，Page Down 拉伸到你看着的地方。然后再按一次 Insert。
 Cancel copy	取消复制
+Fit to the build	贴合建筑
+Makes the box fit the whole build by itself: it follows every block that touches the ones in the box now, and stops at the ground and at plants.	让方框自动贴合整个建筑：它会沿着与框内方块相连的每个方块扩展，遇到地面和植物就停下。
 Ground: {0}	地面：{0}
 left out	不包括
 Trees: {0}	树木：{0}
 Save this build	保存这个建筑
 {0} x {1} x {2} box  ·  {3} blocks	{0} x {1} x {2} 的范围框  ·  {3} 个方块
 Name:	名称：
+Goes along: {0}	一起复制：{0}
 Nothing left in the box - adjust it or keep the ground.	范围框里什么都没有了 - 调整一下，或者保留地面。
 Saves to Saved builds and copies its code to your clipboard.	保存到“已保存的建筑”，并把它的代码复制到剪贴板。
+My building	我的建造
+Days and blocks	天数和方块
+Finished builds	已完成的建筑
+How many blocks you want to place in a day. The mod tells you when you get there.	你想每天放置多少方块。达到时模组会告诉你。
+Goal per day: off	每日目标：关
+Goal per day: {0}	每日目标：{0}
+Jan	1月
+Feb	2月
+Mar	3月
+Apr	4月
+May	5月
+Jun	6月
+Jul	7月
+Aug	8月
+Sep	9月
+Oct	10月
+Nov	11月
+Dec	12月
+All worlds together. Auto-build doesn't count.	所有世界合计。自动建造不计入。
+1 build finished	已完成 1 个建筑
+{0} builds finished	已完成 {0} 个建筑
+{0} blocks	{0} 个方块
+Finish a build and it shows up here.	完成一个建筑后会显示在这里。
+blocks placed	已放置方块
+building time	建造时间
+builds finished	已完成建筑
+days in a row	连续天数
+Blocks per day, last 30 days	最近 30 天每天的方块数
+today: {0}	今天：{0}
+A million blocks. Wow!	一百万个方块，太厉害了！
+Next: {0} blocks  ({1} to go)	下一个目标：{0} 个方块（还差 {1}）
+Best day: {0} on {1}	最好的一天：{0}（{1}）
+Most used:	最常用：
+Width	宽度
+Floors	楼层
+Depth	深度
+Pick a stretch of the build's width.	选择建筑宽度的一段。
+Pick layers, from the bottom up.	从下往上选择层。
+Pick a stretch of the build's depth.	选择建筑深度的一段。
+Edit build	编辑建筑
+Back to the build menu.	返回建造菜单。
+Keep only this part	只保留这部分
+Everything else goes.	其余的都去掉。
+Kept only that part	只保留了这部分
+Take this part out	去掉这部分
+The rest moves together to close the gap.	剩下的会合拢，填上空缺。
+Took that part out	已去掉这部分
+Repeat it once	重复一次
+Repeat it {0} times	重复 {0} 次
+Puts the same part in again right after itself: one more floor, or a longer hall.	在它后面再放一遍同样的部分：多一层楼，或更长的大厅。
+Repeated that part	已重复这部分
+One time less	少一次
+One time more	多一次
+Undo	撤销
+Takes the last change back (Ctrl+Z).	撤销上一次更改（Ctrl+Z）。
+Undone.	已撤销。
+Save as new build	另存为新建筑
+Puts the build as it is now in Saved builds, under a new name.	把现在的建筑用新名字放进已保存的建筑。
+Move where the part starts.	移动这部分的起点。
+Move where the part ends.	移动这部分的终点。
+Nothing would be left.	这样就什么都不剩了。
+That would get too big.	那样会太大。
+{0}: now {1} x {2} x {3}.	{0}：现在是 {1} x {2} x {3}。
+{0} (edited)	{0}（已编辑）
+Build	建筑
+Saved as "{0}".	已保存为"{0}"。
+Couldn't save: {0}	无法保存：{0}
+Load a build first (Saved builds).	请先加载一个建筑（已保存的建筑）。
+The part (1 to {0}):	这部分（1 到 {0}）：
+From: layer {0}	从：第 {0} 层
+From: slice {0}	从：第 {0} 片
+To: layer {0}	到：第 {0} 层
+To: slice {0}	到：第 {0} 片
+The picked part is in color  ·  click the picture to turn it	选中的部分显示颜色  ·  点击图片可旋转
 Get a build	获取建筑
 Move and turn	移动和旋转
 Place it	放置
@@ -113,7 +197,7 @@ Settings lets you change how see-through the ghosts are, the corner list and mor
 Every key can be changed in Settings -> Key binds (or Options > Controls > Key Binds > Build Blueprint).	所有按键都可以在 设置 -> 按键 中修改（或 选项 > 控制 > 按键绑定 > Build Blueprint）。
 Build with friends: Co-op in the build menu gives you a code for your friends. The build appears in the same spot for them, and each of you builds your own part.	和朋友一起建造：建筑菜单里的“合作”会给你一个代码发给朋友。建筑会出现在他们那边的同一个位置，每个人建自己的部分。
 Something placed wrong? The build menu shows how many to fix at the top. Click it to be shown each one, and click Stop fixing to stop.	有方块放错了？建筑菜单顶部会显示要修正的数量。点击它会逐个指给你看，点击“停止修正”即可停止。
-Saved builds > Get free builds has 1,300+ free builds from the Minecraft community.	“已保存的建筑 > 免费建筑”里有来自 Minecraft 社区的 1300 多个免费建筑。
+Saved builds > Get free builds has hundreds of free builds from the Minecraft community.	已保存的建筑 > 免费建筑 里有数百个来自 Minecraft 社区的免费建筑。
 Settings > Extras has more helpers you can turn on: raw materials, a map of the layer you're on, and scaffold hints.	“设置 > 附加”里还有更多可以打开的辅助功能：原材料、本层地图和脚手架提示。
 The mod follows your game language: English, Spanish, Portuguese, German, French, Russian and Chinese.	模组会跟随游戏语言：英语、西班牙语、葡萄牙语、德语、法语、俄语和中文。
 Holding a block lights up the spots near you that still need it (Settings: Spots for held block).	手持方块时，附近仍需要它的位置会亮起来（设置：手持方块的位置）。
@@ -122,6 +206,16 @@ Want to play with the person who made this mod? Logic Survival is their survival
 Every Build Blueprint key, as they are set now:	Build Blueprint 的全部按键（当前设置）：
 move the build (hold Shift for 5 blocks)	移动建筑（按住 Shift 一次 5 格）
 place it / unlock it	放置 / 解锁
+Shift + Home	Shift + Home
+go to the lowest layer with blocks missing	前往还缺方块的最低一层
+go to the layer you're standing on	前往你所站的那一层
+find the next block to place	找到下一个要放的方块
+hide or show the ghost blocks	显示或隐藏幽灵方块
+hide or show the corner list	显示或隐藏角落列表
+Ctrl + Z	Ctrl + Z
+undo a move or turn	撤销移动或旋转
+Ctrl + Y	Ctrl + Y
+redo it	重做
 start or save a copy box	开始或保存复制框
 Alt + arrows	Alt + 方向键
 make the copy box smaller	缩小复制框
@@ -155,7 +249,6 @@ save it	保存
 Copying a build	正在复制建筑
 {0} x {1} x {2} box	{0} x {1} x {2} 的范围框
 big box	大范围框
-{0} blocks	{0} 个方块
 Make the box as big as your build	把范围框调到和建筑一样大
 Co-op: {0}	合作：{0}
 Everyone together: {0}% done	大家一起：已完成 {0}%
@@ -171,7 +264,7 @@ Next: {0}	下一个：{0}
   (in hand)	  （手中）
 Build complete!	建筑完成！
 PgUp > Remove to clear it	PgUp > 移除 来清除
-Layer {0} needs:	第 {0} 层需要：
+{0} needs:	{0} 需要：
 Whole build needs:	整个建筑需要：
 +{0} more  (Page Up)	+还有 {0} 种  (Page Up)
 Layer done!	本层完成！
@@ -181,11 +274,23 @@ Layer {0} from above	第 {0} 层俯视图
 {0} blocks  ·  {1}	{0} 个方块  ·  {1}
 Page Up > Replay to watch it go up	Page Up > 回放，看它一点点建起来
 Page Up > Remove to clear it	Page Up > 移除 来清除
-Build	建筑
+Move the list	移动列表
+Back to the corner	回到角落
+Corner list	角落列表
+Drag the box to where you want the list	把方框拖到你想放列表的位置
+Missing first	缺少的在前
+A to Z	A 到 Z
+Most first	最多的在前
+Grab	抓取
+Carry the build: it follows the spot you look at. Click to set it down.	拿着建筑走：它会跟随你看的位置。点击放下。
+Move to	移动到
+Type the exact X, Y and Z to put the build at.	输入建筑的准确 X、Y、Z。
 Mirror	镜像
 Flip the build left <-> right, like in a mirror. Handy for matching houses on both sides of a street.	把建筑左右翻转，就像照镜子。适合在街道两边建一样的房子。
 To ground	放到地面
 Move the build up or down so it sits right on the ground under it.	把建筑上移或下移，让它正好立在下面的地面上。
+Edit	编辑
+Cut parts off the build or repeat them: one more floor, a longer hall, or just the roof.	切掉或重复建筑的一部分：多一层楼、更长的大厅，或只留屋顶。
 Auto-build	自动建造
 Creative only: places the whole build for you, bottom layer first. Blocks in the way are replaced (chests are left alone).	仅限创造模式：帮你放好整个建筑，从最底层开始。挡路的方块会被替换（箱子不会动）。
 Build layer	建造本层
@@ -198,8 +303,15 @@ Co-op	合作
 Build this with friends: send them a code that puts it in this exact spot, and split it so everyone builds their own part.	和朋友一起建造：发给他们一个代码，把建筑放在这个位置，再分工让每个人建自己的部分。
 Replay	回放
 Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.	看你的建筑按你放方块的顺序一块块建起来。录屏就能分享。
+How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.	建筑的显示方式。点击切换：一层、到这一层为止、同时 3 层，或从侧面、正面切片（适合墙壁）。Home 和 End 切换到下一层或下一片。
 Shopping list	购物清单
 What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.	还需要获取的东西（已扣除你携带的和附近打开过的箱子里的），按组计算。可复制后粘贴或打印。
+Space check	检查空间
+Is there room for the build here? Shows what you have to dig away and where the bottom hangs in the air.	这里放得下吗？显示需要挖掉什么，以及底部哪里悬空。
+Change style	更换风格
+Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.	整个建筑换一种木头、石头或颜色：木板、楼梯、门等会一起更换。
+Builds here	这里的建筑
+The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.	你在这个世界的建筑。可以切换（各自保留位置和进度），或再放一份。
 Remove	移除
 Take this build out of your world view. It stays in Saved builds, so you can load it again.	把这个建筑从你的世界视图中移除。它仍在“已保存的建筑”里，可以再次加载。
 Whole build	整个建筑
@@ -208,6 +320,9 @@ Layer down (End key)	下一层（End 键）
 Layer	本层
 Just the layer you're building now.	只显示你正在建造的这一层。
 Layer up (Home key). Past the top shows all layers.	上一层（Home 键）。超过最顶层会显示所有层。
+Search	搜索
+Search blocks...	搜索方块...
+How the block list is sorted.	方块列表的排序方式。
 Unlock	解锁
 Unlock it so you can move or turn it again.	解锁后可以再次移动或旋转。
 Lock the build where it is and start building, layer by layer (Delete key).	把建筑锁定在当前位置并开始逐层建造（Delete 键）。
@@ -222,9 +337,12 @@ Showing every block again	重新显示所有方块
 Hid {0}  ·  {1} hidden	已隐藏 {0}  ·  隐藏了 {1} 种
 Showing {0}  ·  {1} hidden	显示 {0}  ·  隐藏了 {1} 种
 Showing {0}	显示 {0}
+layer {0}	第 {0} 层
 whole build	整个建筑
+Raw materials to gather:	需要收集的原材料：
+Still to place (have / need):	还要放置（已有 / 需要）：
 Copied the list - paste it anywhere (Ctrl+V)	列表已复制 - 可以粘贴到任何地方（Ctrl+V）
-Layer {0} of {1}	第 {0} 层，共 {1} 层
+ of {0}	 / {0}
 No build loaded	没有加载建筑
 not placed yet	还没放置
 Stop fixing	停止修正
@@ -236,7 +354,7 @@ Copy	复制
 Blocks	方块
 to place	待放置
 not in game	游戏中没有
-Load a build first (Saved builds).	请先加载一个建筑（已保存的建筑）。
+No block matches your search.	没有匹配的方块。
 This layer is done!	这一层完成了！
 Nothing left to place - the build is done!	没有要放的了 - 建筑完成了！
 1 block in this build isn't in Minecraft {0}  ·  click it to swap it	这个建筑里有 1 种方块在 Minecraft {0} 中不存在  ·  点击它来替换
@@ -266,8 +384,18 @@ What to gather for the blocks you still need  ·  (furnace) = smelt some of it	�
 For: {0}	用于：{0}
 Smelt some of it in a furnace first	先在熔炉里烧炼一部分
 Crafting table amounts - a stonecutter needs less for stone stairs and slabs	按工作台计算的数量 - 用切石机做石质楼梯和台阶需要的更少
+Move it	移动
+Type whole numbers, like -120	请输入整数，例如 -120
+That's outside the world	那在世界之外
+Moved to {0}, {1}, {2}	已移动到 {0}, {1}, {2}
+Move the build to	把建筑移动到
+The corner with the lowest X, Y and Z goes here.	X、Y、Z 最小的那个角放在这里。
+You are at {0}, {1}, {2}	你在 {0}, {1}, {2}
+You have {0}% of the blocks (carried or in chests nearby)	你已有 {0}% 的方块（身上或附近箱子里）
+The blocks this build takes	这个建筑用到的方块
 My picture	我的图片
 Build from a picture	用图片建造
+{0} kinds	{0} 种
 Standing up: a wall facing you. Lying flat: on the ground. Map art: so a map of the spot shows the picture.	竖立：面向你的一面墙。平铺：铺在地上。地图画：让这里的地图显示这张图片。
 How many blocks across the long side of the picture is (up to 256).	图片长边有多少个方块（最多 256）。
 Carpets are cheap and quick (16 colors). Every map color uses all the blocks a map can show (about 60 colors), some of them rare. Only ones I have: just the blocks you carry or have in chests near you.	地毯便宜又快（16 种颜色）。所有地图颜色会用上地图能显示的全部方块（约 60 种颜色），其中一些很稀有。只用我有的：只用你身上或附近箱子里的方块。
@@ -330,10 +458,10 @@ Load and place a build to watch its replay.	加载并放置一个建筑来观看
 Nothing recorded for this build yet: shown layer by layer. Build it with the mod on and the replay follows you.	这个建筑还没有记录：按层显示。开着模组建造，回放就会跟着你的顺序。
 {0} blocks in the order you placed them, the rest layer by layer	{0} 个方块按你放置的顺序，其余按层
 {0} blocks in the order you placed them	{0} 个方块按你放置的顺序
-Search	搜索
 Search...	搜索...
+Sort the list: newest first, by name (A-Z) or by kind. Starred builds always come first.	列表排序：最新在前、按名称（A-Z）或按类型。加星的总在最前。
 Get free builds	免费建筑
-1,300+ free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	来自 Minecraft 社区的 1300 多个免费建筑：房子、塔、船、城堡……下载一个，它就会出现在“已保存的建筑”里。
+Hundreds of free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.	来自 Minecraft 社区的数百个免费建筑：房屋、塔楼、船只、城堡……下载后就在已保存的建筑里。
 From picture	从图片
 Turn a picture into a build: pixel art standing up, or lying flat like map art.	把图片变成建筑：竖立的像素画，或像地图画一样平铺。
 + Paste build	+ 粘贴建筑
@@ -342,8 +470,14 @@ Copy from world	从世界复制
 Save a build that's already in your world: a box starts on the block you look at - make it as big as the build with the arrow keys, then press Insert.	保存一个已经在你世界里的建筑：范围框从你看着的方块开始 - 用方向键把它调到和建筑一样大，然后按 Insert。
 Current build	当前建筑
 Back to the build you have loaded (materials list).	回到已加载的建筑（材料列表）。
+Star this build: starred builds stay at the top of the list.	加星标：加星的建筑一直在列表顶部。
 Fit	适应
 Show the whole build again (scroll to zoom, drag to move).	重新显示整个建筑（滚轮缩放，拖动移动）。
+The blocks this build needs and how many you already have, before you load it.	加载前先看看这个建筑需要的方块和你已有多少。
+Folder	文件夹
+Put .schem, .litematic or .nbt files in this folder and they show up here.	把 .schem、.litematic 或 .nbt 文件放进这个文件夹，就会显示在这里。
+Couldn't open it. The folder is {0}	无法打开。文件夹是 {0}
+Open the folder with your builds. Schematic files you put there (.schem, .litematic, .nbt) show up in this list.	打开存放建筑的文件夹。你放进去的文件（.schem、.litematic、.nbt）会显示在这个列表里。
 Load	加载
 Load into world	加载到世界
 Show this build in front of you as ghost blocks (double-click or Enter does the same).	把这个建筑以幽灵方块的形式显示在你面前（双击或按 Enter 也一样）。
@@ -352,25 +486,32 @@ Delete this build from this computer. Click twice to be sure.	从这台电脑上
 Code	代码
 Copy code	复制代码
 Puts this build's BB1: code on your clipboard, to import in the Block Blueprint app or send to a friend.	把这个建筑的 BB1: 代码复制到剪贴板，可以导入 Block Blueprint 应用或发给朋友。
-Save .schem	保存为 .schem
-Save this build as a .schem file (BlockBlueprint/schematics in your user folder) for WorldEdit, Litematica, Axiom...	把这个建筑保存为 .schem 文件（用户文件夹中的 BlockBlueprint/schematics），可用于 WorldEdit、Litematica、Axiom……
+Save this build as a file (BlockBlueprint/schematics in your user folder): .schem for WorldEdit, .litematic for Litematica, .nbt for structure blocks. The small button next to it picks which.	把建筑保存为文件（用户文件夹里的 BlockBlueprint/schematics）：.schem 用于 WorldEdit，.litematic 用于 Litematica，.nbt 用于结构方块。旁边的小按钮选择类型。
+Switch the file type: .schem, .litematic or .nbt	切换文件类型：.schem、.litematic 或 .nbt
 Save	保存
 New build arrived: "{0}"	收到新建筑：“{0}”
+A-Z	A-Z
+Kind	类型
+Starred "{0}": it stays at the top.	已给"{0}"加星：它会一直在顶部。
+Unstarred "{0}".	已取消"{0}"的星标。
 free build	免费
 View: 3D	视图：3D
 View: Top	视图：顶部
 View: Front	视图：正面
 You already saved this build.	你已经保存过这个建筑了。
+My build	我的建筑
 Saved "{0}" on this computer.	已在这台电脑上保存“{0}”。
 Could not read the clipboard.	无法读取剪贴板。
 Downloading the build...	正在下载建筑...
+too big	太大
 {0}: couldn't read it.	{0}：无法读取。
 {0} is too big.	{0} 太大了。
 couldn't read it.	无法读取。
 Saved {0} builds on this computer.	已在这台电脑上保存 {0} 个建筑。
 Code for "{0}" copied - paste it in the app (Templates > Import code).	已复制“{0}”的代码 - 粘贴到应用里（Templates > Import code）。
+Save {0}	保存 {0}
 Saved {0} in BlockBlueprint/schematics (your user folder).	已将 {0} 保存到 BlockBlueprint/schematics（你的用户文件夹）。
-Couldn't save the .schem file: {0}	无法保存 .schem 文件：{0}
+Couldn't save the file: {0}	无法保存文件：{0}
 Loaded "{0}" in front of you, fully built. Arrows move it (Shift = 5 blocks), Page Down turns it, Delete places it.	已在你面前加载“{0}”，完整显示。方向键移动（Shift = 5 格），Page Down 旋转，Delete 放置。
 Renamed to "{0}".	已重命名为“{0}”。
 Sure?	确定吗？
@@ -395,6 +536,9 @@ paste a link to one.	粘贴文件链接。
 .schematic .mcstructure)	.schematic .mcstructure）
 {0} x {1} x {2} · {3} blocks · {4} layers	{0} x {1} x {2} · {3} 个方块 · {4} 层
 drag to move · scroll to zoom	拖动移动 · 滚轮缩放
+{0} in {1} · {2} building	{0}，{1} · 已建造 {2}
+Finished	已完成
+{0}% done	完成 {0}%
 Can't read this build: {0}	无法读取这个建筑：{0}
 Paste a build to see it here	粘贴一个建筑在这里查看
 On this server	在此服务器
@@ -415,9 +559,15 @@ Server builds	服务器建筑
 None yet.	还没有。
 Nobody else here has the mod yet.	这里还没有其他人装这个模组。
 No shared builds yet.	还没有共享的建筑。
+Invited	已邀请
+Added	已添加
 Build Blueprint settings	Build Blueprint 设置
 ON	开
 OFF	关
+Color help: {0}	颜色辅助：{0}
+blue and orange	蓝色和橙色
+strong contrast	高对比度
+Blue and orange instead of green and red, everywhere in the mod, if those are hard to tell apart. Strong contrast makes text and panels clearer.	如果你难以分辨绿色和红色，整个模组改用蓝色和橙色。高对比度让文字和面板更清楚。
 Ghost color: {0}	虚影颜色：{0}
 Tint the see-through ghost blocks. Normal keeps each block's own colors.	给半透明的虚影方块上色。“普通”保留每个方块自己的颜色。
 Mistake boxes: {0}	错误框：{0}
@@ -450,12 +600,24 @@ Nearby layers only: {0}	只显示附近的层：{0}
 Before you place a build, only draw the layers around your height (3 below your feet to 4 above) instead of all of it. Lighter for big builds, and you can see inside.	放置建筑之前，只绘制你所在高度附近的层（脚下3层到上方4层），而不是全部。大型建筑更流畅，还能看到内部。
 Auto-swap blocks: {0}	自动切换方块：{0}
 When the stack in your hand runs out, the next block the build needs moves into your hand: more of the same first, then the next block to place.	手中的方块用完时，建筑需要的下一个方块会移到你手上：先是同一种，然后是下一个要放的方块。
+Right block in hand: {0}	自动拿对方块：{0}
+Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.	在幽灵方块上放置时，先把需要的方块换到手里。仍然是每个方块点一次。
+Low blocks message: {0}	方块不足提示：{0}
+Says when you have 5 or fewer of the block in your hand and the build needs more.	手里的方块只剩 5 个或更少而建筑还需要时提醒你。
+Fill in signs: {0}	自动写告示牌：{0}
+When you place a sign that has text in the build, its text is written for you.	放置在建筑中有文字的告示牌时，会自动写上文字。
 Arrow to build: {0}	指向建筑的箭头：{0}
 When you're more than 32 blocks from your build, the corner list shows an arrow pointing back to it and how far it is.	当你离建筑超过 32 格时，角落列表会显示指向它的箭头和距离。
+Last block sparkles: {0}	最后方块闪光：{0}
+Sparkles over the last few blocks of a build, so they're easy to find.	在建筑最后几个方块上方显示闪光，方便找到。
 Share my build: {0}	共享我的建筑：{0}
 On a server with the Build Blueprint server part, other players with the mod can see and join your placed build.	在装有 Build Blueprint 服务器部分的服务器上，其他装了模组的玩家可以看到并加入你放好的建筑。
 Time left: {0}	剩余时间：{0}
 Under the build timer: a guess of how long the rest of the build will take at your speed. Shows after you've built for a minute.	在建造计时下方：按你的速度估计剩下的部分还要多久。建造一分钟后显示。
+Language: {0}	语言：{0}
+The language of Build Blueprint. Normally the same as your game.	Build Blueprint 的语言。通常与游戏相同。
+Quick setup...	快速设置...
+Set everything at once: simple, the usual settings, or every helper on.	一次全部设置好：简单、默认，或开启所有辅助。
 Ghost blocks: {0}% solid	幽灵方块：{0}% 不透明
 How see-through the preview blocks are.	预览方块的透明程度。
 Show preview: {0}	显示预览：{0}
@@ -466,6 +628,8 @@ Corner: {0}	角落：{0}
 top right	右上
 top left	左上
 Which top corner of the screen the list sits in.	列表显示在屏幕的哪个上角。
+Move the list...	移动列表...
+Drag the corner list anywhere on the screen, for example out from under a minimap.	把角落列表拖到屏幕任意位置，例如避开小地图。
 List size: {0}%	列表大小：{0}%
 Make the corner list smaller or bigger.	把角落列表调小或调大。
 Next block: {0}	下一个方块：{0}
@@ -486,6 +650,10 @@ this layer	本层
 Auto: the layer you're on while building layer by layer, otherwise the whole build.	自动：逐层建造时显示你所在的层，否则显示整个建筑。
 Blocks in list: {0}	列表中的方块：{0}
 How many block types the corner list shows before "+ more".	角落列表在“+ 更多”之前显示几种方块。
+Short list: {0}	简短列表：{0}
+The corner list without block pictures, so more fits in less room.	没有方块图片的角落列表，占用更少空间。
+Check marks: {0}	对勾：{0}
+A check mark on blocks you have enough of, so you don't have to tell red from green.	数量足够的方块会显示对勾，不必分辨红绿。
 Progress bars: {0}	进度条：{0}
 Green bar = whole build, blue bar = the layer you're on.	绿色条 = 整个建筑，蓝色条 = 你所在的层。
 Build timer: {0}	建造计时：{0}
@@ -496,16 +664,19 @@ Draw distance: {0}	绘制距离：{0}
 How far away ghost blocks are still drawn. Lower = faster.	多远以内的幽灵方块会被绘制。越小越流畅。
 Red boxes: {0}	红色框：{0}
 Red outline on blocks that are in the way of the build, or placed the wrong way round, and the "to fix" count in the build menu.	给挡住建筑或方向放反的方块加红色边框，并在建筑菜单中显示“要修正”的数量。
+Wrong block message: {0}	放错方块提示：{0}
+Says so right after you place a different block than the build wants.	放下的方块与建筑不符时立即提醒。
 Broken block alert: {0}	方块被破坏提醒：{0}
 When a block of your build that was already done gets broken, say so and point the guide box at it until it's back.	建筑中已放好的方块被破坏时提醒你，并用引导框指向它，直到放回去。
 Check direction: {0}	检查方向：{0}
-Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	方块只有朝向正确才算完成：楼梯、台阶（上半或下半）、原木、门、按钮……方向放反的方块会显示红色框。
+Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.	方块只有朝向正确（楼梯、台阶、原木、门、按钮等）且设置正确（中继器延迟、比较器模式、音符盒音高）才算完成。放错方向的方块会有红框。
 Pick from ghost: {0}	从幽灵拿取：{0}
 Middle-click a ghost block to put that block in your hand.	用鼠标中键点击幽灵方块，就能把这个方块拿到手上。
 Build picture: {0}	建筑预览图：{0}
 The picture of a build in Saved builds. Turn it off if the menu gets slow.	已保存的建筑里的预览图。如果菜单变卡可以关闭。
 Placed: start at layer 1: {0}	放置后从第 1 层开始：{0}
 A new build shows fully built so you can move it. When you place it, it switches to layer 1 so you can start building.	新建筑会完整显示，方便你移动。放置后会切换到第 1 层，让你开始建造。
+Find a setting...	查找设置...
 Basics	基础
 More	更多
 Extras	附加
@@ -520,12 +691,29 @@ Page opened	已打开页面
 The details are filled in on the GitHub page (and copied). Add what happened, then press Create.	详细信息已填在 GitHub 页面上（并已复制）。写下发生了什么，然后点 Create。
 Copied the details. Paste them at github.com/CosmicLogic0/block-blueprint/issues	已复制详细信息。请粘贴到 github.com/CosmicLogic0/block-blueprint/issues
 Opens a bug report on GitHub with your Minecraft version, mod version and the last problem already filled in. Nothing is sent until you press Create on the page.	在 GitHub 上打开问题报告，你的 Minecraft 版本、模组版本和最近的问题都已填好。在页面上点 Create 之前不会发送任何内容。
+No setting matches your search.	没有匹配的设置。
 Hover a button to see what it does.	把鼠标移到按钮上可以看到它的作用。
+Simple	简单
+Just the ghost blocks, the next block and a short list.	只有幽灵方块、下一个方块和简短列表。
+The right block jumps into your hand by itself. Good for kids and new players.	正确的方块会自动到你手里。适合孩子和新玩家。
+The usual	默认
+The mod's own settings.	模组自带的设置。
+Timer, key hints, arrow to your build, and boxes on every spot for the block you hold.	计时、按键提示、指向建筑的箭头，以及手中方块所有位置的方框。
+Everything	全部
+Every helper on.	开启所有辅助。
+Also raw materials, a map of the layer and scaffold hints.	还有原材料、层地图和脚手架提示。
+Quick setup	快速设置
+Quick setup: {0}	快速设置：{0}
+Your colors, sounds and where the list sits stay as they are.	颜色、声音和列表位置保持不变。
+For: whole build	用于：整个建筑
+For: this layer	用于：这一层
+For: next {0} layers	用于：接下来 {0} 层
 Everything is packed!	全部装好了！
 To carry: 1 stack - fits in your inventory	需携带：1 组 - 背包装得下
 To carry: {0} stacks - fits in your inventory	需携带：{0} 组 - 背包装得下
 To carry: {0} stacks - 1 shulker box	需携带：{0} 组 - 1 个潜影盒
 To carry: {0} stacks - {1} shulker boxes	需携带：{0} 组 - {1} 个潜影盒
+What to pack for: the whole build, the layer you're on, or the next few layers for one trip.	为什么而准备：整个建筑、当前这层，或一趟搞定接下来几层。
 Copy list	复制清单
 Copy the list as text, to paste in a chat or a note, or to print.	把清单复制为文本，可以粘贴到聊天或笔记里，或者打印。
 1 stack + {0}	1 组 + {0}
@@ -537,7 +725,7 @@ Already got (carried or in chests):	已经有了（随身或在箱子里）：
 Nothing left to get!	都齐了！
 Copied - paste it anywhere (Ctrl+V)	已复制——可粘贴到任何地方（Ctrl+V）
 What you still have to get, after what you carry and the chests you've opened nearby.	还需要获取的东西（已扣除你携带的和附近打开过的箱子里的）。
-Layer {0}	第 {0} 层
+You carry	你带着
 in chests	箱子里
 all packed	已装好
 got it	已有
@@ -547,6 +735,43 @@ Click to tick it off when it's packed.	装好后点击勾选。
 {0} in {1} chests near you	附近 {1} 个箱子里有 {0}
 Open your chests once so their blocks are counted.	把你的箱子打开一次，里面的方块就会被计入。
 Chests within 48 blocks are counted.	会计入 48 格以内的箱子。
+Hide the boxes	隐藏方框
+Show in the world	在世界中显示
+Purple boxes around the blocks that have to go (the nearest 400). They disappear as you dig.	用紫色方框标出要清除的方块（最近的 400 个）。挖掉后就会消失。
+Best height	最佳高度
+Unlock the build first, then it can move.	先解锁建筑才能移动。
+Moves the build up or down to where you have the least to dig and to fill.	把建筑上下移动到挖掘和填补最少的位置。
+Check again	重新检查
+This is the best height already.	已经是最佳高度了。
+Moved up {0}  ·  Ctrl+Z puts it back	上移了 {0}  ·  Ctrl+Z 可还原
+Moved down {0}  ·  Ctrl+Z puts it back	下移了 {0}  ·  Ctrl+Z 可还原
+This build is too big to check.	这个建筑太大，无法检查。
+Nothing is in the way.	没有东西挡着。
+1 block to dig away	需要挖掉 1 个方块
+{0} blocks to dig away	需要挖掉 {0} 个方块
+The whole bottom stands on something.	整个底部都有支撑。
+{0} of {1} bottom blocks hang in the air{2}	底部 {1} 个方块中有 {0} 个悬空{2}
+, up to {0} deep	，最深 {0} 格
+Part of it is too far away to see.	有一部分太远，看不到。
+Wood	木头
+Stone	石头
+Color	颜色
+Planks, logs, stairs, slabs, fences, doors, signs and leaves of a wood.	一种木头的木板、原木、楼梯、台阶、栅栏、门、告示牌和树叶。
+A stone or brick with its stairs, slabs and walls.	一种石头或砖，连同它的楼梯、台阶和墙。
+Wool, concrete, terracotta, glass, carpets, beds and the rest of a color.	一种颜色的羊毛、混凝土、陶瓦、玻璃、地毯、床等。
+Change it	更换
+Undo last swap	撤销上次替换
+Last swap undone.	已撤销上次替换。
+Pick what it should become first.	请先选择要换成什么。
+Changed {0} blocks to {1}.	已把 {0} 个方块换成{1}。
+Change a whole wood, stone or color at once	一次更换整种木头、石头或颜色
+In your build	建筑中的
+Becomes	换成
+None here	这里没有
+Pick what it becomes  ·  Shift-click on the left picks more than one	选择要换成什么  ·  左侧按住 Shift 点击可多选
+Pick what it becomes	选择要换成什么
+{0} blocks change{1}	将更换 {0} 个方块{1}
+  ·  these stay: {0}	  ·  这些保持不变：{0}
 Swap blocks	替换方块
 How swapping works	替换是怎么工作的
 Remove from build	从建筑中移除
@@ -560,8 +785,6 @@ From mods ({0})	来自模组（{0}）
 Blocks added by the other mods you have installed.	你安装的其他模组添加的方块。
 Swap	替换
 Swap every block of this kind in the build (Enter).	替换建筑中所有这种方块（Enter）。
-Undo last swap	撤销上次替换
-Last swap undone.	已撤销上次替换。
 Pick a block from the list first.	请先从列表中选一个方块。
 Nothing to change.	没有要改的。
 Swapped {0} {1} to {2}  ·  Undo: click Undo swap in the build menu	已将 {0} 个 {1} 替换为 {2}  ·  撤销：在建筑菜单中点击“撤销替换”
@@ -595,19 +818,23 @@ Random build	随机建筑
 Pick a random build from the list, to find something new.	从列表中随机挑一个建筑，发现新东西。
 Get it	获取
 Download it into Saved builds.	下载到“已保存的建筑”。
+The blocks this build needs and how many you already have, before you get it.	获取前先看看这个建筑需要的方块和你已有多少。
 Small (under 500)	小型（500 以下）
 Medium (500 to 3,000)	中型（500 到 3,000）
 Big (3,000+)	大型（3,000+）
 Any size	任意大小
 Sort: fewest blocks	排序：方块最少
 Sort: most blocks	排序：方块最多
+Sort: I have the blocks	排序：我有的方块
 Sort: A to Z	排序：A 到 Z
 All kinds	所有种类
 Couldn't reach the build list - check your internet connection.	无法加载建筑列表 - 请检查网络连接。
+{0} - by {1}	{0} - 作者 {1}
 Got it! "{0}" is in Saved builds.	完成！“{0}”已在“已保存的建筑”里。
 Download failed - check your internet connection.	下载失败 - 请检查网络连接。
 {0} free builds from the Minecraft community	来自 Minecraft 社区的 {0} 个免费建筑
 Loading the list...	正在加载列表...
+you have {0}%  ·  {1} blocks	你有 {0}%  ·  {1} 个方块
 {0}  ·  {1} blocks	{0}  ·  {1} 个方块
 No build matches.	没有符合的建筑。
 Got it	已获取
@@ -619,6 +846,20 @@ Click a build to see it here	点击一个建筑即可在这里看到它
 Couldn't load the picture.	无法加载图片。
 Loading the picture...	正在加载图片...
 Click the picture to turn it	点击图片可以旋转它
+Builds in this world	这个世界的建筑
+Another copy	再来一份
+Put the build you're on down again somewhere else, for a row of the same house. The first one stays.	把当前建筑在别处再放一份，适合一排相同的房子。第一份会保留。
+Blocks per day, building time, milestones and every build you finished.	每天的方块数、建造时间、里程碑和所有完成的建筑。
+Add a build	添加建筑
+Pick another build from Saved builds. The placed one stays in this world.	从已保存的建筑里再选一个。已放置的会留在这个世界。
+Place this one first, then make another copy	先放置这个，再复制一份
+Another copy is in front of you - move it, then place it	另一份在你面前：移动它，然后放置
+building now  {0}%	正在建造  {0}%
+Click a build to go on with it.	点击一个建筑继续建造。
+Your other builds	你的其他建筑
+{0}% done  ·  {1} blocks away  ({2}, {3}, {4})	完成 {0}%  ·  距离 {1} 格  ({2}, {3}, {4})
+No other builds here. Load another one and the placed one stays.	这里没有其他建筑。再加载一个，已放置的会保留。
+Take it out of this world. It stays in Saved builds, but its spot and progress here are gone.	从这个世界移除。它仍在已保存的建筑里，但这里的位置和进度会消失。
 Orb	经验球
 Bell	钟声
 Sparkle	闪烁
@@ -638,6 +879,15 @@ a {0} shouldn't be here - break it	这里不该有{0}——把它打掉
 a {0} is where {1} goes - break it	{0} 放在了 {1} 的位置 - 打掉它
 Put back: {0}	放回：{0}
 Fix: {0}	修正：{0}
+Every layer is finished	所有层都已完成
+Layer {0} of {1} still has {2}blocks missing	第 {0} 层（共 {1} 层）还缺 {2}个方块
+Layer {0} of {1} - where you're standing	第 {0} 层（共 {1} 层）- 你站的位置
+One layer	一层
+Up to here	到此为止
+3 layers	3 层
+Side slice	侧面切片
+Front slice	正面切片
+Slice {0} of {1}  ·  {2} / {3} = next slice	第 {0} 片（共 {1} 片） ·  {2} / {3} = 下一片
 Showing all layers	显示所有层
 A block in layer {0} was broken - back to layer {1}	第 {0} 层的一个方块被破坏了 - 回到第 {1} 层
 Layer {0} done! Now layer {1}	第 {0} 层完成！现在是第 {1} 层
@@ -657,17 +907,32 @@ The box can't get any smaller that way	范围框在这个方向不能再小了
 That's as big as a copy can be ({0} per side)	复制范围最大就是这么大了（每边 {0} 格）
 Shrunk {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	已向{0}缩小  ·  范围框 {1} x {2} x {3}  ·  Insert = 保存，Delete = 取消
 Grew {0}  ·  box {1} x {2} x {3}  ·  Insert = save, Delete = cancel	已向{0}扩大  ·  范围框 {1} x {2} x {3}  ·  Insert = 保存，Delete = 取消
+the text of 1 sign	1 个告示牌的文字
+the text of {0} signs	{0} 个告示牌的文字
+what is in 1 chest	1 个箱子里的物品
+what is in {0} chests	{0} 个箱子里的物品
+1 decoration	1 个装饰
+{0} decorations	{0} 个装饰
+Nothing to fit to: start the box on a block of your build	没有可贴合的建筑：请从建筑的某个方块开始
+This build is very big: check the box before you save	这个建筑非常大：保存前请检查方框
+Fitted to {0} joined blocks  ·  box {1} x {2} x {3}	已贴合 {0} 个相连方块  ·  方框 {1} x {2} x {3}
+Copied build	复制的建筑
 There are no blocks inside that box.	这个范围框里没有方块。
 Saved "{0}" ({1} blocks, {2} x {3} x {4}) to your Saved builds.	已将“{0}”（{1} 个方块，{2} x {3} x {4}）保存到“已保存的建筑”。
+Copied with it: {0}.	一起复制了：{0}。
 Its build code is on your clipboard - paste it in the Block Blueprint app (Templates > Import code) or send it to someone.	它的建筑代码已在剪贴板 - 粘贴到 Block Blueprint 应用（Templates > Import code）或发给别人。
-Couldn't save: {0}	无法保存：{0}
 Start a copy first: look at your build and press Insert (or /buildblueprint copy).	请先开始复制：看着你的建筑，按 Insert（或 /buildblueprint copy）。
+Purple boxes show what is in the way	紫色方框标出挡住的东西
+Boxes off	方框已关闭
 Building time {0} · {1} blocks placed · {2} a minute	建造用时 {0} · 已放置 {1} 个方块 · 每分钟 {2} 个
 Preview shown.	预览已显示。
 Preview hidden.	预览已隐藏。
 Blueprint cleared.	建筑已清除。
-Saved as a .schem file: {0}	已保存为 .schem 文件：{0}
+Saved as a .{0} file: {1}	已保存为 .{0} 文件：{1}
+Open it with Litematica (copy it to .minecraft/schematics).	用 Litematica 打开（复制到 .minecraft/schematics）。
+Load it with a structure block (copy it to your world's generated/minecraft/structures folder).	用结构方块加载（复制到世界的 generated/minecraft/structures 文件夹）。
 Open it with WorldEdit (copy it to config/worldedit/schematics), Litematica, Axiom or any other schematic tool.	用 WorldEdit（复制到 config/worldedit/schematics）、Litematica、Axiom 或其他原理图工具打开。
+Couldn't save the .{0} file: {1}	无法保存 .{0} 文件：{1}
 No blueprint loaded. Paste the lines from the app first (see /buildblueprint help).	没有加载建筑。请先粘贴应用里的内容（见 /buildblueprint help）。
 Got part {0} of {1}. Keep pasting the rest.	已收到第 {0} 部分，共 {1} 部分。继续粘贴剩下的部分。
 Got part {0} of {1}.	已收到第 {0} 部分，共 {1} 部分。
@@ -675,6 +940,7 @@ Loaded "{0}": {1} blocks, {2} x {3} x {4}.	已加载“{0}”：{1} 个方块，
 It's shown in front of you, fully built. Move it into place, then press Delete (or Page Up > Place it) to start building layer by layer.	它完整地显示在你面前。把它移到位置上，然后按 Delete（或 Page Up > 放置）开始逐层建造。
 Keys: arrows move it (Up = forward, Down = back), = and - move it up and down, Page Down rotates, Page Up opens the build menu. Change keys in Options > Controls > Key Binds.	按键：方向键移动（上 = 向前，下 = 向后），= 和 - 上下移动，Page Down 旋转，Page Up 打开建筑菜单。可在 选项 > 控制 > 按键绑定 中修改按键。
 The blueprint is placed (locked). Unlock it first: Page Up > Unlock, or /buildblueprint unlock.	建筑已放置（锁定）。请先解锁：Page Up > 解锁，或 /buildblueprint unlock。
+Placed! {0}  ·  Space check in the build menu shows them	已放置！{0}  ·  建造菜单里的检查空间会标出它们
 Placed! {0}	已放置！{0}
 Layer {0} of {1} - Home/End to change layer	第 {0} 层，共 {1} 层 - 用 Home/End 换层
 It won't move or rotate now	现在它不会移动或旋转了
@@ -739,7 +1005,9 @@ the middle	中间
 {0} up	上方 {0}
 {0} down	下方 {0}
 right here	就在这里
+Imported build	导入的建筑
 That file has no blocks in it.	该文件里没有方块。
+Schematic	原理图
 That schematic file is too big.	这个原理图文件太大了。
 Couldn't read {0}.	无法读取 {0}。
 That build is too big for the memory Minecraft has. Give Minecraft more memory (RAM) in your launcher, then try again.	这个建筑太大了，Minecraft 的内存不够。请在启动器里给 Minecraft 分配更多内存（RAM），然后再试一次。
@@ -755,9 +1023,16 @@ That file belongs to WorldEdit or Litematica. Delete it from {0} instead.	这个
 Holding {0}	手持 {0}
 Holding {0} (from your inventory)	手持 {0}（来自你的物品栏）
 You don't have any {0} - check the chest finder (green boxes)	你没有 {0} - 看看箱子查找（绿色框）
+Build Blueprint: the blueprint you were building here	Build Blueprint：你在这里建造的蓝图
+There are already {0} builds in this world. Remove one first (build menu > Builds here).	这个世界已有 {0} 个建筑。请先移除一个（建造菜单 > 这里的建筑）。
+Couldn't put "{0}" aside, so the other build wasn't loaded.	无法把"{0}"放到一边，所以没有加载另一个建筑。
+"{0}" is still in this world: build menu > Builds here to go back to it.	"{0}"还在这个世界：建造菜单 > 这里的建筑 可以回到它。
+Couldn't save the build you're on, so nothing was switched.	无法保存当前建筑，所以没有切换。
+Couldn't open that build.	无法打开那个建筑。
+Now building "{0}"{1}	现在建造"{0}"{1}
+ - move it, then Place it.	 - 移动它，然后放置。
 Welcome back! Your blueprint "{0}" is still here{1} Page Up for the menu.	欢迎回来！你的建筑“{0}”还在这里{1} Page Up 打开菜单。
  (placed).	 （已放置）。
- - move it, then Place it.	 - 移动它，然后放置。
 Couldn't bring back the blueprint you had here last time.	无法恢复你上次在这里的建筑。
 Logic Survival	Logic Survival
 Logic Survival is already in your server list.	Logic Survival 已经在你的服务器列表中了。
@@ -772,6 +1047,44 @@ Map art: you're on map {0} of {1}	地图画：你在第 {0} 张地图上（共 {
 Use an empty map here to make it	在这里使用空地图来制作
 Make a map here, then zoom it out once	在这里制作地图，然后扩大一次
 Make a map here, then zoom it out {0} times	在这里制作地图，然后扩大 {0} 次
+Not enough on you to finish layer {0} yet	身上的方块还不够完成第 {0} 层
+You carry enough to finish the build	你带的方块足够完成整个建筑
+You carry enough for layer {0}	你带的方块够第 {0} 层
+You carry enough for layers {0} to {1}	你带的方块够第 {0} 到 {1} 层
+Next layers	接下来的层
+Layer {0}	第 {0} 层
+Layers {0} to {1}	第 {0} 到 {1} 层
+1 block is in the way	有 1 个方块挡着
+{0} blocks are in the way	有 {0} 个方块挡着
+Nothing is in the way any more	已经没有东西挡着了
+Load a build first	请先加载一个建筑
+Place the build first ({0}), then I can find the next block	请先放置建筑（{0}），然后我才能找到下一个方块
+Still checking the build - try again in a second	还在检查建筑，请稍后再试
+Nothing left to place - every block is done	没有要放的了：所有方块都已完成
+Nearest block to place	最近的待放方块
+Nearest block to turn the right way	最近的需要转向的方块
+Nearest wrong block	最近的放错的方块
+{0}: {1} · {2}  ({3} left in the whole build)	{0}：{1} · {2}（整个建筑还剩 {3} 个）
+You have placed {0} blocks with Build Blueprint!	你已经用 Build Blueprint 放置了 {0} 个方块！
+Goal for today reached: {0} blocks!	今天的目标达成：{0} 个方块！
+That is build number {0} finished!	这是你完成的第 {0} 个建筑！
+Wrong block: {0}	方块不对：{0}
+Only {0} {1} left on you - the build needs {2}	身上只剩 {0} 个{1}，建筑还需要 {2} 个
+{0}: follow the sparkles  ·  nearest: {1}	{0}：跟着闪光走  ·  最近的：{1}
+Last block	最后一个方块
+{0} blocks left	还剩 {0} 个方块
+Only {0} blocks left - look for the sparkles	只剩 {0} 个方块：寻找闪光
+Took {0} blocks - your inventory is full	拿了 {0} 个方块，你的物品栏已满
+Nothing here the build needs	这里没有建筑需要的东西
+Took {0} blocks for your build	为建筑拿了 {0} 个方块
+Unlock the build first, then you can carry it	先解锁建筑才能拿着走
+Carrying the build: look where you want it, click to set it down	正在搬运建筑：看向目标位置，点击放下
+Set down. {0} = place it here, or keep moving it with the arrow keys	已放下。{0} = 放置在这里，或继续用方向键移动
+{0} further  ·  	远 {0} 格  ·  
+On the ground	在地面上
+{0} higher	高 {0} 格
+Wrote the sign for you{0}	已帮你写好告示牌{0}
+  ·  its back has text too: right-click the back	  ·  背面也有文字：右键点击背面
 is the wrong way round	方向放反了
 should {0}	应该{0}
 face up	朝上
@@ -792,7 +1105,22 @@ be on a wall	放在墙上
 have its hinge on the {0}	铰链在{0}
 hang from the block above	挂在上方的方块上
 stand on the block below	立在下方的方块上
+be set to {0} ticks (right-click to change)	设为 {0} 刻（右键更改）
+be in subtract mode (front torch on)	处于减法模式（前方火把亮）
+be in compare mode (front torch off)	处于比较模式（前方火把灭）
+play note {0} (right-click to tune)	音高为 {0}（右键调音）
+be inverted (night mode)	为反转状态（夜间模式）
+not be inverted (day mode)	不反转（白天模式）
 have {0} {1}	有 {0} {1}
+light blue	淡蓝色
+light gray	淡灰色
+Sign: 	告示牌： 
+  |  back: 	  |  背面： 
+Put in: 	放入： 
+ more	 更多
+Banner: 	旗帜： 
+Slice {0} of {1}	第 {0} 片（共 {1} 片）
+Layers 1 to {0}	第 1 到 {0} 层
 north	北
 south	南
 east	东

@@ -50,7 +50,7 @@ public class EditScreen extends BBScreen {
         y += 21;
         btn("Take this part out", x, y, lw, "The rest moves together to close the gap.", () -> change(Slices.cut(n(), from, to), 0, "Took that part out")).active = !all;
         y += 21;
-        btn("Repeat it " + times + (times == 1 ? " time" : " times"), x, y, lw - 44, "Puts the same part in again right after itself: one more floor, or a longer hall.", () -> change(Slices.repeat(n(), from, to, times), 0, "Repeated that part"));
+        btn(times == 1 ? "Repeat it once" : "Repeat it " + times + " times", x, y, lw - 44, "Puts the same part in again right after itself: one more floor, or a longer hall.", () -> change(Slices.repeat(n(), from, to, times), 0, "Repeated that part"));
         btn("-", x + lw - 40, y, 18, "One time less", () -> { times = Math.max(1, times - 1); again(); });
         btn("+", x + lw - 20, y, 18, "One time more", () -> { times = Math.min(50, times + 1); again(); });
         int by = height - 24, bw = (pw() - 8) / 3;
@@ -63,7 +63,7 @@ public class EditScreen extends BBScreen {
     private void stepper(int x, int y, String what, Step s) {
         int lw = leftW();
         int[][] b = {{-5, x, 24}, {-1, x + 26, 18}, {1, x + lw - 44, 18}, {5, x + lw - 24, 24}};
-        for (int[] q : b) { final int d = q[0]; btn((d > 0 ? "+" : "") + d, q[1], y, q[2], "Move the " + what + " slice of the part.", () -> { s.by(d); msg = ""; again(); }); }
+        for (int[] q : b) { final int d = q[0]; btn((d > 0 ? "+" : "") + d, q[1], y, q[2], what.equals("first") ? "Move where the part starts." : "Move where the part ends.", () -> { s.by(d); msg = ""; again(); }); }
     }
     private void again() { Mc.setScreen(this); }   // sets the buttons up again
     private void fix() { to = Math.max(0, Math.min(to, n() - 1)); from = Math.max(0, Math.min(from, to)); }
@@ -125,9 +125,9 @@ public class EditScreen extends BBScreen {
         int tx = Math.max(74, font.width(Tr.t("Edit build")) + 10);
         g.drawString(font, Tr.t(UiKit.fit(font, size, w - tx - 6)), x + tx, 10, UiKit.MUTED, false);
         g.drawString(font, Tr.t("The part (1 to " + n() + "):"), x, 49, UiKit.MUTED, false);
-        String word = axis == Slices.Y ? "Layer " : "Slice ";
-        UiKit.center(g, font, "From: " + word + (from + 1), x + lw / 2, 65, UiKit.WHITE);
-        UiKit.center(g, font, "To: " + word + (to + 1), x + lw / 2, 87, UiKit.WHITE);
+        boolean fl = axis == Slices.Y;
+        UiKit.center(g, font, fl ? "From: layer " + (from + 1) : "From: slice " + (from + 1), x + lw / 2, 65, UiKit.WHITE);
+        UiKit.center(g, font, fl ? "To: layer " + (to + 1) : "To: slice " + (to + 1), x + lw / 2, 87, UiKit.WHITE);
         int bx = x + lw + 8, bw = x + w - bx, bot = height - 44;
         g.fill(bx, 26, bx + bw, bot, 0xFF15151C);
         String key = System.identityHashCode(b) + "|" + axis + "|" + from + "|" + to;

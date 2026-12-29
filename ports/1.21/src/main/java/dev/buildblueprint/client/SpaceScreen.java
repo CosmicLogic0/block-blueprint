@@ -46,7 +46,8 @@ public class SpaceScreen extends BBScreen {
         s.mark(); s.put(s.ox, s.oy + d, s.oz);
         SessionStore.dirty(); Materials.refresh();
         r = SpaceCheck.check(); scroll = 0;
-        msg = d > 0 ? "Moved up " + d + "  ·  Ctrl+Z puts it back" : "Moved down " + -d + "  ·  Ctrl+Z puts it back";
+        int down = -d;
+        msg = d > 0 ? "Moved up " + d + "  ·  Ctrl+Z puts it back" : "Moved down " + down + "  ·  Ctrl+Z puts it back";
     }); }
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {

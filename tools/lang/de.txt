@@ -12,6 +12,10 @@ Du bist noch nicht in der Liste: setze den Bau und fang an zu bauen.
 Du: Platz {0}, {1}% fertig
 Build Blueprint: dein Bau braucht den grün markierten Block
 Build Blueprint: dein Bau braucht die grün markierten Blöcke
+Kommt hier rein
++{0} weitere
+Nehme...
+Nehmen
 Mit Freunden bauen
 Koop-Code kopieren
 Schick diesen Code deinen Freunden. Sie fügen ihn unter Gespeicherte Bauten > Einfügen ein, und der Bau erscheint auch bei ihnen genau an dieser Stelle.
@@ -32,8 +36,10 @@ Aufteilung: nebeneinander
 Lade zuerst einen Bau.
 Platziere den Bau zuerst (Entf), damit deine Freunde ihn an derselben Stelle bekommen.
 Kopiert! Schick ihn deinen Freunden.
+Gemeinsamer Bau
 Koop-Bau dort platziert, wo dein Freund ihn hat. Wähl, welcher Bauer du bist.
 Konnte diesen Bau nicht laden: {0}
+die Koop-Seite
 1. Schick ihnen den Bau. Er erscheint genau an dieser Stelle.
 2. Teilt die Arbeit auf. Alle wählen dieselbe Anzahl
    Bauer und eine andere Bauer-Nummer.
@@ -42,6 +48,7 @@ Du baust {0}. Du siehst nur deinen Teil.
 Alle sehen den ganzen Bau.
 Kopiert
 Bau kopieren
+Mein kopierter Bau
 Name
 Lässt Erde, Gras und natürlichen Stein weg, auf dem der Bau steht.
 Lässt Bäume, Blätter, Gras und Blumen um den Bau herum weg.
@@ -49,14 +56,91 @@ Bau speichern
 Box anpassen
 Geh zurück und ändere die Box: Pfeiltasten vergrößern sie, Alt + Pfeiltasten verkleinern sie, Bild ab zieht sie bis dorthin, wo du hinschaust. Dann drück wieder Einfg.
 Kopieren abbrechen
+An Bau anpassen
+Passt die Box von selbst an den ganzen Bau an: Sie folgt jedem Block, der einen Block in der Box berührt, und hört am Boden und bei Pflanzen auf.
 Boden: {0}
 weggelassen
 Bäume: {0}
 Diesen Bau speichern
 Box {0} x {1} x {2}  ·  {3} Blöcke
 Name:
+Kommt mit: {0}
 Nichts mehr in der Box - pass sie an oder behalte den Boden.
 Speichert unter Gespeicherte Bauten und kopiert den Code in die Zwischenablage.
+Mein Bauen
+Tage und Blöcke
+Fertige Bauten
+Wie viele Blöcke du am Tag setzen willst. Die Mod sagt dir, wenn du es geschafft hast.
+Tagesziel: aus
+Tagesziel: {0}
+Jan.
+Feb.
+März
+Apr.
+Mai
+Juni
+Juli
+Aug.
+Sept.
+Okt.
+Nov.
+Dez.
+Alle Welten zusammen. Auto-Bau zählt nicht.
+1 Bau fertig
+{0} Bauten fertig
+{0} Blöcke
+Stell einen Bau fertig, dann steht er hier.
+Blöcke gesetzt
+Bauzeit
+Bauten fertig
+Tage am Stück
+Blöcke pro Tag, letzte 30 Tage
+heute: {0}
+Eine Million Blöcke. Wow!
+Nächstes Ziel: {0} Blöcke  (noch {1})
+Bester Tag: {0} am {1}
+Am meisten benutzt:
+Breite
+Etagen
+Tiefe
+Wähle ein Stück der Breite.
+Wähle Schichten, von unten nach oben.
+Wähle ein Stück der Tiefe.
+Bau bearbeiten
+Zurück zum Baumenü.
+Nur diesen Teil behalten
+Alles andere kommt weg.
+Nur dieser Teil ist noch da
+Diesen Teil entfernen
+Der Rest rückt zusammen und schließt die Lücke.
+Dieser Teil ist weg
+Einmal wiederholen
+{0}-mal wiederholen
+Setzt denselben Teil direkt dahinter noch einmal ein: ein Stockwerk mehr oder eine längere Halle.
+Teil wiederholt
+Einmal weniger
+Einmal mehr
+Rückgängig
+Nimmt die letzte Änderung zurück (Strg+Z).
+Rückgängig gemacht.
+Als neuen Bau speichern
+Legt den Bau, wie er jetzt ist, unter neuem Namen in Meine Bauten ab.
+Verschiebt den Anfang des Teils.
+Verschiebt das Ende des Teils.
+Dann wäre nichts mehr übrig.
+Das würde zu groß.
+{0}: jetzt {1} x {2} x {3}.
+{0} (bearbeitet)
+Bau
+Gespeichert als "{0}".
+Konnte nicht speichern: {0}
+Lade zuerst einen Bau (Gespeicherte Bauten).
+Der Teil (1 bis {0}):
+Von: Schicht {0}
+Von: Scheibe {0}
+Bis: Schicht {0}
+Bis: Scheibe {0}
+Der gewählte Teil ist farbig  ·  klick aufs Bild, um es zu drehen
 Bau holen
 Bewegen, drehen
 Platzieren
@@ -112,7 +196,7 @@ In den Einstellungen änderst du, wie durchsichtig die Geister sind, die Ecklist
 Jede Taste lässt sich unter Einstellungen -> Tastenbelegung ändern (oder Optionen > Steuerung > Tastenbelegung > Build Blueprint).
 Mit Freunden bauen: Koop im Bau-Menü gibt dir einen Code für deine Freunde. Der Bau erscheint bei ihnen an derselben Stelle, und jeder baut seinen eigenen Teil.
 Etwas falsch platziert? Das Baumenü zeigt oben, wie viele zu reparieren sind. Klick darauf, um jeden einzeln gezeigt zu bekommen, und auf Reparieren beenden, um aufzuhören.
-Gespeicherte Bauten > Kostenlose Bauten hat über 1.300 kostenlose Bauten aus der Minecraft-Community.
+Meine Bauten > Kostenlose Bauten hat Hunderte kostenlose Bauten aus der Minecraft-Community.
 Einstellungen > Extras hat weitere Helfer zum Einschalten: Rohstoffe, eine Karte deiner Schicht und Gerüst-Hinweise.
 Der Mod folgt deiner Spielsprache: Englisch, Spanisch, Portugiesisch, Deutsch, Französisch, Russisch und Chinesisch.
 Hältst du einen Block, leuchten die Stellen in deiner Nähe auf, die ihn noch brauchen (Einstellungen: Stellen für gehaltenen Block).
@@ -121,6 +205,16 @@ Willst du mit dem Macher dieses Mods spielen? Logic Survival ist sein Survival-S
 Alle Build-Blueprint-Tasten, so wie sie gerade eingestellt sind:
 Bauwerk bewegen (Shift halten für 5 Blöcke)
 platzieren / entsperren
+Umschalt + Pos1
+zur untersten Schicht, in der noch Blöcke fehlen
+zur Schicht, auf der du stehst
+den nächsten Block zum Setzen finden
+Geisterblöcke zeigen oder verstecken
+Eckliste zeigen oder verstecken
+Strg + Z
+Bewegung oder Drehung zurücknehmen
+Strg + Y
+wiederherstellen
 Kopierbox starten oder speichern
 Alt + Pfeiltasten
 Kopierbox verkleinern
@@ -154,7 +248,6 @@ speichern
 Bau wird kopiert
 Box {0} x {1} x {2}
 große Box
-{0} Blöcke
 Mach die Box so groß wie deinen Bau
 Koop: {0}
 Alle zusammen: {0}% fertig
@@ -170,7 +263,7 @@ Nächster: {0}
   (in der Hand)
 Bau fertig!
 Bild auf > Entfernen zum Löschen
-Schicht {0} braucht:
+{0} braucht:
 Ganzer Bau braucht:
 +{0} mehr  (Bild auf)
 Schicht fertig!
@@ -180,11 +273,23 @@ Schicht {0} von oben
 {0} Blöcke  ·  {1}
 Page Up > Wiederholung, um sie wachsen zu sehen
 Bild auf > Entfernen zum Löschen
-Bau
+Liste verschieben
+Zurück in die Ecke
+Eckliste
+Zieh die Box dorthin, wo die Liste sein soll
+Fehlende zuerst
+A bis Z
+Meiste zuerst
+Greifen
+Trag den Bau: Er folgt der Stelle, die du ansiehst. Klick, um ihn abzusetzen.
+Bewegen
+Gib das genaue X, Y und Z für den Bau ein.
 Spiegeln
 Dreht den Bau links <-> rechts, wie in einem Spiegel. Praktisch für passende Häuser auf beiden Straßenseiten.
 Zum Boden
 Bewegt den Bau hoch oder runter, damit er genau auf dem Boden darunter steht.
+Bearbeiten
+Schneide Teile vom Bau ab oder wiederhole sie: ein Stockwerk mehr, eine längere Halle oder nur das Dach.
 Auto-Bau
 Nur Kreativ: setzt den ganzen Bau für dich, unterste Schicht zuerst. Blöcke im Weg werden ersetzt (Truhen bleiben in Ruhe).
 1 Schicht
@@ -197,8 +302,15 @@ Koop
 Bau das mit Freunden: schick ihnen einen Code, der ihn genau an diese Stelle setzt, und teilt ihn auf, damit jeder seinen Teil baut.
 Wiederholung
 Sieh deinem Bau zu, wie er Block für Block wächst, in der Reihenfolge, in der du sie gesetzt hast. Nimm den Bildschirm auf, um ihn zu teilen.
+Wie der Bau gezeigt wird. Klick zum Wechseln: eine Schicht, alles bis dorthin, 3 Schichten auf einmal oder Scheiben von der Seite oder von vorne (gut für Wände). Pos1 und Ende gehen zur nächsten Schicht oder Scheibe.
 Einkaufsliste
 Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe, die du geöffnet hast, in Stapeln. Kopiere sie zum Einfügen oder Drucken.
+Platz prüfen
+Ist hier Platz für den Bau? Zeigt, was du abbauen musst und wo der Boden in der Luft hängt.
+Stil ändern
+Nimm für den ganzen Bau anderes Holz, anderen Stein oder eine andere Farbe: Bretter, Treppen, Türen und der Rest wechseln zusammen.
+Bauten hier
+Deine Bauten in dieser Welt. Wechsle zwischen ihnen (jeder behält Platz und Fortschritt) oder setz noch eine Kopie.
 Entfernen
 Nimmt diesen Bau aus deiner Welt. Er bleibt in Gespeicherte Bauten, du kannst ihn also wieder laden.
 Ganzer Bau
@@ -207,6 +319,9 @@ Schicht runter (Ende-Taste)
 Schicht
 Nur die Schicht, die du gerade baust.
 Schicht hoch (Pos1-Taste). Über der obersten werden alle Schichten gezeigt.
+Suchen
+Blöcke suchen...
+Wie die Blockliste sortiert ist.
 Lösen
 Lös ihn, damit du ihn wieder bewegen oder drehen kannst.
 Fixiert den Bau, wo er ist, und startet das Bauen, Schicht für Schicht (Entf-Taste).
@@ -221,9 +336,12 @@ Alle Blöcke werden wieder gezeigt
 {0} versteckt  ·  {1} versteckt
 {0} wird gezeigt  ·  {1} versteckt
 {0} wird gezeigt
+Schicht {0}
 ganzer Bau
+Rohstoffe zum Sammeln:
+Noch zu setzen (hast du / brauchst du):
 Liste kopiert - füg sie überall ein (Strg+V)
-Schicht {0} von {1}
+ von {0}
 Kein Bau geladen
 noch nicht platziert
 Reparieren beenden
@@ -235,7 +353,7 @@ Kopieren
 Blöcke
 zu setzen
 nicht im Spiel
-Lade zuerst einen Bau (Gespeicherte Bauten).
+Kein Block passt zu deiner Suche.
 Diese Schicht ist fertig!
 Nichts mehr zu setzen - der Bau ist fertig!
 1 Block in diesem Bau gibt es nicht in Minecraft {0}  ·  klick ihn an, um ihn zu tauschen
@@ -265,8 +383,18 @@ Was du für die noch fehlenden Blöcke sammeln musst  ·  (Ofen) = einen Teil sc
 Für: {0}
 Schmilz zuerst einen Teil davon im Ofen
 Werkbank-Mengen - eine Steinsäge braucht weniger für Steintreppen und -stufen
+Bewegen
+Gib ganze Zahlen ein, zum Beispiel -120
+Das liegt außerhalb der Welt
+Bewegt nach {0}, {1}, {2}
+Bau bewegen zu
+Hier kommt die Ecke mit dem kleinsten X, Y und Z hin.
+Du bist bei {0}, {1}, {2}
+Du hast {0}% der Blöcke (dabei oder in Truhen in der Nähe)
+Die Blöcke für diesen Bau
 Mein Bild
 Aus einem Bild bauen
+{0} Sorten
 Stehend: eine Wand vor dir. Liegend: auf dem Boden. Map-Art: damit eine Karte des Ortes das Bild zeigt.
 Wie viele Blöcke die lange Seite des Bildes hat (bis 256).
 Teppiche sind billig und schnell (16 Farben). Jede Kartenfarbe nutzt alle Blöcke, die eine Karte zeigen kann (etwa 60 Farben), manche selten. Nur meine: nur die Blöcke, die du trägst oder in Truhen in der Nähe hast.
@@ -329,10 +457,10 @@ Lade und setze einen Bau, um seine Wiederholung zu sehen.
 Für diesen Bau ist noch nichts aufgezeichnet: Schicht für Schicht gezeigt. Bau ihn mit dem Mod, dann folgt die Wiederholung dir.
 {0} Blöcke in deiner Reihenfolge, der Rest Schicht für Schicht
 {0} Blöcke in deiner Reihenfolge
-Suchen
 Suchen...
+Sortiert die Liste: neueste, nach Name (A-Z) oder nach Art. Bauten mit Stern stehen immer oben.
 Kostenlose Bauten
-Über 1.300 kostenlose Bauten aus der Minecraft-Community: Häuser, Türme, Schiffe, Burgen... Lade einen herunter, und er ist in deinen Gespeicherten Bauten.
+Hunderte kostenlose Bauten aus der Minecraft-Community: Häuser, Türme, Schiffe, Burgen... Lade einen herunter, dann ist er in Meine Bauten.
 Aus Bild
 Mach aus einem Bild ein Bauwerk: Pixel-Art stehend oder liegend wie Map-Art.
 + Bau einfügen
@@ -341,8 +469,14 @@ Aus der Welt kopieren
 Speichere einen Bau, der schon in deiner Welt steht: eine Box startet auf dem Block, den du ansiehst - mach sie mit den Pfeiltasten so groß wie den Bau, dann drück Einfg.
 Aktueller Bau
 Zurück zum geladenen Bau (Materialliste).
+Gib dem Bau einen Stern: Bauten mit Stern bleiben oben in der Liste.
 Einpassen
 Zeigt wieder den ganzen Bau (Mausrad zum Zoomen, ziehen zum Bewegen).
+Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn lädst.
+Ordner
+Leg .schem-, .litematic- oder .nbt-Dateien in diesen Ordner, dann stehen sie hier.
+Ging nicht auf. Der Ordner ist {0}
+Öffnet den Ordner mit deinen Bauten. Dateien, die du dort ablegst (.schem, .litematic, .nbt), stehen in dieser Liste.
 Laden
 In die Welt laden
 Zeigt diesen Bau vor dir als Geisterblöcke (Doppelklick oder Enter tut dasselbe).
@@ -351,25 +485,32 @@ Löscht diesen Bau von diesem Computer. Zweimal klicken zur Sicherheit.
 Code
 Code kopieren
 Legt den BB1:-Code dieses Baus in deine Zwischenablage, zum Importieren in die Block Blueprint App oder zum Schicken an einen Freund.
-.schem speichern
-Speichert diesen Bau als .schem-Datei (BlockBlueprint/schematics in deinem Benutzerordner) für WorldEdit, Litematica, Axiom...
+Speichert den Bau als Datei (BlockBlueprint/schematics in deinem Benutzerordner): .schem für WorldEdit, .litematic für Litematica, .nbt für Konstruktionsblöcke. Der kleine Knopf daneben wählt aus.
+Dateityp wechseln: .schem, .litematic oder .nbt
 Speichern
 Neuer Bau angekommen: "{0}"
+A-Z
+Art
+"{0}" hat einen Stern und bleibt oben.
+"{0}" hat keinen Stern mehr.
 kostenlos
 Ansicht: 3D
 Ansicht: oben
 Ansicht: vorne
 Diesen Bau hast du schon gespeichert.
+Mein Bau
 "{0}" auf diesem Computer gespeichert.
 Die Zwischenablage konnte nicht gelesen werden.
 Bauwerk wird heruntergeladen...
+zu groß
 {0}: konnte nicht gelesen werden.
 {0} ist zu groß.
 konnte nicht gelesen werden.
 {0} Bauwerke auf diesem Computer gespeichert.
 Code für "{0}" kopiert - füg ihn in der App ein (Templates > Import code).
+{0} speichern
 {0} in BlockBlueprint/schematics gespeichert (dein Benutzerordner).
-Die .schem-Datei konnte nicht gespeichert werden: {0}
+Datei konnte nicht gespeichert werden: {0}
 "{0}" vor dir geladen, komplett gebaut. Pfeile bewegen ihn (Umschalt = 5 Blöcke), Bild ab dreht ihn, Entf platziert ihn.
 Umbenannt in "{0}".
 Sicher?
@@ -394,6 +535,9 @@ einen Link einfügen.
 .schematic .mcstructure)
 {0} x {1} x {2} · {3} Blöcke · {4} Schichten
 ziehen zum Bewegen · Mausrad zum Zoomen
+{0} in {1} · {2} gebaut
+Fertig
+{0}% fertig
 Dieser Bau kann nicht gelesen werden: {0}
 Füg einen Bau ein, um ihn hier zu sehen
 Auf diesem Server
@@ -414,9 +558,15 @@ Server-Bauwerke
 Noch keine.
 Sonst hat hier noch niemand den Mod.
 Noch keine geteilten Bauten.
+Eingeladen
+Hinzugefügt
 Build Blueprint Einstellungen
 AN
 AUS
+Farbhilfe: {0}
+Blau und Orange
+starker Kontrast
+Blau und Orange statt Grün und Rot in der ganzen Mod, falls du die schwer unterscheiden kannst. Starker Kontrast macht Texte und Felder klarer.
 Geisterfarbe: {0}
 Färbt die durchsichtigen Geisterblöcke. Normal behält die eigenen Farben jedes Blocks.
 Fehlerrahmen: {0}
@@ -449,12 +599,24 @@ Nur nahe Schichten: {0}
 Bevor du ein Bauwerk platzierst, werden nur die Schichten um deine Höhe gezeichnet (3 unter deinen Füßen bis 4 darüber) statt allem. Leichter für große Bauwerke, und du siehst hinein.
 Auto-Tausch: {0}
 Wenn der Stapel in deiner Hand leer ist, kommt der nächste Block, den der Bau braucht, in deine Hand: erst mehr vom gleichen, dann der nächste zu setzende Block.
+Richtiger Block in der Hand: {0}
+Wenn du auf einen Geisterblock setzt, kommt zuerst der passende Block in deine Hand. Immer noch ein Klick pro Block.
+Hinweis bei wenig Blöcken: {0}
+Sagt Bescheid, wenn du höchstens 5 vom Block in deiner Hand hast und der Bau mehr braucht.
+Schilder ausfüllen: {0}
+Setzt du ein Schild, das im Bau Text hat, wird der Text für dich geschrieben.
 Pfeil zum Bau: {0}
 Bist du mehr als 32 Blöcke von deinem Bau entfernt, zeigt die Eckliste einen Pfeil dorthin und wie weit er weg ist.
+Funkeln am Ende: {0}
+Funkeln über den letzten Blöcken eines Baus, damit du sie leicht findest.
 Meinen Bau teilen: {0}
 Auf einem Server mit dem Build-Blueprint-Serverteil können andere Spieler mit dem Mod deinen platzierten Bau sehen und beitreten.
 Restzeit: {0}
 Unter dem Bau-Timer: eine Schätzung, wie lange der Rest des Baus bei deinem Tempo dauert. Erscheint nach einer Minute Bauen.
+Sprache: {0}
+Die Sprache von Build Blueprint. Normalerweise dieselbe wie im Spiel.
+Schnelleinrichtung...
+Stellt alles auf einmal ein: einfach, wie üblich oder alle Helfer an.
 Geisterblöcke: {0}% fest
 Wie durchsichtig die Vorschau-Blöcke sind.
 Vorschau zeigen: {0}
@@ -465,6 +627,8 @@ Ecke: {0}
 oben rechts
 oben links
 In welcher oberen Ecke des Bildschirms die Liste sitzt.
+Liste verschieben...
+Zieh die Eckliste irgendwohin, zum Beispiel unter einer Minikarte hervor.
 Listengröße: {0}%
 Macht die Eckliste kleiner oder größer.
 Nächster Block: {0}
@@ -485,6 +649,10 @@ diese Schicht
 Auto: die Schicht, auf der du bist, beim schichtweisen Bauen, sonst den ganzen Bau.
 Blöcke in der Liste: {0}
 Wie viele Blocksorten die Eckliste vor "+ mehr" zeigt.
+Kurze Liste: {0}
+Die Eckliste ohne Blockbilder, damit mehr auf weniger Platz passt.
+Häkchen: {0}
+Ein Häkchen an Blöcken, von denen du genug hast, damit du nicht auf Rot und Grün angewiesen bist.
 Fortschrittsbalken: {0}
 Grüner Balken = ganzer Bau, blauer Balken = die Schicht, auf der du bist.
 Bau-Timer: {0}
@@ -495,16 +663,19 @@ Sichtweite: {0}
 Wie weit weg Geisterblöcke noch gezeichnet werden. Weniger = schneller.
 Rote Boxen: {0}
 Roter Rahmen um Blöcke, die dem Bauwerk im Weg sind oder falsch herum stehen, und die Anzahl „zu reparieren" im Baumenü.
+Hinweis bei falschem Block: {0}
+Sagt sofort Bescheid, wenn du einen anderen Block setzt, als der Bau will.
 Warnung bei abgebautem Block: {0}
 Wenn ein schon fertiger Block deines Baus abgebaut wird, sagt es dir das und der Hilfsrahmen zeigt darauf, bis er wieder da ist.
 Richtung prüfen: {0}
-Blöcke zählen nur als fertig, wenn sie richtig herum stehen: Treppen, Stufen (oben oder unten), Stämme, Türen, Knöpfe... Ein falsch herum gesetzter Block bekommt eine rote Box.
+Blöcke zählen nur, wenn sie richtig herum stehen (Treppen, Stufen, Stämme, Türen, Knöpfe...) und richtig eingestellt sind (Verstärker, Komparator, Notenblock). Ein falsch gesetzter Block bekommt eine rote Box.
 Aus dem Geist nehmen: {0}
 Mittelklick auf einen Geisterblock legt dir diesen Block in die Hand.
 Baubild: {0}
 Das Bild eines Baus in Meine Bauten. Schalte es aus, wenn das Menü langsam wird.
 Beim Platzieren: bei Schicht 1 starten: {0}
 Ein neuer Bau wird komplett gezeigt, damit du ihn bewegen kannst. Beim Platzieren wechselt er zu Schicht 1, damit du anfangen kannst.
+Option suchen...
 Grundlagen
 Mehr
 Extras
@@ -519,12 +690,29 @@ Seite geöffnet
 Die Angaben stehen schon auf der GitHub-Seite (und sind kopiert). Schreib, was passiert ist, und drück Create.
 Angaben kopiert. Füge sie ein auf github.com/CosmicLogic0/block-blueprint/issues
 Öffnet eine Fehlermeldung auf GitHub, in der deine Minecraft-Version, die Mod-Version und das letzte Problem schon stehen. Nichts wird gesendet, bis du auf der Seite Create drückst.
+Keine Option passt zu deiner Suche.
 Fahr mit der Maus über einen Knopf, um zu sehen, was er tut.
+Einfach
+Geisterblöcke, nächster Block, kurze Liste.
+Der richtige Block kommt von selbst in deine Hand. Gut für Kinder und neue Spieler.
+Wie üblich
+Die eigenen Einstellungen der Mod.
+Zeit, Tastenhilfe, Pfeil zum Bau und Boxen an jeder Stelle für den Block in deiner Hand.
+Alles
+Alle Helfer an.
+Dazu Rohstoffe, eine Karte der Schicht und Gerüst-Hinweise.
+Schnelleinrichtung
+Schnelleinrichtung: {0}
+Farben, Töne und der Platz der Liste bleiben, wie sie sind.
+Für: ganzer Bau
+Für: diese Schicht
+Für: nächste {0} Schichten
 Alles eingepackt!
 Mitzunehmen: 1 Stapel - passt ins Inventar
 Mitzunehmen: {0} Stapel - passt ins Inventar
 Mitzunehmen: {0} Stapel - 1 Shulkerkiste
 Mitzunehmen: {0} Stapel - {1} Shulkerkisten
+Wofür du packst: den ganzen Bau, die aktuelle Schicht oder die nächsten Schichten für einen Weg.
 Liste kopieren
 Kopiert die Liste als Text, zum Einfügen in einen Chat oder eine Notiz, oder zum Drucken.
 1 Stapel + {0}
@@ -536,7 +724,7 @@ Schon da (dabei oder in Truhen):
 Nichts mehr zu besorgen!
 Kopiert – überall einfügen (Strg+V)
 Was du noch besorgen musst, nach dem, was du dabeihast, und den Truhen in der Nähe.
-Schicht {0}
+Du trägst
 in Truhen
 eingepackt
 da
@@ -546,6 +734,43 @@ Klicken zum Abhaken, wenn es eingepackt ist.
 {0} in {1} Truhen in der Nähe
 Öffne deine Truhen einmal, damit ihre Blöcke gezählt werden.
 Truhen im Umkreis von 48 Blöcken werden gezählt.
+Boxen verstecken
+In der Welt zeigen
+Lila Boxen um die Blöcke, die weg müssen (die nächsten 400). Sie verschwinden beim Abbauen.
+Beste Höhe
+Löse zuerst den Bau, dann kann er sich bewegen.
+Bewegt den Bau dorthin, wo du am wenigsten abbauen und auffüllen musst.
+Nochmal prüfen
+Das ist schon die beste Höhe.
+{0} nach oben  ·  Strg+Z macht es rückgängig
+{0} nach unten  ·  Strg+Z macht es rückgängig
+Dieser Bau ist zu groß zum Prüfen.
+Nichts ist im Weg.
+1 Block abzubauen
+{0} Blöcke abzubauen
+Der ganze Boden steht auf etwas.
+{0} von {1} Bodenblöcken hängen in der Luft{2}
+, bis zu {0} tief
+Ein Teil ist zu weit weg.
+Holz
+Stein
+Farbe
+Bretter, Stämme, Treppen, Stufen, Zäune, Türen, Schilder und Laub einer Holzart.
+Ein Stein oder Ziegel mit Treppen, Stufen und Mauern.
+Wolle, Beton, Keramik, Glas, Teppiche, Betten und alles andere in einer Farbe.
+Ändern
+Letzten Tausch rückgängig
+Letzter Tausch rückgängig gemacht.
+Wähle zuerst, was daraus werden soll.
+{0} Blöcke geändert zu {1}.
+Ändere eine ganze Holzart, Steinart oder Farbe auf einmal
+In deinem Bau
+Wird zu
+Hier nichts
+Wähle, was daraus wird  ·  Umschalt-Klick links wählt mehrere
+Wähle, was daraus wird
+{0} Blöcke ändern sich{1}
+  ·  diese bleiben: {0}
 Blöcke tauschen
 So funktioniert das Tauschen
 Aus dem Bau entfernen
@@ -559,8 +784,6 @@ Aus Mods ({0})
 Blöcke aus den anderen Mods, die du installiert hast.
 Tauschen
 Tauscht jeden Block dieser Art im Bau (Enter).
-Letzten Tausch rückgängig
-Letzter Tausch rückgängig gemacht.
 Wähl zuerst einen Block aus der Liste.
 Nichts zu ändern.
 {0} {1} gegen {2} getauscht  ·  Rückgängig: klick im Bau-Menü auf Tausch rückgängig
@@ -594,19 +817,23 @@ Zufällig
 Wählt ein zufälliges Bauwerk aus der Liste, um etwas Neues zu finden.
 Holen
 In Gespeicherte Bauten herunterladen.
+Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn holst.
 Klein (unter 500)
 Mittel (500 bis 3.000)
 Groß (3.000+)
 Jede Größe
 Sortierung: wenigste Blöcke
 Sortierung: meiste Blöcke
+Sortiert: habe die Blöcke
 Sortierung: A bis Z
 Alle Arten
 Die Liste konnte nicht geladen werden - prüf deine Internetverbindung.
+{0} - von {1}
 Geschafft! "{0}" ist in Gespeicherte Bauten.
 Download fehlgeschlagen - prüf deine Internetverbindung.
 {0} kostenlose Bauten aus der Minecraft-Community
 Liste wird geladen...
+du hast {0}%  ·  {1} Blöcke
 {0}  ·  {1} Blöcke
 Kein Bau passt.
 Holen
@@ -618,6 +845,20 @@ Klicke auf ein Bauwerk, um es hier zu sehen
 Das Bild konnte nicht geladen werden.
 Bild wird geladen...
 Klicke auf das Bild, um es zu drehen
+Bauten in dieser Welt
+Noch eine Kopie
+Setzt den aktuellen Bau woanders noch einmal, für eine Reihe gleicher Häuser. Der erste bleibt.
+Blöcke pro Tag, Bauzeit, Ziele und jeder fertige Bau.
+Bau dazu
+Wähle einen anderen Bau aus Meine Bauten. Der platzierte bleibt in dieser Welt.
+Platziere erst diesen, dann mach noch eine Kopie
+Noch eine Kopie steht vor dir: beweg sie und platziere sie
+gerade im Bau  {0}%
+Klick einen Bau an, um dort weiterzumachen.
+Deine anderen Bauten
+{0}% fertig  ·  {1} Blöcke weit weg  ({2}, {3}, {4})
+Keine anderen Bauten hier. Lade noch einen, der platzierte bleibt.
+Nimmt ihn aus dieser Welt. In Meine Bauten bleibt er, aber Platz und Fortschritt hier sind weg.
 Kugel
 Glocke
 Funkeln
@@ -637,6 +878,15 @@ hier gehört kein {0} hin - abbauen
 ein {0} ist da, wo {1} hingehört - abbauen
 Zurücksetzen: {0}
 Reparieren: {0}
+Alle Schichten sind fertig
+In Schicht {0} von {1} fehlen noch {2}Blöcke
+Schicht {0} von {1} - wo du stehst
+Eine Schicht
+Bis hier
+3 Schichten
+Seitliche Scheibe
+Vordere Scheibe
+Scheibe {0} von {1}  ·  {2} / {3} = nächste Scheibe
 Alle Schichten werden gezeigt
 Ein Block in Schicht {0} wurde abgebaut - zurück zu Schicht {1}
 Schicht {0} fertig! Jetzt Schicht {1}
@@ -656,17 +906,32 @@ Die Box kann in diese Richtung nicht kleiner werden
 Größer kann eine Kopie nicht sein ({0} pro Seite)
 Verkleinert nach {0}  ·  Box {1} x {2} x {3}  ·  Einfg = speichern, Entf = abbrechen
 Vergrößert nach {0}  ·  Box {1} x {2} x {3}  ·  Einfg = speichern, Entf = abbrechen
+der Text von 1 Schild
+der Text von {0} Schildern
+der Inhalt von 1 Truhe
+der Inhalt von {0} Truhen
+1 Dekoration
+{0} Dekorationen
+Nichts zum Anpassen: Beginne die Box auf einem Block deines Baus
+Dieser Bau ist sehr groß: Prüfe die Box vor dem Speichern
+Angepasst an {0} verbundene Blöcke  ·  Box {1} x {2} x {3}
+Kopierter Bau
 In dieser Box sind keine Blöcke.
 "{0}" ({1} Blöcke, {2} x {3} x {4}) in deinen Gespeicherten Bauten gespeichert.
+Mitkopiert: {0}.
 Der Bau-Code ist in deiner Zwischenablage - füg ihn in die Block Blueprint App ein (Templates > Import code) oder schick ihn jemandem.
-Konnte nicht speichern: {0}
 Starte zuerst eine Kopie: schau deinen Bau an und drück Einfg (oder /buildblueprint copy).
+Lila Boxen zeigen, was im Weg ist
+Boxen aus
 Bauzeit {0} · {1} Blöcke gesetzt · {2} pro Minute
 Vorschau sichtbar.
 Vorschau versteckt.
 Bau entfernt.
-Als .schem-Datei gespeichert: {0}
+Als .{0}-Datei gespeichert: {1}
+Öffne sie mit Litematica (kopiere sie nach .minecraft/schematics).
+Lade sie mit einem Konstruktionsblock (kopiere sie in den Ordner generated/minecraft/structures deiner Welt).
 Öffne sie mit WorldEdit (nach config/worldedit/schematics kopieren), Litematica, Axiom oder einem anderen Schematic-Tool.
+Die .{0}-Datei konnte nicht gespeichert werden: {1}
 Kein Bau geladen. Füg zuerst die Zeilen aus der App ein (siehe /buildblueprint help).
 Teil {0} von {1} erhalten. Füg den Rest weiter ein.
 Teil {0} von {1} erhalten.
@@ -674,6 +939,7 @@ Teil {0} von {1} erhalten.
 Er wird vor dir gezeigt, komplett gebaut. Beweg ihn an seinen Platz, dann drück Entf (oder Bild auf > Platzieren), um Schicht für Schicht zu bauen.
 Tasten: Pfeile bewegen es (Hoch = vor, Runter = zurück), = und - nach oben und unten, Bild ab dreht, Bild auf öffnet das Baumenü. Tasten ändern unter Optionen > Steuerung > Tastenbelegung.
 Der Bau ist platziert (fixiert). Löse ihn zuerst: Bild auf > Lösen, oder /buildblueprint unlock.
+Platziert! {0}  ·  Platz prüfen im Baumenü zeigt sie
 Platziert! {0}
 Schicht {0} von {1} - Pos1/Ende zum Schichtwechsel
 Er bewegt oder dreht sich jetzt nicht mehr
@@ -738,7 +1004,9 @@ die Mitte
 {0} oben
 {0} unten
 genau hier
+Importierter Bau
 Die Datei enthält keine Blöcke.
+Schematic
 Diese Schematic-Datei ist zu groß.
 {0} konnte nicht gelesen werden.
 Dieses Bauwerk ist zu groß für den Speicher, den Minecraft hat. Gib Minecraft im Launcher mehr Arbeitsspeicher (RAM) und versuch es noch einmal.
@@ -754,9 +1022,16 @@ Diese Datei gehört zu WorldEdit oder Litematica. Lösch sie stattdessen in {0}.
 Du hältst {0}
 Du hältst {0} (aus deinem Inventar)
 Du hast kein {0} - schau beim Truhen-Finder (grüne Boxen)
+Build Blueprint: der Bauplan, an dem du hier gebaut hast
+In dieser Welt sind schon {0} Bauten. Entferne zuerst einen (Baumenü > Bauten hier).
+"{0}" konnte nicht zur Seite gelegt werden, darum wurde der andere Bau nicht geladen.
+"{0}" ist noch in dieser Welt: Baumenü > Bauten hier bringt dich zurück.
+Der aktuelle Bau konnte nicht gespeichert werden, darum wurde nichts gewechselt.
+Dieser Bau ließ sich nicht öffnen.
+Du baust jetzt "{0}"{1}
+ - beweg ihn, dann platzier ihn.
 Willkommen zurück! Dein Bau "{0}" ist noch da{1} Bild auf für das Menü.
  (platziert).
- - beweg ihn, dann platzier ihn.
 Der Bau, den du letztes Mal hier hattest, konnte nicht wiederhergestellt werden.
 Logic Survival
 Logic Survival ist schon in deiner Serverliste.
@@ -771,6 +1046,44 @@ Kartenkunst: du stehst auf Karte {0} von {1}
 Benutze hier eine leere Karte
 Mach hier eine Karte und vergrößere sie dann einmal
 Mach hier eine Karte und vergrößere sie dann {0} Mal
+Du hast noch nicht genug dabei, um Schicht {0} fertig zu bauen
+Du hast genug dabei, um den Bau fertig zu bauen
+Du hast genug für Schicht {0} dabei
+Du hast genug für Schicht {0} bis {1} dabei
+Nächste Schichten
+Schicht {0}
+Schicht {0} bis {1}
+1 Block ist im Weg
+{0} Blöcke sind im Weg
+Nichts ist mehr im Weg
+Lade zuerst einen Bau
+Platziere zuerst den Bau ({0}), dann finde ich den nächsten Block
+Der Bau wird noch geprüft: Versuch es gleich nochmal
+Nichts mehr zu setzen: Jeder Block ist fertig
+Nächster Block zum Setzen
+Nächster Block zum Drehen
+Nächster falscher Block
+{0}: {1} · {2}  (noch {3} im ganzen Bau)
+Du hast mit Build Blueprint schon {0} Blöcke gesetzt!
+Tagesziel geschafft: {0} Blöcke!
+Das ist schon Bau Nummer {0}, den du fertig hast!
+Falscher Block: {0}
+Nur noch {0} {1} dabei: Der Bau braucht {2}
+{0}: folge dem Funkeln  ·  am nächsten: {1}
+Letzter Block
+Noch {0} Blöcke
+Nur noch {0} Blöcke: such das Funkeln
+{0} Blöcke genommen: Dein Inventar ist voll
+Hier ist nichts, was der Bau braucht
+{0} Blöcke für deinen Bau genommen
+Löse zuerst den Bau, dann kannst du ihn tragen
+Du trägst den Bau: Schau, wo er hin soll, und klick zum Absetzen
+Abgesetzt. {0} = hier platzieren, oder beweg ihn weiter mit den Pfeiltasten
+{0} weiter weg  ·  
+Am Boden
+{0} höher
+Das Schild wurde für dich beschrieben{0}
+  ·  hinten steht auch Text: Rechtsklick auf die Rückseite
 ist falsch herum
 sollte {0}
 nach oben zeigen
@@ -791,7 +1104,22 @@ an einer Wand sein
 das Scharnier {0} haben
 am Block darüber hängen
 auf dem Block darunter stehen
+auf {0} Ticks stehen (Rechtsklick zum Ändern)
+im Subtraktionsmodus sein (vordere Fackel an)
+im Vergleichsmodus sein (vordere Fackel aus)
+Note {0} spielen (Rechtsklick zum Stimmen)
+umgekehrt sein (Nachtmodus)
+nicht umgekehrt sein (Tagmodus)
 {0} {1} haben
+hellblau
+hellgrau
+Schild: 
+  |  hinten: 
+Hinein kommt: 
+ weitere
+Banner: 
+Scheibe {0} von {1}
+Schicht 1 bis {0}
 Norden
 Süden
 Osten

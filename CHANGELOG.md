@@ -1,3 +1,8 @@
+## 1.37.0
+- **Everything in your language:** all the new screens, messages and settings since 1.15 are translated to Spanish, Portuguese, German, French, Russian and Chinese: over 300 texts.
+- **Pick the language:** Settings > **Language**. Normally it's the same as your game, but now you can choose another one just for this mod.
+- Change style and Move the build show block names the way your game writes them.
+
 ## 1.36.0
 - **Find any setting:** type in the search box at the top of Settings, like "sound" or "chest", and it looks through every page.
 - **Color help:** hard to tell red from green? Settings > Style > **Color help** uses blue and orange instead, in the menus, the corner list and the boxes in the world. **Strong contrast** makes text and panels clearer.

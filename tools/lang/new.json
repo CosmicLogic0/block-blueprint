@@ -1,1 +1,2706 @@
-{}
+{
+"Goes in here": {
+"es": "Va aquí",
+"pt": "Vai aqui",
+"de": "Kommt hier rein",
+"fr": "Va ici",
+"ru": "Сюда кладут",
+"zh": "放在这里"
+},
+"+{0} more": {
+"es": "+{0} más",
+"pt": "+{0} mais",
+"de": "+{0} weitere",
+"fr": "+{0} de plus",
+"ru": "+ещё {0}",
+"zh": "还有 {0} 种"
+},
+"Taking...": {
+"es": "Tomando...",
+"pt": "Pegando...",
+"de": "Nehme...",
+"fr": "En cours...",
+"ru": "Беру...",
+"zh": "拿取中..."
+},
+"Take": {
+"es": "Tomar",
+"pt": "Pegar",
+"de": "Nehmen",
+"fr": "Prendre",
+"ru": "Взять",
+"zh": "拿取"
+},
+"Co-op build": {
+"es": "Construcción en equipo",
+"pt": "Construção em equipe",
+"de": "Gemeinsamer Bau",
+"fr": "Construction à plusieurs",
+"ru": "Совместная постройка",
+"zh": "合作建筑"
+},
+"the co-op screen": {
+"es": "la pantalla de equipo",
+"pt": "a tela de equipe",
+"de": "die Koop-Seite",
+"fr": "l'écran coop",
+"ru": "экран совместной игры",
+"zh": "合作界面"
+},
+"My copied build": {
+"es": "Mi construcción copiada",
+"pt": "Minha construção copiada",
+"de": "Mein kopierter Bau",
+"fr": "Ma construction copiée",
+"ru": "Моя скопированная постройка",
+"zh": "我复制的建筑"
+},
+"Fit to the build": {
+"es": "Ajustar a la obra",
+"pt": "Ajustar à obra",
+"de": "An Bau anpassen",
+"fr": "Ajuster à la construction",
+"ru": "По размеру постройки",
+"zh": "贴合建筑"
+},
+"Makes the box fit the whole build by itself: it follows every block that touches the ones in the box now, and stops at the ground and at plants.": {
+"es": "Ajusta la caja sola a toda la construcción: sigue cada bloque que toca los que ya están en la caja y se detiene en el suelo y en las plantas.",
+"pt": "Ajusta a caixa sozinha à construção inteira: segue cada bloco que encosta nos que já estão na caixa e para no chão e nas plantas.",
+"de": "Passt die Box von selbst an den ganzen Bau an: Sie folgt jedem Block, der einen Block in der Box berührt, und hört am Boden und bei Pflanzen auf.",
+"fr": "Ajuste la boîte toute seule à la construction entière : elle suit chaque bloc qui touche ceux de la boîte et s'arrête au sol et aux plantes.",
+"ru": "Рамка сама подстраивается под всю постройку: идёт по всем блокам, которые касаются блоков в рамке, и останавливается у земли и растений.",
+"zh": "让方框自动贴合整个建筑：它会沿着与框内方块相连的每个方块扩展，遇到地面和植物就停下。"
+},
+"Goes along: {0}": {
+"es": "También se copia: {0}",
+"pt": "Vai junto: {0}",
+"de": "Kommt mit: {0}",
+"fr": "Copié avec : {0}",
+"ru": "Копируется вместе: {0}",
+"zh": "一起复制：{0}"
+},
+"My building": {
+"es": "Mis obras",
+"pt": "Minhas obras",
+"de": "Mein Bauen",
+"fr": "Mes chantiers",
+"ru": "Мои стройки",
+"zh": "我的建造"
+},
+"Days and blocks": {
+"es": "Días y bloques",
+"pt": "Dias e blocos",
+"de": "Tage und Blöcke",
+"fr": "Jours et blocs",
+"ru": "Дни и блоки",
+"zh": "天数和方块"
+},
+"Finished builds": {
+"es": "Terminadas",
+"pt": "Terminadas",
+"de": "Fertige Bauten",
+"fr": "Terminées",
+"ru": "Законченные",
+"zh": "已完成的建筑"
+},
+"How many blocks you want to place in a day. The mod tells you when you get there.": {
+"es": "Cuántos bloques quieres colocar al día. El mod te avisa cuando lo logras.",
+"pt": "Quantos blocos você quer colocar por dia. O mod avisa quando você chegar lá.",
+"de": "Wie viele Blöcke du am Tag setzen willst. Die Mod sagt dir, wenn du es geschafft hast.",
+"fr": "Combien de blocs tu veux poser par jour. Le mod te prévient quand tu y arrives.",
+"ru": "Сколько блоков ты хочешь ставить в день. Мод скажет, когда получится.",
+"zh": "你想每天放置多少方块。达到时模组会告诉你。"
+},
+"Goal per day: off": {
+"es": "Meta diaria: no",
+"pt": "Meta diária: não",
+"de": "Tagesziel: aus",
+"fr": "But du jour : aucun",
+"ru": "Цель на день: нет",
+"zh": "每日目标：关"
+},
+"Goal per day: {0}": {
+"es": "Meta diaria: {0}",
+"pt": "Meta diária: {0}",
+"de": "Tagesziel: {0}",
+"fr": "But du jour : {0}",
+"ru": "Цель на день: {0}",
+"zh": "每日目标：{0}"
+},
+"Jan": {
+"es": "ene",
+"pt": "jan",
+"de": "Jan.",
+"fr": "janv.",
+"ru": "янв.",
+"zh": "1月"
+},
+"Feb": {
+"es": "feb",
+"pt": "fev",
+"de": "Feb.",
+"fr": "févr.",
+"ru": "февр.",
+"zh": "2月"
+},
+"Mar": {
+"es": "mar",
+"pt": "mar",
+"de": "März",
+"fr": "mars",
+"ru": "марта",
+"zh": "3月"
+},
+"Apr": {
+"es": "abr",
+"pt": "abr",
+"de": "Apr.",
+"fr": "avr.",
+"ru": "апр.",
+"zh": "4月"
+},
+"May": {
+"es": "may",
+"pt": "mai",
+"de": "Mai",
+"fr": "mai",
+"ru": "мая",
+"zh": "5月"
+},
+"Jun": {
+"es": "jun",
+"pt": "jun",
+"de": "Juni",
+"fr": "juin",
+"ru": "июня",
+"zh": "6月"
+},
+"Jul": {
+"es": "jul",
+"pt": "jul",
+"de": "Juli",
+"fr": "juil.",
+"ru": "июля",
+"zh": "7月"
+},
+"Aug": {
+"es": "ago",
+"pt": "ago",
+"de": "Aug.",
+"fr": "août",
+"ru": "авг.",
+"zh": "8月"
+},
+"Sep": {
+"es": "sep",
+"pt": "set",
+"de": "Sept.",
+"fr": "sept.",
+"ru": "сент.",
+"zh": "9月"
+},
+"Oct": {
+"es": "oct",
+"pt": "out",
+"de": "Okt.",
+"fr": "oct.",
+"ru": "окт.",
+"zh": "10月"
+},
+"Nov": {
+"es": "nov",
+"pt": "nov",
+"de": "Nov.",
+"fr": "nov.",
+"ru": "нояб.",
+"zh": "11月"
+},
+"Dec": {
+"es": "dic",
+"pt": "dez",
+"de": "Dez.",
+"fr": "déc.",
+"ru": "дек.",
+"zh": "12月"
+},
+"All worlds together. Auto-build doesn't count.": {
+"es": "Todos los mundos juntos. La construcción automática no cuenta.",
+"pt": "Todos os mundos juntos. A construção automática não conta.",
+"de": "Alle Welten zusammen. Auto-Bau zählt nicht.",
+"fr": "Tous les mondes ensemble. La construction auto ne compte pas.",
+"ru": "Все миры вместе. Автостройка не считается.",
+"zh": "所有世界合计。自动建造不计入。"
+},
+"1 build finished": {
+"es": "1 construcción terminada",
+"pt": "1 construção terminada",
+"de": "1 Bau fertig",
+"fr": "1 construction terminée",
+"ru": "Закончена 1 постройка",
+"zh": "已完成 1 个建筑"
+},
+"{0} builds finished": {
+"es": "{0} construcciones terminadas",
+"pt": "{0} construções terminadas",
+"de": "{0} Bauten fertig",
+"fr": "{0} constructions terminées",
+"ru": "Закончено построек: {0}",
+"zh": "已完成 {0} 个建筑"
+},
+"Finish a build and it shows up here.": {
+"es": "Termina una construcción y aparecerá aquí.",
+"pt": "Termine uma construção e ela aparece aqui.",
+"de": "Stell einen Bau fertig, dann steht er hier.",
+"fr": "Termine une construction et elle apparaîtra ici.",
+"ru": "Закончи постройку, и она появится здесь.",
+"zh": "完成一个建筑后会显示在这里。"
+},
+"blocks placed": {
+"es": "bloques colocados",
+"pt": "blocos colocados",
+"de": "Blöcke gesetzt",
+"fr": "blocs posés",
+"ru": "блоков поставлено",
+"zh": "已放置方块"
+},
+"building time": {
+"es": "tiempo construyendo",
+"pt": "tempo construindo",
+"de": "Bauzeit",
+"fr": "temps de construction",
+"ru": "время стройки",
+"zh": "建造时间"
+},
+"builds finished": {
+"es": "obras terminadas",
+"pt": "obras terminadas",
+"de": "Bauten fertig",
+"fr": "terminées",
+"ru": "закончено построек",
+"zh": "已完成建筑"
+},
+"days in a row": {
+"es": "días seguidos",
+"pt": "dias seguidos",
+"de": "Tage am Stück",
+"fr": "jours de suite",
+"ru": "дней подряд",
+"zh": "连续天数"
+},
+"Blocks per day, last 30 days": {
+"es": "Bloques por día, últimos 30 días",
+"pt": "Blocos por dia, últimos 30 dias",
+"de": "Blöcke pro Tag, letzte 30 Tage",
+"fr": "Blocs par jour, 30 derniers jours",
+"ru": "Блоков в день, последние 30 дней",
+"zh": "最近 30 天每天的方块数"
+},
+"today: {0}": {
+"es": "hoy: {0}",
+"pt": "hoje: {0}",
+"de": "heute: {0}",
+"fr": "aujourd'hui : {0}",
+"ru": "сегодня: {0}",
+"zh": "今天：{0}"
+},
+"A million blocks. Wow!": {
+"es": "Un millón de bloques. ¡Guau!",
+"pt": "Um milhão de blocos. Uau!",
+"de": "Eine Million Blöcke. Wow!",
+"fr": "Un million de blocs. Waouh !",
+"ru": "Миллион блоков. Ого!",
+"zh": "一百万个方块，太厉害了！"
+},
+"Next: {0} blocks  ({1} to go)": {
+"es": "Siguiente: {0} bloques  (faltan {1})",
+"pt": "Próximo: {0} blocos  (faltam {1})",
+"de": "Nächstes Ziel: {0} Blöcke  (noch {1})",
+"fr": "Prochain : {0} blocs  (encore {1})",
+"ru": "Дальше: {0} блоков  (осталось {1})",
+"zh": "下一个目标：{0} 个方块（还差 {1}）"
+},
+"Best day: {0} on {1}": {
+"es": "Mejor día: {0} el {1}",
+"pt": "Melhor dia: {0} em {1}",
+"de": "Bester Tag: {0} am {1}",
+"fr": "Meilleur jour : {0} le {1}",
+"ru": "Лучший день: {0}, {1}",
+"zh": "最好的一天：{0}（{1}）"
+},
+"Most used:": {
+"es": "Más usados:",
+"pt": "Mais usados:",
+"de": "Am meisten benutzt:",
+"fr": "Les plus utilisés :",
+"ru": "Чаще всего:",
+"zh": "最常用："
+},
+"Floors": {
+"es": "Pisos",
+"pt": "Andares",
+"de": "Etagen",
+"fr": "Étages",
+"ru": "Этажи",
+"zh": "楼层"
+},
+"Pick a stretch of the build's width.": {
+"es": "Elige una parte del ancho de la construcción.",
+"pt": "Escolha um trecho da largura da construção.",
+"de": "Wähle ein Stück der Breite.",
+"fr": "Choisis une partie de la largeur.",
+"ru": "Выбери часть ширины постройки.",
+"zh": "选择建筑宽度的一段。"
+},
+"Pick layers, from the bottom up.": {
+"es": "Elige capas, de abajo hacia arriba.",
+"pt": "Escolha camadas, de baixo para cima.",
+"de": "Wähle Schichten, von unten nach oben.",
+"fr": "Choisis des couches, de bas en haut.",
+"ru": "Выбери слои, снизу вверх.",
+"zh": "从下往上选择层。"
+},
+"Pick a stretch of the build's depth.": {
+"es": "Elige una parte del fondo de la construcción.",
+"pt": "Escolha um trecho da profundidade da construção.",
+"de": "Wähle ein Stück der Tiefe.",
+"fr": "Choisis une partie de la profondeur.",
+"ru": "Выбери часть глубины постройки.",
+"zh": "选择建筑深度的一段。"
+},
+"Edit build": {
+"es": "Editar construcción",
+"pt": "Editar construção",
+"de": "Bau bearbeiten",
+"fr": "Modifier la construction",
+"ru": "Изменить постройку",
+"zh": "编辑建筑"
+},
+"Back to the build menu.": {
+"es": "Volver al menú de construcción.",
+"pt": "Voltar ao menu da construção.",
+"de": "Zurück zum Baumenü.",
+"fr": "Retour au menu de construction.",
+"ru": "Назад в меню постройки.",
+"zh": "返回建造菜单。"
+},
+"Keep only this part": {
+"es": "Dejar solo esta parte",
+"pt": "Manter só esta parte",
+"de": "Nur diesen Teil behalten",
+"fr": "Garder seulement cette partie",
+"ru": "Оставить только эту часть",
+"zh": "只保留这部分"
+},
+"Everything else goes.": {
+"es": "Todo lo demás se quita.",
+"pt": "Todo o resto sai.",
+"de": "Alles andere kommt weg.",
+"fr": "Tout le reste s'en va.",
+"ru": "Всё остальное убирается.",
+"zh": "其余的都去掉。"
+},
+"Kept only that part": {
+"es": "Solo quedó esa parte",
+"pt": "Ficou só essa parte",
+"de": "Nur dieser Teil ist noch da",
+"fr": "Il ne reste que cette partie",
+"ru": "Осталась только эта часть",
+"zh": "只保留了这部分"
+},
+"Take this part out": {
+"es": "Quitar esta parte",
+"pt": "Tirar esta parte",
+"de": "Diesen Teil entfernen",
+"fr": "Enlever cette partie",
+"ru": "Убрать эту часть",
+"zh": "去掉这部分"
+},
+"The rest moves together to close the gap.": {
+"es": "El resto se junta para cerrar el hueco.",
+"pt": "O resto se junta para fechar o espaço.",
+"de": "Der Rest rückt zusammen und schließt die Lücke.",
+"fr": "Le reste se rapproche pour fermer le trou.",
+"ru": "Остальное сдвинется и закроет промежуток.",
+"zh": "剩下的会合拢，填上空缺。"
+},
+"Took that part out": {
+"es": "Se quitó esa parte",
+"pt": "Essa parte saiu",
+"de": "Dieser Teil ist weg",
+"fr": "Cette partie est enlevée",
+"ru": "Эта часть убрана",
+"zh": "已去掉这部分"
+},
+"Repeat it once": {
+"es": "Repetir una vez",
+"pt": "Repetir uma vez",
+"de": "Einmal wiederholen",
+"fr": "Répéter une fois",
+"ru": "Повторить один раз",
+"zh": "重复一次"
+},
+"Repeat it {0} times": {
+"es": "Repetir {0} veces",
+"pt": "Repetir {0} vezes",
+"de": "{0}-mal wiederholen",
+"fr": "Répéter {0} fois",
+"ru": "Повторить: {0} раз",
+"zh": "重复 {0} 次"
+},
+"Puts the same part in again right after itself: one more floor, or a longer hall.": {
+"es": "Pone la misma parte otra vez justo a continuación: un piso más o un salón más largo.",
+"pt": "Coloca a mesma parte de novo logo depois dela: mais um andar ou um salão mais longo.",
+"de": "Setzt denselben Teil direkt dahinter noch einmal ein: ein Stockwerk mehr oder eine längere Halle.",
+"fr": "Remet la même partie juste après : un étage de plus ou une salle plus longue.",
+"ru": "Ставит ту же часть ещё раз сразу за ней: ещё один этаж или зал подлиннее.",
+"zh": "在它后面再放一遍同样的部分：多一层楼，或更长的大厅。"
+},
+"Repeated that part": {
+"es": "Se repitió esa parte",
+"pt": "Essa parte foi repetida",
+"de": "Teil wiederholt",
+"fr": "Partie répétée",
+"ru": "Часть повторена",
+"zh": "已重复这部分"
+},
+"One time less": {
+"es": "Una vez menos",
+"pt": "Uma vez a menos",
+"de": "Einmal weniger",
+"fr": "Une fois de moins",
+"ru": "На раз меньше",
+"zh": "少一次"
+},
+"One time more": {
+"es": "Una vez más",
+"pt": "Uma vez a mais",
+"de": "Einmal mehr",
+"fr": "Une fois de plus",
+"ru": "На раз больше",
+"zh": "多一次"
+},
+"Undo": {
+"es": "Deshacer",
+"pt": "Desfazer",
+"de": "Rückgängig",
+"fr": "Annuler",
+"ru": "Отменить",
+"zh": "撤销"
+},
+"Takes the last change back (Ctrl+Z).": {
+"es": "Deshace el último cambio (Ctrl+Z).",
+"pt": "Desfaz a última mudança (Ctrl+Z).",
+"de": "Nimmt die letzte Änderung zurück (Strg+Z).",
+"fr": "Annule le dernier changement (Ctrl+Z).",
+"ru": "Отменяет последнее изменение (Ctrl+Z).",
+"zh": "撤销上一次更改（Ctrl+Z）。"
+},
+"Undone.": {
+"es": "Deshecho.",
+"pt": "Desfeito.",
+"de": "Rückgängig gemacht.",
+"fr": "Annulé.",
+"ru": "Отменено.",
+"zh": "已撤销。"
+},
+"Save as new build": {
+"es": "Guardar como nueva",
+"pt": "Salvar como nova",
+"de": "Als neuen Bau speichern",
+"fr": "Enregistrer à part",
+"ru": "Сохранить как новую",
+"zh": "另存为新建筑"
+},
+"Puts the build as it is now in Saved builds, under a new name.": {
+"es": "Pone la construcción como está ahora en Guardadas, con otro nombre.",
+"pt": "Coloca a construção como está agora em Salvas, com outro nome.",
+"de": "Legt den Bau, wie er jetzt ist, unter neuem Namen in Meine Bauten ab.",
+"fr": "Met la construction telle qu'elle est dans Sauvegardes, sous un autre nom.",
+"ru": "Кладёт постройку, какая она сейчас, в Сохранённые под новым именем.",
+"zh": "把现在的建筑用新名字放进已保存的建筑。"
+},
+"Move where the part starts.": {
+"es": "Mueve el inicio de la parte.",
+"pt": "Move o começo da parte.",
+"de": "Verschiebt den Anfang des Teils.",
+"fr": "Déplace le début de la partie.",
+"ru": "Сдвигает начало части.",
+"zh": "移动这部分的起点。"
+},
+"Move where the part ends.": {
+"es": "Mueve el final de la parte.",
+"pt": "Move o fim da parte.",
+"de": "Verschiebt das Ende des Teils.",
+"fr": "Déplace la fin de la partie.",
+"ru": "Сдвигает конец части.",
+"zh": "移动这部分的终点。"
+},
+"Nothing would be left.": {
+"es": "No quedaría nada.",
+"pt": "Não sobraria nada.",
+"de": "Dann wäre nichts mehr übrig.",
+"fr": "Il ne resterait rien.",
+"ru": "Ничего бы не осталось.",
+"zh": "这样就什么都不剩了。"
+},
+"That would get too big.": {
+"es": "Sería demasiado grande.",
+"pt": "Ficaria grande demais.",
+"de": "Das würde zu groß.",
+"fr": "Ce serait trop grand.",
+"ru": "Получится слишком большая.",
+"zh": "那样会太大。"
+},
+"{0}: now {1} x {2} x {3}.": {
+"es": "{0}: ahora {1} x {2} x {3}.",
+"pt": "{0}: agora {1} x {2} x {3}.",
+"de": "{0}: jetzt {1} x {2} x {3}.",
+"fr": "{0} : maintenant {1} x {2} x {3}.",
+"ru": "{0}: теперь {1} x {2} x {3}.",
+"zh": "{0}：现在是 {1} x {2} x {3}。"
+},
+"{0} (edited)": {
+"es": "{0} (editada)",
+"pt": "{0} (editada)",
+"de": "{0} (bearbeitet)",
+"fr": "{0} (modifiée)",
+"ru": "{0} (изменена)",
+"zh": "{0}（已编辑）"
+},
+"Saved as \"{0}\".": {
+"es": "Guardada como \"{0}\".",
+"pt": "Salva como \"{0}\".",
+"de": "Gespeichert als \"{0}\".",
+"fr": "Enregistrée sous \"{0}\".",
+"ru": "Сохранено как \"{0}\".",
+"zh": "已保存为\"{0}\"。"
+},
+"The part (1 to {0}):": {
+"es": "La parte (1 a {0}):",
+"pt": "A parte (1 a {0}):",
+"de": "Der Teil (1 bis {0}):",
+"fr": "La partie (1 à {0}) :",
+"ru": "Часть (от 1 до {0}):",
+"zh": "这部分（1 到 {0}）："
+},
+"From: layer {0}": {
+"es": "Desde: capa {0}",
+"pt": "De: camada {0}",
+"de": "Von: Schicht {0}",
+"fr": "De : couche {0}",
+"ru": "С: слой {0}",
+"zh": "从：第 {0} 层"
+},
+"From: slice {0}": {
+"es": "Desde: corte {0}",
+"pt": "De: fatia {0}",
+"de": "Von: Scheibe {0}",
+"fr": "De : tranche {0}",
+"ru": "С: срез {0}",
+"zh": "从：第 {0} 片"
+},
+"To: layer {0}": {
+"es": "Hasta: capa {0}",
+"pt": "Até: camada {0}",
+"de": "Bis: Schicht {0}",
+"fr": "À : couche {0}",
+"ru": "По: слой {0}",
+"zh": "到：第 {0} 层"
+},
+"To: slice {0}": {
+"es": "Hasta: corte {0}",
+"pt": "Até: fatia {0}",
+"de": "Bis: Scheibe {0}",
+"fr": "À : tranche {0}",
+"ru": "По: срез {0}",
+"zh": "到：第 {0} 片"
+},
+"The picked part is in color  ·  click the picture to turn it": {
+"es": "La parte elegida está en color  ·  haz clic en la imagen para girarla",
+"pt": "A parte escolhida está colorida  ·  clique na imagem para girar",
+"de": "Der gewählte Teil ist farbig  ·  klick aufs Bild, um es zu drehen",
+"fr": "La partie choisie est en couleur  ·  clique sur l'image pour la tourner",
+"ru": "Выбранная часть цветная  ·  нажми на картинку, чтобы повернуть",
+"zh": "选中的部分显示颜色  ·  点击图片可旋转"
+},
+"Saved builds > Get free builds has hundreds of free builds from the Minecraft community.": {
+"es": "Guardadas > Construcciones gratis tiene cientos de construcciones gratis de la comunidad de Minecraft.",
+"pt": "Salvas > Construções grátis tem centenas de construções grátis da comunidade de Minecraft.",
+"de": "Meine Bauten > Kostenlose Bauten hat Hunderte kostenlose Bauten aus der Minecraft-Community.",
+"fr": "Sauvegardes > Constructions gratuites a des centaines de constructions gratuites de la communauté Minecraft.",
+"ru": "В Сохранённые > Бесплатные постройки есть сотни бесплатных построек от сообщества Minecraft.",
+"zh": "已保存的建筑 > 免费建筑 里有数百个来自 Minecraft 社区的免费建筑。"
+},
+"Shift + Home": {
+"es": "Shift + Inicio",
+"pt": "Shift + Home",
+"de": "Umschalt + Pos1",
+"fr": "Maj + Origine",
+"ru": "Shift + Home",
+"zh": "Shift + Home"
+},
+"go to the lowest layer with blocks missing": {
+"es": "ir a la capa más baja donde faltan bloques",
+"pt": "ir para a camada mais baixa com blocos faltando",
+"de": "zur untersten Schicht, in der noch Blöcke fehlen",
+"fr": "aller à la couche la plus basse où il manque des blocs",
+"ru": "к самому нижнему слою, где не хватает блоков",
+"zh": "前往还缺方块的最低一层"
+},
+"go to the layer you're standing on": {
+"es": "ir a la capa en la que estás",
+"pt": "ir para a camada em que você está",
+"de": "zur Schicht, auf der du stehst",
+"fr": "aller à la couche où tu te tiens",
+"ru": "к слою, на котором ты стоишь",
+"zh": "前往你所站的那一层"
+},
+"find the next block to place": {
+"es": "buscar el siguiente bloque que colocar",
+"pt": "achar o próximo bloco para colocar",
+"de": "den nächsten Block zum Setzen finden",
+"fr": "trouver le prochain bloc à poser",
+"ru": "найти следующий блок",
+"zh": "找到下一个要放的方块"
+},
+"hide or show the ghost blocks": {
+"es": "ocultar o mostrar los bloques fantasma",
+"pt": "esconder ou mostrar os blocos fantasma",
+"de": "Geisterblöcke zeigen oder verstecken",
+"fr": "cacher ou montrer les blocs fantômes",
+"ru": "показать или спрятать блоки-призраки",
+"zh": "显示或隐藏幽灵方块"
+},
+"hide or show the corner list": {
+"es": "ocultar o mostrar la lista de la esquina",
+"pt": "esconder ou mostrar a lista do canto",
+"de": "Eckliste zeigen oder verstecken",
+"fr": "cacher ou montrer la liste du coin",
+"ru": "показать или спрятать список в углу",
+"zh": "显示或隐藏角落列表"
+},
+"Ctrl + Z": {
+"es": "Ctrl + Z",
+"pt": "Ctrl + Z",
+"de": "Strg + Z",
+"fr": "Ctrl + Z",
+"ru": "Ctrl + Z",
+"zh": "Ctrl + Z"
+},
+"undo a move or turn": {
+"es": "deshacer un movimiento o giro",
+"pt": "desfazer um movimento ou giro",
+"de": "Bewegung oder Drehung zurücknehmen",
+"fr": "annuler un déplacement ou une rotation",
+"ru": "отменить сдвиг или поворот",
+"zh": "撤销移动或旋转"
+},
+"Ctrl + Y": {
+"es": "Ctrl + Y",
+"pt": "Ctrl + Y",
+"de": "Strg + Y",
+"fr": "Ctrl + Y",
+"ru": "Ctrl + Y",
+"zh": "Ctrl + Y"
+},
+"redo it": {
+"es": "rehacerlo",
+"pt": "refazer",
+"de": "wiederherstellen",
+"fr": "le refaire",
+"ru": "вернуть",
+"zh": "重做"
+},
+"{0} needs:": {
+"es": "{0} necesita:",
+"pt": "{0} precisa de:",
+"de": "{0} braucht:",
+"fr": "{0} a besoin de :",
+"ru": "{0}, нужно:",
+"zh": "{0} 需要："
+},
+"Move the list": {
+"es": "Mover la lista",
+"pt": "Mover a lista",
+"de": "Liste verschieben",
+"fr": "Déplacer la liste",
+"ru": "Передвинуть список",
+"zh": "移动列表"
+},
+"Back to the corner": {
+"es": "Volver a la esquina",
+"pt": "Voltar ao canto",
+"de": "Zurück in die Ecke",
+"fr": "Retour dans le coin",
+"ru": "Назад в угол",
+"zh": "回到角落"
+},
+"Corner list": {
+"es": "Lista de la esquina",
+"pt": "Lista do canto",
+"de": "Eckliste",
+"fr": "Liste du coin",
+"ru": "Список в углу",
+"zh": "角落列表"
+},
+"Drag the box to where you want the list": {
+"es": "Arrastra la caja a donde quieras la lista",
+"pt": "Arraste a caixa para onde quer a lista",
+"de": "Zieh die Box dorthin, wo die Liste sein soll",
+"fr": "Fais glisser la boîte là où tu veux la liste",
+"ru": "Перетащи рамку туда, где нужен список",
+"zh": "把方框拖到你想放列表的位置"
+},
+"Missing first": {
+"es": "Faltantes primero",
+"pt": "Faltando primeiro",
+"de": "Fehlende zuerst",
+"fr": "Manquants d'abord",
+"ru": "Сначала нехватка",
+"zh": "缺少的在前"
+},
+"A to Z": {
+"es": "De la A a la Z",
+"pt": "De A a Z",
+"de": "A bis Z",
+"fr": "De A à Z",
+"ru": "От А до Я",
+"zh": "A 到 Z"
+},
+"Most first": {
+"es": "Más primero",
+"pt": "Mais primeiro",
+"de": "Meiste zuerst",
+"fr": "Plus grand nombre",
+"ru": "Сначала много",
+"zh": "最多的在前"
+},
+"Grab": {
+"es": "Agarrar",
+"pt": "Pegar",
+"de": "Greifen",
+"fr": "Attraper",
+"ru": "Взять в руки",
+"zh": "抓取"
+},
+"Carry the build: it follows the spot you look at. Click to set it down.": {
+"es": "Lleva la construcción: sigue el lugar que miras. Haz clic para dejarla.",
+"pt": "Carregue a construção: ela segue o ponto para onde você olha. Clique para soltar.",
+"de": "Trag den Bau: Er folgt der Stelle, die du ansiehst. Klick, um ihn abzusetzen.",
+"fr": "Porte la construction : elle suit l'endroit que tu regardes. Clique pour la poser.",
+"ru": "Неси постройку: она следует за точкой, куда ты смотришь. Нажми, чтобы поставить.",
+"zh": "拿着建筑走：它会跟随你看的位置。点击放下。"
+},
+"Move to": {
+"es": "Mover a",
+"pt": "Mover",
+"de": "Bewegen",
+"fr": "Aller à",
+"ru": "Сдвинуть",
+"zh": "移动到"
+},
+"Type the exact X, Y and Z to put the build at.": {
+"es": "Escribe la X, Y y Z exactas para poner la construcción.",
+"pt": "Digite o X, Y e Z exatos para pôr a construção.",
+"de": "Gib das genaue X, Y und Z für den Bau ein.",
+"fr": "Tape le X, Y et Z exacts pour placer la construction.",
+"ru": "Введи точные X, Y и Z для постройки.",
+"zh": "输入建筑的准确 X、Y、Z。"
+},
+"Edit": {
+"es": "Editar",
+"pt": "Editar",
+"de": "Bearbeiten",
+"fr": "Modifier",
+"ru": "Изменить",
+"zh": "编辑"
+},
+"Cut parts off the build or repeat them: one more floor, a longer hall, or just the roof.": {
+"es": "Corta partes de la construcción o repítelas: un piso más, un salón más largo o solo el techo.",
+"pt": "Corte partes da construção ou repita: mais um andar, um salão mais longo ou só o telhado.",
+"de": "Schneide Teile vom Bau ab oder wiederhole sie: ein Stockwerk mehr, eine längere Halle oder nur das Dach.",
+"fr": "Coupe des parties de la construction ou répète-les : un étage de plus, une salle plus longue ou juste le toit.",
+"ru": "Отрезай части постройки или повторяй их: ещё этаж, зал подлиннее или только крыша.",
+"zh": "切掉或重复建筑的一部分：多一层楼、更长的大厅，或只留屋顶。"
+},
+"How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.": {
+"es": "Cómo se muestra la construcción. Haz clic para cambiar: una capa, todo hasta ella, 3 capas a la vez, o cortes desde el lado o el frente (ideal para paredes). Inicio y Fin van a la siguiente capa o corte.",
+"pt": "Como a construção aparece. Clique para mudar: uma camada, tudo até ela, 3 camadas de uma vez, ou fatias do lado ou da frente (bom para paredes). Home e End vão para a próxima camada ou fatia.",
+"de": "Wie der Bau gezeigt wird. Klick zum Wechseln: eine Schicht, alles bis dorthin, 3 Schichten auf einmal oder Scheiben von der Seite oder von vorne (gut für Wände). Pos1 und Ende gehen zur nächsten Schicht oder Scheibe.",
+"fr": "Comment la construction s'affiche. Clique pour changer : une couche, tout jusqu'à elle, 3 couches à la fois, ou des tranches de côté ou de face (pratique pour les murs). Origine et Fin vont à la couche ou tranche suivante.",
+"ru": "Как показана постройка. Нажимай, чтобы сменить: один слой, всё до него, 3 слоя сразу или срезы сбоку и спереди (удобно для стен). Home и End переходят к следующему слою или срезу.",
+"zh": "建筑的显示方式。点击切换：一层、到这一层为止、同时 3 层，或从侧面、正面切片（适合墙壁）。Home 和 End 切换到下一层或下一片。"
+},
+"Space check": {
+"es": "Ver espacio",
+"pt": "Ver espaço",
+"de": "Platz prüfen",
+"fr": "Vérifier la place",
+"ru": "Проверить место",
+"zh": "检查空间"
+},
+"Is there room for the build here? Shows what you have to dig away and where the bottom hangs in the air.": {
+"es": "¿Cabe la construcción aquí? Muestra lo que tienes que excavar y dónde la base queda en el aire.",
+"pt": "A construção cabe aqui? Mostra o que você precisa cavar e onde a base fica no ar.",
+"de": "Ist hier Platz für den Bau? Zeigt, was du abbauen musst und wo der Boden in der Luft hängt.",
+"fr": "Y a-t-il la place ici ? Montre ce qu'il faut creuser et où la base reste en l'air.",
+"ru": "Поместится ли постройка? Показывает, что нужно выкопать и где низ висит в воздухе.",
+"zh": "这里放得下吗？显示需要挖掉什么，以及底部哪里悬空。"
+},
+"Change style": {
+"es": "Cambiar estilo",
+"pt": "Mudar estilo",
+"de": "Stil ändern",
+"fr": "Changer le style",
+"ru": "Сменить стиль",
+"zh": "更换风格"
+},
+"Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.": {
+"es": "Usa otra madera, piedra o color en toda la construcción: tablones, escaleras, puertas y lo demás cambian juntos.",
+"pt": "Use outra madeira, pedra ou cor na construção toda: tábuas, escadas, portas e o resto mudam juntos.",
+"de": "Nimm für den ganzen Bau anderes Holz, anderen Stein oder eine andere Farbe: Bretter, Treppen, Türen und der Rest wechseln zusammen.",
+"fr": "Utilise un autre bois, une autre pierre ou couleur pour toute la construction : planches, escaliers, portes et le reste changent ensemble.",
+"ru": "Другое дерево, камень или цвет для всей постройки: доски, ступеньки, двери и остальное меняются вместе.",
+"zh": "整个建筑换一种木头、石头或颜色：木板、楼梯、门等会一起更换。"
+},
+"Builds here": {
+"es": "Obras aquí",
+"pt": "Obras aqui",
+"de": "Bauten hier",
+"fr": "Dans ce monde",
+"ru": "Постройки здесь",
+"zh": "这里的建筑"
+},
+"The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.": {
+"es": "Las construcciones que tienes en este mundo. Cambia entre ellas (cada una guarda su lugar y progreso) o pon otra copia.",
+"pt": "As construções que você tem neste mundo. Troque entre elas (cada uma guarda seu lugar e progresso) ou coloque outra cópia.",
+"de": "Deine Bauten in dieser Welt. Wechsle zwischen ihnen (jeder behält Platz und Fortschritt) oder setz noch eine Kopie.",
+"fr": "Tes constructions dans ce monde. Passe de l'une à l'autre (chacune garde sa place et sa progression) ou pose une autre copie.",
+"ru": "Твои постройки в этом мире. Переключайся между ними (место и прогресс сохраняются) или поставь ещё одну копию.",
+"zh": "你在这个世界的建筑。可以切换（各自保留位置和进度），或再放一份。"
+},
+"Search blocks...": {
+"es": "Buscar bloques...",
+"pt": "Buscar blocos...",
+"de": "Blöcke suchen...",
+"fr": "Chercher des blocs...",
+"ru": "Искать блоки...",
+"zh": "搜索方块..."
+},
+"How the block list is sorted.": {
+"es": "Cómo se ordena la lista de bloques.",
+"pt": "Como a lista de blocos é ordenada.",
+"de": "Wie die Blockliste sortiert ist.",
+"fr": "Comment la liste des blocs est triée.",
+"ru": "Как отсортирован список блоков.",
+"zh": "方块列表的排序方式。"
+},
+"layer {0}": {
+"es": "capa {0}",
+"pt": "camada {0}",
+"de": "Schicht {0}",
+"fr": "couche {0}",
+"ru": "слой {0}",
+"zh": "第 {0} 层"
+},
+"Raw materials to gather:": {
+"es": "Materias primas por reunir:",
+"pt": "Matérias-primas para juntar:",
+"de": "Rohstoffe zum Sammeln:",
+"fr": "Matières premières à réunir :",
+"ru": "Сырьё, которое нужно собрать:",
+"zh": "需要收集的原材料："
+},
+"Still to place (have / need):": {
+"es": "Falta colocar (tienes / necesitas):",
+"pt": "Falta colocar (tem / precisa):",
+"de": "Noch zu setzen (hast du / brauchst du):",
+"fr": "Reste à poser (tu as / il faut) :",
+"ru": "Осталось поставить (есть / нужно):",
+"zh": "还要放置（已有 / 需要）："
+},
+" of {0}": {
+"es": " de {0}",
+"pt": " de {0}",
+"de": " von {0}",
+"fr": " sur {0}",
+"ru": " из {0}",
+"zh": " / {0}"
+},
+"No block matches your search.": {
+"es": "Ningún bloque coincide con tu búsqueda.",
+"pt": "Nenhum bloco combina com sua busca.",
+"de": "Kein Block passt zu deiner Suche.",
+"fr": "Aucun bloc ne correspond à ta recherche.",
+"ru": "Такого блока не нашлось.",
+"zh": "没有匹配的方块。"
+},
+"Move it": {
+"es": "Mover",
+"pt": "Mover",
+"de": "Bewegen",
+"fr": "Déplacer",
+"ru": "Переместить",
+"zh": "移动"
+},
+"Type whole numbers, like -120": {
+"es": "Escribe números enteros, como -120",
+"pt": "Digite números inteiros, como -120",
+"de": "Gib ganze Zahlen ein, zum Beispiel -120",
+"fr": "Tape des nombres entiers, comme -120",
+"ru": "Введи целые числа, например -120",
+"zh": "请输入整数，例如 -120"
+},
+"That's outside the world": {
+"es": "Eso está fuera del mundo",
+"pt": "Isso fica fora do mundo",
+"de": "Das liegt außerhalb der Welt",
+"fr": "C'est en dehors du monde",
+"ru": "Это за пределами мира",
+"zh": "那在世界之外"
+},
+"Moved to {0}, {1}, {2}": {
+"es": "Movida a {0}, {1}, {2}",
+"pt": "Movida para {0}, {1}, {2}",
+"de": "Bewegt nach {0}, {1}, {2}",
+"fr": "Déplacée en {0}, {1}, {2}",
+"ru": "Перемещено в {0}, {1}, {2}",
+"zh": "已移动到 {0}, {1}, {2}"
+},
+"Move the build to": {
+"es": "Mover la construcción a",
+"pt": "Mover a construção para",
+"de": "Bau bewegen zu",
+"fr": "Déplacer la construction en",
+"ru": "Переместить постройку в",
+"zh": "把建筑移动到"
+},
+"The corner with the lowest X, Y and Z goes here.": {
+"es": "Aquí va la esquina con la X, Y y Z más bajas.",
+"pt": "Aqui vai o canto com o X, Y e Z mais baixos.",
+"de": "Hier kommt die Ecke mit dem kleinsten X, Y und Z hin.",
+"fr": "Le coin avec les plus petits X, Y et Z va ici.",
+"ru": "Сюда встанет угол с наименьшими X, Y и Z.",
+"zh": "X、Y、Z 最小的那个角放在这里。"
+},
+"You are at {0}, {1}, {2}": {
+"es": "Estás en {0}, {1}, {2}",
+"pt": "Você está em {0}, {1}, {2}",
+"de": "Du bist bei {0}, {1}, {2}",
+"fr": "Tu es en {0}, {1}, {2}",
+"ru": "Ты в точке {0}, {1}, {2}",
+"zh": "你在 {0}, {1}, {2}"
+},
+"You have {0}% of the blocks (carried or in chests nearby)": {
+"es": "Tienes el {0}% de los bloques (contigo o en cofres cercanos)",
+"pt": "Você tem {0}% dos blocos (com você ou em baús próximos)",
+"de": "Du hast {0}% der Blöcke (dabei oder in Truhen in der Nähe)",
+"fr": "Tu as {0} % des blocs (sur toi ou dans des coffres proches)",
+"ru": "У тебя {0}% блоков (с собой или в сундуках рядом)",
+"zh": "你已有 {0}% 的方块（身上或附近箱子里）"
+},
+"The blocks this build takes": {
+"es": "Los bloques que lleva esta construcción",
+"pt": "Os blocos que esta construção leva",
+"de": "Die Blöcke für diesen Bau",
+"fr": "Les blocs de cette construction",
+"ru": "Блоки для этой постройки",
+"zh": "这个建筑用到的方块"
+},
+"{0} kinds": {
+"es": "{0} tipos",
+"pt": "{0} tipos",
+"de": "{0} Sorten",
+"fr": "{0} sortes",
+"ru": "видов: {0}",
+"zh": "{0} 种"
+},
+"Sort the list: newest first, by name (A-Z) or by kind. Starred builds always come first.": {
+"es": "Ordena la lista: las más nuevas, por nombre (A-Z) o por tipo. Las que tienen estrella van siempre primero.",
+"pt": "Ordena a lista: mais novas, por nome (A-Z) ou por tipo. As com estrela vêm sempre primeiro.",
+"de": "Sortiert die Liste: neueste, nach Name (A-Z) oder nach Art. Bauten mit Stern stehen immer oben.",
+"fr": "Trie la liste : les plus récentes, par nom (A-Z) ou par type. Celles avec une étoile sont toujours en premier.",
+"ru": "Сортировка: сначала новые, по имени (А-Я) или по типу. Постройки со звездой всегда сверху.",
+"zh": "列表排序：最新在前、按名称（A-Z）或按类型。加星的总在最前。"
+},
+"Hundreds of free builds from the Minecraft community: houses, towers, ships, castles... Download one and it's in your Saved builds.": {
+"es": "Cientos de construcciones gratis de la comunidad de Minecraft: casas, torres, barcos, castillos... Descarga una y estará en Guardadas.",
+"pt": "Centenas de construções grátis da comunidade de Minecraft: casas, torres, navios, castelos... Baixe uma e ela fica em Salvas.",
+"de": "Hunderte kostenlose Bauten aus der Minecraft-Community: Häuser, Türme, Schiffe, Burgen... Lade einen herunter, dann ist er in Meine Bauten.",
+"fr": "Des centaines de constructions gratuites de la communauté Minecraft : maisons, tours, navires, châteaux... Télécharge-en une et elle est dans Sauvegardes.",
+"ru": "Сотни бесплатных построек от сообщества Minecraft: дома, башни, корабли, замки... Скачай любую, и она появится в Сохранённых.",
+"zh": "来自 Minecraft 社区的数百个免费建筑：房屋、塔楼、船只、城堡……下载后就在已保存的建筑里。"
+},
+"Star this build: starred builds stay at the top of the list.": {
+"es": "Ponle estrella: las que tienen estrella quedan arriba en la lista.",
+"pt": "Dê uma estrela: as com estrela ficam no topo da lista.",
+"de": "Gib dem Bau einen Stern: Bauten mit Stern bleiben oben in der Liste.",
+"fr": "Mets une étoile : les constructions avec étoile restent en haut de la liste.",
+"ru": "Поставь звезду: постройки со звездой всегда сверху списка.",
+"zh": "加星标：加星的建筑一直在列表顶部。"
+},
+"The blocks this build needs and how many you already have, before you load it.": {
+"es": "Los bloques que necesita esta construcción y cuántos tienes ya, antes de cargarla.",
+"pt": "Os blocos que esta construção precisa e quantos você já tem, antes de carregar.",
+"de": "Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn lädst.",
+"fr": "Les blocs qu'il faut et combien tu en as déjà, avant de la charger.",
+"ru": "Какие блоки нужны и сколько у тебя уже есть, ещё до загрузки.",
+"zh": "加载前先看看这个建筑需要的方块和你已有多少。"
+},
+"Folder": {
+"es": "Carpeta",
+"pt": "Pasta",
+"de": "Ordner",
+"fr": "Dossier",
+"ru": "Папка",
+"zh": "文件夹"
+},
+"Put .schem, .litematic or .nbt files in this folder and they show up here.": {
+"es": "Pon archivos .schem, .litematic o .nbt en esta carpeta y aparecerán aquí.",
+"pt": "Coloque arquivos .schem, .litematic ou .nbt nesta pasta e eles aparecem aqui.",
+"de": "Leg .schem-, .litematic- oder .nbt-Dateien in diesen Ordner, dann stehen sie hier.",
+"fr": "Mets des fichiers .schem, .litematic ou .nbt dans ce dossier et ils apparaissent ici.",
+"ru": "Положи файлы .schem, .litematic или .nbt в эту папку, и они появятся здесь.",
+"zh": "把 .schem、.litematic 或 .nbt 文件放进这个文件夹，就会显示在这里。"
+},
+"Couldn't open it. The folder is {0}": {
+"es": "No se pudo abrir. La carpeta es {0}",
+"pt": "Não deu para abrir. A pasta é {0}",
+"de": "Ging nicht auf. Der Ordner ist {0}",
+"fr": "Impossible de l'ouvrir. Le dossier est {0}",
+"ru": "Не удалось открыть. Папка: {0}",
+"zh": "无法打开。文件夹是 {0}"
+},
+"Open the folder with your builds. Schematic files you put there (.schem, .litematic, .nbt) show up in this list.": {
+"es": "Abre la carpeta de tus construcciones. Los archivos que pongas ahí (.schem, .litematic, .nbt) aparecen en esta lista.",
+"pt": "Abre a pasta das suas construções. Os arquivos que você puser lá (.schem, .litematic, .nbt) aparecem nesta lista.",
+"de": "Öffnet den Ordner mit deinen Bauten. Dateien, die du dort ablegst (.schem, .litematic, .nbt), stehen in dieser Liste.",
+"fr": "Ouvre le dossier de tes constructions. Les fichiers que tu y mets (.schem, .litematic, .nbt) apparaissent dans cette liste.",
+"ru": "Открывает папку с твоими постройками. Файлы, которые ты туда положишь (.schem, .litematic, .nbt), появятся в этом списке.",
+"zh": "打开存放建筑的文件夹。你放进去的文件（.schem、.litematic、.nbt）会显示在这个列表里。"
+},
+"Save this build as a file (BlockBlueprint/schematics in your user folder): .schem for WorldEdit, .litematic for Litematica, .nbt for structure blocks. The small button next to it picks which.": {
+"es": "Guarda esta construcción como archivo (BlockBlueprint/schematics en tu carpeta de usuario): .schem para WorldEdit, .litematic para Litematica, .nbt para bloques de estructura. El botón pequeño de al lado elige cuál.",
+"pt": "Salva esta construção como arquivo (BlockBlueprint/schematics na sua pasta de usuário): .schem para WorldEdit, .litematic para Litematica, .nbt para blocos de estrutura. O botãozinho ao lado escolhe qual.",
+"de": "Speichert den Bau als Datei (BlockBlueprint/schematics in deinem Benutzerordner): .schem für WorldEdit, .litematic für Litematica, .nbt für Konstruktionsblöcke. Der kleine Knopf daneben wählt aus.",
+"fr": "Enregistre la construction en fichier (BlockBlueprint/schematics dans ton dossier utilisateur) : .schem pour WorldEdit, .litematic pour Litematica, .nbt pour les blocs de structure. Le petit bouton à côté choisit lequel.",
+"ru": "Сохраняет постройку в файл (BlockBlueprint/schematics в папке пользователя): .schem для WorldEdit, .litematic для Litematica, .nbt для структурных блоков. Маленькая кнопка рядом выбирает тип.",
+"zh": "把建筑保存为文件（用户文件夹里的 BlockBlueprint/schematics）：.schem 用于 WorldEdit，.litematic 用于 Litematica，.nbt 用于结构方块。旁边的小按钮选择类型。"
+},
+"Switch the file type: .schem, .litematic or .nbt": {
+"es": "Cambia el tipo de archivo: .schem, .litematic o .nbt",
+"pt": "Troca o tipo de arquivo: .schem, .litematic ou .nbt",
+"de": "Dateityp wechseln: .schem, .litematic oder .nbt",
+"fr": "Change le type de fichier : .schem, .litematic ou .nbt",
+"ru": "Сменить тип файла: .schem, .litematic или .nbt",
+"zh": "切换文件类型：.schem、.litematic 或 .nbt"
+},
+"A-Z": {
+"es": "A-Z",
+"pt": "A-Z",
+"de": "A-Z",
+"fr": "A-Z",
+"ru": "А-Я",
+"zh": "A-Z"
+},
+"Kind": {
+"es": "Tipo",
+"pt": "Tipo",
+"de": "Art",
+"fr": "Type",
+"ru": "Тип",
+"zh": "类型"
+},
+"Starred \"{0}\": it stays at the top.": {
+"es": "\"{0}\" tiene estrella: queda arriba.",
+"pt": "\"{0}\" ganhou estrela: fica no topo.",
+"de": "\"{0}\" hat einen Stern und bleibt oben.",
+"fr": "\"{0}\" a une étoile : elle reste en haut.",
+"ru": "У \"{0}\" теперь звезда: она останется сверху.",
+"zh": "已给\"{0}\"加星：它会一直在顶部。"
+},
+"Unstarred \"{0}\".": {
+"es": "\"{0}\" ya no tiene estrella.",
+"pt": "\"{0}\" ficou sem estrela.",
+"de": "\"{0}\" hat keinen Stern mehr.",
+"fr": "\"{0}\" n'a plus d'étoile.",
+"ru": "У \"{0}\" больше нет звезды.",
+"zh": "已取消\"{0}\"的星标。"
+},
+"My build": {
+"es": "Mi construcción",
+"pt": "Minha construção",
+"de": "Mein Bau",
+"fr": "Ma construction",
+"ru": "Моя постройка",
+"zh": "我的建筑"
+},
+"too big": {
+"es": "demasiado grande",
+"pt": "grande demais",
+"de": "zu groß",
+"fr": "trop grand",
+"ru": "слишком большой",
+"zh": "太大"
+},
+"Save {0}": {
+"es": "Guardar {0}",
+"pt": "Salvar {0}",
+"de": "{0} speichern",
+"fr": "Enregistrer {0}",
+"ru": "Сохранить {0}",
+"zh": "保存 {0}"
+},
+"Couldn't save the file: {0}": {
+"es": "No se pudo guardar el archivo: {0}",
+"pt": "Não deu para salvar o arquivo: {0}",
+"de": "Datei konnte nicht gespeichert werden: {0}",
+"fr": "Impossible d'enregistrer le fichier : {0}",
+"ru": "Не удалось сохранить файл: {0}",
+"zh": "无法保存文件：{0}"
+},
+"{0} in {1} · {2} building": {
+"es": "{0} en {1} · {2} construyendo",
+"pt": "{0} em {1} · {2} construindo",
+"de": "{0} in {1} · {2} gebaut",
+"fr": "{0} dans {1} · {2} de construction",
+"ru": "{0} в {1} · {2} стройки",
+"zh": "{0}，{1} · 已建造 {2}"
+},
+"Finished": {
+"es": "Terminada",
+"pt": "Terminada",
+"de": "Fertig",
+"fr": "Terminée",
+"ru": "Закончена",
+"zh": "已完成"
+},
+"{0}% done": {
+"es": "{0}% hecho",
+"pt": "{0}% pronto",
+"de": "{0}% fertig",
+"fr": "{0} % fait",
+"ru": "Готово на {0}%",
+"zh": "完成 {0}%"
+},
+"Invited": {
+"es": "Invitado",
+"pt": "Convidado",
+"de": "Eingeladen",
+"fr": "Invité",
+"ru": "Приглашён",
+"zh": "已邀请"
+},
+"Added": {
+"es": "Agregada",
+"pt": "Adicionada",
+"de": "Hinzugefügt",
+"fr": "Ajoutée",
+"ru": "Добавлена",
+"zh": "已添加"
+},
+"Color help: {0}": {
+"es": "Ayuda de color: {0}",
+"pt": "Ajuda de cores: {0}",
+"de": "Farbhilfe: {0}",
+"fr": "Aide couleurs : {0}",
+"ru": "Помощь с цветами: {0}",
+"zh": "颜色辅助：{0}"
+},
+"blue and orange": {
+"es": "azul y naranja",
+"pt": "azul e laranja",
+"de": "Blau und Orange",
+"fr": "bleu et orange",
+"ru": "синий и оранжевый",
+"zh": "蓝色和橙色"
+},
+"strong contrast": {
+"es": "mucho contraste",
+"pt": "muito contraste",
+"de": "starker Kontrast",
+"fr": "fort contraste",
+"ru": "сильный контраст",
+"zh": "高对比度"
+},
+"Blue and orange instead of green and red, everywhere in the mod, if those are hard to tell apart. Strong contrast makes text and panels clearer.": {
+"es": "Azul y naranja en vez de verde y rojo en todo el mod, si te cuesta distinguirlos. Mucho contraste hace más claros los textos y paneles.",
+"pt": "Azul e laranja em vez de verde e vermelho no mod todo, se for difícil distinguir. Muito contraste deixa textos e painéis mais claros.",
+"de": "Blau und Orange statt Grün und Rot in der ganzen Mod, falls du die schwer unterscheiden kannst. Starker Kontrast macht Texte und Felder klarer.",
+"fr": "Bleu et orange au lieu de vert et rouge dans tout le mod, si tu as du mal à les distinguer. Fort contraste rend les textes et panneaux plus nets.",
+"ru": "Синий и оранжевый вместо зелёного и красного во всём моде, если их трудно различать. Сильный контраст делает текст и панели чётче.",
+"zh": "如果你难以分辨绿色和红色，整个模组改用蓝色和橙色。高对比度让文字和面板更清楚。"
+},
+"Right block in hand: {0}": {
+"es": "Bloque correcto en mano: {0}",
+"pt": "Bloco certo na mão: {0}",
+"de": "Richtiger Block in der Hand: {0}",
+"fr": "Bon bloc en main : {0}",
+"ru": "Нужный блок в руке: {0}",
+"zh": "自动拿对方块：{0}"
+},
+"Clicking to place on a ghost block puts the block it needs in your hand first. Still one click for each block.": {
+"es": "Al colocar sobre un bloque fantasma, primero pone en tu mano el bloque que va ahí. Sigue siendo un clic por bloque.",
+"pt": "Ao colocar num bloco fantasma, primeiro põe na sua mão o bloco que vai ali. Continua sendo um clique por bloco.",
+"de": "Wenn du auf einen Geisterblock setzt, kommt zuerst der passende Block in deine Hand. Immer noch ein Klick pro Block.",
+"fr": "Quand tu poses sur un bloc fantôme, le bloc voulu vient d'abord dans ta main. Toujours un clic par bloc.",
+"ru": "Когда ставишь на блок-призрак, сначала в руку попадает нужный блок. По-прежнему один клик на блок.",
+"zh": "在幽灵方块上放置时，先把需要的方块换到手里。仍然是每个方块点一次。"
+},
+"Low blocks message: {0}": {
+"es": "Aviso de pocos bloques: {0}",
+"pt": "Aviso de poucos blocos: {0}",
+"de": "Hinweis bei wenig Blöcken: {0}",
+"fr": "Alerte peu de blocs : {0}",
+"ru": "Мало блоков: {0}",
+"zh": "方块不足提示：{0}"
+},
+"Says when you have 5 or fewer of the block in your hand and the build needs more.": {
+"es": "Avisa cuando te quedan 5 o menos del bloque en tu mano y la construcción necesita más.",
+"pt": "Avisa quando você tem 5 ou menos do bloco na mão e a construção precisa de mais.",
+"de": "Sagt Bescheid, wenn du höchstens 5 vom Block in deiner Hand hast und der Bau mehr braucht.",
+"fr": "Te prévient quand il te reste 5 blocs ou moins de celui en main et qu'il en faut plus.",
+"ru": "Предупреждает, когда блока в руке осталось 5 или меньше, а постройке нужно больше.",
+"zh": "手里的方块只剩 5 个或更少而建筑还需要时提醒你。"
+},
+"Fill in signs: {0}": {
+"es": "Escribir carteles: {0}",
+"pt": "Escrever placas: {0}",
+"de": "Schilder ausfüllen: {0}",
+"fr": "Remplir les panneaux : {0}",
+"ru": "Заполнять таблички: {0}",
+"zh": "自动写告示牌：{0}"
+},
+"When you place a sign that has text in the build, its text is written for you.": {
+"es": "Cuando colocas un cartel que tiene texto en la construcción, el texto se escribe solo.",
+"pt": "Quando você coloca uma placa que tem texto na construção, o texto é escrito sozinho.",
+"de": "Setzt du ein Schild, das im Bau Text hat, wird der Text für dich geschrieben.",
+"fr": "Quand tu poses un panneau qui a du texte dans la construction, son texte est écrit pour toi.",
+"ru": "Когда ставишь табличку, у которой в постройке есть текст, он пишется сам.",
+"zh": "放置在建筑中有文字的告示牌时，会自动写上文字。"
+},
+"Last block sparkles: {0}": {
+"es": "Destellos del final: {0}",
+"pt": "Brilhos do final: {0}",
+"de": "Funkeln am Ende: {0}",
+"fr": "Étincelles de fin : {0}",
+"ru": "Искры в конце: {0}",
+"zh": "最后方块闪光：{0}"
+},
+"Sparkles over the last few blocks of a build, so they're easy to find.": {
+"es": "Destellos sobre los últimos bloques de una construcción, para encontrarlos fácil.",
+"pt": "Brilhos sobre os últimos blocos de uma construção, para achar fácil.",
+"de": "Funkeln über den letzten Blöcken eines Baus, damit du sie leicht findest.",
+"fr": "Des étincelles sur les derniers blocs d'une construction, pour les trouver facilement.",
+"ru": "Искры над последними блоками постройки, чтобы их было легко найти.",
+"zh": "在建筑最后几个方块上方显示闪光，方便找到。"
+},
+"Language: {0}": {
+"es": "Idioma: {0}",
+"pt": "Idioma: {0}",
+"de": "Sprache: {0}",
+"fr": "Langue : {0}",
+"ru": "Язык: {0}",
+"zh": "语言：{0}"
+},
+"The language of Build Blueprint. Normally the same as your game.": {
+"es": "El idioma de Build Blueprint. Normalmente, el mismo que tu juego.",
+"pt": "O idioma do Build Blueprint. Normalmente, o mesmo do jogo.",
+"de": "Die Sprache von Build Blueprint. Normalerweise dieselbe wie im Spiel.",
+"fr": "La langue de Build Blueprint. Normalement la même que ton jeu.",
+"ru": "Язык Build Blueprint. Обычно такой же, как в игре.",
+"zh": "Build Blueprint 的语言。通常与游戏相同。"
+},
+"Quick setup...": {
+"es": "Ajuste rápido...",
+"pt": "Ajuste rápido...",
+"de": "Schnelleinrichtung...",
+"fr": "Réglage rapide...",
+"ru": "Быстрая настройка...",
+"zh": "快速设置..."
+},
+"Set everything at once: simple, the usual settings, or every helper on.": {
+"es": "Ajusta todo de una vez: simple, lo normal o todas las ayudas.",
+"pt": "Ajusta tudo de uma vez: simples, o normal ou todas as ajudas.",
+"de": "Stellt alles auf einmal ein: einfach, wie üblich oder alle Helfer an.",
+"fr": "Règle tout d'un coup : simple, normal ou toutes les aides.",
+"ru": "Настроить всё сразу: просто, как обычно или все помощники.",
+"zh": "一次全部设置好：简单、默认，或开启所有辅助。"
+},
+"Move the list...": {
+"es": "Mover la lista...",
+"pt": "Mover a lista...",
+"de": "Liste verschieben...",
+"fr": "Déplacer la liste...",
+"ru": "Передвинуть список...",
+"zh": "移动列表..."
+},
+"Drag the corner list anywhere on the screen, for example out from under a minimap.": {
+"es": "Arrastra la lista de la esquina a donde quieras, por ejemplo fuera de un minimapa.",
+"pt": "Arraste a lista do canto para onde quiser, por exemplo para fora de um minimapa.",
+"de": "Zieh die Eckliste irgendwohin, zum Beispiel unter einer Minikarte hervor.",
+"fr": "Fais glisser la liste du coin où tu veux, par exemple hors d'une mini-carte.",
+"ru": "Перетащи список в углу куда угодно, например из-под мини-карты.",
+"zh": "把角落列表拖到屏幕任意位置，例如避开小地图。"
+},
+"Short list: {0}": {
+"es": "Lista corta: {0}",
+"pt": "Lista curta: {0}",
+"de": "Kurze Liste: {0}",
+"fr": "Liste courte : {0}",
+"ru": "Короткий список: {0}",
+"zh": "简短列表：{0}"
+},
+"The corner list without block pictures, so more fits in less room.": {
+"es": "La lista de la esquina sin imágenes, para que quepa más en menos espacio.",
+"pt": "A lista do canto sem imagens, para caber mais em menos espaço.",
+"de": "Die Eckliste ohne Blockbilder, damit mehr auf weniger Platz passt.",
+"fr": "La liste du coin sans images, pour en voir plus dans moins de place.",
+"ru": "Список в углу без картинок, чтобы больше помещалось.",
+"zh": "没有方块图片的角落列表，占用更少空间。"
+},
+"Check marks: {0}": {
+"es": "Marcas: {0}",
+"pt": "Marcas: {0}",
+"de": "Häkchen: {0}",
+"fr": "Coches : {0}",
+"ru": "Галочки: {0}",
+"zh": "对勾：{0}"
+},
+"A check mark on blocks you have enough of, so you don't have to tell red from green.": {
+"es": "Una marca en los bloques que ya te alcanzan, para no depender del rojo y el verde.",
+"pt": "Uma marca nos blocos que já bastam, para não depender do vermelho e do verde.",
+"de": "Ein Häkchen an Blöcken, von denen du genug hast, damit du nicht auf Rot und Grün angewiesen bist.",
+"fr": "Une coche sur les blocs que tu as en assez grand nombre, pour ne pas dépendre du rouge et du vert.",
+"ru": "Галочка у блоков, которых уже хватает, чтобы не различать красный и зелёный.",
+"zh": "数量足够的方块会显示对勾，不必分辨红绿。"
+},
+"Wrong block message: {0}": {
+"es": "Aviso de bloque erróneo: {0}",
+"pt": "Aviso de bloco errado: {0}",
+"de": "Hinweis bei falschem Block: {0}",
+"fr": "Alerte mauvais bloc : {0}",
+"ru": "Не тот блок: {0}",
+"zh": "放错方块提示：{0}"
+},
+"Says so right after you place a different block than the build wants.": {
+"es": "Avisa en cuanto colocas un bloque distinto del que va ahí.",
+"pt": "Avisa assim que você coloca um bloco diferente do que vai ali.",
+"de": "Sagt sofort Bescheid, wenn du einen anderen Block setzt, als der Bau will.",
+"fr": "Te prévient dès que tu poses un autre bloc que celui prévu.",
+"ru": "Сразу говорит, если ты поставил не тот блок.",
+"zh": "放下的方块与建筑不符时立即提醒。"
+},
+"Blocks only count as done when they face the right way (stairs, slabs, logs, doors, buttons...) and have the right setting (repeater delay, comparator mode, note block pitch). A block placed the wrong way round gets a red box.": {
+"es": "Los bloques solo cuentan si miran hacia el lado correcto (escaleras, losas, troncos, puertas, botones...) y tienen el ajuste correcto (retraso del repetidor, modo del comparador, tono del bloque musical). Uno mal puesto recibe una caja roja.",
+"pt": "Os blocos só contam se estiverem virados para o lado certo (escadas, lajes, troncos, portas, botões...) e com o ajuste certo (atraso do repetidor, modo do comparador, nota do bloco musical). Um bloco virado errado ganha uma caixa vermelha.",
+"de": "Blöcke zählen nur, wenn sie richtig herum stehen (Treppen, Stufen, Stämme, Türen, Knöpfe...) und richtig eingestellt sind (Verstärker, Komparator, Notenblock). Ein falsch gesetzter Block bekommt eine rote Box.",
+"fr": "Les blocs ne comptent que s'ils sont dans le bon sens (escaliers, dalles, bûches, portes, boutons...) et bien réglés (délai du répéteur, mode du comparateur, note du bloc musical). Un bloc posé de travers a une boîte rouge.",
+"ru": "Блоки считаются, только если повёрнуты правильно (ступеньки, плиты, брёвна, двери, кнопки...) и правильно настроены (задержка повторителя, режим компаратора, нота). Неправильно поставленный блок получает красную рамку.",
+"zh": "方块只有朝向正确（楼梯、台阶、原木、门、按钮等）且设置正确（中继器延迟、比较器模式、音符盒音高）才算完成。放错方向的方块会有红框。"
+},
+"Find a setting...": {
+"es": "Buscar un ajuste...",
+"pt": "Achar um ajuste...",
+"de": "Option suchen...",
+"fr": "Trouver une option...",
+"ru": "Найти настройку...",
+"zh": "查找设置..."
+},
+"No setting matches your search.": {
+"es": "Ningún ajuste coincide con tu búsqueda.",
+"pt": "Nenhum ajuste combina com sua busca.",
+"de": "Keine Option passt zu deiner Suche.",
+"fr": "Aucune option ne correspond à ta recherche.",
+"ru": "Такой настройки не нашлось.",
+"zh": "没有匹配的设置。"
+},
+"Simple": {
+"es": "Simple",
+"pt": "Simples",
+"de": "Einfach",
+"fr": "Simple",
+"ru": "Просто",
+"zh": "简单"
+},
+"Just the ghost blocks, the next block and a short list.": {
+"es": "Bloques fantasma, siguiente bloque y lista corta.",
+"pt": "Blocos fantasma, próximo bloco e lista curta.",
+"de": "Geisterblöcke, nächster Block, kurze Liste.",
+"fr": "Blocs fantômes, prochain bloc, liste courte.",
+"ru": "Призраки, следующий блок и короткий список.",
+"zh": "只有幽灵方块、下一个方块和简短列表。"
+},
+"The right block jumps into your hand by itself. Good for kids and new players.": {
+"es": "El bloque correcto llega solo a tu mano. Ideal para niños y jugadores nuevos.",
+"pt": "O bloco certo vem sozinho para sua mão. Bom para crianças e novatos.",
+"de": "Der richtige Block kommt von selbst in deine Hand. Gut für Kinder und neue Spieler.",
+"fr": "Le bon bloc vient tout seul dans ta main. Idéal pour les enfants et les nouveaux.",
+"ru": "Нужный блок сам попадает в руку. Хорошо для детей и новичков.",
+"zh": "正确的方块会自动到你手里。适合孩子和新玩家。"
+},
+"The usual": {
+"es": "Lo normal",
+"pt": "O normal",
+"de": "Wie üblich",
+"fr": "Normal",
+"ru": "Как обычно",
+"zh": "默认"
+},
+"The mod's own settings.": {
+"es": "Los ajustes propios del mod.",
+"pt": "Os ajustes do próprio mod.",
+"de": "Die eigenen Einstellungen der Mod.",
+"fr": "Les réglages du mod.",
+"ru": "Собственные настройки мода.",
+"zh": "模组自带的设置。"
+},
+"Timer, key hints, arrow to your build, and boxes on every spot for the block you hold.": {
+"es": "Tiempo, ayudas de teclas, flecha a la construcción y cajas en cada lugar del bloque que llevas.",
+"pt": "Tempo, dicas de teclas, seta para a construção e caixas em cada lugar do bloco que você segura.",
+"de": "Zeit, Tastenhilfe, Pfeil zum Bau und Boxen an jeder Stelle für den Block in deiner Hand.",
+"fr": "Temps, aide des touches, flèche vers la construction et boîtes à chaque endroit du bloc en main.",
+"ru": "Время, подсказки клавиш, стрелка к постройке и рамки на всех местах для блока в руке.",
+"zh": "计时、按键提示、指向建筑的箭头，以及手中方块所有位置的方框。"
+},
+"Everything": {
+"es": "Todo",
+"pt": "Tudo",
+"de": "Alles",
+"fr": "Tout",
+"ru": "Всё",
+"zh": "全部"
+},
+"Every helper on.": {
+"es": "Todas las ayudas activadas.",
+"pt": "Todas as ajudas ligadas.",
+"de": "Alle Helfer an.",
+"fr": "Toutes les aides activées.",
+"ru": "Все помощники включены.",
+"zh": "开启所有辅助。"
+},
+"Also raw materials, a map of the layer and scaffold hints.": {
+"es": "También materias primas, un mapa de la capa y ayuda de andamios.",
+"pt": "Também matérias-primas, um mapa da camada e dicas de andaime.",
+"de": "Dazu Rohstoffe, eine Karte der Schicht und Gerüst-Hinweise.",
+"fr": "Avec en plus les matières premières, une carte de la couche et l'aide échafaudage.",
+"ru": "А ещё сырьё, карта слоя и подсказки лесов.",
+"zh": "还有原材料、层地图和脚手架提示。"
+},
+"Quick setup": {
+"es": "Ajuste rápido",
+"pt": "Ajuste rápido",
+"de": "Schnelleinrichtung",
+"fr": "Réglage rapide",
+"ru": "Быстрая настройка",
+"zh": "快速设置"
+},
+"Quick setup: {0}": {
+"es": "Ajuste rápido: {0}",
+"pt": "Ajuste rápido: {0}",
+"de": "Schnelleinrichtung: {0}",
+"fr": "Réglage rapide : {0}",
+"ru": "Быстрая настройка: {0}",
+"zh": "快速设置：{0}"
+},
+"Your colors, sounds and where the list sits stay as they are.": {
+"es": "Tus colores, sonidos y el lugar de la lista no cambian.",
+"pt": "Suas cores, sons e o lugar da lista não mudam.",
+"de": "Farben, Töne und der Platz der Liste bleiben, wie sie sind.",
+"fr": "Tes couleurs, tes sons et la place de la liste ne changent pas.",
+"ru": "Цвета, звуки и место списка не меняются.",
+"zh": "颜色、声音和列表位置保持不变。"
+},
+"For: whole build": {
+"es": "Para: todo",
+"pt": "Para: tudo",
+"de": "Für: ganzer Bau",
+"fr": "Pour : tout",
+"ru": "Для: вся постройка",
+"zh": "用于：整个建筑"
+},
+"For: this layer": {
+"es": "Para: esta capa",
+"pt": "Para: esta camada",
+"de": "Für: diese Schicht",
+"fr": "Pour : cette couche",
+"ru": "Для: этот слой",
+"zh": "用于：这一层"
+},
+"For: next {0} layers": {
+"es": "Para: próximas {0} capas",
+"pt": "Para: próximas {0} camadas",
+"de": "Für: nächste {0} Schichten",
+"fr": "Pour : {0} prochaines couches",
+"ru": "Для: следующие слои, {0}",
+"zh": "用于：接下来 {0} 层"
+},
+"What to pack for: the whole build, the layer you're on, or the next few layers for one trip.": {
+"es": "Para qué llevar bloques: toda la construcción, la capa actual o las próximas capas en un viaje.",
+"pt": "Para que levar blocos: a construção toda, a camada atual ou as próximas camadas numa viagem.",
+"de": "Wofür du packst: den ganzen Bau, die aktuelle Schicht oder die nächsten Schichten für einen Weg.",
+"fr": "Pour quoi tu prends des blocs : toute la construction, la couche en cours ou les prochaines en un voyage.",
+"ru": "На что собирать: вся постройка, текущий слой или несколько следующих за один поход.",
+"zh": "为什么而准备：整个建筑、当前这层，或一趟搞定接下来几层。"
+},
+"You carry": {
+"es": "Llevas",
+"pt": "Você leva",
+"de": "Du trägst",
+"fr": "Tu portes",
+"ru": "У тебя с собой",
+"zh": "你带着"
+},
+"Hide the boxes": {
+"es": "Ocultar cajas",
+"pt": "Esconder caixas",
+"de": "Boxen verstecken",
+"fr": "Cacher les boîtes",
+"ru": "Спрятать рамки",
+"zh": "隐藏方框"
+},
+"Show in the world": {
+"es": "Mostrar en el mundo",
+"pt": "Mostrar no mundo",
+"de": "In der Welt zeigen",
+"fr": "Montrer dans le monde",
+"ru": "Показать в мире",
+"zh": "在世界中显示"
+},
+"Purple boxes around the blocks that have to go (the nearest 400). They disappear as you dig.": {
+"es": "Cajas moradas en los bloques que hay que quitar (los 400 más cercanos). Desaparecen al excavar.",
+"pt": "Caixas roxas nos blocos que precisam sair (os 400 mais próximos). Elas somem conforme você cava.",
+"de": "Lila Boxen um die Blöcke, die weg müssen (die nächsten 400). Sie verschwinden beim Abbauen.",
+"fr": "Des boîtes violettes autour des blocs à enlever (les 400 plus proches). Elles disparaissent quand tu creuses.",
+"ru": "Фиолетовые рамки вокруг блоков, которые нужно убрать (ближайшие 400). Исчезают, когда копаешь.",
+"zh": "用紫色方框标出要清除的方块（最近的 400 个）。挖掉后就会消失。"
+},
+"Best height": {
+"es": "Mejor altura",
+"pt": "Melhor altura",
+"de": "Beste Höhe",
+"fr": "Meilleure hauteur",
+"ru": "Лучшая высота",
+"zh": "最佳高度"
+},
+"Unlock the build first, then it can move.": {
+"es": "Primero suelta la construcción para poder moverla.",
+"pt": "Destrave a construção primeiro para poder mover.",
+"de": "Löse zuerst den Bau, dann kann er sich bewegen.",
+"fr": "Libère d'abord la construction pour qu'elle puisse bouger.",
+"ru": "Сначала открепи постройку, тогда её можно двигать.",
+"zh": "先解锁建筑才能移动。"
+},
+"Moves the build up or down to where you have the least to dig and to fill.": {
+"es": "Sube o baja la construcción a donde menos hay que excavar y rellenar.",
+"pt": "Sobe ou desce a construção para onde há menos para cavar e preencher.",
+"de": "Bewegt den Bau dorthin, wo du am wenigsten abbauen und auffüllen musst.",
+"fr": "Monte ou descend la construction là où il y a le moins à creuser et à combler.",
+"ru": "Поднимает или опускает постройку туда, где меньше всего копать и засыпать.",
+"zh": "把建筑上下移动到挖掘和填补最少的位置。"
+},
+"Check again": {
+"es": "Revisar otra vez",
+"pt": "Ver de novo",
+"de": "Nochmal prüfen",
+"fr": "Revérifier",
+"ru": "Проверить ещё раз",
+"zh": "重新检查"
+},
+"This is the best height already.": {
+"es": "Ya está a la mejor altura.",
+"pt": "Já está na melhor altura.",
+"de": "Das ist schon die beste Höhe.",
+"fr": "C'est déjà la meilleure hauteur.",
+"ru": "Это уже лучшая высота.",
+"zh": "已经是最佳高度了。"
+},
+"Moved up {0}  ·  Ctrl+Z puts it back": {
+"es": "Subida {0}  ·  Ctrl+Z la regresa",
+"pt": "Subiu {0}  ·  Ctrl+Z desfaz",
+"de": "{0} nach oben  ·  Strg+Z macht es rückgängig",
+"fr": "Montée de {0}  ·  Ctrl+Z pour annuler",
+"ru": "Поднято на {0}  ·  Ctrl+Z вернёт обратно",
+"zh": "上移了 {0}  ·  Ctrl+Z 可还原"
+},
+"Moved down {0}  ·  Ctrl+Z puts it back": {
+"es": "Bajada {0}  ·  Ctrl+Z la regresa",
+"pt": "Desceu {0}  ·  Ctrl+Z desfaz",
+"de": "{0} nach unten  ·  Strg+Z macht es rückgängig",
+"fr": "Descendue de {0}  ·  Ctrl+Z pour annuler",
+"ru": "Опущено на {0}  ·  Ctrl+Z вернёт обратно",
+"zh": "下移了 {0}  ·  Ctrl+Z 可还原"
+},
+"This build is too big to check.": {
+"es": "Esta construcción es demasiado grande para revisarla.",
+"pt": "Esta construção é grande demais para verificar.",
+"de": "Dieser Bau ist zu groß zum Prüfen.",
+"fr": "Cette construction est trop grande à vérifier.",
+"ru": "Эта постройка слишком большая для проверки.",
+"zh": "这个建筑太大，无法检查。"
+},
+"Nothing is in the way.": {
+"es": "No hay nada en medio.",
+"pt": "Não há nada no caminho.",
+"de": "Nichts ist im Weg.",
+"fr": "Rien ne gêne.",
+"ru": "Ничего не мешает.",
+"zh": "没有东西挡着。"
+},
+"1 block to dig away": {
+"es": "1 bloque por excavar",
+"pt": "1 bloco para cavar",
+"de": "1 Block abzubauen",
+"fr": "1 bloc à creuser",
+"ru": "Нужно выкопать 1 блок",
+"zh": "需要挖掉 1 个方块"
+},
+"{0} blocks to dig away": {
+"es": "{0} bloques por excavar",
+"pt": "{0} blocos para cavar",
+"de": "{0} Blöcke abzubauen",
+"fr": "{0} blocs à creuser",
+"ru": "Нужно выкопать блоков: {0}",
+"zh": "需要挖掉 {0} 个方块"
+},
+"The whole bottom stands on something.": {
+"es": "Toda la base se apoya en algo.",
+"pt": "A base toda está apoiada.",
+"de": "Der ganze Boden steht auf etwas.",
+"fr": "Toute la base repose sur quelque chose.",
+"ru": "Весь низ на чём-то стоит.",
+"zh": "整个底部都有支撑。"
+},
+"{0} of {1} bottom blocks hang in the air{2}": {
+"es": "{0} de {1} bloques de la base quedan en el aire{2}",
+"pt": "{0} de {1} blocos da base ficam no ar{2}",
+"de": "{0} von {1} Bodenblöcken hängen in der Luft{2}",
+"fr": "{0} blocs de la base sur {1} sont en l'air{2}",
+"ru": "{0} из {1} нижних блоков висят в воздухе{2}",
+"zh": "底部 {1} 个方块中有 {0} 个悬空{2}"
+},
+", up to {0} deep": {
+"es": ", hasta {0} de fondo",
+"pt": ", até {0} de fundo",
+"de": ", bis zu {0} tief",
+"fr": ", jusqu'à {0} de profondeur",
+"ru": ", глубина до {0}",
+"zh": "，最深 {0} 格"
+},
+"Part of it is too far away to see.": {
+"es": "Una parte está demasiado lejos para verla.",
+"pt": "Uma parte está longe demais para ver.",
+"de": "Ein Teil ist zu weit weg.",
+"fr": "Une partie est trop loin pour être vue.",
+"ru": "Часть слишком далеко, её не видно.",
+"zh": "有一部分太远，看不到。"
+},
+"Planks, logs, stairs, slabs, fences, doors, signs and leaves of a wood.": {
+"es": "Tablones, troncos, escaleras, losas, vallas, puertas, carteles y hojas de una madera.",
+"pt": "Tábuas, troncos, escadas, lajes, cercas, portas, placas e folhas de uma madeira.",
+"de": "Bretter, Stämme, Treppen, Stufen, Zäune, Türen, Schilder und Laub einer Holzart.",
+"fr": "Planches, bûches, escaliers, dalles, barrières, portes, panneaux et feuilles d'un bois.",
+"ru": "Доски, брёвна, ступеньки, плиты, заборы, двери, таблички и листва одного дерева.",
+"zh": "一种木头的木板、原木、楼梯、台阶、栅栏、门、告示牌和树叶。"
+},
+"A stone or brick with its stairs, slabs and walls.": {
+"es": "Una piedra o ladrillo con sus escaleras, losas y muros.",
+"pt": "Uma pedra ou tijolo com suas escadas, lajes e muros.",
+"de": "Ein Stein oder Ziegel mit Treppen, Stufen und Mauern.",
+"fr": "Une pierre ou brique avec ses escaliers, dalles et murets.",
+"ru": "Камень или кирпич со ступеньками, плитами и оградами.",
+"zh": "一种石头或砖，连同它的楼梯、台阶和墙。"
+},
+"Wool, concrete, terracotta, glass, carpets, beds and the rest of a color.": {
+"es": "Lana, hormigón, terracota, vidrio, alfombras, camas y todo lo demás de un color.",
+"pt": "Lã, concreto, terracota, vidro, tapetes, camas e o resto de uma cor.",
+"de": "Wolle, Beton, Keramik, Glas, Teppiche, Betten und alles andere in einer Farbe.",
+"fr": "Laine, béton, terre cuite, verre, tapis, lits et tout le reste d'une couleur.",
+"ru": "Шерсть, бетон, терракота, стекло, ковры, кровати и всё остальное одного цвета.",
+"zh": "一种颜色的羊毛、混凝土、陶瓦、玻璃、地毯、床等。"
+},
+"Change it": {
+"es": "Cambiar",
+"pt": "Mudar",
+"de": "Ändern",
+"fr": "Changer",
+"ru": "Изменить",
+"zh": "更换"
+},
+"Pick what it should become first.": {
+"es": "Primero elige en qué se convierte.",
+"pt": "Escolha primeiro no que vai virar.",
+"de": "Wähle zuerst, was daraus werden soll.",
+"fr": "Choisis d'abord ce que ça devient.",
+"ru": "Сначала выбери, чем это станет.",
+"zh": "请先选择要换成什么。"
+},
+"Changed {0} blocks to {1}.": {
+"es": "{0} bloques cambiados a {1}.",
+"pt": "{0} blocos mudados para {1}.",
+"de": "{0} Blöcke geändert zu {1}.",
+"fr": "{0} blocs changés en {1}.",
+"ru": "Изменено блоков: {0}. Теперь это {1}.",
+"zh": "已把 {0} 个方块换成{1}。"
+},
+"Change a whole wood, stone or color at once": {
+"es": "Cambia toda una madera, piedra o color de una vez",
+"pt": "Mude uma madeira, pedra ou cor inteira de uma vez",
+"de": "Ändere eine ganze Holzart, Steinart oder Farbe auf einmal",
+"fr": "Change tout un bois, une pierre ou une couleur d'un coup",
+"ru": "Смени целое дерево, камень или цвет сразу",
+"zh": "一次更换整种木头、石头或颜色"
+},
+"In your build": {
+"es": "En tu obra",
+"pt": "Na sua obra",
+"de": "In deinem Bau",
+"fr": "Dans ta construction",
+"ru": "В постройке",
+"zh": "建筑中的"
+},
+"Becomes": {
+"es": "Se convierte en",
+"pt": "Vira",
+"de": "Wird zu",
+"fr": "Devient",
+"ru": "Станет",
+"zh": "换成"
+},
+"None here": {
+"es": "Nada aquí",
+"pt": "Nada aqui",
+"de": "Hier nichts",
+"fr": "Rien ici",
+"ru": "Здесь пусто",
+"zh": "这里没有"
+},
+"Pick what it becomes  ·  Shift-click on the left picks more than one": {
+"es": "Elige en qué se convierte  ·  Shift+clic a la izquierda elige más de uno",
+"pt": "Escolha no que vira  ·  Shift+clique à esquerda escolhe mais de um",
+"de": "Wähle, was daraus wird  ·  Umschalt-Klick links wählt mehrere",
+"fr": "Choisis ce que ça devient  ·  Maj+clic à gauche en choisit plusieurs",
+"ru": "Выбери, чем станет  ·  Shift+клик слева выбирает несколько",
+"zh": "选择要换成什么  ·  左侧按住 Shift 点击可多选"
+},
+"Pick what it becomes": {
+"es": "Elige en qué se convierte",
+"pt": "Escolha no que vira",
+"de": "Wähle, was daraus wird",
+"fr": "Choisis ce que ça devient",
+"ru": "Выбери, чем станет",
+"zh": "选择要换成什么"
+},
+"{0} blocks change{1}": {
+"es": "Cambian {0} bloques{1}",
+"pt": "{0} blocos mudam{1}",
+"de": "{0} Blöcke ändern sich{1}",
+"fr": "{0} blocs changent{1}",
+"ru": "Изменится блоков: {0}{1}",
+"zh": "将更换 {0} 个方块{1}"
+},
+"  ·  these stay: {0}": {
+"es": "  ·  estos quedan: {0}",
+"pt": "  ·  estes ficam: {0}",
+"de": "  ·  diese bleiben: {0}",
+"fr": "  ·  ceux-ci restent : {0}",
+"ru": "  ·  останутся: {0}",
+"zh": "  ·  这些保持不变：{0}"
+},
+"The blocks this build needs and how many you already have, before you get it.": {
+"es": "Los bloques que necesita esta construcción y cuántos tienes ya, antes de descargarla.",
+"pt": "Os blocos que esta construção precisa e quantos você já tem, antes de baixar.",
+"de": "Die Blöcke für diesen Bau und wie viele du schon hast, bevor du ihn holst.",
+"fr": "Les blocs qu'il faut et combien tu en as déjà, avant de la prendre.",
+"ru": "Какие блоки нужны и сколько у тебя уже есть, ещё до скачивания.",
+"zh": "获取前先看看这个建筑需要的方块和你已有多少。"
+},
+"Sort: I have the blocks": {
+"es": "Orden: tengo los bloques",
+"pt": "Ordem: tenho os blocos",
+"de": "Sortiert: habe die Blöcke",
+"fr": "Tri : j'ai les blocs",
+"ru": "Сорт.: блоки у меня есть",
+"zh": "排序：我有的方块"
+},
+"{0} - by {1}": {
+"es": "{0} - de {1}",
+"pt": "{0} - de {1}",
+"de": "{0} - von {1}",
+"fr": "{0} - par {1}",
+"ru": "{0} - автор {1}",
+"zh": "{0} - 作者 {1}"
+},
+"you have {0}%  ·  {1} blocks": {
+"es": "tienes {0}%  ·  {1} bloques",
+"pt": "você tem {0}%  ·  {1} blocos",
+"de": "du hast {0}%  ·  {1} Blöcke",
+"fr": "tu as {0} %  ·  {1} blocs",
+"ru": "у тебя {0}%  ·  блоков: {1}",
+"zh": "你有 {0}%  ·  {1} 个方块"
+},
+"Builds in this world": {
+"es": "Construcciones en este mundo",
+"pt": "Construções neste mundo",
+"de": "Bauten in dieser Welt",
+"fr": "Constructions dans ce monde",
+"ru": "Постройки в этом мире",
+"zh": "这个世界的建筑"
+},
+"Another copy": {
+"es": "Otra copia",
+"pt": "Outra cópia",
+"de": "Noch eine Kopie",
+"fr": "Autre copie",
+"ru": "Ещё одна копия",
+"zh": "再来一份"
+},
+"Put the build you're on down again somewhere else, for a row of the same house. The first one stays.": {
+"es": "Pone otra vez la construcción actual en otro lugar, para una fila de casas iguales. La primera se queda.",
+"pt": "Coloca a construção atual de novo em outro lugar, para uma fileira de casas iguais. A primeira fica.",
+"de": "Setzt den aktuellen Bau woanders noch einmal, für eine Reihe gleicher Häuser. Der erste bleibt.",
+"fr": "Repose la construction en cours ailleurs, pour une rangée de maisons pareilles. La première reste.",
+"ru": "Ставит эту постройку ещё раз в другом месте, для ряда одинаковых домов. Первая остаётся.",
+"zh": "把当前建筑在别处再放一份，适合一排相同的房子。第一份会保留。"
+},
+"Blocks per day, building time, milestones and every build you finished.": {
+"es": "Bloques por día, tiempo construyendo, logros y cada construcción terminada.",
+"pt": "Blocos por dia, tempo construindo, marcos e cada construção terminada.",
+"de": "Blöcke pro Tag, Bauzeit, Ziele und jeder fertige Bau.",
+"fr": "Blocs par jour, temps, étapes et chaque construction terminée.",
+"ru": "Блоки по дням, время, рубежи и все законченные постройки.",
+"zh": "每天的方块数、建造时间、里程碑和所有完成的建筑。"
+},
+"Add a build": {
+"es": "Agregar otra",
+"pt": "Adicionar outra",
+"de": "Bau dazu",
+"fr": "En ajouter une",
+"ru": "Добавить",
+"zh": "添加建筑"
+},
+"Pick another build from Saved builds. The placed one stays in this world.": {
+"es": "Elige otra construcción en Guardadas. La que colocaste se queda en este mundo.",
+"pt": "Escolha outra construção em Salvas. A que você colocou fica neste mundo.",
+"de": "Wähle einen anderen Bau aus Meine Bauten. Der platzierte bleibt in dieser Welt.",
+"fr": "Choisis une autre construction dans Sauvegardes. Celle placée reste dans ce monde.",
+"ru": "Выбери другую постройку в Сохранённых. Закреплённая останется в этом мире.",
+"zh": "从已保存的建筑里再选一个。已放置的会留在这个世界。"
+},
+"Place this one first, then make another copy": {
+"es": "Primero coloca esta y luego haz otra copia",
+"pt": "Coloque esta primeiro e depois faça outra cópia",
+"de": "Platziere erst diesen, dann mach noch eine Kopie",
+"fr": "Place d'abord celle-ci, puis fais une autre copie",
+"ru": "Сначала закрепи эту, потом делай копию",
+"zh": "先放置这个，再复制一份"
+},
+"Another copy is in front of you - move it, then place it": {
+"es": "Tienes otra copia enfrente: muévela y colócala",
+"pt": "Outra cópia está na sua frente: mova e coloque",
+"de": "Noch eine Kopie steht vor dir: beweg sie und platziere sie",
+"fr": "Une autre copie est devant toi : déplace-la et place-la",
+"ru": "Ещё одна копия перед тобой: передвинь и закрепи её",
+"zh": "另一份在你面前：移动它，然后放置"
+},
+"building now  {0}%": {
+"es": "construyendo ahora  {0}%",
+"pt": "construindo agora  {0}%",
+"de": "gerade im Bau  {0}%",
+"fr": "en cours  {0} %",
+"ru": "сейчас строится  {0}%",
+"zh": "正在建造  {0}%"
+},
+"Click a build to go on with it.": {
+"es": "Haz clic en una construcción para seguir con ella.",
+"pt": "Clique numa construção para continuar nela.",
+"de": "Klick einen Bau an, um dort weiterzumachen.",
+"fr": "Clique sur une construction pour la continuer.",
+"ru": "Нажми на постройку, чтобы продолжить.",
+"zh": "点击一个建筑继续建造。"
+},
+"Your other builds": {
+"es": "Tus otras construcciones",
+"pt": "Suas outras construções",
+"de": "Deine anderen Bauten",
+"fr": "Tes autres constructions",
+"ru": "Другие постройки",
+"zh": "你的其他建筑"
+},
+"{0}% done  ·  {1} blocks away  ({2}, {3}, {4})": {
+"es": "{0}% hecho  ·  a {1} bloques  ({2}, {3}, {4})",
+"pt": "{0}% pronto  ·  a {1} blocos  ({2}, {3}, {4})",
+"de": "{0}% fertig  ·  {1} Blöcke weit weg  ({2}, {3}, {4})",
+"fr": "{0} % fait  ·  à {1} blocs  ({2}, {3}, {4})",
+"ru": "Готово на {0}%  ·  до неё {1} блоков  ({2}, {3}, {4})",
+"zh": "完成 {0}%  ·  距离 {1} 格  ({2}, {3}, {4})"
+},
+"No other builds here. Load another one and the placed one stays.": {
+"es": "No hay otras aquí. Carga otra y la que colocaste se queda.",
+"pt": "Não há outras aqui. Carregue outra e a que você colocou fica.",
+"de": "Keine anderen Bauten hier. Lade noch einen, der platzierte bleibt.",
+"fr": "Aucune autre ici. Charges-en une et celle placée reste.",
+"ru": "Других построек нет. Загрузи ещё одну, закреплённая останется.",
+"zh": "这里没有其他建筑。再加载一个，已放置的会保留。"
+},
+"Take it out of this world. It stays in Saved builds, but its spot and progress here are gone.": {
+"es": "La quita de este mundo. Sigue en Guardadas, pero aquí se pierden su lugar y su progreso.",
+"pt": "Tira deste mundo. Continua em Salvas, mas o lugar e o progresso daqui se perdem.",
+"de": "Nimmt ihn aus dieser Welt. In Meine Bauten bleibt er, aber Platz und Fortschritt hier sind weg.",
+"fr": "L'enlève de ce monde. Elle reste dans Sauvegardes, mais sa place et sa progression ici sont perdues.",
+"ru": "Убирает её из этого мира. В Сохранённых она останется, но место и прогресс здесь пропадут.",
+"zh": "从这个世界移除。它仍在已保存的建筑里，但这里的位置和进度会消失。"
+},
+"Every layer is finished": {
+"es": "Todas las capas están terminadas",
+"pt": "Todas as camadas estão prontas",
+"de": "Alle Schichten sind fertig",
+"fr": "Toutes les couches sont finies",
+"ru": "Все слои готовы",
+"zh": "所有层都已完成"
+},
+"Layer {0} of {1} still has {2}blocks missing": {
+"es": "A la capa {0} de {1} todavía le faltan {2}bloques",
+"pt": "A camada {0} de {1} ainda tem {2}blocos faltando",
+"de": "In Schicht {0} von {1} fehlen noch {2}Blöcke",
+"fr": "Couche {0} sur {1} : il manque encore {2}blocs",
+"ru": "В слое {0} из {1} не хватает ещё {2}блоков",
+"zh": "第 {0} 层（共 {1} 层）还缺 {2}个方块"
+},
+"Layer {0} of {1} - where you're standing": {
+"es": "Capa {0} de {1} - donde estás parado",
+"pt": "Camada {0} de {1} - onde você está",
+"de": "Schicht {0} von {1} - wo du stehst",
+"fr": "Couche {0} sur {1} - là où tu te tiens",
+"ru": "Слой {0} из {1} - где ты стоишь",
+"zh": "第 {0} 层（共 {1} 层）- 你站的位置"
+},
+"One layer": {
+"es": "Una capa",
+"pt": "Uma camada",
+"de": "Eine Schicht",
+"fr": "Une couche",
+"ru": "Один слой",
+"zh": "一层"
+},
+"Up to here": {
+"es": "Hasta aquí",
+"pt": "Até aqui",
+"de": "Bis hier",
+"fr": "Jusqu'ici",
+"ru": "До этого слоя",
+"zh": "到此为止"
+},
+"3 layers": {
+"es": "3 capas",
+"pt": "3 camadas",
+"de": "3 Schichten",
+"fr": "3 couches",
+"ru": "3 слоя",
+"zh": "3 层"
+},
+"Side slice": {
+"es": "Corte lateral",
+"pt": "Fatia lateral",
+"de": "Seitliche Scheibe",
+"fr": "Tranche de côté",
+"ru": "Срез сбоку",
+"zh": "侧面切片"
+},
+"Front slice": {
+"es": "Corte frontal",
+"pt": "Fatia frontal",
+"de": "Vordere Scheibe",
+"fr": "Tranche de face",
+"ru": "Срез спереди",
+"zh": "正面切片"
+},
+"Slice {0} of {1}  ·  {2} / {3} = next slice": {
+"es": "Corte {0} de {1}  ·  {2} / {3} = siguiente corte",
+"pt": "Fatia {0} de {1}  ·  {2} / {3} = próxima fatia",
+"de": "Scheibe {0} von {1}  ·  {2} / {3} = nächste Scheibe",
+"fr": "Tranche {0} sur {1}  ·  {2} / {3} = tranche suivante",
+"ru": "Срез {0} из {1}  ·  {2} / {3} = следующий срез",
+"zh": "第 {0} 片（共 {1} 片） ·  {2} / {3} = 下一片"
+},
+"the text of 1 sign": {
+"es": "el texto de 1 cartel",
+"pt": "o texto de 1 placa",
+"de": "der Text von 1 Schild",
+"fr": "le texte d'1 panneau",
+"ru": "текст 1 таблички",
+"zh": "1 个告示牌的文字"
+},
+"the text of {0} signs": {
+"es": "el texto de {0} carteles",
+"pt": "o texto de {0} placas",
+"de": "der Text von {0} Schildern",
+"fr": "le texte de {0} panneaux",
+"ru": "текст табличек: {0}",
+"zh": "{0} 个告示牌的文字"
+},
+"what is in 1 chest": {
+"es": "lo que hay en 1 cofre",
+"pt": "o que há em 1 baú",
+"de": "der Inhalt von 1 Truhe",
+"fr": "le contenu d'1 coffre",
+"ru": "содержимое 1 сундука",
+"zh": "1 个箱子里的物品"
+},
+"what is in {0} chests": {
+"es": "lo que hay en {0} cofres",
+"pt": "o que há em {0} baús",
+"de": "der Inhalt von {0} Truhen",
+"fr": "le contenu de {0} coffres",
+"ru": "содержимое сундуков: {0}",
+"zh": "{0} 个箱子里的物品"
+},
+"1 decoration": {
+"es": "1 decoración",
+"pt": "1 decoração",
+"de": "1 Dekoration",
+"fr": "1 décoration",
+"ru": "1 украшение",
+"zh": "1 个装饰"
+},
+"{0} decorations": {
+"es": "{0} decoraciones",
+"pt": "{0} decorações",
+"de": "{0} Dekorationen",
+"fr": "{0} décorations",
+"ru": "украшений: {0}",
+"zh": "{0} 个装饰"
+},
+"Nothing to fit to: start the box on a block of your build": {
+"es": "No hay a qué ajustarse: empieza la caja en un bloque de tu construcción",
+"pt": "Não há a que ajustar: comece a caixa num bloco da sua construção",
+"de": "Nichts zum Anpassen: Beginne die Box auf einem Block deines Baus",
+"fr": "Rien à ajuster : commence la boîte sur un bloc de ta construction",
+"ru": "Не к чему подстроиться: начни рамку на блоке своей постройки",
+"zh": "没有可贴合的建筑：请从建筑的某个方块开始"
+},
+"This build is very big: check the box before you save": {
+"es": "Esta construcción es muy grande: revisa la caja antes de guardar",
+"pt": "Esta construção é muito grande: confira a caixa antes de salvar",
+"de": "Dieser Bau ist sehr groß: Prüfe die Box vor dem Speichern",
+"fr": "Cette construction est très grande : vérifie la boîte avant d'enregistrer",
+"ru": "Постройка очень большая: проверь рамку перед сохранением",
+"zh": "这个建筑非常大：保存前请检查方框"
+},
+"Fitted to {0} joined blocks  ·  box {1} x {2} x {3}": {
+"es": "Ajustada a {0} bloques unidos  ·  caja {1} x {2} x {3}",
+"pt": "Ajustada a {0} blocos ligados  ·  caixa {1} x {2} x {3}",
+"de": "Angepasst an {0} verbundene Blöcke  ·  Box {1} x {2} x {3}",
+"fr": "Ajustée à {0} blocs reliés  ·  boîte {1} x {2} x {3}",
+"ru": "Подстроено под {0} связанных блоков  ·  рамка {1} x {2} x {3}",
+"zh": "已贴合 {0} 个相连方块  ·  方框 {1} x {2} x {3}"
+},
+"Copied build": {
+"es": "Construcción copiada",
+"pt": "Construção copiada",
+"de": "Kopierter Bau",
+"fr": "Construction copiée",
+"ru": "Скопированная постройка",
+"zh": "复制的建筑"
+},
+"Copied with it: {0}.": {
+"es": "También se copió: {0}.",
+"pt": "Foi junto: {0}.",
+"de": "Mitkopiert: {0}.",
+"fr": "Copié avec : {0}.",
+"ru": "Скопировано вместе: {0}.",
+"zh": "一起复制了：{0}。"
+},
+"Purple boxes show what is in the way": {
+"es": "Las cajas moradas muestran lo que estorba",
+"pt": "As caixas roxas mostram o que está no caminho",
+"de": "Lila Boxen zeigen, was im Weg ist",
+"fr": "Les boîtes violettes montrent ce qui gêne",
+"ru": "Фиолетовые рамки показывают, что мешает",
+"zh": "紫色方框标出挡住的东西"
+},
+"Boxes off": {
+"es": "Cajas ocultas",
+"pt": "Caixas escondidas",
+"de": "Boxen aus",
+"fr": "Boîtes cachées",
+"ru": "Рамки выключены",
+"zh": "方框已关闭"
+},
+"Saved as a .{0} file: {1}": {
+"es": "Guardada como archivo .{0}: {1}",
+"pt": "Salva como arquivo .{0}: {1}",
+"de": "Als .{0}-Datei gespeichert: {1}",
+"fr": "Enregistrée en fichier .{0} : {1}",
+"ru": "Сохранено как файл .{0}: {1}",
+"zh": "已保存为 .{0} 文件：{1}"
+},
+"Open it with Litematica (copy it to .minecraft/schematics).": {
+"es": "Ábrela con Litematica (cópiala a .minecraft/schematics).",
+"pt": "Abra com o Litematica (copie para .minecraft/schematics).",
+"de": "Öffne sie mit Litematica (kopiere sie nach .minecraft/schematics).",
+"fr": "Ouvre-la avec Litematica (copie-la dans .minecraft/schematics).",
+"ru": "Открой в Litematica (скопируй в .minecraft/schematics).",
+"zh": "用 Litematica 打开（复制到 .minecraft/schematics）。"
+},
+"Load it with a structure block (copy it to your world's generated/minecraft/structures folder).": {
+"es": "Cárgala con un bloque de estructura (cópiala a la carpeta generated/minecraft/structures de tu mundo).",
+"pt": "Carregue com um bloco de estrutura (copie para a pasta generated/minecraft/structures do seu mundo).",
+"de": "Lade sie mit einem Konstruktionsblock (kopiere sie in den Ordner generated/minecraft/structures deiner Welt).",
+"fr": "Charge-la avec un bloc de structure (copie-la dans le dossier generated/minecraft/structures de ton monde).",
+"ru": "Загрузи структурным блоком (скопируй в папку generated/minecraft/structures своего мира).",
+"zh": "用结构方块加载（复制到世界的 generated/minecraft/structures 文件夹）。"
+},
+"Couldn't save the .{0} file: {1}": {
+"es": "No se pudo guardar el archivo .{0}: {1}",
+"pt": "Não deu para salvar o arquivo .{0}: {1}",
+"de": "Die .{0}-Datei konnte nicht gespeichert werden: {1}",
+"fr": "Impossible d'enregistrer le fichier .{0} : {1}",
+"ru": "Не удалось сохранить файл .{0}: {1}",
+"zh": "无法保存 .{0} 文件：{1}"
+},
+"Placed! {0}  ·  Space check in the build menu shows them": {
+"es": "¡Colocada! {0}  ·  Ver espacio, en el menú, te los muestra",
+"pt": "Colocada! {0}  ·  Ver espaço, no menu, mostra quais",
+"de": "Platziert! {0}  ·  Platz prüfen im Baumenü zeigt sie",
+"fr": "Placée ! {0}  ·  Vérifier la place, dans le menu, les montre",
+"ru": "Закреплено! {0}  ·  Проверить место в меню покажет где",
+"zh": "已放置！{0}  ·  建造菜单里的检查空间会标出它们"
+},
+"Imported build": {
+"es": "Construcción importada",
+"pt": "Construção importada",
+"de": "Importierter Bau",
+"fr": "Construction importée",
+"ru": "Импортированная постройка",
+"zh": "导入的建筑"
+},
+"Schematic": {
+"es": "Esquema",
+"pt": "Esquema",
+"de": "Schematic",
+"fr": "Schéma",
+"ru": "Схема",
+"zh": "原理图"
+},
+"Build Blueprint: the blueprint you were building here": {
+"es": "Build Blueprint: el plano que estabas construyendo aquí",
+"pt": "Build Blueprint: a planta que você estava construindo aqui",
+"de": "Build Blueprint: der Bauplan, an dem du hier gebaut hast",
+"fr": "Build Blueprint : le plan que tu construisais ici",
+"ru": "Build Blueprint: чертёж, который ты здесь строил",
+"zh": "Build Blueprint：你在这里建造的蓝图"
+},
+"There are already {0} builds in this world. Remove one first (build menu > Builds here).": {
+"es": "Ya hay {0} construcciones en este mundo. Quita una primero (menú > Obras aquí).",
+"pt": "Já há {0} construções neste mundo. Tire uma primeiro (menu > Obras aqui).",
+"de": "In dieser Welt sind schon {0} Bauten. Entferne zuerst einen (Baumenü > Bauten hier).",
+"fr": "Il y a déjà {0} constructions dans ce monde. Enlèves-en une d'abord (menu > Dans ce monde).",
+"ru": "В этом мире уже {0} построек. Сначала убери одну (меню > Постройки здесь).",
+"zh": "这个世界已有 {0} 个建筑。请先移除一个（建造菜单 > 这里的建筑）。"
+},
+"Couldn't put \"{0}\" aside, so the other build wasn't loaded.": {
+"es": "No se pudo guardar \"{0}\" a un lado, así que la otra no se cargó.",
+"pt": "Não deu para guardar \"{0}\", então a outra não foi carregada.",
+"de": "\"{0}\" konnte nicht zur Seite gelegt werden, darum wurde der andere Bau nicht geladen.",
+"fr": "Impossible de mettre \"{0}\" de côté, l'autre n'a donc pas été chargée.",
+"ru": "Не удалось отложить \"{0}\", поэтому другая не загружена.",
+"zh": "无法把\"{0}\"放到一边，所以没有加载另一个建筑。"
+},
+"\"{0}\" is still in this world: build menu > Builds here to go back to it.": {
+"es": "\"{0}\" sigue en este mundo: menú > Obras aquí para volver a ella.",
+"pt": "\"{0}\" continua neste mundo: menu > Obras aqui para voltar a ela.",
+"de": "\"{0}\" ist noch in dieser Welt: Baumenü > Bauten hier bringt dich zurück.",
+"fr": "\"{0}\" est toujours dans ce monde : menu > Dans ce monde pour y revenir.",
+"ru": "\"{0}\" всё ещё в этом мире: меню > Постройки здесь, чтобы вернуться.",
+"zh": "\"{0}\"还在这个世界：建造菜单 > 这里的建筑 可以回到它。"
+},
+"Couldn't save the build you're on, so nothing was switched.": {
+"es": "No se pudo guardar la construcción actual, así que no se cambió nada.",
+"pt": "Não deu para salvar a construção atual, então nada foi trocado.",
+"de": "Der aktuelle Bau konnte nicht gespeichert werden, darum wurde nichts gewechselt.",
+"fr": "Impossible d'enregistrer la construction en cours, rien n'a donc changé.",
+"ru": "Не удалось сохранить текущую постройку, поэтому ничего не сменилось.",
+"zh": "无法保存当前建筑，所以没有切换。"
+},
+"Couldn't open that build.": {
+"es": "No se pudo abrir esa construcción.",
+"pt": "Não deu para abrir essa construção.",
+"de": "Dieser Bau ließ sich nicht öffnen.",
+"fr": "Impossible d'ouvrir cette construction.",
+"ru": "Не удалось открыть эту постройку.",
+"zh": "无法打开那个建筑。"
+},
+"Now building \"{0}\"{1}": {
+"es": "Ahora construyes \"{0}\"{1}",
+"pt": "Agora construindo \"{0}\"{1}",
+"de": "Du baust jetzt \"{0}\"{1}",
+"fr": "Tu construis maintenant \"{0}\"{1}",
+"ru": "Теперь строится \"{0}\"{1}",
+"zh": "现在建造\"{0}\"{1}"
+},
+"Not enough on you to finish layer {0} yet": {
+"es": "Todavía no llevas suficiente para terminar la capa {0}",
+"pt": "Você ainda não leva o bastante para terminar a camada {0}",
+"de": "Du hast noch nicht genug dabei, um Schicht {0} fertig zu bauen",
+"fr": "Tu n'as pas encore assez sur toi pour finir la couche {0}",
+"ru": "Пока не хватает, чтобы закончить слой {0}",
+"zh": "身上的方块还不够完成第 {0} 层"
+},
+"You carry enough to finish the build": {
+"es": "Llevas suficiente para terminar la construcción",
+"pt": "Você leva o bastante para terminar a construção",
+"de": "Du hast genug dabei, um den Bau fertig zu bauen",
+"fr": "Tu as assez pour finir la construction",
+"ru": "У тебя хватит, чтобы закончить постройку",
+"zh": "你带的方块足够完成整个建筑"
+},
+"You carry enough for layer {0}": {
+"es": "Llevas suficiente para la capa {0}",
+"pt": "Você leva o bastante para a camada {0}",
+"de": "Du hast genug für Schicht {0} dabei",
+"fr": "Tu as assez pour la couche {0}",
+"ru": "У тебя хватит на слой {0}",
+"zh": "你带的方块够第 {0} 层"
+},
+"You carry enough for layers {0} to {1}": {
+"es": "Llevas suficiente para las capas {0} a {1}",
+"pt": "Você leva o bastante para as camadas {0} a {1}",
+"de": "Du hast genug für Schicht {0} bis {1} dabei",
+"fr": "Tu as assez pour les couches {0} à {1}",
+"ru": "У тебя хватит на слои с {0} по {1}",
+"zh": "你带的方块够第 {0} 到 {1} 层"
+},
+"Next layers": {
+"es": "Próximas capas",
+"pt": "Próximas camadas",
+"de": "Nächste Schichten",
+"fr": "Prochaines couches",
+"ru": "Следующие слои",
+"zh": "接下来的层"
+},
+"Layers {0} to {1}": {
+"es": "Capas {0} a {1}",
+"pt": "Camadas {0} a {1}",
+"de": "Schicht {0} bis {1}",
+"fr": "Couches {0} à {1}",
+"ru": "Слои с {0} по {1}",
+"zh": "第 {0} 到 {1} 层"
+},
+"1 block is in the way": {
+"es": "1 bloque estorba",
+"pt": "1 bloco está no caminho",
+"de": "1 Block ist im Weg",
+"fr": "1 bloc gêne",
+"ru": "1 блок мешает",
+"zh": "有 1 个方块挡着"
+},
+"{0} blocks are in the way": {
+"es": "{0} bloques estorban",
+"pt": "{0} blocos estão no caminho",
+"de": "{0} Blöcke sind im Weg",
+"fr": "{0} blocs gênent",
+"ru": "Мешает блоков: {0}",
+"zh": "有 {0} 个方块挡着"
+},
+"Nothing is in the way any more": {
+"es": "Ya no hay nada en medio",
+"pt": "Não há mais nada no caminho",
+"de": "Nichts ist mehr im Weg",
+"fr": "Plus rien ne gêne",
+"ru": "Больше ничего не мешает",
+"zh": "已经没有东西挡着了"
+},
+"Load a build first": {
+"es": "Primero carga una construcción",
+"pt": "Carregue uma construção primeiro",
+"de": "Lade zuerst einen Bau",
+"fr": "Charge d'abord une construction",
+"ru": "Сначала загрузи постройку",
+"zh": "请先加载一个建筑"
+},
+"Place the build first ({0}), then I can find the next block": {
+"es": "Coloca primero la construcción ({0}) y podré buscar el siguiente bloque",
+"pt": "Coloque a construção primeiro ({0}) e eu acho o próximo bloco",
+"de": "Platziere zuerst den Bau ({0}), dann finde ich den nächsten Block",
+"fr": "Place d'abord la construction ({0}), ensuite je trouve le prochain bloc",
+"ru": "Сначала закрепи постройку ({0}), тогда найду следующий блок",
+"zh": "请先放置建筑（{0}），然后我才能找到下一个方块"
+},
+"Still checking the build - try again in a second": {
+"es": "Todavía reviso la construcción: prueba en un segundo",
+"pt": "Ainda verificando a construção: tente em um segundo",
+"de": "Der Bau wird noch geprüft: Versuch es gleich nochmal",
+"fr": "Je vérifie encore la construction : réessaie dans une seconde",
+"ru": "Постройка ещё проверяется: попробуй через секунду",
+"zh": "还在检查建筑，请稍后再试"
+},
+"Nothing left to place - every block is done": {
+"es": "No queda nada por colocar: todos los bloques están",
+"pt": "Não falta colocar nada: todos os blocos estão prontos",
+"de": "Nichts mehr zu setzen: Jeder Block ist fertig",
+"fr": "Plus rien à poser : tous les blocs y sont",
+"ru": "Ставить больше нечего: все блоки на месте",
+"zh": "没有要放的了：所有方块都已完成"
+},
+"Nearest block to place": {
+"es": "Bloque más cercano por colocar",
+"pt": "Bloco mais próximo para colocar",
+"de": "Nächster Block zum Setzen",
+"fr": "Bloc le plus proche à poser",
+"ru": "Ближайший блок, который нужно поставить",
+"zh": "最近的待放方块"
+},
+"Nearest block to turn the right way": {
+"es": "Bloque más cercano por girar",
+"pt": "Bloco mais próximo para virar",
+"de": "Nächster Block zum Drehen",
+"fr": "Bloc le plus proche à tourner",
+"ru": "Ближайший блок, который нужно повернуть",
+"zh": "最近的需要转向的方块"
+},
+"Nearest wrong block": {
+"es": "Bloque erróneo más cercano",
+"pt": "Bloco errado mais próximo",
+"de": "Nächster falscher Block",
+"fr": "Mauvais bloc le plus proche",
+"ru": "Ближайший неправильный блок",
+"zh": "最近的放错的方块"
+},
+"{0}: {1} · {2}  ({3} left in the whole build)": {
+"es": "{0}: {1} · {2}  (faltan {3} en toda la construcción)",
+"pt": "{0}: {1} · {2}  (faltam {3} na construção toda)",
+"de": "{0}: {1} · {2}  (noch {3} im ganzen Bau)",
+"fr": "{0} : {1} · {2}  (encore {3} dans toute la construction)",
+"ru": "{0}: {1} · {2}  (во всей постройке осталось {3})",
+"zh": "{0}：{1} · {2}（整个建筑还剩 {3} 个）"
+},
+"You have placed {0} blocks with Build Blueprint!": {
+"es": "¡Has colocado {0} bloques con Build Blueprint!",
+"pt": "Você já colocou {0} blocos com o Build Blueprint!",
+"de": "Du hast mit Build Blueprint schon {0} Blöcke gesetzt!",
+"fr": "Tu as posé {0} blocs avec Build Blueprint !",
+"ru": "Ты поставил уже {0} блоков с Build Blueprint!",
+"zh": "你已经用 Build Blueprint 放置了 {0} 个方块！"
+},
+"Goal for today reached: {0} blocks!": {
+"es": "¡Meta de hoy lograda: {0} bloques!",
+"pt": "Meta de hoje atingida: {0} blocos!",
+"de": "Tagesziel geschafft: {0} Blöcke!",
+"fr": "But du jour atteint : {0} blocs !",
+"ru": "Цель на сегодня выполнена, блоков: {0}!",
+"zh": "今天的目标达成：{0} 个方块！"
+},
+"That is build number {0} finished!": {
+"es": "¡Ya son {0} construcciones terminadas!",
+"pt": "Já são {0} construções terminadas!",
+"de": "Das ist schon Bau Nummer {0}, den du fertig hast!",
+"fr": "Voilà ta {0}e construction terminée !",
+"ru": "Это уже законченная постройка номер {0}!",
+"zh": "这是你完成的第 {0} 个建筑！"
+},
+"Wrong block: {0}": {
+"es": "Bloque erróneo: {0}",
+"pt": "Bloco errado: {0}",
+"de": "Falscher Block: {0}",
+"fr": "Mauvais bloc : {0}",
+"ru": "Не тот блок: {0}",
+"zh": "方块不对：{0}"
+},
+"Only {0} {1} left on you - the build needs {2}": {
+"es": "Solo te quedan {0} de {1}: la construcción necesita {2}",
+"pt": "Só restam {0} de {1} com você: a construção precisa de {2}",
+"de": "Nur noch {0} {1} dabei: Der Bau braucht {2}",
+"fr": "Plus que {0} {1} sur toi : il en faut {2}",
+"ru": "Осталось всего {0}: {1}. Постройке нужно {2}",
+"zh": "身上只剩 {0} 个{1}，建筑还需要 {2} 个"
+},
+"{0}: follow the sparkles  ·  nearest: {1}": {
+"es": "{0}: sigue los destellos  ·  más cercano: {1}",
+"pt": "{0}: siga os brilhos  ·  mais próximo: {1}",
+"de": "{0}: folge dem Funkeln  ·  am nächsten: {1}",
+"fr": "{0} : suis les étincelles  ·  le plus proche : {1}",
+"ru": "{0}: иди на искры  ·  ближайший: {1}",
+"zh": "{0}：跟着闪光走  ·  最近的：{1}"
+},
+"Last block": {
+"es": "Último bloque",
+"pt": "Último bloco",
+"de": "Letzter Block",
+"fr": "Dernier bloc",
+"ru": "Последний блок",
+"zh": "最后一个方块"
+},
+"{0} blocks left": {
+"es": "Faltan {0} bloques",
+"pt": "Faltam {0} blocos",
+"de": "Noch {0} Blöcke",
+"fr": "Encore {0} blocs",
+"ru": "Осталось блоков: {0}",
+"zh": "还剩 {0} 个方块"
+},
+"Only {0} blocks left - look for the sparkles": {
+"es": "Solo faltan {0} bloques: busca los destellos",
+"pt": "Só faltam {0} blocos: procure os brilhos",
+"de": "Nur noch {0} Blöcke: such das Funkeln",
+"fr": "Plus que {0} blocs : cherche les étincelles",
+"ru": "Осталось всего {0} блоков: ищи искры",
+"zh": "只剩 {0} 个方块：寻找闪光"
+},
+"Took {0} blocks - your inventory is full": {
+"es": "Tomaste {0} bloques: tu inventario está lleno",
+"pt": "Pegou {0} blocos: seu inventário está cheio",
+"de": "{0} Blöcke genommen: Dein Inventar ist voll",
+"fr": "{0} blocs pris : ton inventaire est plein",
+"ru": "Взято блоков: {0}. Инвентарь полон",
+"zh": "拿了 {0} 个方块，你的物品栏已满"
+},
+"Nothing here the build needs": {
+"es": "Aquí no hay nada que la construcción necesite",
+"pt": "Nada aqui que a construção precise",
+"de": "Hier ist nichts, was der Bau braucht",
+"fr": "Rien ici dont la construction a besoin",
+"ru": "Здесь нет ничего нужного для постройки",
+"zh": "这里没有建筑需要的东西"
+},
+"Took {0} blocks for your build": {
+"es": "Tomaste {0} bloques para tu construcción",
+"pt": "Pegou {0} blocos para sua construção",
+"de": "{0} Blöcke für deinen Bau genommen",
+"fr": "{0} blocs pris pour ta construction",
+"ru": "Взято блоков для постройки: {0}",
+"zh": "为建筑拿了 {0} 个方块"
+},
+"Unlock the build first, then you can carry it": {
+"es": "Primero suelta la construcción para poder llevarla",
+"pt": "Destrave a construção primeiro para poder carregar",
+"de": "Löse zuerst den Bau, dann kannst du ihn tragen",
+"fr": "Libère d'abord la construction pour pouvoir la porter",
+"ru": "Сначала открепи постройку, тогда её можно нести",
+"zh": "先解锁建筑才能拿着走"
+},
+"Carrying the build: look where you want it, click to set it down": {
+"es": "Llevas la construcción: mira a donde la quieres y haz clic para dejarla",
+"pt": "Carregando a construção: olhe para onde quer e clique para soltar",
+"de": "Du trägst den Bau: Schau, wo er hin soll, und klick zum Absetzen",
+"fr": "Tu portes la construction : regarde où tu la veux et clique pour la poser",
+"ru": "Ты несёшь постройку: смотри, куда поставить, и нажми",
+"zh": "正在搬运建筑：看向目标位置，点击放下"
+},
+"Set down. {0} = place it here, or keep moving it with the arrow keys": {
+"es": "Lista. {0} = colócala aquí, o sigue moviéndola con las flechas",
+"pt": "Pronto. {0} = colocar aqui, ou continue movendo com as setas",
+"de": "Abgesetzt. {0} = hier platzieren, oder beweg ihn weiter mit den Pfeiltasten",
+"fr": "Posée. {0} = la placer ici, ou continue avec les flèches",
+"ru": "Поставлено. {0} = закрепить здесь, или двигай дальше стрелками",
+"zh": "已放下。{0} = 放置在这里，或继续用方向键移动"
+},
+"{0} further  ·  ": {
+"es": "{0} más lejos  ·  ",
+"pt": "{0} mais longe  ·  ",
+"de": "{0} weiter weg  ·  ",
+"fr": "{0} plus loin  ·  ",
+"ru": "дальше на {0}  ·  ",
+"zh": "远 {0} 格  ·  "
+},
+"On the ground": {
+"es": "En el suelo",
+"pt": "No chão",
+"de": "Am Boden",
+"fr": "Au sol",
+"ru": "На земле",
+"zh": "在地面上"
+},
+"{0} higher": {
+"es": "{0} más alto",
+"pt": "{0} mais alto",
+"de": "{0} höher",
+"fr": "{0} plus haut",
+"ru": "выше на {0}",
+"zh": "高 {0} 格"
+},
+"Wrote the sign for you{0}": {
+"es": "El cartel se escribió solo{0}",
+"pt": "A placa foi escrita sozinha{0}",
+"de": "Das Schild wurde für dich beschrieben{0}",
+"fr": "Le panneau est écrit pour toi{0}",
+"ru": "Табличка заполнена за тебя{0}",
+"zh": "已帮你写好告示牌{0}"
+},
+"  ·  its back has text too: right-click the back": {
+"es": "  ·  también tiene texto atrás: clic derecho en la parte de atrás",
+"pt": "  ·  atrás também tem texto: clique direito na parte de trás",
+"de": "  ·  hinten steht auch Text: Rechtsklick auf die Rückseite",
+"fr": "  ·  il a aussi du texte derrière : clic droit sur l'arrière",
+"ru": "  ·  сзади тоже есть текст: нажми правой кнопкой на обратную сторону",
+"zh": "  ·  背面也有文字：右键点击背面"
+},
+"be set to {0} ticks (right-click to change)": {
+"es": "estar en {0} ticks (clic derecho para cambiar)",
+"pt": "estar em {0} ticks (clique direito para mudar)",
+"de": "auf {0} Ticks stehen (Rechtsklick zum Ändern)",
+"fr": "être réglé sur {0} ticks (clic droit pour changer)",
+"ru": "стоять на {0} тиках (правый клик, чтобы сменить)",
+"zh": "设为 {0} 刻（右键更改）"
+},
+"be in subtract mode (front torch on)": {
+"es": "estar en modo resta (antorcha frontal encendida)",
+"pt": "estar no modo subtrair (tocha da frente acesa)",
+"de": "im Subtraktionsmodus sein (vordere Fackel an)",
+"fr": "être en mode soustraction (torche avant allumée)",
+"ru": "быть в режиме вычитания (передний факел горит)",
+"zh": "处于减法模式（前方火把亮）"
+},
+"be in compare mode (front torch off)": {
+"es": "estar en modo comparar (antorcha frontal apagada)",
+"pt": "estar no modo comparar (tocha da frente apagada)",
+"de": "im Vergleichsmodus sein (vordere Fackel aus)",
+"fr": "être en mode comparaison (torche avant éteinte)",
+"ru": "быть в режиме сравнения (передний факел не горит)",
+"zh": "处于比较模式（前方火把灭）"
+},
+"play note {0} (right-click to tune)": {
+"es": "tocar la nota {0} (clic derecho para afinar)",
+"pt": "tocar a nota {0} (clique direito para afinar)",
+"de": "Note {0} spielen (Rechtsklick zum Stimmen)",
+"fr": "jouer la note {0} (clic droit pour accorder)",
+"ru": "играть ноту {0} (правый клик, чтобы настроить)",
+"zh": "音高为 {0}（右键调音）"
+},
+"be inverted (night mode)": {
+"es": "estar invertido (modo noche)",
+"pt": "estar invertido (modo noite)",
+"de": "umgekehrt sein (Nachtmodus)",
+"fr": "être inversé (mode nuit)",
+"ru": "быть перевёрнутым (ночной режим)",
+"zh": "为反转状态（夜间模式）"
+},
+"not be inverted (day mode)": {
+"es": "no estar invertido (modo día)",
+"pt": "não estar invertido (modo dia)",
+"de": "nicht umgekehrt sein (Tagmodus)",
+"fr": "ne pas être inversé (mode jour)",
+"ru": "не быть перевёрнутым (дневной режим)",
+"zh": "不反转（白天模式）"
+},
+"light blue": {
+"es": "azul claro",
+"pt": "azul-claro",
+"de": "hellblau",
+"fr": "bleu clair",
+"ru": "голубой",
+"zh": "淡蓝色"
+},
+"light gray": {
+"es": "gris claro",
+"pt": "cinza-claro",
+"de": "hellgrau",
+"fr": "gris clair",
+"ru": "светло-серый",
+"zh": "淡灰色"
+},
+"Sign: ": {
+"es": "Cartel: ",
+"pt": "Placa: ",
+"de": "Schild: ",
+"fr": "Panneau : ",
+"ru": "Табличка: ",
+"zh": "告示牌： "
+},
+"  |  back: ": {
+"es": "  |  atrás: ",
+"pt": "  |  atrás: ",
+"de": "  |  hinten: ",
+"fr": "  |  derrière : ",
+"ru": "  |  сзади: ",
+"zh": "  |  背面： "
+},
+"Put in: ": {
+"es": "Poner dentro: ",
+"pt": "Pôr dentro: ",
+"de": "Hinein kommt: ",
+"fr": "À mettre dedans : ",
+"ru": "Положить внутрь: ",
+"zh": "放入： "
+},
+" more": {
+"es": " más",
+"pt": " mais",
+"de": " weitere",
+"fr": " de plus",
+"ru": " ещё",
+"zh": " 更多"
+},
+"Banner: ": {
+"es": "Estandarte: ",
+"pt": "Estandarte: ",
+"de": "Banner: ",
+"fr": "Bannière : ",
+"ru": "Знамя: ",
+"zh": "旗帜： "
+},
+"Slice {0} of {1}": {
+"es": "Corte {0} de {1}",
+"pt": "Fatia {0} de {1}",
+"de": "Scheibe {0} von {1}",
+"fr": "Tranche {0} sur {1}",
+"ru": "Срез {0} из {1}",
+"zh": "第 {0} 片（共 {1} 片）"
+},
+"Layers 1 to {0}": {
+"es": "Capas 1 a {0}",
+"pt": "Camadas 1 a {0}",
+"de": "Schicht 1 bis {0}",
+"fr": "Couches 1 à {0}",
+"ru": "Слои с 1 по {0}",
+"zh": "第 1 到 {0} 层"
+},
+"Width": {
+"es": "Ancho",
+"pt": "Largura",
+"de": "Breite",
+"fr": "Largeur",
+"ru": "Ширина",
+"zh": "宽度"
+},
+"Depth": {
+"es": "Fondo",
+"pt": "Fundo",
+"de": "Tiefe",
+"fr": "Fond",
+"ru": "Глубина",
+"zh": "深度"
+},
+"Wood": {
+"es": "Madera",
+"pt": "Madeira",
+"de": "Holz",
+"fr": "Bois",
+"ru": "Дерево",
+"zh": "木头"
+},
+"Stone": {
+"es": "Piedra",
+"pt": "Pedra",
+"de": "Stein",
+"fr": "Pierre",
+"ru": "Камень",
+"zh": "石头"
+},
+"Color": {
+"es": "Color",
+"pt": "Cor",
+"de": "Farbe",
+"fr": "Couleur",
+"ru": "Цвет",
+"zh": "颜色"
+},
+"Undo last swap": {
+"es": "Deshacer último cambio",
+"pt": "Desfazer última troca",
+"de": "Letzten Tausch rückgängig",
+"fr": "Annuler le dernier échange",
+"ru": "Отменить замену",
+"zh": "撤销上次替换"
+}
+}

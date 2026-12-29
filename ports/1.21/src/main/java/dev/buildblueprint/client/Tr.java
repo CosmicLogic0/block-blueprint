@@ -27,8 +27,15 @@ public final class Tr {
     private static List<Object[]> templates = new ArrayList<>();   // {Pattern english, String translation}
     private static final Map<String, String> CACHE = new HashMap<>();
 
+    /** The languages in Settings > Language: "" = the same as the game. */
+    public static final String[] CHOICES = {"", "en", "es", "pt", "de", "fr", "ru", "zh"};
+    private static final String[] NAMES = {"same as the game", "English", "Espa\u00f1ol", "Portugu\u00eas", "Deutsch", "Fran\u00e7ais", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439", "\u4e2d\u6587"};
+    public static String name(String code) { for (int i = 0; i < CHOICES.length; i++) if (CHOICES[i].equals(code)) return NAMES[i]; return NAMES[0]; }
+    public static String next(String code) { for (int i = 0; i < CHOICES.length; i++) if (CHOICES[i].equals(code)) return CHOICES[(i + 1) % CHOICES.length]; return ""; }
+
     /** The game's language as one of ours ("es", "de"...), or "en". */
     public static String lang() {
+        if (!Settings.lang.isEmpty()) return Settings.lang;   // picked in Settings
         try {
             String c = Minecraft.getInstance().options.languageCode;
             if (c == null) return "en";

@@ -12,6 +12,10 @@ Aún no estás en la tabla: coloca la construcción y empieza a construir.
 Tú: puesto {0}, {1}% hecho
 Build Blueprint: tu construcción necesita el bloque en verde
 Build Blueprint: tu construcción necesita los bloques en verde
+Va aquí
++{0} más
+Tomando...
+Tomar
 Construir con amigos
 Copiar código co-op
 Envía este código a tus amigos. Lo pegan en Construcciones guardadas > Pegar y la construcción aparece en este mismo sitio para ellos.
@@ -32,8 +36,10 @@ Reparto: lado a lado
 Primero carga una construcción.
 Primero coloca la construcción (Supr) para que tus amigos la tengan en el mismo sitio.
 ¡Copiado! Envíaselo a tus amigos.
+Construcción en equipo
 Construcción co-op colocada donde la tiene tu amigo. Elige qué constructor eres.
 No se pudo cargar esa construcción: {0}
+la pantalla de equipo
 1. Envíales la construcción. Aparece en este mismo sitio.
 2. Repartid el trabajo. Todos eligen el mismo número de
    constructores y un número de constructor distinto.
@@ -42,6 +48,7 @@ Construyes {0}. Solo ves tu parte.
 Todos ven la construcción entera.
 Copiado
 Copiar construcción
+Mi construcción copiada
 Nombre
 Deja fuera la tierra, la hierba y la piedra natural sobre la que está la construcción.
 Deja fuera los árboles, hojas, hierba y flores alrededor de la construcción.
@@ -49,14 +56,91 @@ Guardar construcción
 Ajustar la caja
 Vuelve y cambia la caja: las flechas la agrandan, Alt + flechas la encogen, Av Pág la estira hasta donde miras. Luego pulsa Insert otra vez.
 Cancelar copia
+Ajustar a la obra
+Ajusta la caja sola a toda la construcción: sigue cada bloque que toca los que ya están en la caja y se detiene en el suelo y en las plantas.
 Suelo: {0}
 dejado fuera
 Árboles: {0}
 Guardar esta construcción
 Caja de {0} x {1} x {2}  ·  {3} bloques
 Nombre:
+También se copia: {0}
 No queda nada en la caja: ajústala o conserva el suelo.
 Se guarda en Construcciones guardadas y copia su código al portapapeles.
+Mis obras
+Días y bloques
+Terminadas
+Cuántos bloques quieres colocar al día. El mod te avisa cuando lo logras.
+Meta diaria: no
+Meta diaria: {0}
+ene
+feb
+mar
+abr
+may
+jun
+jul
+ago
+sep
+oct
+nov
+dic
+Todos los mundos juntos. La construcción automática no cuenta.
+1 construcción terminada
+{0} construcciones terminadas
+{0} bloques
+Termina una construcción y aparecerá aquí.
+bloques colocados
+tiempo construyendo
+obras terminadas
+días seguidos
+Bloques por día, últimos 30 días
+hoy: {0}
+Un millón de bloques. ¡Guau!
+Siguiente: {0} bloques  (faltan {1})
+Mejor día: {0} el {1}
+Más usados:
+Ancho
+Pisos
+Fondo
+Elige una parte del ancho de la construcción.
+Elige capas, de abajo hacia arriba.
+Elige una parte del fondo de la construcción.
+Editar construcción
+Volver al menú de construcción.
+Dejar solo esta parte
+Todo lo demás se quita.
+Solo quedó esa parte
+Quitar esta parte
+El resto se junta para cerrar el hueco.
+Se quitó esa parte
+Repetir una vez
+Repetir {0} veces
+Pone la misma parte otra vez justo a continuación: un piso más o un salón más largo.
+Se repitió esa parte
+Una vez menos
+Una vez más
+Deshacer
+Deshace el último cambio (Ctrl+Z).
+Deshecho.
+Guardar como nueva
+Pone la construcción como está ahora en Guardadas, con otro nombre.
+Mueve el inicio de la parte.
+Mueve el final de la parte.
+No quedaría nada.
+Sería demasiado grande.
+{0}: ahora {1} x {2} x {3}.
+{0} (editada)
+Construcción
+Guardada como "{0}".
+No se pudo guardar: {0}
+Primero carga una construcción (Construcciones guardadas).
+La parte (1 a {0}):
+Desde: capa {0}
+Desde: corte {0}
+Hasta: capa {0}
+Hasta: corte {0}
+La parte elegida está en color  ·  haz clic en la imagen para girarla
 Construcciones
 Mover y girar
 Colocar
@@ -112,7 +196,7 @@ En Ajustes cambias lo transparentes que son los fantasmas, la lista de la esquin
 Puedes cambiar todas las teclas en Ajustes -> Teclas (o Opciones > Controles > Asignación de teclas > Build Blueprint).
 Construir con amigos: Co-op en el menú de construcción te da un código para tus amigos. La construcción aparece en el mismo sitio para ellos y cada uno construye su parte.
 ¿Algo mal colocado? El menú de construcción muestra arriba cuántos hay que arreglar. Haz clic para que te muestre cada uno, y en Dejar de arreglar para parar.
-Construcciones guardadas > Construcciones gratis tiene más de 1.300 construcciones gratis de la comunidad de Minecraft.
+Guardadas > Construcciones gratis tiene cientos de construcciones gratis de la comunidad de Minecraft.
 Ajustes > Extras tiene más ayudas que puedes encender: materias primas, un mapa de la capa en la que estás y ayuda de andamios.
 El mod usa el idioma de tu juego: inglés, español, portugués, alemán, francés, ruso y chino.
 Al sostener un bloque se iluminan los lugares cercanos que aún lo necesitan (Ajustes: Lugares del bloque en mano).
@@ -121,6 +205,16 @@ Al sostener un bloque se iluminan los lugares cercanos que aún lo necesitan (Aj
 Todas las teclas de Build Blueprint, como están ahora:
 mover la construcción (mantén Shift para 5 bloques)
 colocarla / desbloquearla
+Shift + Inicio
+ir a la capa más baja donde faltan bloques
+ir a la capa en la que estás
+buscar el siguiente bloque que colocar
+ocultar o mostrar los bloques fantasma
+ocultar o mostrar la lista de la esquina
+Ctrl + Z
+deshacer un movimiento o giro
+Ctrl + Y
+rehacerlo
 empezar o guardar una caja de copia
 Alt + flechas
 hacer la caja de copia más pequeña
@@ -154,7 +248,6 @@ guardarla
 Copiando una construcción
 Caja de {0} x {1} x {2}
 caja grande
-{0} bloques
 Haz la caja tan grande como tu construcción
 Co-op: {0}
 Todos juntos: {0}% hecho
@@ -170,7 +263,7 @@ Siguiente: {0}
   (en la mano)
 ¡Construcción terminada!
 RePág > Quitar para limpiarla
-La capa {0} necesita:
+{0} necesita:
 La construcción necesita:
 +{0} más  (Re Pág)
 ¡Capa terminada!
@@ -180,11 +273,23 @@ Capa {0} vista desde arriba
 {0} bloques  ·  {1}
 Page Up > Repetición para verla crecer
 Re Pág > Quitar para limpiarla
-Construcción
+Mover la lista
+Volver a la esquina
+Lista de la esquina
+Arrastra la caja a donde quieras la lista
+Faltantes primero
+De la A a la Z
+Más primero
+Agarrar
+Lleva la construcción: sigue el lugar que miras. Haz clic para dejarla.
+Mover a
+Escribe la X, Y y Z exactas para poner la construcción.
 Espejo
 Da la vuelta a la construcción izquierda <-> derecha, como en un espejo. Útil para casas iguales a ambos lados de una calle.
 Al suelo
 Sube o baja la construcción para que quede justo sobre el suelo.
+Editar
+Corta partes de la construcción o repítelas: un piso más, un salón más largo o solo el techo.
 Construir
 Solo en Creativo: coloca toda la construcción por ti, empezando por la capa de abajo. Los bloques en medio se reemplazan (los cofres se respetan).
 Una capa
@@ -197,8 +302,15 @@ Co-op
 Constrúyela con amigos: envíales un código que la pone en este mismo sitio y repartidla para que cada uno haga su parte.
 Repetición
 Mira tu construcción crecer bloque a bloque, en el orden en que los pusiste. Graba tu pantalla para compartirla.
+Cómo se muestra la construcción. Haz clic para cambiar: una capa, todo hasta ella, 3 capas a la vez, o cortes desde el lado o el frente (ideal para paredes). Inicio y Fin van a la siguiente capa o corte.
 Lista de compras
 Lo que aún tienes que conseguir, contando lo que llevas y los cofres que has abierto cerca, en stacks. Cópiala para pegarla o imprimirla.
+Ver espacio
+¿Cabe la construcción aquí? Muestra lo que tienes que excavar y dónde la base queda en el aire.
+Cambiar estilo
+Usa otra madera, piedra o color en toda la construcción: tablones, escaleras, puertas y lo demás cambian juntos.
+Obras aquí
+Las construcciones que tienes en este mundo. Cambia entre ellas (cada una guarda su lugar y progreso) o pon otra copia.
 Quitar
 Quita esta construcción de tu mundo. Se queda en Construcciones guardadas, así que puedes cargarla otra vez.
 Construcción entera
@@ -207,6 +319,9 @@ Bajar capa (tecla Fin)
 Capa
 Solo la capa que estás construyendo ahora.
 Subir capa (tecla Inicio). Por encima de la última se ven todas las capas.
+Buscar
+Buscar bloques...
+Cómo se ordena la lista de bloques.
 Soltar
 Suéltala para poder moverla o girarla otra vez.
 Fija la construcción donde está y empieza a construir, capa por capa (tecla Supr).
@@ -221,9 +336,12 @@ Mostrando todos los bloques otra vez
 Ocultado {0}  ·  {1} ocultos
 Mostrando {0}  ·  {1} ocultos
 Mostrando {0}
+capa {0}
 construcción entera
+Materias primas por reunir:
+Falta colocar (tienes / necesitas):
 Lista copiada: pégala donde quieras (Ctrl+V)
-Capa {0} de {1}
+ de {0}
 Ninguna construcción cargada
 aún no colocada
 Dejar de arreglar
@@ -235,7 +353,7 @@ Copiar
 Bloques
 por colocar
 no está en el juego
-Primero carga una construcción (Construcciones guardadas).
+Ningún bloque coincide con tu búsqueda.
 ¡Esta capa está terminada!
 No queda nada por colocar: ¡la construcción está terminada!
 1 bloque de esta construcción no existe en Minecraft {0}  ·  haz clic en él para cambiarlo
@@ -265,8 +383,18 @@ Qué conseguir para los bloques que aún te faltan  ·  (horno) = funde una part
 Para: {0}
 Funde una parte en un horno primero
 Cantidades de la mesa de crafteo: un cortapiedras necesita menos para escaleras y losas de piedra
+Mover
+Escribe números enteros, como -120
+Eso está fuera del mundo
+Movida a {0}, {1}, {2}
+Mover la construcción a
+Aquí va la esquina con la X, Y y Z más bajas.
+Estás en {0}, {1}, {2}
+Tienes el {0}% de los bloques (contigo o en cofres cercanos)
+Los bloques que lleva esta construcción
 Mi imagen
 Construir desde una imagen
+{0} tipos
 De pie: una pared frente a ti. Tumbada: en el suelo. Arte de mapa: para que un mapa del lugar muestre la imagen.
 Cuántos bloques mide el lado largo de la imagen (hasta 256).
 Las alfombras son baratas y rápidas (16 colores). Todos los colores del mapa usa todos los bloques que un mapa puede mostrar (unos 60 colores), algunos raros. Solo los que tengo: solo los bloques que llevas o tienes en cofres cercanos.
@@ -329,10 +457,10 @@ Carga y coloca una construcción para ver su repetición.
 Aún no hay nada grabado de esta construcción: se muestra capa por capa. Constrúyela con el mod y la repetición te seguirá.
 {0} bloques en el orden en que los pusiste, el resto capa por capa
 {0} bloques en el orden en que los pusiste
-Buscar
 Buscar...
+Ordena la lista: las más nuevas, por nombre (A-Z) o por tipo. Las que tienen estrella van siempre primero.
 Construcciones gratis
-Más de 1.300 construcciones gratis de la comunidad de Minecraft: casas, torres, barcos, castillos... Descarga una y estará en tus Construcciones guardadas.
+Cientos de construcciones gratis de la comunidad de Minecraft: casas, torres, barcos, castillos... Descarga una y estará en Guardadas.
 Desde imagen
 Convierte una imagen en una construcción: pixel art de pie, o tumbado como arte de mapa.
 + Pegar construcción
@@ -341,8 +469,14 @@ Copiar del mundo
 Guarda una construcción que ya está en tu mundo: empieza una caja en el bloque que miras, hazla tan grande como la construcción con las flechas y pulsa Insert.
 Construcción actual
 Volver a la construcción que tienes cargada (lista de materiales).
+Ponle estrella: las que tienen estrella quedan arriba en la lista.
 Ajustar
 Muestra toda la construcción otra vez (rueda para zoom, arrastra para mover).
+Los bloques que necesita esta construcción y cuántos tienes ya, antes de cargarla.
+Carpeta
+Pon archivos .schem, .litematic o .nbt en esta carpeta y aparecerán aquí.
+No se pudo abrir. La carpeta es {0}
+Abre la carpeta de tus construcciones. Los archivos que pongas ahí (.schem, .litematic, .nbt) aparecen en esta lista.
 Cargar
 Cargar en el mundo
 Muestra esta construcción delante de ti como bloques fantasma (doble clic o Intro hace lo mismo).
@@ -351,25 +485,32 @@ Borra esta construcción de este ordenador. Haz clic dos veces para confirmar.
 Código
 Copiar código
 Pone el código BB1: de esta construcción en tu portapapeles, para importarlo en la app Block Blueprint o enviárselo a un amigo.
-Guardar .schem
-Guarda esta construcción como archivo .schem (BlockBlueprint/schematics en tu carpeta de usuario) para WorldEdit, Litematica, Axiom...
+Guarda esta construcción como archivo (BlockBlueprint/schematics en tu carpeta de usuario): .schem para WorldEdit, .litematic para Litematica, .nbt para bloques de estructura. El botón pequeño de al lado elige cuál.
+Cambia el tipo de archivo: .schem, .litematic o .nbt
 Guardar
 Ha llegado una construcción nueva: "{0}"
+A-Z
+Tipo
+"{0}" tiene estrella: queda arriba.
+"{0}" ya no tiene estrella.
 gratis
 Vista: 3D
 Vista: arriba
 Vista: frente
 Ya guardaste esta construcción.
+Mi construcción
 "{0}" guardada en este ordenador.
 No se pudo leer el portapapeles.
 Descargando la construcción...
+demasiado grande
 {0}: no se pudo leer.
 {0} es demasiado grande.
 no se pudo leer.
 Se guardaron {0} construcciones en este ordenador.
 Código de "{0}" copiado: pégalo en la app (Templates > Import code).
+Guardar {0}
 {0} guardado en BlockBlueprint/schematics (tu carpeta de usuario).
-No se pudo guardar el archivo .schem: {0}
+No se pudo guardar el archivo: {0}
 "{0}" cargada delante de ti, completa. Las flechas la mueven (Mayús = 5 bloques), Av Pág la gira, Supr la coloca.
 Renombrada a "{0}".
 ¿Seguro?
@@ -394,6 +535,9 @@ pega un enlace a uno.
 .schematic .mcstructure)
 {0} x {1} x {2} · {3} bloques · {4} capas
 arrastra para mover · rueda para zoom
+{0} en {1} · {2} construyendo
+Terminada
+{0}% hecho
 No se puede leer esta construcción: {0}
 Pega una construcción para verla aquí
 En este servidor
@@ -414,9 +558,15 @@ Construcciones del servidor
 Ninguna todavía.
 Nadie más aquí tiene el mod todavía.
 Aún no hay construcciones compartidas.
+Invitado
+Agregada
 Ajustes de Build Blueprint
 SÍ
 NO
+Ayuda de color: {0}
+azul y naranja
+mucho contraste
+Azul y naranja en vez de verde y rojo en todo el mod, si te cuesta distinguirlos. Mucho contraste hace más claros los textos y paneles.
 Color fantasma: {0}
 Tiñe los bloques fantasma transparentes. Normal mantiene los colores de cada bloque.
 Cajas de errores: {0}
@@ -449,12 +599,24 @@ Solo capas cercanas: {0}
 Antes de colocar una construcción, dibuja solo las capas cerca de tu altura (3 bajo tus pies a 4 encima) en vez de todo. Más ligero para construcciones grandes, y puedes ver el interior.
 Cambio automático: {0}
 Cuando se acaba la pila de tu mano, el siguiente bloque que necesita la construcción pasa a tu mano: primero más del mismo, luego el siguiente bloque a colocar.
+Bloque correcto en mano: {0}
+Al colocar sobre un bloque fantasma, primero pone en tu mano el bloque que va ahí. Sigue siendo un clic por bloque.
+Aviso de pocos bloques: {0}
+Avisa cuando te quedan 5 o menos del bloque en tu mano y la construcción necesita más.
+Escribir carteles: {0}
+Cuando colocas un cartel que tiene texto en la construcción, el texto se escribe solo.
 Flecha a la construcción: {0}
 Cuando estás a más de 32 bloques de tu construcción, la lista de la esquina muestra una flecha que apunta hacia ella y a qué distancia está.
+Destellos del final: {0}
+Destellos sobre los últimos bloques de una construcción, para encontrarlos fácil.
 Compartir mi construcción: {0}
 En un servidor con la parte de servidor de Build Blueprint, otros jugadores con el mod pueden ver y unirse a tu construcción colocada.
 Tiempo restante: {0}
 Debajo del cronómetro: una estimación de cuánto tardará el resto de la construcción a tu ritmo. Aparece tras construir un minuto.
+Idioma: {0}
+El idioma de Build Blueprint. Normalmente, el mismo que tu juego.
+Ajuste rápido...
+Ajusta todo de una vez: simple, lo normal o todas las ayudas.
 Bloques fantasma: {0}% sólidos
 Lo transparentes que son los bloques de vista previa.
 Mostrar vista previa: {0}
@@ -465,6 +627,8 @@ Esquina: {0}
 arriba a la derecha
 arriba a la izquierda
 En qué esquina de arriba va la lista.
+Mover la lista...
+Arrastra la lista de la esquina a donde quieras, por ejemplo fuera de un minimapa.
 Tamaño de la lista: {0}%
 Haz la lista de la esquina más pequeña o más grande.
 Siguiente bloque: {0}
@@ -485,6 +649,10 @@ esta capa
 Auto: la capa en la que estás al construir capa por capa; si no, toda la construcción.
 Bloques en la lista: {0}
 Cuántos tipos de bloque muestra la lista de la esquina antes de "+ más".
+Lista corta: {0}
+La lista de la esquina sin imágenes, para que quepa más en menos espacio.
+Marcas: {0}
+Una marca en los bloques que ya te alcanzan, para no depender del rojo y el verde.
 Barras de progreso: {0}
 Barra verde = toda la construcción, barra azul = la capa en la que estás.
 Cronómetro: {0}
@@ -495,16 +663,19 @@ Distancia de dibujo: {0}
 Hasta qué distancia se dibujan los bloques fantasma. Menos = más rápido.
 Cajas rojas: {0}
 Contorno rojo en los bloques que estorban la construcción o están colocados al revés, y el recuento "por arreglar" en el menú de construcción.
+Aviso de bloque erróneo: {0}
+Avisa en cuanto colocas un bloque distinto del que va ahí.
 Aviso de bloque roto: {0}
 Cuando se rompe un bloque de tu construcción que ya estaba hecho, te avisa y la caja guía lo señala hasta que vuelvas a ponerlo.
 Comprobar dirección: {0}
-Los bloques solo cuentan como hechos si miran hacia el lado correcto: escaleras, losas (arriba o abajo), troncos, puertas, botones... Un bloque al revés recibe una caja roja.
+Los bloques solo cuentan si miran hacia el lado correcto (escaleras, losas, troncos, puertas, botones...) y tienen el ajuste correcto (retraso del repetidor, modo del comparador, tono del bloque musical). Uno mal puesto recibe una caja roja.
 Coger del fantasma: {0}
 Clic central en un bloque fantasma para ponerte ese bloque en la mano.
 Imagen de la construcción: {0}
 La imagen de una construcción en Guardadas. Apágala si el menú va lento.
 Al colocar: empezar en la capa 1: {0}
 Una construcción nueva se ve completa para que puedas moverla. Al colocarla pasa a la capa 1 para que empieces a construir.
+Buscar un ajuste...
 Básico
 Más
 Extras
@@ -519,12 +690,29 @@ Página abierta
 Los datos están rellenados en la página de GitHub (y copiados). Añade lo que pasó y pulsa Create.
 Datos copiados. Pégalos en github.com/CosmicLogic0/block-blueprint/issues
 Abre un informe de error en GitHub con tu versión de Minecraft, la del mod y el último problema ya rellenados. No se envía nada hasta que pulses Create en la página.
+Ningún ajuste coincide con tu búsqueda.
 Pasa el ratón por un botón para ver qué hace.
+Simple
+Bloques fantasma, siguiente bloque y lista corta.
+El bloque correcto llega solo a tu mano. Ideal para niños y jugadores nuevos.
+Lo normal
+Los ajustes propios del mod.
+Tiempo, ayudas de teclas, flecha a la construcción y cajas en cada lugar del bloque que llevas.
+Todo
+Todas las ayudas activadas.
+También materias primas, un mapa de la capa y ayuda de andamios.
+Ajuste rápido
+Ajuste rápido: {0}
+Tus colores, sonidos y el lugar de la lista no cambian.
+Para: todo
+Para: esta capa
+Para: próximas {0} capas
 ¡Todo empacado!
 Para llevar: 1 pila - cabe en tu inventario
 Para llevar: {0} pilas - cabe en tu inventario
 Para llevar: {0} pilas - 1 caja de shulker
 Para llevar: {0} pilas - {1} cajas de shulker
+Para qué llevar bloques: toda la construcción, la capa actual o las próximas capas en un viaje.
 Copiar lista
 Copia la lista como texto, para pegarla en un chat o una nota, o imprimirla.
 1 stack + {0}
@@ -536,7 +724,7 @@ Ya lo tienes (encima o en cofres):
 ¡No falta nada!
 Copiada: pégala donde quieras (Ctrl+V)
 Lo que aún tienes que conseguir, contando lo que llevas y los cofres que has abierto cerca.
-Capa {0}
+Llevas
 en cofres
 empacado
 listo
@@ -546,6 +734,43 @@ Haz clic para marcarlo cuando lo tengas empacado.
 {0} en {1} cofres cerca
 Abre tus cofres una vez para que se cuenten sus bloques.
 Se cuentan los cofres a menos de 48 bloques.
+Ocultar cajas
+Mostrar en el mundo
+Cajas moradas en los bloques que hay que quitar (los 400 más cercanos). Desaparecen al excavar.
+Mejor altura
+Primero suelta la construcción para poder moverla.
+Sube o baja la construcción a donde menos hay que excavar y rellenar.
+Revisar otra vez
+Ya está a la mejor altura.
+Subida {0}  ·  Ctrl+Z la regresa
+Bajada {0}  ·  Ctrl+Z la regresa
+Esta construcción es demasiado grande para revisarla.
+No hay nada en medio.
+1 bloque por excavar
+{0} bloques por excavar
+Toda la base se apoya en algo.
+{0} de {1} bloques de la base quedan en el aire{2}
+, hasta {0} de fondo
+Una parte está demasiado lejos para verla.
+Madera
+Piedra
+Color
+Tablones, troncos, escaleras, losas, vallas, puertas, carteles y hojas de una madera.
+Una piedra o ladrillo con sus escaleras, losas y muros.
+Lana, hormigón, terracota, vidrio, alfombras, camas y todo lo demás de un color.
+Cambiar
+Deshacer último cambio
+Último cambio deshecho.
+Primero elige en qué se convierte.
+{0} bloques cambiados a {1}.
+Cambia toda una madera, piedra o color de una vez
+En tu obra
+Se convierte en
+Nada aquí
+Elige en qué se convierte  ·  Shift+clic a la izquierda elige más de uno
+Elige en qué se convierte
+Cambian {0} bloques{1}
+  ·  estos quedan: {0}
 Cambiar bloques
 Cómo funcionan los cambios
 Quitar de la construcción
@@ -559,8 +784,6 @@ De mods ({0})
 Bloques añadidos por los otros mods que tienes instalados.
 Cambiar
 Cambia todos los bloques de este tipo en la construcción (Intro).
-Deshacer último cambio
-Último cambio deshecho.
 Primero elige un bloque de la lista.
 No hay nada que cambiar.
 {0} {1} cambiados por {2}  ·  Deshacer: pulsa Deshacer cambio en el menú de construcción
@@ -594,19 +817,23 @@ Al azar
 Elige una construcción al azar de la lista para descubrir algo nuevo.
 Conseguir
 Descárgala en Construcciones guardadas.
+Los bloques que necesita esta construcción y cuántos tienes ya, antes de descargarla.
 Pequeñas (menos de 500)
 Medianas (500 a 3.000)
 Grandes (3.000+)
 Cualquier tamaño
 Orden: menos bloques
 Orden: más bloques
+Orden: tengo los bloques
 Orden: A a Z
 Todos los tipos
 No se pudo cargar la lista: revisa tu conexión a internet.
+{0} - de {1}
 ¡Hecho! "{0}" está en Construcciones guardadas.
 La descarga falló: revisa tu conexión a internet.
 {0} construcciones gratis de la comunidad de Minecraft
 Cargando la lista...
+tienes {0}%  ·  {1} bloques
 {0}  ·  {1} bloques
 Ninguna construcción coincide.
 Conseguir
@@ -618,6 +845,20 @@ Haz clic en una construcción para verla aquí
 No se pudo cargar la imagen.
 Cargando la imagen...
 Haz clic en la imagen para girarla
+Construcciones en este mundo
+Otra copia
+Pone otra vez la construcción actual en otro lugar, para una fila de casas iguales. La primera se queda.
+Bloques por día, tiempo construyendo, logros y cada construcción terminada.
+Agregar otra
+Elige otra construcción en Guardadas. La que colocaste se queda en este mundo.
+Primero coloca esta y luego haz otra copia
+Tienes otra copia enfrente: muévela y colócala
+construyendo ahora  {0}%
+Haz clic en una construcción para seguir con ella.
+Tus otras construcciones
+{0}% hecho  ·  a {1} bloques  ({2}, {3}, {4})
+No hay otras aquí. Carga otra y la que colocaste se queda.
+La quita de este mundo. Sigue en Guardadas, pero aquí se pierden su lugar y su progreso.
 Orbe
 Campana
 Destello
@@ -637,6 +878,15 @@ aquí no debería haber {0}: rómpelo
 hay {0} donde va {1}: rómpelo
 Vuelve a poner: {0}
 Arreglar: {0}
+Todas las capas están terminadas
+A la capa {0} de {1} todavía le faltan {2}bloques
+Capa {0} de {1} - donde estás parado
+Una capa
+Hasta aquí
+3 capas
+Corte lateral
+Corte frontal
+Corte {0} de {1}  ·  {2} / {3} = siguiente corte
 Mostrando todas las capas
 Se rompió un bloque en la capa {0}: vuelta a la capa {1}
 ¡Capa {0} terminada! Ahora la capa {1}
@@ -656,17 +906,32 @@ La caja no puede ser más pequeña por ese lado
 Es lo más grande que puede ser una copia ({0} por lado)
 Encogida hacia el {0}  ·  caja {1} x {2} x {3}  ·  Insert = guardar, Supr = cancelar
 Agrandada hacia el {0}  ·  caja {1} x {2} x {3}  ·  Insert = guardar, Supr = cancelar
+el texto de 1 cartel
+el texto de {0} carteles
+lo que hay en 1 cofre
+lo que hay en {0} cofres
+1 decoración
+{0} decoraciones
+No hay a qué ajustarse: empieza la caja en un bloque de tu construcción
+Esta construcción es muy grande: revisa la caja antes de guardar
+Ajustada a {0} bloques unidos  ·  caja {1} x {2} x {3}
+Construcción copiada
 No hay bloques dentro de esa caja.
 "{0}" guardada ({1} bloques, {2} x {3} x {4}) en tus Construcciones guardadas.
+También se copió: {0}.
 Su código está en tu portapapeles: pégalo en la app Block Blueprint (Templates > Import code) o envíaselo a alguien.
-No se pudo guardar: {0}
 Primero empieza una copia: mira tu construcción y pulsa Insert (o /buildblueprint copy).
+Las cajas moradas muestran lo que estorba
+Cajas ocultas
 Tiempo de construcción {0} · {1} bloques colocados · {2} por minuto
 Vista previa visible.
 Vista previa oculta.
 Construcción quitada.
-Guardado como archivo .schem: {0}
+Guardada como archivo .{0}: {1}
+Ábrela con Litematica (cópiala a .minecraft/schematics).
+Cárgala con un bloque de estructura (cópiala a la carpeta generated/minecraft/structures de tu mundo).
 Ábrelo con WorldEdit (cópialo a config/worldedit/schematics), Litematica, Axiom o cualquier otra herramienta de esquemas.
+No se pudo guardar el archivo .{0}: {1}
 No hay ninguna construcción cargada. Pega primero las líneas de la app (ver /buildblueprint help).
 Recibida la parte {0} de {1}. Sigue pegando el resto.
 Recibida la parte {0} de {1}.
@@ -674,6 +939,7 @@ Recibida la parte {0} de {1}.
 Se ve delante de ti, completa. Ponla en su sitio y pulsa Supr (o Re Pág > Colocarla) para construir capa por capa.
 Teclas: las flechas la mueven (Arriba = adelante, Abajo = atrás), = y - la suben y bajan, Av Pág la gira, Re Pág abre el menú. Cambia las teclas en Opciones > Controles > Asignación de teclas.
 La construcción está colocada (fija). Suéltala primero: Re Pág > Soltar, o /buildblueprint unlock.
+¡Colocada! {0}  ·  Ver espacio, en el menú, te los muestra
 ¡Colocada! {0}
 Capa {0} de {1}: Inicio/Fin para cambiar de capa
 Ya no se moverá ni girará
@@ -738,7 +1004,9 @@ el centro
 {0} arriba
 {0} abajo
 aquí mismo
+Construcción importada
 Ese archivo no tiene bloques.
+Esquema
 Ese archivo de esquema es demasiado grande.
 No se pudo leer {0}.
 Esa construcción es demasiado grande para la memoria que tiene Minecraft. Dale más memoria (RAM) a Minecraft en tu launcher y vuelve a intentarlo.
@@ -754,9 +1022,16 @@ Ese archivo es de WorldEdit o Litematica. Bórralo desde {0}.
 En la mano: {0}
 En la mano: {0} (de tu inventario)
 No tienes {0}: mira el buscador de cofres (cajas verdes)
+Build Blueprint: el plano que estabas construyendo aquí
+Ya hay {0} construcciones en este mundo. Quita una primero (menú > Obras aquí).
+No se pudo guardar "{0}" a un lado, así que la otra no se cargó.
+"{0}" sigue en este mundo: menú > Obras aquí para volver a ella.
+No se pudo guardar la construcción actual, así que no se cambió nada.
+No se pudo abrir esa construcción.
+Ahora construyes "{0}"{1}
+ : muévela y colócala.
 ¡Bienvenido de nuevo! Tu construcción "{0}" sigue aquí{1} Re Pág para el menú.
  (colocada).
- : muévela y colócala.
 No se pudo recuperar la construcción que tenías aquí la última vez.
 Logic Survival
 Logic Survival ya está en tu lista de servidores.
@@ -771,6 +1046,44 @@ Arte de mapa: estás en el mapa {0} de {1}
 Usa un mapa vacío aquí para hacerlo
 Haz un mapa aquí y luego amplíalo una vez
 Haz un mapa aquí y luego amplíalo {0} veces
+Todavía no llevas suficiente para terminar la capa {0}
+Llevas suficiente para terminar la construcción
+Llevas suficiente para la capa {0}
+Llevas suficiente para las capas {0} a {1}
+Próximas capas
+Capa {0}
+Capas {0} a {1}
+1 bloque estorba
+{0} bloques estorban
+Ya no hay nada en medio
+Primero carga una construcción
+Coloca primero la construcción ({0}) y podré buscar el siguiente bloque
+Todavía reviso la construcción: prueba en un segundo
+No queda nada por colocar: todos los bloques están
+Bloque más cercano por colocar
+Bloque más cercano por girar
+Bloque erróneo más cercano
+{0}: {1} · {2}  (faltan {3} en toda la construcción)
+¡Has colocado {0} bloques con Build Blueprint!
+¡Meta de hoy lograda: {0} bloques!
+¡Ya son {0} construcciones terminadas!
+Bloque erróneo: {0}
+Solo te quedan {0} de {1}: la construcción necesita {2}
+{0}: sigue los destellos  ·  más cercano: {1}
+Último bloque
+Faltan {0} bloques
+Solo faltan {0} bloques: busca los destellos
+Tomaste {0} bloques: tu inventario está lleno
+Aquí no hay nada que la construcción necesite
+Tomaste {0} bloques para tu construcción
+Primero suelta la construcción para poder llevarla
+Llevas la construcción: mira a donde la quieres y haz clic para dejarla
+Lista. {0} = colócala aquí, o sigue moviéndola con las flechas
+{0} más lejos  ·  
+En el suelo
+{0} más alto
+El cartel se escribió solo{0}
+  ·  también tiene texto atrás: clic derecho en la parte de atrás
 está al revés
 debería {0}
 mirar hacia arriba
@@ -791,7 +1104,22 @@ estar en una pared
 tener la bisagra a la {0}
 colgar del bloque de arriba
 apoyarse en el bloque de abajo
+estar en {0} ticks (clic derecho para cambiar)
+estar en modo resta (antorcha frontal encendida)
+estar en modo comparar (antorcha frontal apagada)
+tocar la nota {0} (clic derecho para afinar)
+estar invertido (modo noche)
+no estar invertido (modo día)
 tener {0} {1}
+azul claro
+gris claro
+Cartel: 
+  |  atrás: 
+Poner dentro: 
+ más
+Estandarte: 
+Corte {0} de {1}
+Capas 1 a {0}
 norte
 sur
 este
