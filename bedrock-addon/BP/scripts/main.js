@@ -54,8 +54,13 @@ const sound = (player, id) => { if (player.getDynamicProperty('bb:sounds') === f
 
 // ---------------------------------------------------------------- the build list
 const INFO = new Map(BUILDS.map((b) => [b.id, b]));
+/** Builds players copied from this world: { id: { name, by, n, size } }, kept with the world. */
+let copied;
+function copies() { if (!copied) { try { copied = JSON.parse(String(world.getDynamicProperty('bb:copies') || '{}')); } catch { copied = {}; } } return copied; }
+function saveCopies() { try { world.setDynamicProperty('bb:copies', JSON.stringify(copied)); } catch {} }
 function niceName(id) {
   if (INFO.has(id)) return INFO.get(id).name;
+  if (id.startsWith('mybuilds:') && copies()[id]) return copies()[id].name;
   const p = id.includes(':') ? id.slice(id.indexOf(':') + 1) : id;
   return p.split('/').pop().replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim() || id;
 }
@@ -100,7 +105,7 @@ function loadBuild(id, done) {
           for (let x = 0; x < sx; x++) for (let z = 0; z < sz; z++) {
             const p = s.getBlockPermutation({ x, y, z });
             const name = p && permName(p, pal);
-            if (name && !SKIP.has(name)) layer.push({ x, y, z, name, states: p.getAllStates() });
+            if (name && !SKIP.has(name) && !name.startsWith('bb:g_')) layer.push({ x, y, z, name, states: p.getAllStates() });
             if (++n % (HAS_TYPE_NOW() ? 1500 : 25) === 0) yield;
           }
           layers.push(layer);
@@ -158,7 +163,8 @@ function buildOf(s) {
 // ---------------------------------------------------------------- the player's session (saved on the player)
 // { id, dim, ox, oy, oz, turns, flip, locked, layer, done, part: { i, n } (co-op: floors i of n),
 //   placed (it was locked once), pct, label (the player's own name for it), only (show just this kind of block),
-//   swaps: { block in the build: block to use instead, '' = left out } }
+//   swaps: { block in the build: block to use instead, '' = left out },
+//   time (seconds built), auto (auto-build was used) }
 const sessions = new Map();
 const live = new Map();      // player id -> { placed, broken: [cells], brokenSaid, progressAt } (not saved)
 function save(player) {
@@ -471,6 +477,8 @@ function progressScan(player, s, b) {
 
 function tick(player) {
   fixed();
+  const c = copying.get(player.id);
+  if (c) { copyTick(player, c); return; }
   const s = sessions.get(player.id);
   if (!s) return;
   const b = buildOf(s);
@@ -498,6 +506,7 @@ function tick(player) {
   const st = live.get(player.id) || {};
   for (const wc of st.broken || []) particle(player, 'bb:wrong', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, RED);
   const [, hi] = partLayers(b, s.part);
+  countTime(player, s, b, st);
   // building: the layer you're on
   const layer = b.layers[s.layer] || [];
   const ghosts = ghostsOn(player);
@@ -531,7 +540,10 @@ function tick(player) {
       sound(player, 'random.orb');
       bar(player, `§aLayer done!§r Now layer ${s.layer + 1} of ${b.sy}`);
     } else if (!s.done) {
-      s.done = true; save(player);
+      s.done = true; s.pct = 100; save(player);
+      const count = s.part && s.part.n > 1 ? st.all || b.total : b.total;
+      if (!s.listed) { s.listed = true; save(player); writeList(player, 'bb:finished', [{ name: titleOf(s), n: count, t: s.auto ? 0 : Math.round(s.time || 0), a: s.auto || undefined }, ...readList(player, 'bb:finished')].slice(0, 100)); }
+      if (!s.auto && s.time >= 60) player.sendMessage(`§a${titleOf(s)} is finished!§r ${count} blocks in ${clock(s.time)}, about ${Math.round(count / (s.time / 60))} a minute.`);
       sound(player, 'random.levelup');
       const part = s.part && s.part.n > 1 ? `Your part (${s.part.i + 1} of ${s.part.n}) is done` : `${b.total} blocks`;
       try { player.onScreenDisplay.setTitle('§aBuild complete!', { subtitle: part, fadeInDuration: 10, stayDuration: 60, fadeOutDuration: 20 }); } catch {}
@@ -733,6 +745,7 @@ function autoBuild(player, s, b, onlyLayer) {
   const dim = dimOf(player, s), before = [];
   const [lo, hi] = partLayers(b, s.part);
   const layers = onlyLayer ? [b.layers[s.layer] || []] : b.layers.slice(lo, hi + 1);
+  s.auto = true; save(player);
   before.dim = dim;
   undo.set(player.id, before);
   const cells = [];
@@ -752,6 +765,101 @@ function undoAuto(player) {
     for (const u of list.reverse()) { try { const blk = dim.getBlock(u); if (blk) blk.setPermutation(u.perm); } catch {} if (++n % 150 === 0) yield; }
     player.sendMessage('Undone.');
   })());
+}
+
+// ---------------------------------------------------------------- copying a build that stands in the world
+const copying = new Map();   // player id -> { dim, a, b }: the two corners, picked with the Blueprint
+const MAX_COPY = 64;         // the game's own limit for a structure, wide and deep
+const boxOf = (c, b2) => { const b = c.b || b2 || c.a, lo = {}, hi = {}; for (const k of ['x', 'y', 'z']) { lo[k] = Math.min(c.a[k], b[k]); hi[k] = Math.max(c.a[k], b[k]); } return { lo, hi, w: hi.x - lo.x + 1, h: hi.y - lo.y + 1, d: hi.z - lo.z + 1 }; };
+function lookedAt(player) {
+  let h; try { h = player.getBlockFromViewDirection({ maxDistance: 60 }); } catch {}
+  const l = h && h.block ? h.block.location || h.block : player.location;
+  return { x: Math.floor(l.x), y: Math.floor(l.y), z: Math.floor(l.z) };
+}
+function startCopy(player) {
+  if (!HAS_TYPE_NOW()) { player.sendMessage('§cCopying needs Minecraft 1.21 or newer.§r'); return; }
+  const s = sessions.get(player.id); if (s) beforeChange(player, s);   // ghost blocks shouldn't be copied
+  copying.set(player.id, { dim: player.dimension.id });
+  player.sendMessage('§eCopy a build:§r look at one corner of it, at the bottom, and use the Blueprint. Then do the same at the opposite corner, at the top.');
+}
+/** The Blueprint while copying: first corner, second corner, then the page to save it. */
+function copyCorner(player, c) {
+  if (c.dim !== player.dimension.id) { copying.delete(player.id); player.sendMessage('Copying stopped: you went to another dimension.'); return; }
+  if (!c.a) { c.a = lookedAt(player); sound(player, 'random.pop'); player.sendMessage('First corner set. Now the opposite corner: look at it and use the Blueprint.'); return; }
+  if (!c.b) { c.b = lookedAt(player); sound(player, 'random.pop'); }
+  copyMenu(player, c);
+}
+function copyTick(player, c) {
+  if (c.dim !== player.dimension.id) return;
+  if (!c.a) { const at = lookedAt(player); drawBox(player, { lo: at, hi: at, w: 1, h: 1, d: 1 }); bar(player, 'Copy a build  ·  look at the first corner and use the Blueprint'); return; }
+  const q = boxOf(c, lookedAt(player)), big = q.w > MAX_COPY || q.d > MAX_COPY;
+  drawBox(player, q);
+  bar(player, `Copy a build  ·  ${big ? '§c' : '§e'}${q.w} x ${q.h} x ${q.d}§r` + (big ? `  ·  too wide (up to ${MAX_COPY})` : c.b ? '  ·  use the Blueprint to save it' : '  ·  look at the opposite corner and use the Blueprint'));
+}
+function drawBox(player, q) {
+  const v = q.w > MAX_COPY || q.d > MAX_COPY ? RED : YELLOW, step = Math.max(1, Math.ceil((q.w + q.h + q.d) / 60));
+  const x1 = q.hi.x + 1, y1 = q.hi.y + 1, z1 = q.hi.z + 1, dot = (x, y, z) => particle(player, 'bb:ghost', { x, y, z }, v);
+  for (let i = q.lo.x; i <= x1; i += step) for (const y of [q.lo.y, y1]) for (const z of [q.lo.z, z1]) dot(i, y, z);
+  for (let i = q.lo.y; i <= y1; i += step) for (const x of [q.lo.x, x1]) for (const z of [q.lo.z, z1]) dot(x, i, z);
+  for (let i = q.lo.z; i <= z1; i += step) for (const x of [q.lo.x, x1]) for (const y of [q.lo.y, y1]) dot(x, y, i);
+}
+async function copyMenu(player, c) {
+  const q = boxOf(c), big = q.w > MAX_COPY || q.d > MAX_COPY;
+  const f = new ActionFormData().title('Copy a build').body(`${q.w} wide, ${q.h} high, ${q.d} deep.` + (big ? `\n§cToo big:§r a build can be up to ${MAX_COPY} wide and deep. Pick the corners again, or copy it in parts.` : '\nThe yellow box shows what gets copied.'));
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  const grow = (k, n) => { const top = c.a[k] > c.b[k] ? 'a' : 'b', low = top === 'a' ? 'b' : 'a', who = n > 0 ? top : low; c[who] = { ...c[who], [k]: c[who][k] + n }; return copyMenu(player, c); };
+  if (!big) add('Save it', () => saveCopy(player, c));
+  add('One higher', () => grow('y', 1));
+  add('Five higher', () => grow('y', 5));
+  add('One lower at the bottom', () => grow('y', -1));
+  add('Pick the corners again', () => { c.a = c.b = undefined; player.sendMessage('Look at the first corner and use the Blueprint.'); });
+  add('Stop copying', () => { copying.delete(player.id); });
+  const r = await show(f, player);
+  if (!r.canceled && r.selection !== undefined) await acts[r.selection]();
+}
+async function saveCopy(player, c) {
+  const r = await show(textField(new ModalFormData().title('Save this build'), 'What do you want to call it?', 'My house', ''), player);
+  if (r.canceled) return;
+  const name = String(r.formValues[0] || '').replace(/§./g, '').trim().slice(0, 40) || 'My build', q = boxOf(c);
+  const list = copies();
+  if (Object.keys(list).length >= 150) { player.sendMessage('§cThis world has 150 copied builds already.§r Delete one first.'); return; }
+  let slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || 'build', id = 'mybuilds:' + slug;
+  for (let i = 2; list[id] || world.structureManager.get(id); i++) id = `mybuilds:${slug}_${i}`;
+  try {
+    world.structureManager.createFromWorld(id, player.dimension, q.lo, q.hi, { includeBlocks: true, includeEntities: false, saveMode: mc.StructureSaveMode ? mc.StructureSaveMode.World : 'World' });
+  } catch (e) { player.sendMessage('§cCould not copy it.§r Stand closer, so the whole build is loaded, and try again.'); console.warn('[Build Blueprint] copy: ' + e); return; }
+  copying.delete(player.id);
+  list[id] = { name, by: player.name, of: player.id, size: [q.w, q.h, q.d] }; saveCopies();
+  bar(player, 'Reading it...');
+  loadBuild(id, (b) => {
+    if (!b || !b.total) { try { world.structureManager.delete(id); } catch {} delete list[id]; saveCopies(); builds.delete(id); player.sendMessage('There was nothing in that box.'); return; }
+    list[id].n = b.total; saveCopies(); sound(player, 'random.levelup');
+    player.sendMessage(`§aSaved "${name}":§r ${b.total} blocks. Find it under Pick a build > Saved in this world.`);
+    confirmBuild(player, id);
+  });
+}
+
+// ---------------------------------------------------------------- how long you built, and what you finished
+const clock = (sec) => { const m = Math.round(sec / 60), h = Math.floor(m / 60); return h ? `${h}h ${m % 60}m` : m ? `${m}m` : 'under a minute'; };
+/** Counts building time: only while you're near the build and doing something (moved or looked around in the last 30 seconds). */
+function countTime(player, s, b, st) {
+  const l = player.location, r = player.getRotation(), key = `${l.x.toFixed(1)} ${l.z.toFixed(1)} ${Math.round(r.x)} ${Math.round(r.y)}`, t = system.currentTick;
+  if (st.moveKey !== key) { st.moveKey = key; st.movedAt = t; }
+  if (st.tickAt !== undefined && t - st.movedAt < 600 && !s.done) {
+    const { w, d } = footprint(b, s.turns);
+    if (l.x > s.ox - 16 && l.x < s.ox + w + 16 && l.z > s.oz - 16 && l.z < s.oz + d + 16) s.time = Math.round(((s.time || 0) + (t - st.tickAt) / 20) * 10) / 10;
+  }
+  st.tickAt = t;
+}
+/** "about 20m left", from your own speed so far (after two minutes, not with auto-build). */
+function timeLeft(s, st) {
+  if (s.auto || !s.time || s.time < 120 || !st || !st.all || st.placed < 20 || st.placed >= st.all) return '';
+  return `, about ${clock((s.time / st.placed) * (st.all - st.placed))} left`;
+}
+async function finishedList(player) {
+  const list = readList(player, 'bb:finished'), blocks = list.reduce((a, x) => a + (x.n || 0), 0), time = list.reduce((a, x) => a + (x.t || 0), 0);
+  const lines = list.slice(0, 40).map((x) => `§e${x.name}§r  ${x.n} blocks` + (x.a ? ', with auto-build' : x.t ? `, ${clock(x.t)}` : ''));
+  await show(new ActionFormData().title('What I built').body(`${list.length} build${list.length === 1 ? '' : 's'} finished, ${blocks} blocks` + (time ? `, ${clock(time)} of building` : '') + '.\n\n' + lines.join('\n')).button('OK'), player);
 }
 
 // ---------------------------------------------------------------- the menu
@@ -774,6 +882,7 @@ async function openMenu(player) {
   if (!s) {
     f.body(`Pick a build to make (${BUILDS.length} come with Build Blueprint). It shows up in front of you as markers, then you build it layer by layer.`);
     add('Pick a build', () => pickBuild(player));
+    add('Copy a build from this world', () => startCopy(player));
     add('Build together with a friend', () => joinFriend(player));
     add('How it works', () => guide(player));
   } else if (!b) {
@@ -782,7 +891,7 @@ async function openMenu(player) {
   } else {
     const st = live.get(player.id) || {};
     const pct = s.locked && st.all ? `, ${Math.floor((st.placed * 100) / st.all)}%% done` : '';   // %% shows as % in forms
-    const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}${pct}` : 'Not placed yet: move or turn it, then Place it';
+    const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}${pct}` + (s.time >= 60 ? `\nBuilt for ${clock(s.time)}${timeLeft(s, st)}` : '') : 'Not placed yet: move or turn it, then Place it';
     const co = s.part && s.part.n > 1 ? `\nTogether: you build part ${s.part.i + 1} of ${s.part.n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1})` : '';
     const info = INFO.get(s.id);
     f.body(`§e${titleOf(s)}§r  (${b.sx} x ${b.sy} x ${b.sz}, ${b.total} blocks)${info && info.by ? '\nby ' + info.by : ''}\n${where}${co}`);
@@ -805,6 +914,7 @@ async function openMenu(player) {
     add('Build together with a friend', () => joinFriend(player));
     add('Pick another build', () => pickBuild(player));
     add('Settings', () => settings(player));
+    if (readList(player, 'bb:finished').length) add('What I built', () => finishedList(player));
     add('How it works', () => guide(player));
   }
   const r = await show(f, player);
@@ -823,7 +933,7 @@ const GUIDE = [
   ['More than one build', 'Pick another build any time: the one you placed waits for you under §eBuilds here§r, with its own spot, layer and progress.\n\n§eAnother copy§r puts the same build down again, for a row of houses. §eGive it a name§r helps you tell them apart.'],
   ['Chests', 'Open a chest or barrel once and the add-on remembers what is in it. Your lists then say how much is in your chests, and a green box marks the ones with blocks this layer needs.\n\nStand next to them and press §eChests > Take§r to get what you need in one go.'],
   ['Build with friends', 'One player picks a build and places it. The others press §eBuild together with a friend§r and join it.\n\nYou can split it by floors, so everyone gets their own part.'],
-  ['Your own builds', 'Save a build with a structure block and it shows up under §ePick a build > Saved in this world§r.\n\nWant yours in the add-on? Post it on our Discord: discord.gg/xD6zRFZ87P'],
+  ['Your own builds', 'Press §ePick a build > Copy one from this world§r, then use the Blueprint on two opposite corners of the build. Give it a name, and you can build it again anywhere in this world.\n\nBuilds saved with a structure block show up in the same list.\n\nWant yours in the add-on? Post it on our Discord: discord.gg/xD6zRFZ87P'],
 ];
 async function guide(player) {
   const f = new ActionFormData().title('How it works').body('What do you want to know?');
@@ -847,6 +957,7 @@ async function pickBuild(player) {
   if (stars.length) add(`Starred\n§8${stars.length} build${stars.length === 1 ? '' : 's'}`, () => pickFrom(player, stars, {}));
   if (last.length) add(`Used lately\n§8${last.length} build${last.length === 1 ? '' : 's'}`, () => pickFrom(player, last, { sort: 'as is' }));
   add('Surprise me\n§8a random build', () => confirmBuild(player, BUILDS[Math.floor(Math.random() * BUILDS.length)].id));
+  add('Copy one from this world\n§8any build that stands here', () => startCopy(player));
   add(`Every build\n§8${BUILDS.length} builds`, () => pickFrom(player, BUILDS.map((b) => b.id), {}));
   if (mine.length) add(`Saved in this world\n§8${mine.length} structure${mine.length === 1 ? '' : 's'}`, () => pickFrom(player, mine, {}));
   for (const c of cats) add(`${c}\n§8${BUILDS.filter((b) => b.cat === c).length} builds`, () => pickFrom(player, BUILDS.filter((b) => b.cat === c).map((b) => b.id), {}));
@@ -893,13 +1004,29 @@ async function pickFrom(player, all, o) {
 }
 async function confirmBuild(player, id, back) {
   const i = INFO.get(id), stars = readList(player, 'bb:stars'), on = stars.includes(id);
-  const body = i ? `§e${i.name}§r\n${i.size.join(' x ')} (wide x high x deep), ${i.n} blocks\n${i.by ? 'by ' + i.by + '\n' : ''}${i.desc ? '\n' + i.desc + '\n' : ''}` : `§e${niceName(id)}§r\nSaved in this world\n`;
-  const r = await show(new ActionFormData().title('Build this?').body(body).button('Put it in front of me').button('Blocks it needs').button(on ? 'Take the star off' : 'Star it').button('Back'), player);
+  const body = i ? `§e${i.name}§r\n${i.size.join(' x ')} (wide x high x deep), ${i.n} blocks\n${i.by ? 'by ' + i.by + '\n' : ''}${i.desc ? '\n' + i.desc + '\n' : ''}` : `§e${niceName(id)}§r\n${copies()[id] ? `${copies()[id].size.join(' x ')} (wide x high x deep), ${copies()[id].n || '?'} blocks\nCopied by ${copies()[id].by}\n` : 'Saved in this world\n'}`;
+  const own = copies()[id], f = new ActionFormData().title('Build this?').body(body), acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  add('Put it in front of me', () => startBuild(player, id));
+  add('Blocks it needs', async () => { const n = await blocksFirst(player, id); if (n) await confirmBuild(player, id, back); });
+  add(on ? 'Take the star off' : 'Star it', () => { writeList(player, 'bb:stars', on ? stars.filter((x) => x !== id) : [id, ...stars].slice(0, 200)); return confirmBuild(player, id, back); });
+  if (own && own.of === player.id) {
+    add('Rename it', async () => {
+      const q = await show(textField(new ModalFormData().title('Rename'), 'New name:', 'My house', own.name), player);
+      const n = q.canceled ? '' : String(q.formValues[0] || '').replace(/§./g, '').trim().slice(0, 40);
+      if (n) { own.name = n; saveCopies(); if (builds.has(id)) builds.get(id).name = n; labels.delete(id); }
+      await confirmBuild(player, id, back);
+    });
+    add('Delete it...', async () => {
+      const q = await show(new ActionFormData().title('Delete it?').body(`§e${own.name}§r goes off the list for good. The build in the world stays.`).button('Keep it').button('§cDelete it'), player);
+      if (q.canceled || q.selection !== 1) { await confirmBuild(player, id, back); return; }
+      try { world.structureManager.delete(id); } catch {}
+      delete copies()[id]; saveCopies(); player.sendMessage(`"${own.name}" is deleted.`);
+    });
+  }
+  add('Back', () => (back ? back() : pickBuild(player)));
+  const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
-  if (r.selection === 0) startBuild(player, id);
-  else if (r.selection === 1) { const n = await blocksFirst(player, id); if (n) await confirmBuild(player, id, back); }
-  else if (r.selection === 2) { writeList(player, 'bb:stars', on ? stars.filter((x) => x !== id) : [id, ...stars].slice(0, 200)); await confirmBuild(player, id, back); }
-  else await (back ? back() : pickBuild(player));
+  await acts[r.selection]();
 }
 /** What a build needs, before you start it: every block, what you carry, and how far that gets you. */
 async function blocksFirst(player, id) {
@@ -1276,6 +1403,8 @@ async function joinFriend(player) {
 // ---------------------------------------------------------------- ways in: the Blueprint item, /bb:menu
 /** The Blueprint: sets a grabbed build down (sneaking: turns it), otherwise opens the menu (sneaking: what this layer needs). */
 function useBlueprint(player) {
+  const c = copying.get(player.id);
+  if (c) { copyCorner(player, c); return; }
   const s = sessions.get(player.id), b = s && buildOf(s), g = grabs.get(player.id);
   if (g && s && b) {
     if (system.currentTick - g.since < 5) return;   // the same click that grabbed it
@@ -1301,7 +1430,7 @@ try {   // when someone leaves, their ghost blocks go too (they come back with t
   world.afterEvents.playerLeave.subscribe((e) => {
     const s = sessions.get(e.playerId), b = s && buildOf(s);
     if (b && s.dim && s.gl !== undefined) { try { clearGhosts(world.getDimension(s.dim), { ...s }, b, s.gl); } catch {} s.gl = undefined; }
-    sessions.delete(e.playerId); live.delete(e.playerId); undo.delete(e.playerId); swapLog.delete(e.playerId); grabs.delete(e.playerId); moves.delete(e.playerId);
+    sessions.delete(e.playerId); live.delete(e.playerId); undo.delete(e.playerId); swapLog.delete(e.playerId); copying.delete(e.playerId); grabs.delete(e.playerId); moves.delete(e.playerId);
   });
 } catch {}
 // chests you open are remembered. Older versions don't tell when a block is used: there it's the chest you look at up close
@@ -1377,6 +1506,23 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
       }
       console.warn(`BBTURN ${checked} blocks compared, ${differ} states differ, ${gone} not there, kinds: ${[...kinds].sort().join(', ')}`);
       for (const [k, v] of [...off].sort((a, b) => (b[1].n || 0) - (a[1].n || 0)).slice(0, 60)) console.warn(`BBTURN ${k}: ${v.n || ''} ${v.ex || ''}`);
+    }
+    if (fast) {   // copying: what's read back is what stands there. swapping: every part of every wood, stone and color this game has
+      try {
+        const at = { x: 60, y: 210, z: 60 }, P = BlockPermutation; for (let i = 0; i < 3; i++) dim.getBlock({ x: 60 + i, y: 210, z: 60 }).setPermutation(P.resolve('minecraft:cobblestone')); dim.getBlock({ x: 60, y: 211, z: 60 }).setPermutation(P.resolve('minecraft:oak_log', { pillar_axis: 'x' }));
+        try { world.structureManager.delete('mybuilds:selftest'); } catch {} builds.delete('mybuilds:selftest');
+        world.structureManager.createFromWorld('mybuilds:selftest', dim, at, { x: 62, y: 212, z: 61 }, { includeBlocks: true, includeEntities: false, saveMode: mc.StructureSaveMode ? mc.StructureSaveMode.World : 'World' });
+        let b; loadBuild('mybuilds:selftest', (x) => { b = x || null; }); for (const until = Date.now() + 5000; b === undefined && Date.now() < until;) yield;
+        const log = b && b.layers[1][0]; console.warn(`BBTEST copy ${b && b.total === 4 && log && log.states.pillar_axis === 'x' ? 'ok' : 'FAIL'}: ${b && b.total} blocks, in the list ${worldIds().includes('mybuilds:selftest')}`);
+        world.structureManager.delete('mybuilds:selftest');
+      } catch (err) { console.warn('BBTEST copy FAIL ' + err); }
+      const miss = [], fam = (n) => familyOf(n); let parts = 0;
+      for (const [of, all, one] of [['wood', WOODS, 'birch'], ['stone', Object.keys(STONES), 'Andesite'], ['color', COLORS, 'red']]) for (const n of blockNames()) {
+        const g = fam(n); if (!g || g.kind !== of) continue; parts++;
+        const to = g.of === one ? all[0] : one; if (!sameIn(n, to, blockExists)) miss.push(n.replace('minecraft:', '') + '>' + to);
+      }
+      console.warn(`BBTEST swap parts ${parts}, no match: ${miss.length} ${miss.slice(0, 40).join(' ')}`);
+      console.warn('BBTEST swap names not known here: ' + WOODS.filter((w) => !sameIn(w === 'birch' ? 'minecraft:oak_planks' : 'minecraft:birch_planks', w, blockExists)).join(' ') + ' | ' + Object.keys(STONES).filter((k) => !blockExists('minecraft:' + STONES[k].block[0])).join(', '));
     }
     // 16 spots, 40 apart (one ticking area of 160 x 160): small builds of different kinds, straight and turned
     const picks = [];

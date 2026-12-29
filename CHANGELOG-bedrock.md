@@ -1,3 +1,9 @@
+## 1.7.0
+- **Copy any build in your world:** press **Pick a build > Copy one from this world**, then use the Blueprint on two opposite corners. A yellow box shows what gets copied. Give it a name, and you can build it again anywhere in that world. (Minecraft 1.21 and newer, up to 64 blocks wide and deep.)
+- **Rename or delete** the builds you copied.
+- **Building time:** the menu says how long you have been building and about how long is left. The clock stops while you're away or standing still.
+- **What I built** lists every build you finished, with its blocks and time.
+
 ## 1.6.0
 - **Swap blocks:** build it with what you have. Under **Change this build > Swap blocks** you can change a whole wood at once, and the planks, logs, stairs, slabs, fences, doors and signs all follow. The same goes for stone (bricks, deepslate, sandstone and more) and colors (wool, concrete, glass and more).
 - **Change just one block:** pick a similar one, the block in your hand, or type a name. You can also **leave a block out** of the build.
