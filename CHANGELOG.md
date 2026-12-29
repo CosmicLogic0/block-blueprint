@@ -1,3 +1,9 @@
+## 1.36.0
+- **Find any setting:** type in the search box at the top of Settings, like "sound" or "chest", and it looks through every page.
+- **Color help:** hard to tell red from green? Settings > Style > **Color help** uses blue and orange instead, in the menus, the corner list and the boxes in the world. **Strong contrast** makes text and panels clearer.
+- **Quick setup:** set everything at once. **Simple** has just what you need to build (good for kids and new players), **The usual** brings back the mod's own settings, and **Everything** turns every helper on.
+- The corner list can be twice as big now (Settings > List size: 200%).
+
 ## 1.35.0
 - **My building:** see how much you've built. Open the build menu > **Builds here** > **My building** for the blocks you placed each day, your building time, how many days in a row you built, your best day and your most used blocks. All your worlds count together.
 - **Finished builds:** every build you completed, with its size, how long it took and when.

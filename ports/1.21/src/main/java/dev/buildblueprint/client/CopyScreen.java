@@ -67,7 +67,7 @@ public class CopyScreen extends BBScreen {
         UiKit.center(g, font, "Save this build", cx, y - 44, UiKit.GOLD);
         int[] s = Copier.size();
         String info = s[0] + " x " + s[1] + " x " + s[2] + " box  ·  " + (blocks < 0 ? "?" : blocks) + " blocks";
-        g.drawString(font, Tr.t(info), cx - font.width(Tr.t(info)) / 2, y - 30, blocks == 0 ? 0xFFFF6060 : 0xFFDDDDDD, true);
+        g.drawString(font, Tr.t(info), cx - font.width(Tr.t(info)) / 2, y - 30, blocks == 0 ? UiKit.RED : 0xFFDDDDDD, true);
         g.drawString(font, Tr.t("Name:"), cx - 110, y - 12, 0xFFAAAAAA, false);
         super.extractRenderState(g, mouseX, mouseY, delta);
         String more = !fit.isEmpty() ? fit : extra.isEmpty() ? "" : "Goes along: " + extra;

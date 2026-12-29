@@ -18,6 +18,7 @@ public final class HudModule {
         V.onHud(g -> Safe.run("the corner list", () -> {
             Minecraft mc = Minecraft.getInstance();
             var s = BuildBlueprintClient.SESSION;
+            UiKit.sync();
             if (mc.player != null && Copier.active && Mc.screen() == null) { copyPanel(g, mc); return; }
             if (mc.player != null && Mc.screen() == null && Stats.completeAt > 0 && System.currentTimeMillis() - Stats.completeAt < 9000) doneCard(g, mc);
             if (mc.player != null && Mc.screen() == null && Settings.hudShow && !s.loaded()) { SyncClient.Other o = SyncClient.near(mc); if (o != null) nearCard(g, mc, o); }
@@ -165,10 +166,10 @@ public final class HudModule {
             ly += 32;
         }
         if (Settings.hudBar) {
-            bar(g, mc, x, ly, W, Materials.placed(), Materials.totalBlocks(), 0xFF3FAF3F, Materials.placed() + "/" + Materials.totalBlocks());
+            bar(g, mc, x, ly, W, Materials.placed(), Materials.totalBlocks(), UiKit.BAR_BUILD, Materials.placed() + "/" + Materials.totalBlocks());
             ly += 13;
             int L = Materials.layer(), top = s.blueprint().sy;
-            bar(g, mc, x, ly, W, Materials.layerPlaced(), Materials.layerTotal(), 0xFF3F7FCF, "Layer " + (L + 1) + "/" + top);
+            bar(g, mc, x, ly, W, Materials.layerPlaced(), Materials.layerTotal(), UiKit.BAR_LAYER, "Layer " + (L + 1) + "/" + top);
             ly += 13;
         }
         if (stats) {
@@ -213,7 +214,7 @@ public final class HudModule {
                 int room = W - (cp ? 2 : 22) - font.width(Tr.t(count)) - 6;
                 if (font.width(Tr.t(n)) > room) n = font.plainSubstrByWidth(n, room - 6) + "..";
                 g.drawString(font, Tr.t(n), x + (cp ? 0 : 20), ly + (cp ? 1 : 5), 0xFFE0E0E0, true);
-                g.drawString(font, Tr.t(count), x + W - font.width(Tr.t(count)), ly + (cp ? 1 : 5), r.enough() ? 0xFF55FF55 : 0xFFFF6060, true);
+                g.drawString(font, Tr.t(count), x + W - font.width(Tr.t(count)), ly + (cp ? 1 : 5), r.enough() ? UiKit.GREEN : UiKit.RED, true);
                 ly += rowH;
             }
             if (shown > lines) { g.drawString(font, Tr.t("+" + (shown - lines) + " more  (Page Up)"), x, ly, 0xFF999999, true); ly += 10; }

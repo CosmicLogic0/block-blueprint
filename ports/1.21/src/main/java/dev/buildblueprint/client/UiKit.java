@@ -10,9 +10,22 @@ import net.minecraft.client.gui.GuiGraphics;
 public final class UiKit {
     private UiKit() {}
 
-    public static final int GOLD = 0xFFFFD75A, WHITE = 0xFFFFFFFF, TEXT = 0xFFE0E0E0, MUTED = 0xFF9A9A9A, DIM = 0xFF6F6F6F;
-    public static final int GREEN = 0xFF55E055, RED = 0xFFFF6060, BLUE = 0xFF7FC8FF, ORANGE = 0xFFFFB050, CYAN = 0xFF20E0FF;
-    public static final int BAR_BUILD = 0xFF3FAF3F, BAR_LAYER = 0xFF3F7FCF, PANEL = 0xE0101018;
+    public static final int GOLD = 0xFFFFD75A, WHITE = 0xFFFFFFFF;
+    // these follow Settings > Style > Color help (see look)
+    public static int TEXT, MUTED, DIM, GREEN, RED, BLUE, ORANGE, CYAN, BAR_BUILD, BAR_LAYER, PANEL;
+    private static int now;
+    static { look(0); }
+    /** The colors from the settings, if they changed. */
+    static void sync() { if (now != Settings.colorHelp) look(Settings.colorHelp); }
+
+    /** 0 = the usual colors, 1 = blue and orange instead of green and red, 2 = strong contrast. */
+    public static void look(int help) {
+        now = help;
+        TEXT = help == 2 ? 0xFFFFFFFF : 0xFFE0E0E0; MUTED = help == 2 ? 0xFFD8D8D8 : 0xFF9A9A9A; DIM = help == 2 ? 0xFFB8B8B8 : 0xFF6F6F6F;
+        GREEN = help == 1 ? 0xFF58B0FF : help == 2 ? 0xFF20FF50 : 0xFF55E055; RED = help == 1 ? 0xFFFF9A2E : help == 2 ? 0xFFFF5050 : 0xFFFF6060;
+        BLUE = help == 1 ? 0xFFF0F0F0 : help == 2 ? 0xFF80D8FF : 0xFF7FC8FF; ORANGE = help == 1 ? 0xFFFFD75A : 0xFFFFB050; CYAN = 0xFF20E0FF;
+        BAR_BUILD = help == 1 ? 0xFF2C74C8 : help == 2 ? 0xFF109030 : 0xFF3FAF3F; BAR_LAYER = help == 1 ? 0xFFB8701A : 0xFF3F7FCF; PANEL = help == 2 ? 0xFA000000 : 0xE0101018;
+    }
 
     /** A dark panel with a 1-pixel coloured line along the top. */
     public static void panel(GuiGraphics g, int x, int y, int w, int h, int accent) {

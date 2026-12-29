@@ -25,7 +25,14 @@ public final class Colors {
     public static int hint(boolean inHand) {
         int c = fix(Settings.hintColor, false);
         if (!inHand) return 0xFF000000 | RGB[c];
+        if (Settings.colorHelp == 1) return 0xFF58A8FF;   // blue instead of green
         return c == 3 ? 0xFFFFE040 : 0xFF60FF60;
+    }
+    /** The box colors that go with Settings > Style > Color help. */
+    static void help(int mode) {
+        Settings.colorHelp = mode;
+        boolean bo = mode == 1;   // blue and orange, which stay apart for people who can't tell red from green
+        Settings.redColor = bo ? 1 : 0; Settings.hintColor = bo ? 9 : 2; Settings.chestColor = bo ? 5 : 3; Settings.spotColor = bo ? 6 : 4; Settings.scaffoldColor = bo ? 7 : 5;
     }
     public static int hintLine() { return 0xC0000000 | RGB[fix(Settings.hintColor, false)]; }
 

@@ -56,6 +56,7 @@ public final class Settings {
     public static boolean ghostHand = false;   // placing on a ghost puts the right block in your hand first
     public static boolean signFill = true;     // the text of a build's signs is written for you
     public static boolean sparkles = true;     // sparkles over the last few blocks of a build
+    public static int colorHelp = 0;           // 0 usual colors, 1 blue and orange instead of green and red, 2 strong contrast
     public static int dayGoal = 0;             // blocks a day you want to place (0 = no goal), see My building
     // "About 2h 10m left at your speed" under the build timer
     public static boolean timeLeft = true;
@@ -71,6 +72,17 @@ public final class Settings {
     public static String challengeBuild = "";   // the weekly challenge build saved from the server: week|file|saved name
     public static String mapArt = "";           // map art placed on the map grid: x,z,zoom,maps across,maps down,name (MapHelp)
     public static int welcomeShown = 0;         // how many join reminders were shown (at most 3)
+
+    /** Quick setup: 0 = simple (just what you need to build), 1 = the mod's own settings, 2 = every helper on. Colors, sounds and where the list sits stay. */
+    public static void setup(int how) {
+        boolean simple = how == 0, all = how == 2;
+        hudShow = true; hudBar = true; hudMarks = true; hudHints = !simple; hudStats = !simple; hudLines = simple ? 5 : all ? 12 : 8; hudCompact = false;
+        nextHint = true; autoLayer = true; startLayer1 = true; ghostPick = true; autoSwap = true; checkFacing = true; redOutline = true; signFill = true;
+        heldSpots = !simple; chestFinder = true; buildArrow = !simple; timeLeft = !simple; sparkles = true; brokenWarn = !simple; wrongWarn = true; lowWarn = !simple;
+        rawMats = all; layerMap = all; scaffold = all; ghostHand = simple || all;
+        dev.buildblueprint.core.Orient.on = checkFacing;
+        save();
+    }
 
     private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("buildblueprint").resolve("settings.properties"); }
 
@@ -92,13 +104,13 @@ public final class Settings {
         layerSound = Math.max(0, Math.min(3, i(p, "layerSound", layerSound))); buildSound = Math.max(0, Math.min(4, i(p, "buildSound", buildSound))); soundVolume = Math.max(0, Math.min(100, i(p, "soundVolume", soundVolume))); serverOffered = b(p, "serverOffered", serverOffered);
         tourDone = b(p, "tourDone", true);   // a settings file from before the tour: they already know the mod
         menuOpened = b(p, "menuOpened", true);   // ...and how to open it
-        welcomeShown = i(p, "welcomeShown", 0); dayGoal = Math.max(0, i(p, "dayGoal", 0));
+        welcomeShown = i(p, "welcomeShown", 0); dayGoal = Math.max(0, i(p, "dayGoal", 0)); colorHelp = Math.max(0, Math.min(2, i(p, "colorHelp", 0)));
         mapArt = p.getProperty("mapArt", ""); challengeBuild = p.getProperty("challengeBuild", "");
     }
 
     public static void save() {
         Properties p = new Properties();
-        p.setProperty("settingsVersion", "2"); p.setProperty("dayGoal", "" + dayGoal);
+        p.setProperty("settingsVersion", "2"); p.setProperty("dayGoal", "" + dayGoal); p.setProperty("colorHelp", "" + colorHelp);
         p.setProperty("hudShow", "" + hudShow); p.setProperty("hudRight", "" + hudRight); p.setProperty("hudScale", "" + hudScale);
         p.setProperty("hudX", "" + hudX); p.setProperty("hudY", "" + hudY); p.setProperty("hudCompact", "" + hudCompact); p.setProperty("hudMarks", "" + hudMarks);
         p.setProperty("hudLines", "" + hudLines); p.setProperty("hudBar", "" + hudBar); p.setProperty("hudHints", "" + hudHints);

@@ -98,7 +98,7 @@ public class WorldBuildsScreen extends BbScreen {
         var s = BuildBlueprintClient.SESSION;
         if (s.loaded()) {
             int pct = Materials.wholeTotal() == 0 ? 0 : (int) (100L * Materials.wholePlaced() / Materials.wholeTotal());
-            g.fill(x, 24, x + w, 46, 0x4055E055);
+            g.fill(x, 24, x + w, 46, (UiKit.GREEN & 0xFFFFFF) | 0x40000000);
             g.fill(x, 24, x + 2, 46, UiKit.GREEN);
             g.text(font, Tr.t(UiKit.fit(font, s.blueprint().name, w - 110)), x + 8, 31, UiKit.WHITE, true);
             String r = "building now  " + pct + "%";

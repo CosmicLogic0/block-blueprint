@@ -7,6 +7,7 @@ public final class MenuModule {
     private MenuModule() {}
 
     public static void open() {
+        UiKit.sync();
         if (BuildBlueprintClient.SESSION.loaded()) openMaterials();
         else if (!SessionStore.others().isEmpty()) Minecraft.getInstance().execute(() -> Mc.setScreen(new WorldBuildsScreen(null)));
         else openSaved();
