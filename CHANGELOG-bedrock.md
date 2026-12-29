@@ -1,3 +1,9 @@
+## 1.4.0
+- **New ways to look at a build:** under **Layers and view** you can show just this layer, this layer and the next two, or the whole build at once.
+- **Jump around:** go to the layer you're standing on, to the first layer with something missing, or to the nearest missing block. It tells you the block, the spot and which way to go.
+- **Show only one kind of block**, like just the logs, until they are all placed on that layer.
+- **Settings page:** ghost blocks, the broken block message, the line above the hotbar, sounds, and how far markers show, all in one place.
+
 ## 1.3.0
 - **More than one build per world:** picking another build no longer loses the one you placed. It waits under **Builds here** with its own spot, layer and progress. Pick one there to go on with it.
 - **Another copy:** put the same build down again, for a row of houses.

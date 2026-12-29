@@ -13,13 +13,14 @@ export const world = G.world, system = G.system, BlockPermutation = G.BlockPermu
 const UI = `
 const G = globalThis.__bb;
 export const FormCancelationReason = { UserBusy: 'UserBusy', UserClosed: 'UserClosed' };
+const bad = () => { throw new Error('dropdown wants defaultValueIndex'); };
 export class ActionFormData { constructor() { this.kind = 'action'; this.buttons = []; } title(t) { this.t = t; return this; } body(b) { this.b = b; return this; }
   button(t, i) { if (typeof t !== 'string') throw new Error('button text'); this.buttons.push(t); return this; } show(p) { return G.answer(this, p); } }
 export class ModalFormData { constructor() { this.kind = 'modal'; this.fields = []; } title(t) { this.t = t; return this; } submitButton() { return this; }
   textField(label, hint, o) { this.fields.push({ type: 'text', label, value: G.val(o, 'string') }); return this; }
   toggle(label, o) { this.fields.push({ type: 'toggle', label, value: G.val(o, 'boolean') ?? false }); return this; }
   slider(label, min, max, a, b) { this.fields.push({ type: 'slider', label, min, max, value: G.old ? b : (a && a.defaultValue) ?? min }); return this; }
-  dropdown(label, items, o) { this.fields.push({ type: 'dropdown', label, items, value: G.val(o, 'number') ?? 0 }); return this; }
+  dropdown(label, items, o) { this.fields.push({ type: 'dropdown', label, items, value: G.old ? o : (o && (typeof o !== 'object' || 'defaultValue' in o) ? bad() : (o && o.defaultValueIndex) ?? 0) }); return this; }
   show(p) { return G.answer(this, p); } }
 `;
 

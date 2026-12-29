@@ -20,7 +20,8 @@ const toggle = (f, text, on) => (V2 ? f.toggle(text, { defaultValue: on }) : f.t
 const textField = (f, text, hint, value) => (V2 ? f.textField(text, hint, value === undefined ? undefined : { defaultValue: value }) : f.textField(text, hint, value));
 
 const TICKS = 10;          // markers and the hint line every half second
-const RANGE = 32;          // markers this far from the player
+const RANGE = 32;          // markers this far from the player (Settings: 16, 32 or 48)
+const rangeOf = (player) => { const r = player.getDynamicProperty('bb:range'); return typeof r === 'number' ? r : RANGE; };
 const MAX_MARKERS = 300;   // per player, per half second
 const CHECK = ['minecraft:cardinal_direction', 'minecraft:facing_direction', 'facing_direction', 'weirdo_direction', 'upside_down_bit',
   'pillar_axis', 'minecraft:vertical_half', 'direction', 'ground_sign_direction', 'door_hinge_bit', 'upper_block_bit',
@@ -48,7 +49,7 @@ function particle(player, name, loc, vars) {
   try { if (typeof player.spawnParticle === 'function') player.spawnParticle(name, loc, vars); else player.dimension.spawnParticle(name, loc, vars); } catch {}
 }
 const bar = (player, text) => { try { player.onScreenDisplay.setActionBar(text); } catch {} };
-const sound = (player, id) => { try { player.playSound(id); } catch {} };
+const sound = (player, id) => { if (player.getDynamicProperty('bb:sounds') === false) return; try { player.playSound(id); } catch {} };
 
 // ---------------------------------------------------------------- the build list
 const INFO = new Map(BUILDS.map((b) => [b.id, b]));
@@ -114,7 +115,7 @@ function loadBuild(id, done) {
 
 // ---------------------------------------------------------------- the player's session (saved on the player)
 // { id, dim, ox, oy, oz, turns, flip, locked, layer, done, part: { i, n } (co-op: floors i of n),
-//   placed (it was locked once), pct, label (the player's own name for it) }
+//   placed (it was locked once), pct, label (the player's own name for it), only (show just this kind of block) }
 const sessions = new Map();
 const live = new Map();      // player id -> { placed, broken: [cells], brokenSaid, progressAt } (not saved)
 function save(player) {
@@ -298,14 +299,48 @@ function ghostFor(name) {
   return p;
 }
 const ghostsOn = (player) => GHOSTS.size > 0 && player.getDynamicProperty('bb:ghosts') !== false;
-/** Takes the ghost blocks of one layer away (when you change layer, move or remove the build). */
-function clearGhosts(dim, s, b, layerIdx) {
-  if (!b || layerIdx === undefined || layerIdx < 0 || !GHOSTS.size) return;
-  const cells = (b.layers[layerIdx] || []).map((c) => worldCell(s, b, c));
+/** Takes the ghost blocks of these layers ([from, to]) away: when you change layer, move or remove the build. */
+function clearGhosts(dim, s, b, range) {
+  if (!b || !range || !GHOSTS.size) return;
+  const [from, to] = range;
+  const cells = [];
+  for (let y = from; y <= to; y++) for (const c of b.layers[y] || []) cells.push(worldCell(s, b, c));
   const air = BlockPermutation.resolve('minecraft:air');
   runJob((function* () {
     let n = 0;
     for (const wc of cells) { try { const blk = dim.getBlock(wc); if (isGhost(blk)) blk.setPermutation(air); } catch {} if (++n % 200 === 0) yield; }
+  })());
+}
+// which layers are shown: just the one you're on, the next two as well, or the whole build
+const VIEWS = { one: 'this layer', three: 'this layer and the next 2', all: 'the whole build' };
+const viewOf = (player) => { const v = player.getDynamicProperty('bb:view'); return VIEWS[v] ? v : 'one'; };
+function shownLayers(player, s, b) {
+  const v = viewOf(player), [lo, hi] = partLayers(b, s.part);
+  return v === 'all' ? [lo, hi] : [s.layer, v === 'three' ? Math.min(hi, s.layer + 2) : s.layer];
+}
+/** The other layers of the view: their ghost blocks (or markers) are put up in the background, nearest to the player. */
+function showOthers(player, s, b, st, ghosts) {
+  if (viewOf(player) === 'one' || st.others || (st.othersAt && Date.now() - st.othersAt < (ghosts ? 1500 : 0))) return;
+  const [from, to] = shownLayers(player, s, b), dim = dimOf(player, s), l = player.location, reach = rangeOf(player), sig = JSON.stringify(spot(s)) + s.layer + s.only;
+  st.others = true;
+  runJob((function* () {
+    let n = 0, put = 0, marks = 0;
+    try {
+      for (let d = 1; d <= to - from && put < 900 && marks < 200; d++) for (const y of [s.layer + d, s.layer - d]) {
+        if (y < from || y > to) continue;
+        for (const c of b.layers[y] || []) {
+          if (sessions.get(player.id) !== s || live.get(player.id) !== st || JSON.stringify(spot(s)) + s.layer + s.only !== sig) return;   // moved on meanwhile
+          if (s.only && c.name !== s.only) continue;
+          const wc = worldCell(s, b, c);
+          if (Math.abs(wc.x - l.x) > reach || Math.abs(wc.z - l.z) > reach || Math.abs(wc.y - l.y) > reach) continue;
+          if (++n % 250 === 0) yield;
+          let blk; try { blk = dim.getBlock(wc); } catch {}
+          if (!blk || !blk.isAir) continue;
+          if (ghosts) { const g = ghostFor(c.name); if (g && put < 900) { try { blk.setPermutation(g); put++; } catch {} } }
+          else if (marks++ < 200) particle(player, 'bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, colorVars(c.name, 0.35));
+        }
+      }
+    } finally { st.others = false; st.othersAt = Date.now(); }
   })());
 }
 /** Call before changing where the build is or which layer is shown. */
@@ -387,7 +422,7 @@ function tick(player) {
     bar(player, `§e${titleOf(s)}§r is in ${DIM_NAMES[s.dim] || 'another dimension'}`);
     return;
   }
-  const near = (c) => Math.abs(c.x - l.x) <= RANGE && Math.abs(c.y - l.y) <= RANGE && Math.abs(c.z - l.z) <= RANGE;
+  const reach = rangeOf(player), near = (c) => Math.abs(c.x - l.x) <= reach && Math.abs(c.y - l.y) <= reach && Math.abs(c.z - l.z) <= reach;
   if (!s.locked) {   // not placed yet: outline of the box + the bottom layer
     const held = grabs.has(player.id);
     if (held) followLook(player, s, b);
@@ -407,13 +442,19 @@ function tick(player) {
   // building: the layer you're on
   const layer = b.layers[s.layer] || [];
   const ghosts = ghostsOn(player);
-  if (s.gl !== s.layer) { if (s.gl !== undefined) clearGhosts(dim, { ...s }, b, s.gl); s.gl = ghosts ? s.layer : undefined; save(player); }
-  let left = 0, wrong = 0, best = null, bestD = 1e9, shown = 0, budget = 200;
+  const [from, to] = shownLayers(player, s, b);
+  if (!ghosts || !s.gl || s.gl[0] !== from || s.gl[1] !== to) {   // the layers shown changed: put away the ghosts that aren't in the view any more
+    if (s.gl) { if (ghosts) { if (s.gl[0] < from) clearGhosts(dim, { ...s }, b, [s.gl[0], Math.min(s.gl[1], from - 1)]); if (s.gl[1] > to) clearGhosts(dim, { ...s }, b, [Math.max(s.gl[0], to + 1), s.gl[1]]); } else clearGhosts(dim, { ...s }, b, s.gl); }
+    s.gl = ghosts ? [from, to] : undefined;
+  }
+  showOthers(player, s, b, st, ghosts);
+  let left = 0, hidden = 0, wrong = 0, best = null, bestD = 1e9, shown = 0, budget = 200;
   for (const c of layer) {
     const wc = worldCell(s, b, c);
     let blk; try { blk = dim.getBlock(wc); } catch { blk = undefined; }
     if (blk && matches(blk, wc)) continue;
     left++;
+    if (s.only && c.name !== s.only) { hidden++; continue; }
     const bad = blk && !isEmpty(blk);
     if (bad) wrong++;
     const dd = (wc.x + 0.5 - l.x) ** 2 + (wc.y - l.y) ** 2 + (wc.z + 0.5 - l.z) ** 2;
@@ -438,10 +479,13 @@ function tick(player) {
     }
     return;
   }
+  if (s.only && left === hidden) {   // all of that kind are placed on this layer: show the rest
+    player.sendMessage(`§aAll the ${label(s.only)} on this layer is placed.§r Showing every block again.`); s.only = undefined; save(player);
+  }
   if (best) particle(player, 'bb:next', { x: best.x + 0.5, y: best.y + 0.5, z: best.z + 0.5 }, YELLOW);
   const placed = layer.length - left;
   const pct = st.all ? `  ·  ${Math.floor((st.placed * 100) / st.all)}% done` : '';
-  bar(player, `Layer ${s.layer + 1}/${b.sy}  ·  ${placed}/${layer.length}${pct}` + (best ? `  ·  Next: §e${label(best.name)}§r ${dirWords(player, best.x, best.y, best.z)}` : '') + (wrong ? `  ·  §c${wrong} wrong (red)§r` : ''));
+  if (player.getDynamicProperty('bb:hint') !== false) bar(player, `Layer ${s.layer + 1}/${b.sy}  ·  ${placed}/${layer.length}${pct}` + (best ? `  ·  Next: §e${label(best.name)}§r ${dirWords(player, best.x, best.y, best.z)}` : '') + (wrong ? `  ·  §c${wrong} wrong (red)§r` : ''));
 }
 
 system.runInterval(() => {   // a grabbed build follows smoothly between the half-second updates
@@ -594,10 +638,8 @@ async function openMenu(player) {
       add('Gather run (whole build checklist)', () => gatherRun(player, s, b));
       add('Layer up', () => { beforeChange(player, s); s.layer = Math.min(partLayers(b, s.part)[1], s.layer + 1); s.done = false; save(player); });
       add('Layer down', () => { beforeChange(player, s); s.layer = Math.max(partLayers(b, s.part)[0], s.layer - 1); s.done = false; save(player); });
-      add('Go to layer...', () => goToLayer(player, s, b));
       add('Move it again', () => { beforeChange(player, s); s.locked = false; save(player); reopen(player); });
-      if (GHOSTS.size) add(ghostsOn(player) ? 'Ghost blocks: ON' : 'Ghost blocks: OFF', () => { const on = !ghostsOn(player); player.setDynamicProperty('bb:ghosts', on); if (!on) beforeChange(player, s); reopen(player); });
-      add(player.getDynamicProperty('bb:brokenWarn') !== false ? 'Broken block alert: ON' : 'Broken block alert: OFF', () => { player.setDynamicProperty('bb:brokenWarn', player.getDynamicProperty('bb:brokenWarn') === false); reopen(player); });
+      add('Layers and view...', () => layerMenu(player, s, b));
       if (isCreative(player)) {
         add('Auto-build this layer (Creative)', () => autoBuild(player, s, b, true));
         add('Auto-build everything (Creative)', () => autoBuild(player, s, b, false));
@@ -608,6 +650,7 @@ async function openMenu(player) {
     add('Pick another build', () => pickBuild(player));
     if (s.placed) add('Another copy of this one', () => startBuild(player, s.id, { flip: s.flip, label: s.label }));
     add('Give it a name', () => nameBuild(player, s));
+    add('Settings', () => settings(player));
     add('How it works', () => guide(player));
     add('Remove this build', () => { beforeChange(player, s); grabs.delete(player.id); sessions.delete(player.id); save(player); player.sendMessage('Build removed. The blocks you placed stay. Pick one again any time.'); });
   }
@@ -621,6 +664,7 @@ function reopen(player) { system.runTimeout(() => openMenu(player), 2); }
 const GUIDE = [
   ['Start a build', 'Open the menu with the Blueprint' + (GHOSTS.size ? ' (or type /bb:menu)' : '') + ' and press §ePick a build§r.\n\nIt shows up in front of you as a yellow box. §eGrab it§r and it follows where you look: use the Blueprint to set it down, or sneak and use it to turn it.\n\nWhen it is where you want it, press §ePlace it§r.\n\nLost your Blueprint? Craft one from paper and blue dye.'],
   ['Build it', 'You build one layer at a time, from the bottom up. ' + (GHOSTS.size ? 'Small see-through blocks show' : 'Colored markers show') + ' where every block goes.\n\n§eYellow§r: the next block to place.\n§cRed§r: a wrong block, or one that got broken.\n\nThe line above your hotbar says what to place and where. When a layer is done, the next one comes by itself.'],
+  ['Layers', '§eLayers and view§r has it all: see one layer, the next two as well, or the whole build at once.\n\nJump to the layer you stand on, to the first one with something missing, or to the nearest missing block.\n\n§eShow only one kind of block§r is handy to place all the logs first, for example.'],
   ['Get the blocks', '§eBlocks this layer needs§r shows what you have and what is missing. Quick way: sneak and use the Blueprint.\n\n§eGather run§r is a checklist for the whole build, in stacks and shulker boxes.\n\nStill choosing? §eBlocks it needs§r shows the list before you start.'],
   ['More than one build', 'Pick another build any time: the one you placed waits for you under §eBuilds here§r, with its own spot, layer and progress.\n\n§eAnother copy§r puts the same build down again, for a row of houses. §eGive it a name§r helps you tell them apart.'],
   ['Build with friends', 'One player picks a build and places it. The others press §eBuild together with a friend§r and join it.\n\nYou can split it by floors, so everyone gets their own part.'],
@@ -791,6 +835,70 @@ async function moveMenu(player, s, b) {
   const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
   await acts[r.selection]();
+}
+
+/** Everything about layers: which ones show, jumping to one, finding what's missing, and showing just one kind of block. */
+async function layerMenu(player, s, b) {
+  const [lo, hi] = partLayers(b, s.part), v = viewOf(player), names = Object.keys(VIEWS);
+  const f = new ActionFormData().title('Layers and view').body(`You are on layer §e${s.layer + 1}§r of ${b.sy}.` + (s.only ? `\nShowing only §e${label(s.only)}§r.` : ''));
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  const go = (y) => { beforeChange(player, s); s.layer = Math.max(lo, Math.min(hi, y)); s.done = false; save(player); };
+  add(`Show: ${VIEWS[v]}`, () => { beforeChange(player, s); player.setDynamicProperty('bb:view', names[(names.indexOf(v) + 1) % names.length]); return layerMenu(player, s, b); });
+  add('The layer I stand on', () => { const y = Math.floor(player.location.y + 0.01) - s.oy; go(y); player.sendMessage(`Layer ${s.layer + 1}.` + (y < lo || y > hi ? ' You are ' + (y < lo ? 'below' : 'above') + ' the build.' : '')); });
+  add('Go to layer...', () => goToLayer(player, s, b));
+  add('First layer with something missing', () => findMissing(player, s, b, true));
+  add('Nearest missing block', () => findMissing(player, s, b, false));
+  add(s.only ? 'Show every block again' : 'Show only one kind of block...', async () => {
+    if (s.only) { beforeChange(player, s); s.only = undefined; save(player); return; }
+    const kinds = new Map();
+    for (const c of b.layers[s.layer] || []) { let blk; const wc = worldCell(s, b, c); try { blk = dimOf(player, s).getBlock(wc); } catch {} if (!matches(blk, wc)) kinds.set(c.name, (kinds.get(c.name) || 0) + 1); }
+    const list = [...kinds].sort((x, y) => y[1] - x[1]).slice(0, 80);
+    const f2 = new ActionFormData().title('Show only...').body('Pick a block: just the spots for that one show on this layer, until they are all placed.');
+    for (const [n, k] of list) f2.button(`${label(n)}\n§8${k} left`);
+    const r = await show(f2, player);
+    if (r.canceled || r.selection === undefined) return;
+    beforeChange(player, s); s.only = list[r.selection][0]; save(player);
+  });
+  add('Back', () => reopen(player));
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  await acts[r.selection]();
+}
+/** Looks through the whole build (your part) for blocks that aren't there yet, and goes to that layer. */
+function findMissing(player, s, b, lowest) {
+  const [lo, hi] = partLayers(b, s.part), dim = dimOf(player, s), l = player.location;
+  bar(player, 'Looking...');
+  runJob((function* () {
+    let best = null, bestD = Infinity, n = 0, far = 0;
+    for (let y = lo; y <= hi && !(lowest && best); y++) for (const c of b.layers[y] || []) {
+      const wc = worldCell(s, b, c); let blk; try { blk = dim.getBlock(wc); } catch {}
+      if (++n % 400 === 0) yield;
+      if (!blk) { far++; continue; }   // too far away to see
+      if (matches(blk, wc)) continue;
+      const d = (wc.x + 0.5 - l.x) ** 2 + (wc.y - l.y) ** 2 + (wc.z + 0.5 - l.z) ** 2;
+      if (d < bestD) { bestD = d; best = wc; }
+    }
+    if (sessions.get(player.id) !== s) return;
+    if (!best) { player.sendMessage(far ? 'Nothing missing in the part you can see. Go closer to the rest of the build and look again.' : '§aNothing is missing, it is all there!'); return; }
+    beforeChange(player, s); s.layer = best.y - s.oy; s.done = false; s.only = undefined; save(player);
+    player.sendMessage(`Layer ${s.layer + 1}: §e${label(best.name)}§r goes at ${best.x}, ${best.y}, ${best.z} (${dirWords(player, best.x, best.y, best.z)}).`);
+  })());
+}
+/** The switches, all on one page. */
+async function settings(player) {
+  const on = (k) => player.getDynamicProperty(k) !== false, f = new ModalFormData().title('Settings'), keys = [];
+  const sw = (k, text) => { toggle(f, text, on(k)); keys.push(k); };
+  if (GHOSTS.size) sw('bb:ghosts', 'Ghost blocks (off = colored markers)');
+  sw('bb:brokenWarn', 'Tell me when a finished block breaks');
+  sw('bb:hint', 'The line above the hotbar (what to place next)');
+  sw('bb:sounds', 'Sounds');
+  const dist = [16, 32, 48], at = Math.max(0, dist.indexOf(rangeOf(player)));
+  if (V2) f.dropdown('How far markers show', dist.map((d) => d + ' blocks'), { defaultValueIndex: at }); else f.dropdown('How far markers show', dist.map((d) => d + ' blocks'), at);
+  const r = await show(f, player);
+  if (r.canceled || !r.formValues) return;
+  const s = sessions.get(player.id); if (s) beforeChange(player, s);
+  keys.forEach((k, i) => player.setDynamicProperty(k, !!r.formValues[i]));
+  player.setDynamicProperty('bb:range', dist[r.formValues[keys.length]] || RANGE);
 }
 
 async function goToLayer(player, s, b) {
