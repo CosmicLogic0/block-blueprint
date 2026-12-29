@@ -71,7 +71,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
                 .then(Cmd.literal("litematic").executes(ctx -> { exportSchem("litematic"); return 1; }))
                 .then(Cmd.literal("nbt").executes(ctx -> { exportSchem("nbt"); return 1; })))
             .then(Cmd.literal("find").executes(ctx -> { Finder.find(net.minecraft.client.Minecraft.getInstance()); return 1; }))
-            .then(Cmd.literal("stats").executes(ctx -> { if (ready()) Chat.say("Building time " + Stats.time(Stats.activeMs()) + " · " + Stats.placedByYou() + " blocks placed · " + Math.round(Stats.perMinute()) + " a minute"); return 1; }))
+            .then(Cmd.literal("stats").executes(ctx -> { if (ready()) Chat.say("Building time " + Stats.time(Stats.activeMs()) + " · " + Stats.placedByYou() + " blocks placed · " + Math.round(Stats.perMinute()) + " a minute"); dev.buildblueprint.core.Diary di = BuildDiary.get(); Chat.say("All your builds: " + di.blocks() + " blocks, " + di.done.size() + " finished, " + di.streak(BuildDiary.today()) + " days in a row"); return 1; }))
             .then(Cmd.literal("place").executes(ctx -> { if (ready()) setLocked(true); return 1; }))
             .then(Cmd.literal("lock").executes(ctx -> { if (ready()) setLocked(true); return 1; }))
             .then(Cmd.literal("unlock").executes(ctx -> { if (ready()) setLocked(false); return 1; }))

@@ -35,6 +35,9 @@ public class WorldBuildsScreen extends BBScreen {
         int x = px(), w = pw(), by = height - 26, bw = (w - 8) / 3;
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Another copy", bw - 8)), b -> copy()).bounds(x, by, bw, 20)
                 .tooltip(Tooltip.create(Component.literal(Tr.t("Put the build you're on down again somewhere else, for a row of the same house. The first one stays.")))).build()).active = BuildBlueprintClient.SESSION.loaded();
+        int dw = Math.min(100, w / 3);
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "My building", dw - 8)), b -> Mc.setScreen(new DiaryScreen(this))).bounds(x + w - dw, 5, dw, 16)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("Blocks per day, building time, milestones and every build you finished.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Add a build", bw - 8)), b -> MenuModule.openSaved()).bounds(x + bw + 4, by, bw, 20)
                 .tooltip(Tooltip.create(Component.literal(Tr.t("Pick another build from Saved builds. The placed one stays in this world.")))).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Back", bw - 8)), b -> onClose()).bounds(x + 2 * bw + 8, by, w - 2 * bw - 8, 20).build());

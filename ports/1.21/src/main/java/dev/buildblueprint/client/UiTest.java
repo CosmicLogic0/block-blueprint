@@ -24,7 +24,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "u-copy", "u-fit", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "u-copy", "u-fit", "v-diary", "v-done", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -384,7 +384,18 @@ public final class UiTest {
                 for (var b : put) mc.level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
             }
             case "u-fit" -> { Copier.cancel(); Mc.setScreen(null); }
+            case "v-diary" -> {   // 1.35: a made-up month
+                var di = new dev.buildblueprint.core.Diary(); long now = BuildDiary.today();
+                String[] kinds = {"minecraft:oak_planks", "minecraft:stone_bricks", "minecraft:glass", "minecraft:spruce_stairs", "minecraft:oak_log", "minecraft:white_wool"};
+                for (int i = 0; i < 40; i++) { int n = i == 9 || i > 33 ? 0 : 60 + (i * 7919 % 13) * 45; if (n > 0) { di.placed(now - i, kinds[i % 6], n); di.time(now - i, n * 4000L); } }
+                di.finished(now - 12, "Oak Windmill", 1834, 5_400_000L); di.finished(now - 3, "Harbor Tugboat", 962, 2_700_000L);
+                System.out.println("BBUITEST diary: real " + BuildDiary.get().blocks() + " blocks, demo " + di.blocks() + ", streak " + di.streak(now) + ", next " + di.nextGoal());
+                BuildDiary.demo(di); Settings.dayGoal = 250;
+                Mc.setScreen(new DiaryScreen(null));
+            }
+            case "v-done" -> { DiaryScreen ds = new DiaryScreen(null); DiaryScreen.testDone(true); Mc.setScreen(ds); }
             case "world-copy" -> {
+                if (Settings.dayGoal == 250) { Settings.dayGoal = 0; DiaryScreen.testDone(false); BuildDiary.forgetDemo(); }
                 if (SpaceCheck.showing) SpaceCheck.toggle();
                 Mc.setScreen(null);
                 BuildBlueprintClient.setLocked(false); BuildBlueprintClient.SESSION.clear();

@@ -160,6 +160,7 @@ public final class Materials {
         int n = palReq.length;
         int[] tot = new int[n], left = new int[n], order = new int[n];
         int kinds = 0;
+        Map<String, Integer> fresh = null;   // blocks that went in since the last look
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int done = 0, all = 0;
         Map<Long, String[]> wrong = new HashMap<>();
@@ -231,11 +232,13 @@ public final class Materials {
                     if (before == 2 && status[idx] == 1) Mistakes.broke(pos.asLong(), st, r.itemId());   // was done, now gone: someone broke it
                     else if (status[idx] == 2 && before != 2) {
                         Mistakes.back(pos.asLong());
-                        if (s.locked) { if (before == 0) Replay.already(idx); else Replay.placed(idx); }   // build replay: the order blocks went in
+                        if (s.locked) { if (before == 0) Replay.already(idx); else { Replay.placed(idx); if (fresh == null) fresh = new HashMap<>(); fresh.merge(r.itemId(), 1, Integer::sum); } }   // build replay: the order blocks went in
                     }
                     if (status[idx] != before) statusChanged = true;
                 }
             }
+        if (fresh != null) for (Map.Entry<String, Integer> e : fresh.entrySet()) BuildDiary.placed(e.getKey(), e.getValue());   // your building diary
+        BuildDiary.tick();
         Map<String, int[]> per = new LinkedHashMap<>();          // item -> {left, total}, in the order they first turn up
         for (int k = 0; k < kinds; k++) {
             int c = order[k];

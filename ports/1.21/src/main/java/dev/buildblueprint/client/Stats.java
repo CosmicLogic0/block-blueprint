@@ -39,11 +39,12 @@ public final class Stats {
         }
         if (bp == null) return;
         if (placed > lastPlaced) { placedByYou += placed - lastPlaced; lastProgress = t; }
-        if (lastProgress > 0 && t - lastProgress < IDLE_MS) activeMs += t - lastTick;
+        if (lastProgress > 0 && t - lastProgress < IDLE_MS) { activeMs += t - lastTick; BuildDiary.time(t - lastTick); }
         lastTick = t;
         if (total > 0 && placed >= total && lastPlaced < total && !announced && placedByYou > 0) {
             announced = true;
             completeAt = t; completeBlocks = total; completeMs = activeMs; completePerMin = (int) Math.round(perMinute());
+            BuildDiary.finished(now.name, total, activeMs);
             Chat.ok("Build complete! " + total + " blocks · " + time(activeMs) + " building time"
                     + (perMinute() > 0 ? " · " + Math.round(perMinute()) + " blocks a minute" : "") + ".");
         }

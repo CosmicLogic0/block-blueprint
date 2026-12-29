@@ -1,3 +1,10 @@
+## 1.35.0
+- **My building:** see how much you've built. Open the build menu > **Builds here** > **My building** for the blocks you placed each day, your building time, how many days in a row you built, your best day and your most used blocks. All your worlds count together.
+- **Finished builds:** every build you completed, with its size, how long it took and when.
+- **Milestones:** a message when you reach 100, 1,000, 10,000 blocks and more, or finish your 5th, 10th or 25th build.
+- **Goal per day:** pick how many blocks you want to place in a day, and the mod tells you when you get there.
+- It's kept on your own computer and never sent anywhere. Auto-build doesn't count.
+
 ## 1.34.0
 - **Fit to the build:** no more sizing the copy box by hand. Start a copy on any block of a build (Insert), press Insert again and click **Fit to the build**: the box finds the whole build by itself and stops at the ground and at plants. Also in chat: /buildblueprint copy fit
 - **Copies keep the decorations:** item frames (with what's in them), paintings, armor stands, boats and minecarts are copied too.
