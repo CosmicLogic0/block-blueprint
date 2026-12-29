@@ -26,7 +26,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -365,6 +365,12 @@ public final class UiTest {
                 Mc.setScreen(new SpaceScreen(null));
             }
             case "s-boxes" -> { Mc.setScreen(null); SpaceCheck.showing = false; SpaceCheck.toggle(); System.out.println("BBUITEST space boxes: " + EntitySpots.left().size()); BuildBlueprintClient.SESSION.layer = 0; }
+            case "t-edit" -> {   // 1.33: repeat a layer, cut a part, undo both
+                if (SpaceCheck.showing) SpaceCheck.toggle();
+                BuildBlueprintClient.SESSION.undoPlace(); Materials.refresh();
+                EditScreen es = new EditScreen(null); Mc.setScreen(es);
+                System.out.println("BBUITEST edit: " + es.testEdit());
+            }
             case "world-copy" -> {
                 if (SpaceCheck.showing) SpaceCheck.toggle();
                 Mc.setScreen(null);

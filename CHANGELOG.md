@@ -1,3 +1,9 @@
+## 1.33.0
+- **Edit a build in the game:** press **Edit** in the build menu before you place it, and pick some floors, or a stretch of its width or depth. The picked part shows in color.
+- **Repeat it:** one more floor on your tower, a longer hall, a wider bridge. Up to 50 times.
+- **Keep only this part, or take it out:** build just the roof, leave out the cellar, or cut a big castle into pieces you can manage.
+- What stays keeps its place in the world. **Undo** (or Ctrl+Z) takes a change back, and **Save as new build** puts the result in Saved builds.
+
 ## 1.32.0
 - **Space check:** see if there's room for a build before you start. **Space check** in the build menu lists every block you'd have to dig away, and tells you when part of the bottom would hang in the air. It knows the rooms of a build have to be empty too.
 - **Show in the world:** purple boxes mark the blocks that have to go, and disappear as you dig. Also in chat: /buildblueprint space

@@ -84,6 +84,14 @@ public final class Session {
     /** Straight to this spot (no undo step, see mark). */
     public void put(int x, int y, int z) { ox = x; oy = y; oz = z; }
 
+    /** Another shape of the same build (a part cut out or repeated), moved by dx, dy, dz so what stays keeps its place. Undone like a move. */
+    public void edit(Blueprint bp, int dx, int dy, int dz) {
+        if (base == null) return;
+        remember();
+        base = current = bp; turns = 0; layer = -1; sliceAxis = 0; swapUndo.clear();
+        ox += dx; oy += dy; oz += dz;
+    }
+
     /** Back to where the build was before the last move / turn / flip. False if there's nothing to undo. */
     public boolean undoPlace() {
         if (base == null || placeUndo.isEmpty()) return false;

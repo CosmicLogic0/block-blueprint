@@ -56,6 +56,7 @@ public class MaterialsScreen extends BbScreen {
             t.add(new String[]{"Move to", "Type the exact X, Y and Z to put the build at.", "moveTo"});
             t.add(new String[]{"Mirror", "Flip the build left <-> right, like in a mirror. Handy for matching houses on both sides of a street.", "mirror"});
             t.add(new String[]{"To ground", "Move the build up or down so it sits right on the ground under it.", "ground"});
+            t.add(new String[]{"Edit", "Cut parts off the build or repeat them: one more floor, a longer hall, or just the roof.", "edit"});
         }
         if (creative()) {
             t.add(new String[]{"Auto-build", "Creative only: places the whole build for you, bottom layer first. Blocks in the way are replaced (chests are left alone).", "auto"});
@@ -137,6 +138,7 @@ public class MaterialsScreen extends BbScreen {
             case "undo" -> { AutoBuild.undoLast(); onClose(); }
             case "view" -> { Layers.nextView(); layerTab = true; rebuild(); }
             case "grab" -> { Mc.setScreen(null); Grab.start(); }
+            case "edit" -> Mc.setScreen(new EditScreen(this));
             case "space" -> Mc.setScreen(new SpaceScreen(this));
             case "style" -> Mc.setScreen(new StyleScreen(this));
             case "moveTo" -> Mc.setScreen(new MoveScreen(this));
