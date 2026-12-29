@@ -1,3 +1,11 @@
+## 1.2.0
+- **Grab your build:** press **Grab it** and the build follows the spot you look at. Use the Blueprint to set it down, or sneak and use it to turn it.
+- **Move it by a number of blocks, or to exact coordinates.** There's also **Onto the ground**, which sets it down on the floor under it.
+- **Undo and redo** for moving, turning and flipping.
+- **Flip it:** make the mirror image of any build, so the door is on the other side. Stairs, doors, signs, rails and the rest turn the right way too.
+- **Quick list:** sneak and use the Blueprint while building to see what this layer needs.
+- Fixed: rails, walls and fences now face the right way when auto-build places a turned build.
+
 ## 1.1.0
 - **Star your favorite builds** and find them again under **Starred**. **Used lately** has the last 15 builds you picked, and **Surprise me** picks one for you.
 - **Only small, medium or big builds:** every group now has a Size button and a Sort button (name, fewest blocks, most blocks).
