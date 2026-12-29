@@ -14,5 +14,5 @@ export default async ({ G, p, ok, part, S0, last, old, ghosts, put, world }) => 
   await part('settings', async () => { await G.menu(p, 'Settings', old ? { 'line above': false, 'How far': 0 } : { 'Ghost blocks': false, 'line above': false, 'How far': 0 }); await G.tick(25); const n = p.bars.length; await G.tick(30); ok(p.bars.length === n, 'hint line off'); ok(ghosts() === 0 && p.getDynamicProperty('bb:range') === 16, 'no ghosts, 16 blocks');
     await G.menu(p, 'Settings', old ? { 'line above': true, 'How far': 1 } : { 'Ghost blocks': true, 'line above': true, 'How far': 1 }); await G.tick(25); ok(old || ghosts() === 17, 'ghosts on ' + ghosts()); });
   await part('finish a layer', async () => {   // placing the last block goes to the next layer
-    p.mode = 'creative'; await G.menu(p, 'Auto-build this layer'); await G.tick(40); p.mode = 'survival'; ok(S0().layer === 2 && (old || ghosts() === 17), 'next layer by itself: ' + S0().layer + ' ' + ghosts()); });
+    p.mode = 'creative'; await G.menu(p, 'Auto-build...', 'Auto-build this layer'); await G.tick(40); p.mode = 'survival'; ok(S0().layer === 2 && (old || ghosts() === 17), 'next layer by itself: ' + S0().layer + ' ' + ghosts()); });
 };

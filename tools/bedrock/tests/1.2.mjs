@@ -1,7 +1,7 @@
 // 1.2: grab, move by blocks, exact coordinates, onto the ground, flip, undo and redo
 export default async ({ G, p, ok, part, S0, put, last, old, ghosts, real }) => {
   const item = new G.ItemStack('bb:blueprint');
-  await part('start', async () => { await G.menu(p, 'Remove this build'); await G.menu(p, 'Pick a build', 'Starred', 'Test Hut', 'Put it in front'); await G.tick(4); });
+  await part('start', async () => { await G.menu(p, 'Change this', 'Remove this build'); await G.menu(p, 'Pick a build', 'Starred', 'Test Hut', 'Put it in front'); await G.tick(4); });
   const at = () => { const s = S0(); return [s.ox, s.oy, s.oz].join(); };
   await part('coordinates', async () => { await G.menu(p, 'Move it...', 'exact', { 'X:': '100', 'Y (': '70', 'Z:': '-20' }); ok(at() === '100,70,-20', 'exact spot ' + at());
     await G.menu(p, 'Move it...', 'exact', { 'X:': 'abc' }); ok(at() === '100,70,-20' && p.msgs.at(-1).includes('three numbers'), 'wrong numbers are refused'); });
@@ -16,9 +16,9 @@ export default async ({ G, p, ok, part, S0, put, last, old, ghosts, real }) => {
     ok(S0().turns === (s.turns + 1) % 4, 'sneak + use turns it');
   });
   await part('flip', async () => {
-    await G.menu(p, 'Flip it (mirror', null); ok(S0().flip === true, 'flipped'); await G.menu(p, 'Place it'); p.mode = 'creative'; const n = real(); await G.menu(p, 'Auto-build everything'); await G.tick(40); p.mode = 'survival';
+    await G.menu(p, 'Flip it (mirror', null); ok(S0().flip === true, 'flipped'); await G.menu(p, 'Place it'); p.mode = 'creative'; const n = real(); await G.menu(p, 'Auto-build...', 'Auto-build everything'); await G.tick(40); p.mode = 'survival';
     ok(real() - n === 94, 'auto-build of a flipped build: ' + (real() - n)); await G.tick(30); ok(p.msgs.some((m) => m.includes('Build complete')), 'the flipped build counts as complete');
-    p.mode = 'creative'; await G.menu(p, 'Undo auto'); await G.tick(30); p.mode = 'survival'; ok(real() === n, 'undo auto-build ' + (real() - n)); ok(!p.msgs.at(-1).includes('fail'), 'ok');
+    p.mode = 'creative'; await G.menu(p, 'Auto-build...', 'Undo auto'); await G.tick(30); p.mode = 'survival'; ok(real() === n, 'undo auto-build ' + (real() - n)); ok(!p.msgs.at(-1).includes('fail'), 'ok');
   });
   await part('sneak list', async () => { p.isSneaking = true; await G.menu(p, 'OK'); p.isSneaking = false; ok(/^Layer \d+ needs/.test(last().t), 'sneak + use shows what the layer needs: ' + last().t); });
 };

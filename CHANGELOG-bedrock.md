@@ -1,3 +1,11 @@
+## 1.6.0
+- **Swap blocks:** build it with what you have. Under **Change this build > Swap blocks** you can change a whole wood at once, and the planks, logs, stairs, slabs, fences, doors and signs all follow. The same goes for stone (bricks, deepslate, sandstone and more) and colors (wool, concrete, glass and more).
+- **Change just one block:** pick a similar one, the block in your hand, or type a name. You can also **leave a block out** of the build.
+- **Undo the last swap**, or put every block back.
+- Friends who join your build get your swapped blocks too, and so does **Another copy**.
+- **Blocks have the names you know:** Bricks instead of Brick Block, Cobblestone Stairs instead of Stone Stairs, and so on.
+- The menu is shorter: moving, copying, naming and removing are now under **Change this build**, and auto-build has its own page.
+
 ## 1.5.0
 - **Your chests count:** open a chest or barrel once and the add-on remembers what's in it. The block lists then say how much is in your chests, and a green box marks the ones with blocks this layer needs.
 - **Take what you need:** stand near your chests and press **Chests > Take**. The blocks your layer (or the whole build) still needs move into your inventory.

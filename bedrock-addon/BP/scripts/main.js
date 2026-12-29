@@ -11,6 +11,7 @@ import { ActionFormData, ModalFormData, FormCancelationReason } from '@minecraft
 import { colorOf } from './colors.js';
 import { rotateStates, rotatePos, flipStates } from './rotate.js';
 import { GHOSTS } from './ghosts.js';
+import { WOODS, STONES, COLORS, familyOf, sameIn, similar } from './swap.js';
 import { BUILDS } from './builds.js';
 
 const { world, system, BlockPermutation, MolangVariableMap, ItemStack } = mc;
@@ -113,9 +114,51 @@ function loadBuild(id, done) {
   })());
 }
 
+// ---------------------------------------------------------------- swapped blocks: a build with some blocks changed
+const blockKnown = new Map();
+function blockExists(name) {
+  let ok = blockKnown.get(name);
+  if (ok === undefined) { try { BlockPermutation.resolve(name); ok = true; } catch { ok = false; } blockKnown.set(name, ok); }
+  return ok;
+}
+/** A block's settings on another block: the ones both have (a stair stays turned the same way). */
+function statesOn(name, states) {
+  let d; try { d = BlockPermutation.resolve(name).getAllStates(); } catch { return {}; }
+  const out = {};
+  for (const [k, v] of Object.entries(states)) if (k in d) { try { BlockPermutation.resolve(name, { ...out, [k]: v }); out[k] = v; } catch {} }
+  return { ...d, ...out };
+}
+const variants = new Map();   // build id + its swaps -> the build with them
+/** The build of a session, with its swapped blocks. Undefined while it's still loading. */
+function buildOf(s) {
+  const b = s && builds.get(s.id);
+  if (!b || !s.swaps || !Object.keys(s.swaps).length) return b;
+  const key = s.id + JSON.stringify(s.swaps);
+  let v = variants.get(key);
+  if (!v) {
+    const done = new Map();
+    const layers = b.layers.map((l) => {
+      const out = [];
+      for (const c of l) {
+        const to = s.swaps[c.name];
+        if (to === undefined) { out.push(c); continue; }
+        if (to === '') continue;   // left out
+        const k = c.name + JSON.stringify(c.states); let st = done.get(k); if (!st) { st = statesOn(to, c.states); done.set(k, st); }
+        out.push({ x: c.x, y: c.y, z: c.z, name: to, states: st });
+      }
+      return out;
+    });
+    v = { ...b, id: key, layers, total: layers.reduce((a, l) => a + l.length, 0) };
+    if (variants.size > 20) variants.delete(variants.keys().next().value);
+    variants.set(key, v);
+  }
+  return v;
+}
+
 // ---------------------------------------------------------------- the player's session (saved on the player)
 // { id, dim, ox, oy, oz, turns, flip, locked, layer, done, part: { i, n } (co-op: floors i of n),
-//   placed (it was locked once), pct, label (the player's own name for it), only (show just this kind of block) }
+//   placed (it was locked once), pct, label (the player's own name for it), only (show just this kind of block),
+//   swaps: { block in the build: block to use instead, '' = left out } }
 const sessions = new Map();
 const live = new Map();      // player id -> { placed, broken: [cells], brokenSaid, progressAt } (not saved)
 function save(player) {
@@ -345,7 +388,7 @@ function showOthers(player, s, b, st, ghosts) {
 }
 /** Call before changing where the build is or which layer is shown. */
 function beforeChange(player, s) {
-  const b = s && builds.get(s.id);
+  const b = s && buildOf(s);
   if (b && s.gl !== undefined) { clearGhosts(dimOf(player, s), { ...s }, b, s.gl); s.gl = undefined; }
   live.delete(player.id);
 }
@@ -377,7 +420,22 @@ function dirWords(player, x, y, z) {
   if (dy) out.push(Math.abs(dy) + (dy > 0 ? ' up' : ' down'));
   return out.length ? out.join(', ') : 'right here';
 }
-const label = (id) => niceName(id);
+// Bedrock's names for some blocks aren't what players call them
+const NAMES = { stone_stairs: 'Cobblestone Stairs', normal_stone_stairs: 'Stone Stairs', normal_stone_slab: 'Stone Slab', brick_block: 'Bricks', nether_brick: 'Nether Bricks', red_nether_brick: 'Red Nether Bricks',
+  end_bricks: 'End Stone Bricks', end_brick_stairs: 'End Stone Brick Stairs', wooden_door: 'Oak Door', trapdoor: 'Oak Trapdoor', fence_gate: 'Oak Fence Gate', wooden_button: 'Oak Button', wooden_pressure_plate: 'Oak Pressure Plate',
+  standing_sign: 'Oak Sign', wall_sign: 'Oak Sign', grass_path: 'Dirt Path', hardened_clay: 'Terracotta', golden_rail: 'Powered Rail', web: 'Cobweb', waterlily: 'Lily Pad', deadbush: 'Dead Bush', lit_pumpkin: "Jack o'Lantern",
+  reeds: 'Sugar Cane', melon_block: 'Melon', noteblock: 'Note Block', undyed_shulker_box: 'Shulker Box', slime: 'Slime Block', magma: 'Magma Block', quartz_ore: 'Nether Quartz Ore', dirt_with_roots: 'Rooted Dirt',
+  end_stone_brick_slab: 'End Stone Brick Slab', snow: 'Snow Block', snow_layer: 'Snow', silver_glazed_terracotta: 'Light Gray Glazed Terracotta', frame: 'Item Frame', glow_frame: 'Glow Item Frame', unlit_redstone_torch: 'Redstone Torch' };
+const labels = new Map();
+function label(id) {
+  let t = labels.get(id);
+  if (t === undefined) {
+    const n = id.replace('minecraft:', '');
+    t = NAMES[n] || (/_double_slab$/.test(n) ? label(n.replace('_double_slab', '_slab')) + ' (double)' : /_(standing|wall)_sign$/.test(n) ? niceName(n.replace(/_(standing|wall)_sign$/, '_sign').replace('darkoak', 'dark_oak')) : niceName(n));
+    labels.set(id, t);
+  }
+  return t;
+}
 
 /** Every few seconds: how much of the whole build (your part of it) is placed, and which finished blocks got broken. */
 function progressScan(player, s, b) {
@@ -415,7 +473,7 @@ function tick(player) {
   fixed();
   const s = sessions.get(player.id);
   if (!s) return;
-  const b = builds.get(s.id);
+  const b = buildOf(s);
   if (!b) { loadBuild(s.id, () => {}); return; }
   const dim = dimOf(player, s), l = player.location;
   if (dim.id !== player.dimension.id) {   // the build is in another dimension: nothing to show here
@@ -494,7 +552,7 @@ function tick(player) {
 
 system.runInterval(() => {   // a grabbed build follows smoothly between the half-second updates
   for (const [id] of grabs) {
-    const p = world.getAllPlayers().find((x) => x.id === id), s = p && sessions.get(id), b = s && builds.get(s.id);
+    const p = world.getAllPlayers().find((x) => x.id === id), s = p && sessions.get(id), b = s && buildOf(s);
     if (!b || s.locked) { grabs.delete(id); continue; }
     try { followLook(p, s, b); } catch {}
   }
@@ -707,7 +765,7 @@ async function show(form, player) {
   return { canceled: true };
 }
 async function openMenu(player) {
-  const s = sessions.get(player.id), b = s && builds.get(s.id);
+  const s = sessions.get(player.id), b = s && buildOf(s);
   const f = new ActionFormData().title('Build Blueprint');
   const acts = [];
   const add = (text, fn) => { f.button(text); acts.push(fn); };
@@ -740,21 +798,14 @@ async function openMenu(player) {
       add('Chests...', () => chestMenu(player, s, b));
       add('Layer up', () => { beforeChange(player, s); s.layer = Math.min(partLayers(b, s.part)[1], s.layer + 1); s.done = false; save(player); });
       add('Layer down', () => { beforeChange(player, s); s.layer = Math.max(partLayers(b, s.part)[0], s.layer - 1); s.done = false; save(player); });
-      add('Move it again', () => { beforeChange(player, s); s.locked = false; save(player); reopen(player); });
       add('Layers and view...', () => layerMenu(player, s, b));
-      if (isCreative(player)) {
-        add('Auto-build this layer (Creative)', () => autoBuild(player, s, b, true));
-        add('Auto-build everything (Creative)', () => autoBuild(player, s, b, false));
-        if ((undo.get(player.id) || []).length) add('Undo auto-build', () => undoAuto(player));
-      }
+      if (isCreative(player)) add('Auto-build...', () => autoMenu(player, s, b));
     }
+    add('Change this build...', () => changeMenu(player, s, b));
     add('Build together with a friend', () => joinFriend(player));
     add('Pick another build', () => pickBuild(player));
-    if (s.placed) add('Another copy of this one', () => startBuild(player, s.id, { flip: s.flip, label: s.label }));
-    add('Give it a name', () => nameBuild(player, s));
     add('Settings', () => settings(player));
     add('How it works', () => guide(player));
-    add('Remove this build', () => { beforeChange(player, s); grabs.delete(player.id); sessions.delete(player.id); save(player); player.sendMessage('Build removed. The blocks you placed stay. Pick one again any time.'); });
   }
   const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
@@ -767,6 +818,7 @@ const GUIDE = [
   ['Start a build', 'Open the menu with the Blueprint' + (GHOSTS.size ? ' (or type /bb:menu)' : '') + ' and press §ePick a build§r.\n\nIt shows up in front of you as a yellow box. §eGrab it§r and it follows where you look: use the Blueprint to set it down, or sneak and use it to turn it.\n\nWhen it is where you want it, press §ePlace it§r.\n\nLost your Blueprint? Craft one from paper and blue dye.'],
   ['Build it', 'You build one layer at a time, from the bottom up. ' + (GHOSTS.size ? 'Small see-through blocks show' : 'Colored markers show') + ' where every block goes.\n\n§eYellow§r: the next block to place.\n§cRed§r: a wrong block, or one that got broken.\n\nThe line above your hotbar says what to place and where. When a layer is done, the next one comes by itself.'],
   ['Layers', '§eLayers and view§r has it all: see one layer, the next two as well, or the whole build at once.\n\nJump to the layer you stand on, to the first one with something missing, or to the nearest missing block.\n\n§eShow only one kind of block§r is handy to place all the logs first, for example.'],
+  ['Swap blocks', 'Want it in spruce instead of oak? Press §eChange this build > Swap blocks§r.\n\nChange a whole wood, stone or color at once: planks, stairs, slabs, fences and doors all follow. Or change just one block, or leave it out.\n\nUndo and §ePut every block back§r are on the same page.'],
   ['Get the blocks', '§eBlocks this layer needs§r shows what you have and what is missing. Quick way: sneak and use the Blueprint.\n\n§eGather run§r is a checklist for the whole build, in stacks and shulker boxes.\n\nStill choosing? §eBlocks it needs§r shows the list before you start.'],
   ['More than one build', 'Pick another build any time: the one you placed waits for you under §eBuilds here§r, with its own spot, layer and progress.\n\n§eAnother copy§r puts the same build down again, for a row of houses. §eGive it a name§r helps you tell them apart.'],
   ['Chests', 'Open a chest or barrel once and the add-on remembers what is in it. Your lists then say how much is in your chests, and a green box marks the ones with blocks this layer needs.\n\nStand next to them and press §eChests > Take§r to get what you need in one go.'],
@@ -872,6 +924,124 @@ function startBuild(player, id, more) {
   });
 }
 
+async function autoMenu(player, s, b) {
+  const f = new ActionFormData().title('Auto-build').body('Creative only: the add-on places the blocks for you. Chests that are already there are left alone.');
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  add('Auto-build this layer', () => autoBuild(player, s, b, true));
+  add('Auto-build everything', () => autoBuild(player, s, b, false));
+  if ((undo.get(player.id) || []).length) add('Undo auto-build', () => undoAuto(player));
+  add('Back', () => reopen(player));
+  const r = await show(f, player);
+  if (!r.canceled && r.selection !== undefined) await acts[r.selection]();
+}
+/** Things you do once in a while with a build. */
+async function changeMenu(player, s, b) {
+  const f = new ActionFormData().title('Change this build').body(`§e${titleOf(s)}§r`);
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  add('Swap blocks...', () => swapMenu(player, s));
+  if (s.locked) add('Move it again', () => { beforeChange(player, s); s.locked = false; save(player); reopen(player); });
+  if (s.placed) add('Another copy of this one', () => startBuild(player, s.id, { flip: s.flip, label: s.label, swaps: s.swaps }));
+  add('Give it a name', () => nameBuild(player, s));
+  add('Remove this build', () => { beforeChange(player, s); grabs.delete(player.id); sessions.delete(player.id); save(player); player.sendMessage('Build removed. The blocks you placed stay. Pick one again any time.'); });
+  add('Back', () => reopen(player));
+  const r = await show(f, player);
+  if (!r.canceled && r.selection !== undefined) await acts[r.selection]();
+}
+
+// ---- swapping blocks
+const swapLog = new Map();   // player id -> { of: session, list: [earlier swaps] }
+/** change: { block it is now: block to use instead ('' = leave it out) }. Says how many blocks changed. */
+function applySwap(player, s, change, stayed) {
+  const plain = builds.get(s.id), before = s.swaps || {};
+  if (!plain) return;
+  const names = new Map(); for (const l of plain.layers) for (const c of l) names.set(c.name, (names.get(c.name) || 0) + 1);
+  const swaps = { ...before }; let n = 0;
+  for (const [orig, count] of names) {
+    const now = before[orig] ?? orig;
+    if (now === '' || !(now in change) || change[now] === now) continue;
+    if (change[now] === orig) delete swaps[orig]; else swaps[orig] = change[now];
+    n += count;
+  }
+  if (!n) { player.sendMessage('Nothing to change.'); return; }
+  beforeChange(player, s);
+  let log = swapLog.get(player.id); if (!log || log.of !== s) { log = { of: s, list: [] }; swapLog.set(player.id, log); }
+  log.list.push(before); s.swaps = Object.keys(swaps).length ? swaps : undefined; s.only = undefined; s.done = false; save(player);
+  player.sendMessage(`§aChanged ${n} block${n === 1 ? '' : 's'} of the build.§r` + (stayed ? ` ${stayed} kind${stayed === 1 ? '' : 's'} of block stayed as ${stayed === 1 ? 'it was' : 'they were'} (no match).` : ''));
+}
+function kindsOf(b) { const m = new Map(); for (const l of b.layers) for (const c of l) m.set(c.name, (m.get(c.name) || 0) + 1); return m; }
+async function swapMenu(player, s) {
+  const b = buildOf(s); if (!b) return;
+  const kinds = kindsOf(b), groups = { wood: new Map(), stone: new Map(), color: new Map() };
+  for (const [n, k] of kinds) { const g = familyOf(n); if (g) groups[g.kind].set(g.of, (groups[g.kind].get(g.of) || 0) + k); }
+  const log = swapLog.get(player.id), f = new ActionFormData().title('Swap blocks').body('Use other blocks than the build does. Blocks you already placed stay, and count as wrong if the build now wants something else.');
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  if (groups.wood.size) add('Change a wood\n§8planks, logs, stairs, doors: all of it', () => swapFamily(player, s, kinds, groups.wood, 'wood', WOODS));
+  if (groups.stone.size) add('Change a stone\n§8blocks, stairs, slabs and walls', () => swapFamily(player, s, kinds, groups.stone, 'stone', Object.keys(STONES)));
+  if (groups.color.size) add('Change a color\n§8wool, concrete, glass, carpet...', () => swapFamily(player, s, kinds, groups.color, 'color', COLORS));
+  add('Change one block', () => swapOne(player, s, kinds));
+  if (log && log.of === s && log.list.length) add('Undo the last swap', () => { beforeChange(player, s); s.swaps = log.list.pop(); if (s.swaps && !Object.keys(s.swaps).length) s.swaps = undefined; s.done = false; save(player); return swapMenu(player, s); });
+  if (s.swaps) add('Put every block back', () => { const l = log && log.of === s ? log : { of: s, list: [] }; l.list.push(s.swaps); swapLog.set(player.id, l); beforeChange(player, s); s.swaps = undefined; s.done = false; save(player); player.sendMessage('The build has its own blocks again.'); });
+  add('Back', () => changeMenu(player, s, b));
+  const r = await show(f, player);
+  if (!r.canceled && r.selection !== undefined) await acts[r.selection]();
+}
+const nice = (n) => niceName(String(n));
+async function swapFamily(player, s, kinds, have, kind, all) {
+  const from = [...have].sort((a, b) => b[1] - a[1]);
+  let pick = from.length === 1 ? [from[0][0]] : null;
+  if (!pick) {
+    const f = new ActionFormData().title('Change which one?').body('');
+    f.button(`All of them\n§8${from.map((x) => nice(x[0])).join(', ').slice(0, 60)}`);
+    for (const [n, k] of from) f.button(`${nice(n)}\n§8${k} blocks`);
+    const r = await show(f, player);
+    if (r.canceled || r.selection === undefined) return;
+    pick = r.selection === 0 ? from.map((x) => x[0]) : [from[r.selection - 1][0]];
+  }
+  const mine = [...kinds.keys()].filter((n) => { const g = familyOf(n); return g && g.kind === kind && pick.includes(g.of); });
+  const to = all.filter((o) => !(pick.length === 1 && pick[0] === o)).map((o) => [o, mine.filter((n) => sameIn(n, o, blockExists)).length]).filter(([, k]) => k > 0);
+  if (!to.length) { player.sendMessage('This version of Minecraft has nothing to swap it with.'); return; }
+  const f = new ActionFormData().title('Change it to').body(pick.map(nice).join(', ') + ' becomes:');
+  for (const [o, k] of to) f.button(nice(o) + (k < mine.length ? `\n§8${mine.length - k} kind${mine.length - k === 1 ? '' : 's'} of block stay` : ''));
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  const change = {}, o = to[r.selection][0]; let stayed = 0;
+  for (const n of mine) { const x = sameIn(n, o, blockExists); if (x) change[n] = x; else stayed++; }
+  applySwap(player, s, change, stayed);
+}
+async function swapOne(player, s, kinds) {
+  const list = [...kinds].sort((a, b) => b[1] - a[1]).slice(0, 100), f = new ActionFormData().title('Change which block?').body('');
+  for (const [n, k] of list) f.button(`${label(n)}\n§8${k} in the build`);
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  const name = list[r.selection][0], alike = similar(name, blockExists);
+  let hand; try { const it = player.getComponent('minecraft:inventory').container.getItem(slotOf(player)); if (it && blockExists(it.typeId) && it.typeId !== name && !it.typeId.startsWith('bb:')) hand = it.typeId; } catch {}
+  const g = new ActionFormData().title(label(name)).body('Use this instead:'), acts = [], add = (text, fn) => { g.button(text); acts.push(fn); };
+  add('Type a name...', () => swapSearch(player, s, name));
+  if (hand) add(`${label(hand)}\n§8the block in your hand`, () => applySwap(player, s, { [name]: hand }));
+  add('Leave it out of the build', () => applySwap(player, s, { [name]: '' }));
+  for (const n of alike) add(label(n), () => applySwap(player, s, { [name]: n }));
+  const q = await show(g, player);
+  if (!q.canceled && q.selection !== undefined) await acts[q.selection]();
+}
+let allNames;
+function blockNames() {
+  if (!allNames) {
+    try { allNames = mc.BlockTypes.getAll().map((t) => t.id); } catch { allNames = [...GHOSTS].map((n) => 'minecraft:' + n); }
+    allNames = allNames.filter((n) => !n.startsWith('bb:') && !SKIP.has(n) && !/^minecraft:(element_|hard_|light_block|flowing_|unknown|info_update|reserved6|client_request|barrier|border_block|allow|deny|(moving_block)|invisible_bedrock|camera|chemical|underwater_t|colored_torch|.*command_block|jigsaw|structure_block|end_portal$|end_gateway|portal$|fire$|soul_fire)/.test(n)).sort();
+  }
+  return allNames;
+}
+async function swapSearch(player, s, name) {
+  const q = await show(textField(new ModalFormData().title('Swap ' + label(name)), 'Type part of a block name:', 'brick, copper, leaves...'), player);
+  if (q.canceled) return;
+  const words = String(q.formValues[0] || '').toLowerCase().trim().split(/[\s_]+/).filter(Boolean);
+  const hits = words.length ? blockNames().filter((n) => n !== name && words.every((w) => n.includes(w)) && blockExists(n)).sort((a, b) => a.length - b.length).slice(0, 60) : [];
+  if (!hits.length) { player.sendMessage('No block with that name.'); return; }
+  const f = new ActionFormData().title('Pick a block').body(`${label(name)} becomes:`);
+  for (const n of hits) f.button(label(n));
+  const r = await show(f, player);
+  if (!r.canceled && r.selection !== undefined) applySwap(player, s, { [name]: hits[r.selection] });
+}
 async function nameBuild(player, s) {
   const r = await show(textField(new ModalFormData().title('Name this build'), 'Name (empty = its own name):', 'Our house', s.label || ''), player);
   if (r.canceled) return;
@@ -1092,10 +1262,11 @@ async function joinFriend(player) {
     mineI = pr.selection;
     if (!fs.part || fs.part.n !== n) { fs.part = { i: mineI === 0 ? 1 : 0, n }; save(friend); friend.sendMessage(`§e${player.name}§r joined your build. You build part ${fs.part.i + 1} of ${n}.`); }
   }
-  loadBuild(fs.id, (b) => {
+  loadBuild(fs.id, () => {
+    const b = buildOf(fs);
     if (!b) return;
     if (!park(player)) return;
-    const s = { id: fs.id, dim: fs.dim || friend.dimension.id, ox: fs.ox, oy: fs.oy, oz: fs.oz, turns: fs.turns, flip: fs.flip, locked: true, placed: true, done: false, part: n > 1 ? { i: mineI, n } : undefined, layer: 0 };
+    const s = { id: fs.id, dim: fs.dim || friend.dimension.id, ox: fs.ox, oy: fs.oy, oz: fs.oz, turns: fs.turns, flip: fs.flip, swaps: fs.swaps, locked: true, placed: true, done: false, part: n > 1 ? { i: mineI, n } : undefined, layer: 0 };
     s.layer = firstLayer(b, s);
     sessions.set(player.id, s); save(player);
     player.sendMessage(`You joined §e${friend.name}§r's build` + (n > 1 ? ` - you build part ${mineI + 1} of ${n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1}).` : '.'));
@@ -1105,7 +1276,7 @@ async function joinFriend(player) {
 // ---------------------------------------------------------------- ways in: the Blueprint item, /bb:menu
 /** The Blueprint: sets a grabbed build down (sneaking: turns it), otherwise opens the menu (sneaking: what this layer needs). */
 function useBlueprint(player) {
-  const s = sessions.get(player.id), b = s && builds.get(s.id), g = grabs.get(player.id);
+  const s = sessions.get(player.id), b = s && buildOf(s), g = grabs.get(player.id);
   if (g && s && b) {
     if (system.currentTick - g.since < 5) return;   // the same click that grabbed it
     if (player.isSneaking) { turnBuild(s, b); return; }
@@ -1128,9 +1299,9 @@ try {   // custom commands: Bedrock 1.21.100+ (script API 2.1)
 } catch {}
 try {   // when someone leaves, their ghost blocks go too (they come back with them)
   world.afterEvents.playerLeave.subscribe((e) => {
-    const s = sessions.get(e.playerId), b = s && builds.get(s.id);
+    const s = sessions.get(e.playerId), b = s && buildOf(s);
     if (b && s.dim && s.gl !== undefined) { try { clearGhosts(world.getDimension(s.dim), { ...s }, b, s.gl); } catch {} s.gl = undefined; }
-    sessions.delete(e.playerId); live.delete(e.playerId); undo.delete(e.playerId); grabs.delete(e.playerId); moves.delete(e.playerId);
+    sessions.delete(e.playerId); live.delete(e.playerId); undo.delete(e.playerId); swapLog.delete(e.playerId); grabs.delete(e.playerId); moves.delete(e.playerId);
   });
 } catch {}
 // chests you open are remembered. Older versions don't tell when a block is used: there it's the chest you look at up close
