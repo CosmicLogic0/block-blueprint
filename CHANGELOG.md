@@ -1,3 +1,9 @@
+## 1.32.0
+- **Space check:** see if there's room for a build before you start. **Space check** in the build menu lists every block you'd have to dig away, and tells you when part of the bottom would hang in the air. It knows the rooms of a build have to be empty too.
+- **Show in the world:** purple boxes mark the blocks that have to go, and disappear as you dig. Also in chat: /buildblueprint space
+- **Best height:** moves the build up or down to where there's the least to dig and to fill.
+- Placing a build now tells you right away when something is in the way.
+
 ## 1.31.0
 - **Change style:** use another wood, stone or color for the whole build at once. Press **Change style** in the build menu, pick what it becomes, and every part follows: planks, logs, stairs, slabs, fences, doors, signs and leaves for a wood, stairs, slabs and walls for a stone, and wool, concrete, glass, carpets and beds for a color.
 - **See it first:** a picture shows how the build will look before you change it. Click the picture to turn it.

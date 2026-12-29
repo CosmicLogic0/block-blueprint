@@ -65,6 +65,7 @@ public class MaterialsScreen extends BBScreen {
         if (s.locked) t.add(new String[]{"Replay", "Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.", "replay"});
         if (s.locked) t.add(new String[]{Layers.viewLabel(), "How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.", "view"});
         if (!creative()) t.add(new String[]{"Shopping list", "What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.", "shop"});
+        t.add(new String[]{"Space check", "Is there room for the build here? Shows what you have to dig away and where the bottom hangs in the air.", "space"});
         t.add(new String[]{"Change style", "Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.", "style"});
         t.add(new String[]{"Builds here", "The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.", "here"});
         t.add(new String[]{"Remove", "Take this build out of your world view. It stays in Saved builds, so you can load it again.", "remove"});
@@ -135,6 +136,7 @@ public class MaterialsScreen extends BBScreen {
             case "undo" -> { AutoBuild.undoLast(); onClose(); }
             case "view" -> { Layers.nextView(); layerTab = true; rebuild(); }
             case "grab" -> { Mc.setScreen(null); Grab.start(); }
+            case "space" -> Mc.setScreen(new SpaceScreen(this));
             case "style" -> Mc.setScreen(new StyleScreen(this));
             case "moveTo" -> Mc.setScreen(new MoveScreen(this));
             case "here" -> Mc.setScreen(new WorldBuildsScreen(this));

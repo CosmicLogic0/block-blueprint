@@ -59,6 +59,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
             .then(Cmd.literal("grab").executes(ctx -> { if (ready()) Grab.start(); return 1; }))
             .then(Cmd.literal("here").executes(ctx -> here()))
             .then(Cmd.literal("ground").executes(ctx -> { if (ready()) snapToGround(); return 1; }))
+            .then(Cmd.literal("space").executes(ctx -> { if (ready()) { SpaceCheck.toggle(); Chat.bar(SpaceCheck.showing ? "Purple boxes show what is in the way" : "Boxes off"); } return 1; }))
             .then(Cmd.literal("mirror").executes(ctx -> { if (ready()) mirror(); return 1; }))
             .then(Cmd.literal("export").executes(ctx -> { exportSchem("schem"); return 1; })
                 .then(Cmd.literal("schem").executes(ctx -> { exportSchem("schem"); return 1; }))
@@ -153,6 +154,8 @@ public class BuildBlueprintClient implements ClientModInitializer {
         if (!on) SESSION.layer = -1;                                                                     // moving it again: show the whole thing
         Materials.refresh();
         SessionStore.dirty();
+        String room = on ? SpaceCheck.warning() : null;
+        if (room != null) { Chat.bar("Placed! " + room + "  ·  Space check in the build menu shows them"); return; }
         Chat.bar(on ? "Placed! " + (SESSION.layer >= 0 ? "Layer " + (SESSION.layer + 1) + " of " + SESSION.blueprint().sy + " - Home/End to change layer" : "It won't move or rotate now")
                 : "Unlocked - move it with the arrow keys, then press Delete to place it again");
     }

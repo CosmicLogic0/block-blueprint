@@ -18,7 +18,11 @@ public final class EntitySpots {
     private EntitySpots() {}
     private static List<AABB> left = new ArrayList<>();
     /** Where decorations still have to go (drawn as outlines). */
-    public static List<AABB> left() { return left; }
+    public static List<AABB> left() {
+        if (!SpaceCheck.showing) return left;
+        List<AABB> all = new ArrayList<>(left); all.addAll(SpaceCheck.boxes());   // Space check: what has to go, in the same boxes
+        return all;
+    }
 
     /** Adds the decorations to the materials: item id -> {still to place, total}. */
     public static void count(Blueprint bp, Session s, Minecraft mc, Map<String, int[]> per) {

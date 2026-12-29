@@ -133,7 +133,7 @@ public final class Materials {
         statusBuf = saved; statusKey = keyOf(bp, s);
     }
     private static final Map<net.minecraft.world.level.block.Block, String> IDS = new java.util.IdentityHashMap<>();
-    private static String idOf(net.minecraft.world.level.block.Block b) { return IDS.computeIfAbsent(b, k -> BuiltInRegistries.BLOCK.getKey(k).toString()); }
+    static String idOf(net.minecraft.world.level.block.Block b) { return IDS.computeIfAbsent(b, k -> BuiltInRegistries.BLOCK.getKey(k).toString()); }
 
     private static int nextTick = 20;
     private static final int MAX_MISTAKES = 50_000;   // a huge build sunk in the ground could have millions
