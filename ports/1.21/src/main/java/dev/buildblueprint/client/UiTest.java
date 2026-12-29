@@ -24,7 +24,7 @@ public final class UiTest {
     private static final String[] SHOWCASE = {"sc-ghost", "sc-menu", "sc-placed", "sc-layer-a", "sc-layer-b", "sc-layer-c", "sc-layer-d", "sc-layer-e",
             "sc-layer-f", "sc-layer-g", "sc-layer-h", "sc-layer-i", "sc-layer-j", "sc-layer-k", "sc-done", "done"};
     private static boolean showcase;
-    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
+    private static final String[] WORLD = {"world-ghost", "world-placed", "world-held", "world-held-check", "world-sync", "world-sync-check", "world-sync-demo", "world-challenge-demo", "world-coop-demo", "world-only", "tour", "help-keys", "picture", "picture-check", "map-art", "map-check", "build-hidden", "build", "swap", "swap-search", "remove", "shopping", "q-here", "q-back", "q-upto", "q-slice", "q-hud", "q-hudmove", "q-need", "q-trip", "q-grab", "q-move", "q-end", "r-style", "s-space", "s-boxes", "t-edit", "u-copy", "u-fit", "build-missing", "help", "inventory", "settings-extras", "build-raw", "world-extras", "world-coop", "done-card", "replay", "templates", "lang-es", "lang-ru", "lang-zh", "settings", "settings-more", "settings-colors", "help-server", "saved", "world-perf", "world-near", "world-special", "world-copy", "done"};
 
     public static void init() {
         String p = System.getProperty("buildblueprint.uitest");
@@ -359,6 +359,31 @@ public final class UiTest {
                 EditScreen es = new EditScreen(null); Mc.setScreen(es);
                 System.out.println("BBUITEST edit: " + es.testEdit());
             }
+            case "u-copy" -> {   // 1.34: a little hut in the world: fit the box to it, copy it, save it, read it back
+                Mc.setScreen(null);
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                net.minecraft.core.BlockPos at = new net.minecraft.core.BlockPos((int) Math.floor(mc.player.getX()) + 40, (int) Math.floor(mc.player.getY()) + 20, (int) Math.floor(mc.player.getZ()));
+                var wood = net.minecraft.world.level.block.Blocks.OAK_PLANKS.defaultBlockState();
+                java.util.List<net.minecraft.core.BlockPos> put = new java.util.ArrayList<>();
+                for (int y = 0; y < 3; y++) for (int z = 0; z < 4; z++) for (int x = 0; x < 5; x++) if (y == 0 || x == 0 || x == 4 || z == 0 || z == 3) { var b = at.offset(x, y, z); mc.level.setBlock(b, wood, 3); put.add(b); }
+                Copier.start(); Copier.c1 = Copier.c2 = at;
+                boolean fit = Copier.fit(); int[] sz = Copier.size();
+                var bp = Copier.capture("x");
+                String kept = "no";
+                if (bp != null) try {   // sign text and an item frame have to survive saving and loading
+                    var full = new dev.buildblueprint.core.Blueprint("BB test copy", bp.sx, bp.sy, bp.sz, bp.palette, bp.cells,
+                            java.util.Collections.singletonList(new dev.buildblueprint.core.Blueprint.Ent("minecraft:item_frame", 1.5, 1.5, 0.97, 0f, "minecraft:clock")),
+                            java.util.Collections.singletonList(new dev.buildblueprint.core.Blueprint.Detail(1, 1, 1, dev.buildblueprint.core.Blueprint.Detail.SIGN, new String[]{"Hello", "", "", ""})));
+                    SavedBuilds.Entry en = SavedBuilds.save("BB test copy", full);
+                    SavedBuilds.rename(en, "BB test copy 2");
+                    for (SavedBuilds.Entry q : SavedBuilds.list()) if (q.file().equals(en.file())) { var back = SavedBuilds.blueprint(q); kept = q.name() + " " + back.blockCount() + " blocks, " + Copier.extrasLine(back) + ", " + back.entities.get(0).item + ", " + back.details.get(0).lines[0]; }
+                    SavedBuilds.delete(en);
+                } catch (Exception e) { kept = "failed " + e; }
+                System.out.println("BBUITEST copy: fit " + fit + " " + Copier.fitted + " blocks, box " + sz[0] + "x" + sz[1] + "x" + sz[2] + " (5x3x4), saved and read back: " + kept);
+                MenuModule.openCopy();
+                for (var b : put) mc.level.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            }
+            case "u-fit" -> { Copier.cancel(); Mc.setScreen(null); }
             case "world-copy" -> {
                 if (SpaceCheck.showing) SpaceCheck.toggle();
                 Mc.setScreen(null);

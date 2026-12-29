@@ -13,12 +13,13 @@ public class CopyScreen extends BBScreen {
     private EditBox name;
     private int blocks = -1;
     private Button groundBtn, treesBtn;
+    private String fit = "", extra = "";
 
     public CopyScreen() { super(Component.literal(Tr.t("Copy build"))); }
 
     @Override public boolean isPauseScreen() { return false; }
 
-    private void recount() { var bp = Copier.capture("x"); blocks = bp == null ? 0 : bp.blockCount(); }
+    private void recount() { var bp = Copier.capture("x"); blocks = bp == null ? 0 : bp.blockCount(); extra = bp == null ? "" : Copier.extrasLine(bp); }
 
     @Override protected void init() {
         int cx = width / 2, y = height / 2 - 40;
@@ -36,7 +37,9 @@ public class CopyScreen extends BBScreen {
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Save build", 108 - 8)), b -> save()).bounds(cx - 110, y + 52, 108, 20).build());
         addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Adjust the box", 108 - 8)), b -> onClose()).bounds(cx + 2, y + 52, 108, 20)
                 .tooltip(Tooltip.create(Component.literal(Tr.t("Go back and change the box: arrows grow it, Alt + arrows shrink it, Page Down stretches it to where you look. Then press Insert again.")))).build());
-        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Cancel copy", 108 - 8)), b -> { Copier.cancel(); onClose(); }).bounds(cx - 54, y + 78, 108, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Cancel copy", 108 - 8)), b -> { Copier.cancel(); onClose(); }).bounds(cx + 2, y + 78, 108, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, "Fit to the build", 108 - 8)), b -> { fit = Copier.sayFit(Copier.fit()); recount(); }).bounds(cx - 110, y + 78, 108, 20)
+                .tooltip(Tooltip.create(Component.literal(Tr.t("Makes the box fit the whole build by itself: it follows every block that touches the ones in the box now, and stops at the ground and at plants.")))).build());
         if (blocks < 0) recount();
     }
 
@@ -67,6 +70,8 @@ public class CopyScreen extends BBScreen {
         g.drawString(font, Tr.t(info), cx - font.width(Tr.t(info)) / 2, y - 30, blocks == 0 ? 0xFFFF6060 : 0xFFDDDDDD, true);
         g.drawString(font, Tr.t("Name:"), cx - 110, y - 12, 0xFFAAAAAA, false);
         super.extractRenderState(g, mouseX, mouseY, delta);
+        String more = !fit.isEmpty() ? fit : extra.isEmpty() ? "" : "Goes along: " + extra;
+        if (!more.isEmpty()) g.drawString(font, Tr.t(UiKit.fit(font, more, Math.min(width - 8, 330))), cx - font.width(Tr.t(UiKit.fit(font, more, Math.min(width - 8, 330)))) / 2, y + 124, UiKit.GREEN, true);
         String h = blocks == 0 ? "Nothing left in the box - adjust it or keep the ground." : "Saves to Saved builds and copies its code to your clipboard.";
         g.drawString(font, Tr.t(h), cx - font.width(Tr.t(h)) / 2, y + 112, 0xFF999999, true);
     }

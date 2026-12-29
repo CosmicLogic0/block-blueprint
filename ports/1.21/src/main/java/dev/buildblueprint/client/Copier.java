@@ -198,7 +198,95 @@ public final class Copier {
             for (String l : lines) if (l != null && !l.trim().isEmpty()) any = true;
             if (any) dets.add(new Blueprint.Detail(x, y, z, Blueprint.Detail.SIGN, lines));
         }
-        return new Blueprint(name, tx, ty, tz, pal.toArray(new String[0]), out, java.util.Collections.<Blueprint.Ent>emptyList(), dets);
+        // what's in the chests, as far as you've opened them
+        for (int y = 0; y < ty; y++) for (int z = 0; z < tz; z++) for (int x = 0; x < tx; x++) {
+            int c = out[(y * tz + z) * tx + x];
+            if (c == 0) continue;
+            Map<String, Integer> in = Chests.seenAt(pos.set(x0 + x + mn[0], y0 + y + mn[1], z0 + z + mn[2]));
+            if (in == null || in.isEmpty()) continue;
+            List<String> lines = new ArrayList<>();
+            for (Map.Entry<String, Integer> i : in.entrySet()) lines.add(i.getValue() + " " + i.getKey());
+            dets.add(new Blueprint.Detail(x, y, z, Blueprint.Detail.ITEMS, lines.toArray(new String[0])));
+        }
+        return new Blueprint(name, tx, ty, tz, pal.toArray(new String[0]), out, decorations(mc, x0 + mn[0], y0 + mn[1], z0 + mn[2], tx, ty, tz), dets);
+    }
+
+    /** Item frames, paintings, armor stands, boats and minecarts standing in the box. */
+    private static List<Blueprint.Ent> decorations(Minecraft mc, int x0, int y0, int z0, int sx, int sy, int sz) {
+        List<Blueprint.Ent> out = new ArrayList<>();
+        net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(x0, y0, z0, x0 + sx, y0 + sy, z0 + sz);
+        for (net.minecraft.world.entity.Entity en : mc.level.getEntities((net.minecraft.world.entity.Entity) null, box, q -> true)) {
+            String id = EntitySpots.typeOf(en);
+            double x = en.getX() - x0, y = en.getY() - y0, z = en.getZ() - z0;
+            if (!Blueprint.keptEntity(id) || x < 0 || y < 0 || z < 0 || x > sx || y > sy || z > sz) continue;
+            out.add(new Blueprint.Ent(id, x, y, z, en.getYRot(), EntitySpots.frameItem(en)));
+        }
+        return out;
+    }
+
+    /** "2 signs, 3 item frames, 1 chest" - what goes along besides the blocks. */
+    static String extrasLine(Blueprint bp) {
+        int signs = 0, chests = 0, deco = bp.entities.size();
+        for (Blueprint.Detail d : bp.details) { if (Blueprint.Detail.SIGN.equals(d.kind)) signs++; else if (Blueprint.Detail.ITEMS.equals(d.kind)) chests++; }
+        List<String> l = new ArrayList<>();
+        if (signs > 0) l.add(signs == 1 ? "the text of 1 sign" : "the text of " + signs + " signs");
+        if (chests > 0) l.add(chests == 1 ? "what is in 1 chest" : "what is in " + chests + " chests");
+        if (deco > 0) l.add(deco == 1 ? "1 decoration" : deco + " decorations");
+        return String.join(", ", l);
+    }
+
+    static String sayFit(boolean ok) {
+        int[] s = size();
+        String t = !ok ? "Nothing to fit to: start the box on a block of your build" : fitted >= FIT_BLOCKS ? "This build is very big: check the box before you save"
+                : "Fitted to " + fitted + " joined blocks  ·  box " + s[0] + " x " + s[1] + " x " + s[2];
+        Chat.bar(t);
+        return t;
+    }
+
+    /** What the last fit() found: how many joined blocks (0 = nothing to fit to). */
+    public static int fitted = 0;
+    private static final int FIT_BLOCKS = 200_000;
+    /**
+     * Fits the box around the whole build: starts from the blocks in the box now and follows every block that touches
+     * another one, corners included. Ground, plants and leaves are where it stops. Returns false when there's nothing.
+     */
+    public static boolean fit() {
+        Minecraft mc = Minecraft.getInstance();
+        fitted = 0;
+        if (c1 == null || c2 == null || mc.level == null) return false;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        ArrayDeque<BlockPos> q = new ArrayDeque<>();
+        Set<Long> seen = new HashSet<>();
+        String alsoGround = null;   // you started on stone or the like: then the build is made of it, and it counts
+        for (int y = c1.getY(); y <= c2.getY(); y++) for (int z = c1.getZ(); z <= c2.getZ(); z++) for (int x = c1.getX(); x <= c2.getX(); x++) {
+            if (q.size() > 5000) break;
+            BlockState st = mc.level.getBlockState(p.set(x, y, z));
+            if (st.isAir() || isPlant(st) || st.getBlock() instanceof LiquidBlock || isSoil(st)) continue;
+            if (isGround(st)) { if (c1.equals(c2)) alsoGround = path(st); else continue; }
+            BlockPos b = new BlockPos(x, y, z); q.add(b); seen.add(b.asLong());
+        }
+        if (q.isEmpty()) return false;
+        BlockPos from = q.peek();
+        int x0 = Integer.MAX_VALUE, y0 = x0, z0 = x0, x1 = Integer.MIN_VALUE, y1 = x1, z1 = x1;
+        while (!q.isEmpty() && fitted < FIT_BLOCKS) {
+            BlockPos b = q.poll();
+            fitted++;
+            x0 = Math.min(x0, b.getX()); y0 = Math.min(y0, b.getY()); z0 = Math.min(z0, b.getZ()); x1 = Math.max(x1, b.getX()); y1 = Math.max(y1, b.getY()); z1 = Math.max(z1, b.getZ());
+            for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
+                int nx = b.getX() + dx, ny = b.getY() + dy, nz = b.getZ() + dz;
+                if (Math.abs(nx - from.getX()) >= MAX_SIDE / 2 || Math.abs(nz - from.getZ()) >= MAX_SIDE / 2 || Math.abs(ny - from.getY()) >= MAX_SIDE / 2) continue;
+                p.set(nx, ny, nz);
+                long k = p.asLong();
+                if (seen.contains(k)) continue;
+                seen.add(k);
+                BlockState st = mc.level.getBlockState(p);
+                if (st.isAir() || isPlant(st) || st.getBlock() instanceof LiquidBlock) continue;
+                if (isGround(st) && !path(st).equals(alsoGround)) continue;
+                q.add(new BlockPos(nx, ny, nz));
+            }
+        }
+        c1 = new BlockPos(x0, y0, z0); c2 = new BlockPos(x1, y1, z1); lastCount = -1; countTick = 0;
+        return true;
     }
 
     /**
@@ -297,9 +385,11 @@ public final class Copier {
         Blueprint bp = capture(name);
         if (bp == null) { Chat.err("There are no blocks inside that box."); return null; }
         try {
-            SavedBuilds.Entry e = SavedBuilds.save(name, BlueprintCodec.encode(bp));
+            SavedBuilds.Entry e = SavedBuilds.save(name, bp);
+            String more = extrasLine(bp);
             Minecraft.getInstance().keyboardHandler.setClipboard(appCode(bp));
             Chat.ok("Saved \"" + name + "\" (" + bp.blockCount() + " blocks, " + bp.sx + " x " + bp.sy + " x " + bp.sz + ") to your Saved builds.");
+            if (!more.isEmpty()) Chat.say("Copied with it: " + more + ".");
             Chat.say("Its build code is on your clipboard - paste it in the Block Blueprint app (Templates > Import code) or send it to someone.");
             active = false; c1 = null; c2 = null;
             return e;

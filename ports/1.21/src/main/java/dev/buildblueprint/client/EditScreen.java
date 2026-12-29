@@ -1,7 +1,6 @@
 package dev.buildblueprint.client;
 
 import dev.buildblueprint.core.Blueprint;
-import dev.buildblueprint.core.BlueprintCodec;
 import dev.buildblueprint.core.Slices;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -90,7 +89,7 @@ public class EditScreen extends BBScreen {
         if (b == null) return;
         try {
             String name = (b.name == null ? "Build" : b.name) + " (edited)";
-            SavedBuilds.save(name, BlueprintCodec.encode(b));
+            SavedBuilds.save(name, b);
             msg = "Saved as \"" + name + "\".";
         } catch (Exception ex) { msg = "Couldn't save: " + ex.getMessage(); }
     }

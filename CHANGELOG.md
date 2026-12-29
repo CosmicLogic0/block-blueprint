@@ -1,3 +1,9 @@
+## 1.34.0
+- **Fit to the build:** no more sizing the copy box by hand. Start a copy on any block of a build (Insert), press Insert again and click **Fit to the build**: the box finds the whole build by itself and stops at the ground and at plants. Also in chat: /buildblueprint copy fit
+- **Copies keep the decorations:** item frames (with what's in them), paintings, armor stands, boats and minecarts are copied too.
+- **Copies keep what's in chests**, as far as you have opened them, so you can stock the new ones the same way.
+- Fixed: the text of signs was lost when a copied build was saved. It's now kept in Saved builds, together with chest contents and decorations.
+
 ## 1.33.0
 - **Edit a build in the game:** press **Edit** in the build menu before you place it, and pick some floors, or a stretch of its width or depth. The picked part shows in color.
 - **Repeat it:** one more floor on your tower, a longer hall, a wider bridge. Up to 50 times.

@@ -20,7 +20,8 @@ import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Builds the player has pasted in, copied or sent from the app, saved on this computer in <home>/BlockBlueprint/builds.
- * Each file: line 1 = display name, line 2 = the blueprint data (the joined parts of the app's /buildblueprint load lines).
+ * Each file: line 1 = display name, line 2 = the blueprint data (the joined parts of the app's /buildblueprint load lines),
+ * line 3 (not always there) = what that data doesn't carry: sign text, chest contents, item frames... (core/Extras).
  * Schematic files from other tools (.schem, .litematic, .nbt) in that folder, or in this game's WorldEdit / Litematica
  * schematic folders, are listed too and read straight from the file.
  */
@@ -185,10 +186,10 @@ public final class SavedBuilds {
     }
 
     public static Blueprint blueprint(Entry e) throws BlueprintException {
-        String key = isFile(e) ? e.data() + "@" + e.modified() : e.data();
+        String key = isFile(e) ? e.data() + "@" + e.modified() : e.data() + "@" + e.file();
         Blueprint bp = CACHE.get(key);
         if (bp == null) {
-            try { bp = isFile(e) ? readSchematic(e) : BlueprintCodec.decode(e.data()); }
+            try { bp = isFile(e) ? readSchematic(e) : dev.buildblueprint.core.Extras.decode(BlueprintCodec.decode(e.data()), extras(e)); }
             catch (OutOfMemoryError oom) {   // a really big build: say what to do instead of crashing
                 CACHE.clear();
                 throw new BlueprintException("That build is too big for the memory Minecraft has. Give Minecraft more memory (RAM) in your launcher, then try again.");
@@ -280,6 +281,18 @@ public final class SavedBuilds {
         return new Entry(p.toString(), name, data, System.currentTimeMillis());
     }
 
+    /** Saves a build with its sign text, chest contents, item frames and the rest. */
+    public static Entry save(String name, Blueprint bp) throws IOException {
+        Entry e = save(name, BlueprintCodec.encode(bp));
+        if (!bp.entities.isEmpty() || !bp.details.isEmpty())
+            Files.write(pathOf(e), (name + "\n" + e.data() + "\n" + dev.buildblueprint.core.Extras.encode(bp) + "\n").getBytes(StandardCharsets.UTF_8));
+        return e;
+    }
+    /** Line 3 of a saved build ("" when it has none). */
+    private static String extras(Entry e) {
+        try { List<String> l = Files.readAllLines(pathOf(e), StandardCharsets.UTF_8); return l.size() > 2 ? l.get(2).trim() : ""; } catch (Exception ex) { return ""; }
+    }
+
     public static void rename(Entry e, String name) throws IOException {
         if (isFile(e)) {   // schematic files: rename the file itself, keeping its ending
             Path p = pathOf(e);
@@ -289,7 +302,8 @@ public final class SavedBuilds {
             Files.move(p, to);
             return;
         }
-        Files.write(pathOf(e), (name + "\n" + e.data() + "\n").getBytes(StandardCharsets.UTF_8));
+        String more = extras(e);
+        Files.write(pathOf(e), (name + "\n" + e.data() + "\n" + (more.isEmpty() ? "" : more + "\n")).getBytes(StandardCharsets.UTF_8));
     }
 
     public static void delete(Entry e) throws IOException {

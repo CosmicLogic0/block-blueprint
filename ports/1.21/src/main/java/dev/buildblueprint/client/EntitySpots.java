@@ -23,6 +23,15 @@ public final class EntitySpots {
         return all;
     }
 
+    /** An entity's id, like "minecraft:item_frame". */
+    static String typeOf(Entity en) { return String.valueOf(net.minecraft.world.entity.EntityType.getKey(en.getType())); }
+    /** The item in an item frame (its id), or null. */
+    static String frameItem(Entity en) {
+        if (!(en instanceof net.minecraft.world.entity.decoration.ItemFrame)) return null;
+        net.minecraft.world.item.ItemStack st = ((net.minecraft.world.entity.decoration.ItemFrame) en).getItem();
+        return st.isEmpty() ? null : V.itemId(st.getItem());
+    }
+
     /** Adds the decorations to the materials: item id -> {still to place, total}. */
     public static void count(Blueprint bp, Session s, Minecraft mc, Map<String, int[]> per) {
         List<AABB> out = new ArrayList<>();

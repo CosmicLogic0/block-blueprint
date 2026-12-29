@@ -83,6 +83,7 @@ public class BuildBlueprintClient implements ClientModInitializer {
             .then(Cmd.literal("copy")
                 .executes(ctx -> { Copier.start(); return 1; })
                 .then(Cmd.literal("corner").executes(ctx -> { Copier.corner(); return 1; }))
+                .then(Cmd.literal("fit").executes(ctx -> { if (Copier.c1 == null) Copier.start(); Copier.sayFit(Copier.fit()); return 1; }))
                 .then(Cmd.literal("cancel").executes(ctx -> { Copier.cancel(); return 1; }))
                 .then(Cmd.literal("save").then(Cmd.argument("name", StringArgumentType.greedyString())
                     .executes(ctx -> { Copier.saveNow(StringArgumentType.getString(ctx, "name")); return 1; }))))

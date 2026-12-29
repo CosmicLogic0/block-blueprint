@@ -156,6 +156,9 @@ public final class Chests {
         return out;
     }
 
+    /** What was last seen in the chest at this spot, or null. */
+    public static Map<String, Integer> seenAt(BlockPos p) { return SEEN.get(p.immutable()); }
+
     public static int remembered() { return SEEN.size(); }
 
     private static double d2(BlockPos p, net.minecraft.world.phys.Vec3 v) { double x = p.getX() + 0.5 - v.x, y = p.getY() + 0.5 - v.y, z = p.getZ() + 0.5 - v.z; return x * x + y * y + z * z; }
