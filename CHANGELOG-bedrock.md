@@ -1,3 +1,12 @@
+## 1.1.0
+- **Star your favorite builds** and find them again under **Starred**. **Used lately** has the last 15 builds you picked, and **Surprise me** picks one for you.
+- **Only small, medium or big builds:** every group now has a Size button and a Sort button (name, fewest blocks, most blocks).
+- **See the blocks before you start:** **Blocks it needs** lists everything a build takes, what you already carry, and how far that gets you.
+- **How it works** in the menu explains the add-on in a few short pages.
+- Search now finds more than one word, like "oak house", and looks at the group too.
+- Fixed: ghost blocks showed up in the Nether or the End when you left the dimension your build is in. Now the line above your hotbar says where the build is.
+- Fixed: ghost blocks stayed in the world after you left the game. They now go when you leave and come back when you do.
+
 ## 1.0.2
 - Water and lava show as see-through water and lava ghost blocks (1.21.100+).
 - Repeater delay and comparator mode are checked: a repeater on the wrong delay or a comparator in the wrong mode counts as wrong until you click it to the right setting.
