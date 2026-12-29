@@ -31,6 +31,7 @@ for (const n of ['stone', 'cobblestone', 'glass', 'white_wool', 'red_wool', 'dir
 
 let good = 0; const fails = [];
 const ok = (cond, what) => { if (cond) good++; else fails.push(what); };
+process.on('unhandledRejection', (e) => fails.push('menu error: ' + (e.stack || e).split('\n').slice(0, 4).join(' ')));
 const part = async (name, fn) => { try { await fn(); } catch (e) { fails.push(name + ': ' + (e.stack || e).split('\n').slice(0, 3).join(' ')); } };
 const p = G.addPlayer('Ann');
 const S0 = (q = p) => JSON.parse(q.getDynamicProperty('bb:session') || 'null');

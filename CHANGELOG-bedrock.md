@@ -1,3 +1,9 @@
+## 1.5.0
+- **Your chests count:** open a chest or barrel once and the add-on remembers what's in it. The block lists then say how much is in your chests, and a green box marks the ones with blocks this layer needs.
+- **Take what you need:** stand near your chests and press **Chests > Take**. The blocks your layer (or the whole build) still needs move into your inventory.
+- **Where is...** says which chest has a block, and which way to go.
+- **Next block in your hand:** when a stack runs out while you build, more of the same block, or the next one the layer needs, moves into your hand. You can turn this off in Settings.
+
 ## 1.4.0
 - **New ways to look at a build:** under **Layers and view** you can show just this layer, this layer and the next two, or the whole build at once.
 - **Jump around:** go to the layer you're standing on, to the first layer with something missing, or to the nearest missing block. It tells you the block, the spot and which way to go.

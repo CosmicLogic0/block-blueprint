@@ -95,6 +95,7 @@ export async function setup(root, { old = false, ghosts = !old, builds, structur
         const m = new Map(); for (let x = 0; x < size.x; x++) for (let y = 0; y < size.y; y++) for (let z = 0; z < size.z; z++) { const p = dim.getBlock({ x: a.x + x, y: a.y + y, z: a.z + z }).permutation; if (p.type.id !== 'minecraft:air') m.set(x + ',' + y + ',' + z, [p.type.id, p.st]); }
         store.set(id, { id, size, at: (x, y, z) => m.get(x + ',' + y + ',' + z) }); G.saved.add(id); return struct(store.get(id)); } },
     afterEvents: { itemUse: ev(), playerSpawn: ev(), playerLeave: ev(), playerInteractWithBlock: ev(), playerPlaceBlock: ev() }, beforeEvents: { playerLeave: ev(), playerInteractWithBlock: ev(), itemUse: ev() } };
+  if (old) delete G.world.afterEvents.playerInteractWithBlock;
   G.dims = dims;
   let pid = 1;
   G.addPlayer = (name, at = { x: 0, y: 64, z: 0 }) => {

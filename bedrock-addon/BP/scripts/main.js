@@ -358,11 +358,12 @@ function colorVars(name, a) {
   if (!m) { const c = colorOf(name); m = new MolangVariableMap(); m.setColorRGBA('variable.color', { red: c[0], green: c[1], blue: c[2], alpha: a }); molang.set(k, m); }
   return m;
 }
-let YELLOW, RED;   // made on first use (not allowed while the world is still starting)
+let YELLOW, RED, GREEN;   // made on first use (not allowed while the world is still starting)
 function fixed() {
   if (!YELLOW) {
     YELLOW = new MolangVariableMap(); YELLOW.setColorRGBA('variable.color', { red: 1, green: 0.9, blue: 0.2, alpha: 0.9 });
     RED = new MolangVariableMap(); RED.setColorRGBA('variable.color', { red: 1, green: 0.15, blue: 0.15, alpha: 0.9 });
+    GREEN = new MolangVariableMap(); GREEN.setColorRGBA('variable.color', { red: 0.2, green: 1, blue: 0.3, alpha: 0.9 });
   }
 }
 
@@ -482,6 +483,9 @@ function tick(player) {
   if (s.only && left === hidden) {   // all of that kind are placed on this layer: show the rest
     player.sendMessage(`§aAll the ${label(s.only)} on this layer is placed.§r Showing every block again.`); s.only = undefined; save(player);
   }
+  if (!st.ids) { st.ids = new Set(); for (const l2 of b.layers) for (const c of l2) st.ids.add(itemOfName(b, c)); }
+  refillHand(player, s, b, st, best);
+  showChests(player, s, b, st);
   if (best) particle(player, 'bb:next', { x: best.x + 0.5, y: best.y + 0.5, z: best.z + 0.5 }, YELLOW);
   const placed = layer.length - left;
   const pct = st.all ? `  ·  ${Math.floor((st.placed * 100) / st.all)}% done` : '';
@@ -533,7 +537,8 @@ function needs(player, s, b, onlyLayer) {
     const inv = player.getComponent('minecraft:inventory').container;
     countIn(inv, have);
   } catch {}
-  return [...want.entries()].sort((a, b) => b[1].need - a[1].need).map(([id, w]) => ({ id, need: w.need, max: w.max, have: have.get(id) || 0 }));
+  const boxes = inChests(player);
+  return [...want.entries()].sort((a, b) => b[1].need - a[1].need).map(([id, w]) => ({ id, need: w.need, max: w.max, have: have.get(id) || 0, chest: boxes.get(id) || 0 }));
 }
 /** "3 stacks + 12" / "12" */
 const stacks = (n, max) => (max < 16 || n < max ? String(n) : `${Math.floor(n / max)} stack${n >= 2 * max ? 's' : ''}${n % max ? ' + ' + (n % max) : ''}`);
@@ -545,6 +550,102 @@ function carry(rows, packed) {
   if (slots <= 27) return `To carry: ${slots} stack${slots === 1 ? '' : 's'} - fits in your inventory`;
   const boxes = Math.ceil(slots / 27);
   return `To carry: ${slots} stacks - ${boxes} shulker box${boxes === 1 ? '' : 'es'}`;
+}
+
+// ---------------------------------------------------------------- chests: which ones hold blocks you need
+// Only chests, barrels and the like that the player opened. { d: dimension, x, y, z, c: { item: count } } on the player.
+const MAX_CHESTS = 80;
+const chestsOf = (player) => readList(player, 'bb:chests').filter((c) => c && c.c);
+function writeChests(player, list) {
+  let l = list.slice(0, MAX_CHESTS);
+  while (JSON.stringify(l).length > 30000) l = l.slice(0, -5);   // what fits on a player
+  writeList(player, 'bb:chests', l);
+}
+/** The container in a block, or undefined (also when it's not loaded). */
+function boxAt(dim, at) { try { const blk = dim.getBlock(at); const q = blk && blk.getComponent('minecraft:inventory'); return q && q.container; } catch { return undefined; } }
+function contents(c) { const m = new Map(); countIn(c, m); return Object.fromEntries(m); }
+/** Remembers a chest the player opened. A double chest is one container seen from two blocks: kept once. */
+function rememberChest(player, block) {
+  const at = { x: block.x, y: block.y, z: block.z }, box = boxAt(block.dimension, at);
+  if (!box || box.size < 5) return false;
+  const c = contents(box), sig = JSON.stringify(c), d = block.dimension.id;
+  const list = chestsOf(player).filter((o) => !(o.d === d && ((o.x === at.x && o.y === at.y && o.z === at.z)
+    || (box.size === 54 && o.y === at.y && Math.abs(o.x - at.x) + Math.abs(o.z - at.z) === 1 && (boxAt(block.dimension, o) || {}).size === 54 && JSON.stringify(contents(boxAt(block.dimension, o))) === sig))));
+  writeChests(player, [{ d, ...at, c }, ...list]);
+  return true;
+}
+/** Looks again into the chests that are close enough to see, forgets the ones that are gone. */
+function refreshChests(player) {
+  const list = [], old = chestsOf(player);
+  for (const o of old) {
+    if (o.d !== player.dimension.id) { list.push(o); continue; }
+    let blk; try { blk = player.dimension.getBlock(o); } catch {}
+    if (!blk) { list.push(o); continue; }   // too far away: as it was last seen
+    const box = boxAt(player.dimension, o);
+    if (box) list.push({ ...o, c: contents(box) });
+  }
+  if (JSON.stringify(list) !== JSON.stringify(old)) writeChests(player, list);
+  return list;
+}
+function inChests(player) {
+  const m = new Map();
+  for (const o of chestsOf(player)) for (const [k, n] of Object.entries(o.c)) m.set(k, (m.get(k) || 0) + n);
+  return m;
+}
+const REACH = 8;   // "Take" works on chests this close
+const chestDist = (player, o) => Math.hypot(o.x + 0.5 - player.location.x, o.y + 0.5 - player.location.y, o.z + 0.5 - player.location.z);
+/** Moves what the build still needs from the chests around the player into their inventory. Returns [blocks, chests, full]. */
+function takeFrom(player, s, b, onlyLayer) {
+  const want = new Map(needs(player, s, b, onlyLayer).map((r) => [r.id, r.need - r.have]).filter(([, n]) => n > 0));
+  const inv = player.getComponent('minecraft:inventory').container;
+  let got = 0, from = 0, full = false;
+  for (const o of refreshChests(player)) {
+    if (o.d !== player.dimension.id || chestDist(player, o) > REACH) continue;
+    const box = boxAt(player.dimension, o); let any = false;
+    if (!box) continue;
+    for (let i = 0; i < box.size && !full; i++) {
+      const it = box.getItem(i), n = it && want.get(it.typeId);
+      if (!n || n <= 0) continue;
+      const before = it.amount, rest = box.transferItem(i, inv), moved = before - (rest ? rest.amount : 0);
+      if (rest) full = true;
+      if (moved > 0) { want.set(it.typeId, n - moved); got += moved; any = true; }
+    }
+    if (any) from++;
+  }
+  refreshChests(player);
+  return [got, from, full];
+}
+/** A green box around chests close by that hold something this layer needs. */
+function showChests(player, s, b, st) {
+  if (player.getDynamicProperty('bb:chestBox') === false) return;
+  if (!st.chestAt || Date.now() - st.chestAt > 3000) {
+    st.chestAt = Date.now();
+    const want = new Set(needs(player, s, b, true).filter((r) => r.have < r.need).map((r) => r.id));
+    st.chests = refreshChests(player).filter((o) => o.d === player.dimension.id && chestDist(player, o) <= RANGE && Object.keys(o.c).some((k) => want.has(k)));
+  }
+  for (const o of st.chests || []) for (const [x, z] of [[0, 0], [1, 0], [0, 1], [1, 1]]) for (const y of [0.05, 1.05]) particle(player, 'bb:ghost', { x: o.x + x, y: o.y + y, z: o.z + z }, GREEN);
+}
+
+// ---------------------------------------------------------------- the next block in your hand when a stack runs out
+const slotOf = (player) => player.selectedSlotIndex ?? player.selectedSlot ?? 0;
+const itemIds = new Map();   // build id -> Map(block name -> item)
+function itemOfName(b, c) {
+  let m = itemIds.get(b.id); if (!m) { m = new Map(); itemIds.set(b.id, m); }
+  if (!m.has(c.name)) m.set(c.name, itemFor(c).id);
+  return m.get(c.name);
+}
+function refillHand(player, s, b, st, next) {
+  if (player.getDynamicProperty('bb:autoHand') === false) { st.hand = undefined; return; }
+  let inv; try { inv = player.getComponent('minecraft:inventory').container; } catch { return; }
+  const slot = slotOf(player), it = inv.getItem(slot), was = st.hand;
+  st.hand = it ? { slot, id: it.typeId } : undefined;
+  if (it || !was || was.slot !== slot || !st.ids || !st.ids.has(was.id)) return;   // only when a stack of this build's blocks just ran out
+  const layer = b.layers[s.layer] || [], find = (id) => { for (let i = 0; i < inv.size; i++) { const x = inv.getItem(i); if (x && i !== slot && x.typeId === id) return i; } return -1; };
+  let i = find(was.id);
+  if (i < 0 && next) i = find(itemOfName(b, next));
+  if (i < 0) for (const c of layer) { const wc = worldCell(s, b, c); let blk; try { blk = player.dimension.getBlock(wc); } catch {} if (!matches(blk, wc) && (i = find(itemOfName(b, wc))) >= 0) break; }
+  if (i < 0) return;
+  inv.swapItems(slot, i, inv); const now = inv.getItem(slot); st.hand = now ? { slot, id: now.typeId } : undefined;
 }
 
 // ---------------------------------------------------------------- auto-build (Creative)
@@ -636,6 +737,7 @@ async function openMenu(player) {
     } else {
       add('Blocks this layer needs', () => showNeeds(player, s, b, true));
       add('Gather run (whole build checklist)', () => gatherRun(player, s, b));
+      add('Chests...', () => chestMenu(player, s, b));
       add('Layer up', () => { beforeChange(player, s); s.layer = Math.min(partLayers(b, s.part)[1], s.layer + 1); s.done = false; save(player); });
       add('Layer down', () => { beforeChange(player, s); s.layer = Math.max(partLayers(b, s.part)[0], s.layer - 1); s.done = false; save(player); });
       add('Move it again', () => { beforeChange(player, s); s.locked = false; save(player); reopen(player); });
@@ -667,6 +769,7 @@ const GUIDE = [
   ['Layers', '§eLayers and view§r has it all: see one layer, the next two as well, or the whole build at once.\n\nJump to the layer you stand on, to the first one with something missing, or to the nearest missing block.\n\n§eShow only one kind of block§r is handy to place all the logs first, for example.'],
   ['Get the blocks', '§eBlocks this layer needs§r shows what you have and what is missing. Quick way: sneak and use the Blueprint.\n\n§eGather run§r is a checklist for the whole build, in stacks and shulker boxes.\n\nStill choosing? §eBlocks it needs§r shows the list before you start.'],
   ['More than one build', 'Pick another build any time: the one you placed waits for you under §eBuilds here§r, with its own spot, layer and progress.\n\n§eAnother copy§r puts the same build down again, for a row of houses. §eGive it a name§r helps you tell them apart.'],
+  ['Chests', 'Open a chest or barrel once and the add-on remembers what is in it. Your lists then say how much is in your chests, and a green box marks the ones with blocks this layer needs.\n\nStand next to them and press §eChests > Take§r to get what you need in one go.'],
   ['Build with friends', 'One player picks a build and places it. The others press §eBuild together with a friend§r and join it.\n\nYou can split it by floors, so everyone gets their own part.'],
   ['Your own builds', 'Save a build with a structure block and it shows up under §ePick a build > Saved in this world§r.\n\nWant yours in the add-on? Post it on our Discord: discord.gg/xD6zRFZ87P'],
 ];
@@ -884,6 +987,31 @@ function findMissing(player, s, b, lowest) {
     player.sendMessage(`Layer ${s.layer + 1}: §e${label(best.name)}§r goes at ${best.x}, ${best.y}, ${best.z} (${dirWords(player, best.x, best.y, best.z)}).`);
   })());
 }
+/** Chests you opened: take what the build needs, or see where a block is. */
+async function chestMenu(player, s, b) {
+  const list = refreshChests(player), here = list.filter((o) => o.d === player.dimension.id && chestDist(player, o) <= REACH);
+  const f = new ActionFormData().title('Chests').body(list.length
+    ? `The add-on knows ${list.length} chest${list.length === 1 ? '' : 's'}, ${here.length} within ${REACH} blocks of you.\n\nTake moves blocks your build still needs into your inventory.`
+    : 'Open a chest or barrel once, and the add-on remembers what is in it. Then your lists say what is in your chests, and you can take what you need from here.');
+  const acts = [], add = (text, fn) => { f.button(text); acts.push(fn); };
+  const take = (layer) => { const [n, k, full] = takeFrom(player, s, b, layer); if (n) sound(player, 'random.pop'); player.sendMessage(n ? `§aTook ${n} block${n === 1 ? '' : 's'} from ${k} chest${k === 1 ? '' : 's'}.§r` + (full ? ' Your inventory is full.' : '') : full ? 'Your inventory is full.' : 'Nothing in the chests here that you still need.'); };
+  if (here.length) { add('Take what this layer needs', () => take(true)); add('Take what the whole build needs', () => take(false)); }
+  if (list.length) {
+    add('Where is...', async () => {
+      const rows = needs(player, s, b, false).filter((r) => r.chest);
+      if (!rows.length) { player.sendMessage('None of the blocks you still need are in your chests.'); return; }
+      const near = (id) => list.filter((o) => o.c[id]).sort((x, y) => (x.d === player.dimension.id ? chestDist(player, x) : 1e9) - (y.d === player.dimension.id ? chestDist(player, y) : 1e9))[0];
+      const text = rows.slice(0, 60).map((r) => { const o = near(r.id); return `§e${label(r.id)}§r: ${r.chest} in chests, nearest ${o.x}, ${o.y}, ${o.z}` + (o.d === player.dimension.id ? ` §8(${dirWords(player, o.x, o.y, o.z)})` : ` §8(${DIM_NAMES[o.d] || 'another dimension'})`) + '§r'; });
+      const r = await show(new ActionFormData().title('Where is...').body(text.join('\n')).button('Back').button('Close'), player);
+      if (!r.canceled && r.selection === 0) await chestMenu(player, s, b);
+    });
+    add('Forget all chests', () => { writeChests(player, []); player.sendMessage('All chests forgotten. Open one again and it is back.'); });
+  }
+  add('Back', () => reopen(player));
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  await acts[r.selection]();
+}
 /** The switches, all on one page. */
 async function settings(player) {
   const on = (k) => player.getDynamicProperty(k) !== false, f = new ModalFormData().title('Settings'), keys = [];
@@ -891,6 +1019,8 @@ async function settings(player) {
   if (GHOSTS.size) sw('bb:ghosts', 'Ghost blocks (off = colored markers)');
   sw('bb:brokenWarn', 'Tell me when a finished block breaks');
   sw('bb:hint', 'The line above the hotbar (what to place next)');
+  sw('bb:autoHand', 'Next block in my hand when a stack runs out');
+  sw('bb:chestBox', 'Green box on chests with blocks I need');
   sw('bb:sounds', 'Sounds');
   const dist = [16, 32, 48], at = Math.max(0, dist.indexOf(rangeOf(player)));
   if (V2) f.dropdown('How far markers show', dist.map((d) => d + ' blocks'), { defaultValueIndex: at }); else f.dropdown('How far markers show', dist.map((d) => d + ' blocks'), at);
@@ -910,8 +1040,9 @@ async function goToLayer(player, s, b) {
   beforeChange(player, s); s.layer = n - 1; s.done = false; save(player);
 }
 
-const needLines = (rows) => rows.map((r) => `${r.have >= r.need ? '§a' : '§c'}${label(r.id)}§r  ${r.have}/${stacks(r.need, r.max)}`).join('\n');
+const needLines = (rows) => rows.map((r) => `${r.have >= r.need ? '§a' : '§c'}${label(r.id)}§r  ${r.have}/${stacks(r.need, r.max)}${r.chest && r.have < r.need ? ` §2(+${r.chest} in chests)§r` : ''}`).join('\n');
 async function showNeeds(player, s, b, onlyLayer) {
+  refreshChests(player);
   const rows = needs(player, s, b, onlyLayer);
   await show(new ActionFormData().title(onlyLayer ? `Layer ${s.layer + 1} needs` : 'The whole build needs').body('have / need\n\n' + (rows.length ? needLines(rows) : '§aNothing left - you have placed it all!')).button('OK'), player);
 }
@@ -925,7 +1056,7 @@ async function gatherRun(player, s, b) {
   const shown = rows.slice(0, 60);
   const f = new ModalFormData().title('Gather run');
   for (const r of shown) {
-    const text = `${label(r.id)}: ${stacks(Math.max(0, r.need - r.have), r.max)}` + (r.have ? ` §8(have ${r.have})` : '');
+    const text = `${label(r.id)}: ${stacks(Math.max(0, r.need - r.have), r.max)}` + (r.have ? ` §8(have ${r.have})` : '') + (r.chest ? ` §2(${r.chest} in chests)` : '');
     toggle(f, text, packed.has(r.id));
   }
   player.sendMessage('§e' + carry(rows, packed) + '§r - tick what you have packed.');
@@ -1002,6 +1133,13 @@ try {   // when someone leaves, their ghost blocks go too (they come back with t
     sessions.delete(e.playerId); live.delete(e.playerId); undo.delete(e.playerId); grabs.delete(e.playerId); moves.delete(e.playerId);
   });
 } catch {}
+// chests you open are remembered. Older versions don't tell when a block is used: there it's the chest you look at up close
+const usedEvent = world.afterEvents.playerInteractWithBlock;
+if (usedEvent && usedEvent.subscribe) {
+  usedEvent.subscribe((e) => { const p = e.player, blk = e.block; if (p && blk && boxAt(blk.dimension, blk)) system.runTimeout(() => { try { rememberChest(p, blk); } catch {} }, 2); });
+} else {
+  system.runInterval(() => { for (const p of world.getAllPlayers()) { if (!sessions.has(p.id)) continue; try { const h = p.getBlockFromViewDirection({ maxDistance: 4 }); if (h && h.block && !chestsOf(p).some((o) => o.d === p.dimension.id && o.x === h.block.x && o.y === h.block.y && o.z === h.block.z)) rememberChest(p, h.block); } catch {} } }, 20);
+}
 world.afterEvents.playerSpawn.subscribe((e) => {
   const p = e.player;
   restore(p);
