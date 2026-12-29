@@ -1,3 +1,9 @@
+## 1.31.0
+- **Change style:** use another wood, stone or color for the whole build at once. Press **Change style** in the build menu, pick what it becomes, and every part follows: planks, logs, stairs, slabs, fences, doors, signs and leaves for a wood, stairs, slabs and walls for a stone, and wool, concrete, glass, carpets and beds for a color.
+- **See it first:** a picture shows how the build will look before you change it. Click the picture to turn it.
+- Shift-click to change more than one at a time, like oak and spruce together. It says which blocks have no match and stay as they are, and Undo puts everything back.
+- Fixed on Minecraft 1.15 to 1.19.2: the gray hint in search boxes stayed behind what you typed.
+
 ## 1.30.0
 - **Trip planner:** the Shopping list now tells you how far what you carry gets you, like "You carry enough for layers 1 to 6".
 - **Pack for the next layers:** switch the Shopping list between the whole build, this layer, and the next 3, 5, 10 or 20 layers, so you take just what one trip needs.

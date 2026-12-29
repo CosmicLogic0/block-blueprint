@@ -68,7 +68,10 @@ public final class V {
         return sb.toString();
     }
     public static net.minecraft.world.item.ItemStack copyN(net.minecraft.world.item.ItemStack s, int n) { net.minecraft.world.item.ItemStack c = s.copy(); c.setCount(n); return c; }
-    public static void hint(net.minecraft.client.gui.components.EditBox box, Component c) { box.setSuggestion(c.getString()); }
+    public static void hint(net.minecraft.client.gui.components.EditBox box, Component c) { HINTS.put(box, c.getString()); typed(box, box.getValue()); }
+    private static final java.util.Map<net.minecraft.client.gui.components.EditBox, String> HINTS = new java.util.WeakHashMap<>();
+    /** The old text box draws its hint behind whatever is typed: only show it while the box is empty. */
+    public static void typed(net.minecraft.client.gui.components.EditBox box, String now) { box.setSuggestion(now.isEmpty() ? HINTS.get(box) : null); }
     public static void command(LocalPlayer p, String cmd) { p.command(cmd); }
     /** Draw on top of every screen, after the screen itself (the chest highlight). Fabric's screen events; Forge has a stand-in. */
     public static void onScreen(java.util.function.BiConsumer<Screen, GuiGraphics> body) {

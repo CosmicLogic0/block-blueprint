@@ -65,6 +65,7 @@ public class MaterialsScreen extends BBScreen {
         if (s.locked) t.add(new String[]{"Replay", "Watch your build go up block by block, in the order you placed the blocks. Record your screen to share it.", "replay"});
         if (s.locked) t.add(new String[]{Layers.viewLabel(), "How the build is shown. Click to change: one layer, everything up to it, 3 layers at once, or slices from the side or the front (good for walls). Home and End go to the next layer or slice.", "view"});
         if (!creative()) t.add(new String[]{"Shopping list", "What you still have to get, after what you carry and the chests you've opened nearby, in stacks. Copy it to paste or print.", "shop"});
+        t.add(new String[]{"Change style", "Use another wood, stone or color for the whole build: planks, stairs, doors and the rest all change together.", "style"});
         t.add(new String[]{"Builds here", "The builds you have in this world. Switch between them (each keeps its spot and progress), or put down another copy.", "here"});
         t.add(new String[]{"Remove", "Take this build out of your world view. It stays in Saved builds, so you can load it again.", "remove"});
         return t;
@@ -113,10 +114,10 @@ public class MaterialsScreen extends BBScreen {
         List<String[]> t = tools();
         if (!t.isEmpty()) {
             int lines = toolRows(), per = (t.size() + lines - 1) / lines;   // spread evenly over the rows
-            int tw = Math.min(84, (w - 4 * (per - 1)) / per);
             for (int i = 0; i < t.size(); i++) {
                 int line = i / per;
-                int[] tx = UiKit.row(width / 2, Math.min(per, t.size() - line * per), tw, 4);
+                int many = Math.min(per, t.size() - line * per), tw = Math.min(84, (w - 4 * (many - 1)) / many);   // a row with fewer buttons gets wider ones
+                int[] tx = UiKit.row(width / 2, many, tw, 4);
                 String[] d = t.get(i);
                 Button btn = addRenderableWidget(Button.builder(Component.literal(UiKit.fit(font, d[0], tw - 8)), b -> tool(d[2])).bounds(tx[i % per], by - 24 * (lines - line), tw, 20).tooltip(tip(d[1])).build());
                 if ((d[2].equals("auto") || d[2].equals("autoLayer")) && AutoBuild.running()) btn.active = false;
@@ -134,6 +135,7 @@ public class MaterialsScreen extends BBScreen {
             case "undo" -> { AutoBuild.undoLast(); onClose(); }
             case "view" -> { Layers.nextView(); layerTab = true; rebuild(); }
             case "grab" -> { Mc.setScreen(null); Grab.start(); }
+            case "style" -> Mc.setScreen(new StyleScreen(this));
             case "moveTo" -> Mc.setScreen(new MoveScreen(this));
             case "here" -> Mc.setScreen(new WorldBuildsScreen(this));
             case "coop" -> Mc.setScreen(new CoopScreen(this));

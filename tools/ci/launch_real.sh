@@ -100,10 +100,10 @@ if [ "${SERVER_KIND:-}" = modserver ]; then
   (cd "$S" && "$SJ/bin/java" -jar installer.jar --installServer > install-server.log 2>&1) || { cp "$S/install-server.log" game.log; fail "the $loader server did not install"; }
   mkdir -p "$S/mods"; cp "$jar" "$S/mods/"
   echo "-Xmx2G" > "$S/user_jvm_args.txt"
-  if [ -f "$S/run.sh" ]; then (cd "$S" && PATH="$SJ/bin:$PATH" timeout 1200 bash run.sh nogui > server.log 2>&1 &)
-  else fj=$(cd "$S" && ls forge-*.jar 2>/dev/null | grep -v installer | head -1); (cd "$S" && timeout 1200 "$SJ/bin/java" -Xmx2G -jar "$fj" nogui > server.log 2>&1 &); fi   # Forge 1.16 and older: no run script
+  if [ -f "$S/run.sh" ]; then (cd "$S" && PATH="$SJ/bin:$PATH" timeout 2000 bash run.sh nogui > server.log 2>&1 &)
+  else fj=$(cd "$S" && ls forge-*.jar 2>/dev/null | grep -v installer | head -1); (cd "$S" && timeout 2000 "$SJ/bin/java" -Xmx2G -jar "$fj" nogui > server.log 2>&1 &); fi   # Forge 1.16 and older: no run script
 else
-  (cd "$S" && timeout 1200 "$SJ/bin/java" -Xmx2G -jar server.jar nogui > server.log 2>&1 &)
+  (cd "$S" && timeout 2000 "$SJ/bin/java" -Xmx2G -jar server.jar nogui > server.log 2>&1 &)
 fi
 for i in $(seq 1 90); do sleep 4; grep -q 'Done (' "$S/server.log" && break; done
 grep -q 'Done (' "$S/server.log" || { cp "$S/server.log" game.log; fail "the test server for $gv did not start"; }
@@ -112,7 +112,7 @@ echo "server up"
 # game options: no first-launch screens, keep running without focus
 printf 'onboardAccessibility:false\nskipMultiplayerWarning:true\njoinedFirstServer:true\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:6\nguiScale:2\nnarrator:0\nsoundCategory_master:0.0\n' > "$G/options.txt"
 [ "$mode" = showcase ] && printf 'chatVisibility:2\n' >> "$G/options.txt"   # the picture: no chat lines over the build
-(timeout 900 xvfb-run -n 99 -s "-screen 0 1280x720x24 +extension GLX +render -noreset -ac" \
+(timeout 1700 xvfb-run -n 99 -s "-screen 0 1280x720x24 +extension GLX +render -noreset -ac" \
    portablemc --main-dir "$G" start --jvm-policy mojang-then-system -u Builder "$spec" --jvm-arg=-Xmx3G,-Drenderpearl.vulkan.allowcpudevice=true,-Dbuildblueprint.uitest=$mode,-Dbuildblueprint.uitest.server=127.0.0.1:25565 --resolution 1280x720 > game.log 2>&1 &)
 
 started=0
@@ -123,7 +123,7 @@ for i in $(seq 1 170); do
   pgrep -f "portablemc|java" > /dev/null || break
 done
 if [ "$started" = 1 ]; then
-  for j in $(seq 1 200); do
+  for j in $(seq 1 400); do
     sleep 2
     for n in $(grep -o "BBUITEST shot [a-z-]*" game.log | awk '{print $3}'); do
       f="$out/$name-$n.png"

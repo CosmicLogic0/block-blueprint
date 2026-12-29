@@ -72,7 +72,10 @@ public final class V {
     public static void setMessage(net.minecraft.client.gui.components.AbstractWidget b, Component c) { ((net.minecraft.client.gui.components.AbstractWidget) b).setMessage(c.getString()); }
     public static net.minecraft.world.level.dimension.DimensionType dim(Level l) { return l.getDimension().getType(); }
     public static String levelName(net.minecraft.server.MinecraftServer s) { return s.getLevel(net.minecraft.world.level.dimension.DimensionType.OVERWORLD).getLevelData().getLevelName(); }
-    public static void hint(net.minecraft.client.gui.components.EditBox box, Component c) { box.setSuggestion(c.getString()); }
+    public static void hint(net.minecraft.client.gui.components.EditBox box, Component c) { HINTS.put(box, c.getString()); typed(box, box.getValue()); }
+    private static final java.util.Map<net.minecraft.client.gui.components.EditBox, String> HINTS = new java.util.WeakHashMap<>();
+    /** The old text box draws its hint behind whatever is typed: only show it while the box is empty. */
+    public static void typed(net.minecraft.client.gui.components.EditBox box, String now) { box.setSuggestion(now.isEmpty() ? HINTS.get(box) : null); }
     public static void command(LocalPlayer p, String cmd) { p.chat("/" + cmd); }
     /** Draw on top of every screen: this version's Fabric API has no screen events, so the chest highlight is off. */
     public static void onScreen(java.util.function.BiConsumer<Screen, GuiGraphics> body) { }

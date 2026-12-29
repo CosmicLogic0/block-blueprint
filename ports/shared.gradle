@@ -46,6 +46,7 @@ ext.bbFilter = { String l, Map f ->
         l = l.replace('Button.builder(', 'Btn.builder(').replace('net.minecraft.client.gui.components.Tooltip.create(', 'Btn.tip(')
              .replace('Tooltip.create(', 'Btn.tip(').replace('net.minecraft.client.gui.components.Tooltip', 'Btn.Tip')
              .replaceAll(/(\w+)\.setHint\(/, 'V.hint($1, ')
+             .replaceAll(/\bsearch\.setResponder\((\w+) -> \{/, 'V.typed(search, search.getValue()); search.setResponder($1 -> { V.typed(search, $1);')
         if (l.trim() == 'import Btn.Tip;') return ''
     }
     if (f.java8) {
