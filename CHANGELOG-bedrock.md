@@ -1,3 +1,10 @@
+## 1.3.0
+- **More than one build per world:** picking another build no longer loses the one you placed. It waits under **Builds here** with its own spot, layer and progress. Pick one there to go on with it.
+- **Another copy:** put the same build down again, for a row of houses.
+- **Give it a name:** call it "Our house" to tell your builds apart.
+- **Dirt counts for grass:** where a build has grass, a path, farmland or podzol, plain dirt is fine too.
+- Fixed: undoing auto-build could bring back ghost blocks from another layer.
+
 ## 1.2.0
 - **Grab your build:** press **Grab it** and the build follows the spot you look at. Use the Blueprint to set it down, or sneak and use it to turn it.
 - **Move it by a number of blocks, or to exact coordinates.** There's also **Onto the ground**, which sets it down on the floor under it.

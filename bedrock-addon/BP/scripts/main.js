@@ -113,12 +113,38 @@ function loadBuild(id, done) {
 }
 
 // ---------------------------------------------------------------- the player's session (saved on the player)
-// { id, dim, ox, oy, oz, turns, flip, locked, layer, done, part: { i, n } (co-op: floors i of n) }
+// { id, dim, ox, oy, oz, turns, flip, locked, layer, done, part: { i, n } (co-op: floors i of n),
+//   placed (it was locked once), pct, label (the player's own name for it) }
 const sessions = new Map();
 const live = new Map();      // player id -> { placed, broken: [cells], brokenSaid, progressAt } (not saved)
 function save(player) {
   const s = sessions.get(player.id);
   try { player.setDynamicProperty('bb:session', s ? JSON.stringify({ ...s, gl: undefined }) : undefined); } catch {}
+}
+/** Builds put aside: they keep their spot, layer and progress, and wait under "Builds here". */
+const MAX_PARKED = 30;
+const parked = (player) => readList(player, 'bb:parked').filter((x) => x && x.id);
+const titleOf = (s) => s.label || niceName(s.id);
+/** Puts the build you're on aside (if it was ever placed). Returns false when the list is full. */
+function park(player) {
+  const s = sessions.get(player.id);
+  if (!s) return true;
+  if (s.placed || s.locked) {
+    const list = parked(player);
+    if (list.length >= MAX_PARKED) { player.sendMessage(`§cYou have ${MAX_PARKED} builds here already.§r Take one off the list first (Blueprint > Builds here).`); return false; }
+    beforeChange(player, s);
+    writeList(player, 'bb:parked', [{ ...s, gl: undefined }, ...list]);
+  } else beforeChange(player, s);
+  grabs.delete(player.id); sessions.delete(player.id); save(player);
+  return true;
+}
+function switchTo(player, i) {
+  const list = parked(player), s = list[i];
+  if (!s) return;
+  list.splice(i, 1); writeList(player, 'bb:parked', list);   // first off the list, so there's room for the one you're on
+  park(player);
+  sessions.set(player.id, s); save(player); loadBuild(s.id, () => {});
+  player.sendMessage(`§e${titleOf(s)}§r is back` + (s.locked ? `: layer ${s.layer + 1}.` : '.'));
 }
 function restore(player) {
   try {
@@ -248,8 +274,11 @@ function sameBlock(block, name) {
   if (id !== undefined) return base(id) === base(name);
   try { const p = block.permutation; return p.matches(name) || (/(water|lava)$/.test(name) && p.matches(flowing(name))); } catch { return false; }
 }
+// grass needs Silk Touch and turns into dirt when something is on top of it: there plain dirt is fine too
+const GRASSY = new Set(['minecraft:grass_block', 'minecraft:grass', 'minecraft:grass_path', 'minecraft:dirt_with_roots', 'minecraft:farmland', 'minecraft:podzol', 'minecraft:mycelium']);
 function matches(block, cell) {
-  if (!block || !sameBlock(block, cell.name)) return false;
+  if (!block) return false;
+  if (!sameBlock(block, cell.name)) return GRASSY.has(cell.name) && sameBlock(block, 'minecraft:dirt');
   const have = block.permutation.getAllStates();
   for (const k of CHECK) if (k in cell.states && k in have && have[k] !== cell.states[k]) return false;
   return true;
@@ -333,6 +362,8 @@ function progressScan(player, s, b) {
       if (++n % 400 === 0) yield;
     }
     st.placed = placed; st.all = all; st.at = Date.now(); st.scanning = false;
+    const pct = all ? Math.floor((placed * 100) / all) : 0;
+    if (s.pct !== pct && sessions.get(player.id) === s) { s.pct = pct; save(player); }
     const before = st.broken ? st.broken.length : 0;
     st.broken = broken.slice(0, 50);
     if (broken.length > before && player.getDynamicProperty('bb:brokenWarn') !== false) {
@@ -353,7 +384,7 @@ function tick(player) {
   const dim = dimOf(player, s), l = player.location;
   if (dim.id !== player.dimension.id) {   // the build is in another dimension: nothing to show here
     if (s.gl !== undefined) { clearGhosts(dim, { ...s }, b, s.gl); s.gl = undefined; }
-    bar(player, `§e${b.name}§r is in ${DIM_NAMES[s.dim] || 'another dimension'}`);
+    bar(player, `§e${titleOf(s)}§r is in ${DIM_NAMES[s.dim] || 'another dimension'}`);
     return;
   }
   const near = (c) => Math.abs(c.x - l.x) <= RANGE && Math.abs(c.y - l.y) <= RANGE && Math.abs(c.z - l.z) <= RANGE;
@@ -366,7 +397,7 @@ function tick(player) {
     for (let i = 0; i <= d; i += 2) for (const x of [0, w]) for (const y of [0, b.sy]) { if (n++ > MAX_MARKERS) break; particle(player, 'bb:ghost', { x: s.ox + x, y: s.oy + y, z: s.oz + i }, YELLOW); }
     for (let i = 0; i <= b.sy; i += 2) for (const x of [0, w]) for (const z of [0, d]) { if (n++ > MAX_MARKERS) break; particle(player, 'bb:ghost', { x: s.ox + x, y: s.oy + i, z: s.oz + z }, YELLOW); }
     for (const c of b.layers[0] || []) { if (n++ > MAX_MARKERS) break; const wc = worldCell(s, b, c); particle(player, 'bb:ghost', { x: wc.x + 0.5, y: wc.y + 0.5, z: wc.z + 0.5 }, colorVars(c.name, 0.75)); }
-    bar(player, held ? `§e${b.name}§r  ·  ${s.ox}, ${s.oy}, ${s.oz}  ·  use the Blueprint to set it down, sneak + use to turn` : `§e${b.name}§r  ·  not placed yet  ·  use the Blueprint to move, turn or place it`);
+    bar(player, held ? `§e${titleOf(s)}§r  ·  ${s.ox}, ${s.oy}, ${s.oz}  ·  use the Blueprint to set it down, sneak + use to turn` : `§e${titleOf(s)}§r  ·  not placed yet  ·  use the Blueprint to move, turn or place it`);
     return;
   }
   progressScan(player, s, b);
@@ -485,7 +516,7 @@ function* placeCells(dim, cells, before, keepChests) {
         const blk = dim.getBlock(wc);
         if (!blk || matches(blk, wc)) continue;
         if (keepChests && blk.getComponent('minecraft:inventory')) continue;   // don't wipe out chests
-        if (pass === 0 && before) before.push({ x: wc.x, y: wc.y, z: wc.z, perm: blk.permutation });
+        if (pass === 0 && before) before.push({ x: wc.x, y: wc.y, z: wc.z, perm: isGhost(blk) ? BlockPermutation.resolve('minecraft:air') : blk.permutation });
         let perm; try { perm = BlockPermutation.resolve(wc.name, wc.states); } catch { perm = BlockPermutation.resolve(wc.name); }
         blk.setPermutation(perm); if (pass === 0) count++;
       } catch {}
@@ -535,6 +566,8 @@ async function openMenu(player) {
   const f = new ActionFormData().title('Build Blueprint');
   const acts = [];
   const add = (text, fn) => { f.button(text); acts.push(fn); };
+  const others = parked(player);
+  if (others.length) add(`Builds here (${others.length + (s ? 1 : 0)})`, () => buildsHere(player));
   if (!s) {
     f.body(`Pick a build to make (${BUILDS.length} come with Build Blueprint). It shows up in front of you as markers, then you build it layer by layer.`);
     add('Pick a build', () => pickBuild(player));
@@ -549,9 +582,9 @@ async function openMenu(player) {
     const where = s.locked ? `Building layer ${s.layer + 1} of ${b.sy}${pct}` : 'Not placed yet: move or turn it, then Place it';
     const co = s.part && s.part.n > 1 ? `\nTogether: you build part ${s.part.i + 1} of ${s.part.n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1})` : '';
     const info = INFO.get(s.id);
-    f.body(`§e${b.name}§r  (${b.sx} x ${b.sy} x ${b.sz}, ${b.total} blocks)${info && info.by ? '\nby ' + info.by : ''}\n${where}${co}`);
+    f.body(`§e${titleOf(s)}§r  (${b.sx} x ${b.sy} x ${b.sz}, ${b.total} blocks)${info && info.by ? '\nby ' + info.by : ''}\n${where}${co}`);
     if (!s.locked) {
-      add('Place it (start building)', () => { s.locked = true; s.done = false; s.layer = firstLayer(b, s); save(player); player.sendMessage('Placed! Build the layer the markers show; the next layer comes by itself.'); });
+      add('Place it (start building)', () => { s.locked = true; s.placed = true; s.done = false; s.layer = firstLayer(b, s); save(player); player.sendMessage('Placed! Build the layer the markers show; the next layer comes by itself.'); });
       add('Grab it (follows where you look)', () => grab(player, s));
       add('Move it...', () => moveMenu(player, s, b));
       add('Turn it', () => { moved(player, s); turnBuild(s, b); save(player); reopen(player); });
@@ -572,9 +605,11 @@ async function openMenu(player) {
       }
     }
     add('Build together with a friend', () => joinFriend(player));
-    add('Pick another build', () => { beforeChange(player, s); pickBuild(player); });
+    add('Pick another build', () => pickBuild(player));
+    if (s.placed) add('Another copy of this one', () => startBuild(player, s.id, { flip: s.flip, label: s.label }));
+    add('Give it a name', () => nameBuild(player, s));
     add('How it works', () => guide(player));
-    add('Remove this build', () => { beforeChange(player, s); grabs.delete(player.id); sessions.delete(player.id); save(player); player.sendMessage('Build removed. Pick one again any time.'); });
+    add('Remove this build', () => { beforeChange(player, s); grabs.delete(player.id); sessions.delete(player.id); save(player); player.sendMessage('Build removed. The blocks you placed stay. Pick one again any time.'); });
   }
   const r = await show(f, player);
   if (r.canceled || r.selection === undefined) return;
@@ -587,6 +622,7 @@ const GUIDE = [
   ['Start a build', 'Open the menu with the Blueprint' + (GHOSTS.size ? ' (or type /bb:menu)' : '') + ' and press §ePick a build§r.\n\nIt shows up in front of you as a yellow box. §eGrab it§r and it follows where you look: use the Blueprint to set it down, or sneak and use it to turn it.\n\nWhen it is where you want it, press §ePlace it§r.\n\nLost your Blueprint? Craft one from paper and blue dye.'],
   ['Build it', 'You build one layer at a time, from the bottom up. ' + (GHOSTS.size ? 'Small see-through blocks show' : 'Colored markers show') + ' where every block goes.\n\n§eYellow§r: the next block to place.\n§cRed§r: a wrong block, or one that got broken.\n\nThe line above your hotbar says what to place and where. When a layer is done, the next one comes by itself.'],
   ['Get the blocks', '§eBlocks this layer needs§r shows what you have and what is missing. Quick way: sneak and use the Blueprint.\n\n§eGather run§r is a checklist for the whole build, in stacks and shulker boxes.\n\nStill choosing? §eBlocks it needs§r shows the list before you start.'],
+  ['More than one build', 'Pick another build any time: the one you placed waits for you under §eBuilds here§r, with its own spot, layer and progress.\n\n§eAnother copy§r puts the same build down again, for a row of houses. §eGive it a name§r helps you tell them apart.'],
   ['Build with friends', 'One player picks a build and places it. The others press §eBuild together with a friend§r and join it.\n\nYou can split it by floors, so everyone gets their own part.'],
   ['Your own builds', 'Save a build with a structure block and it shows up under §ePick a build > Saved in this world§r.\n\nWant yours in the add-on? Post it on our Discord: discord.gg/xD6zRFZ87P'],
 ];
@@ -676,17 +712,49 @@ async function blocksFirst(player, id) {
   const r = await show(new ActionFormData().title(b.name).body(`You carry §e${all ? Math.floor((have * 100) / all) : 100}%%§r of what it needs.\n${carry(rows, new Set())}\n\nhave / need\n` + needLines(rows)).button('Back').button('Close'), player);
   return !r.canceled && r.selection === 0;
 }
-function startBuild(player, id) {
+function startBuild(player, id, more) {
   bar(player, 'Loading ' + niceName(id) + '...');
   loadBuild(id, (b) => {
     if (!b) { player.sendMessage('§cCould not read that build.'); return; }
-    beforeChange(player, sessions.get(player.id)); grabs.delete(player.id);
-    const s = { id, ox: 0, oy: 0, oz: 0, turns: 0, locked: false, layer: 0 };
+    if (!park(player)) return;
+    const s = { id, ox: 0, oy: 0, oz: 0, turns: 0, locked: false, layer: 0, ...(more || {}) };
     placeInFront(player, s, b);
     sessions.set(player.id, s); save(player);
     writeList(player, 'bb:recent', [id, ...readList(player, 'bb:recent').filter((x) => x !== id)].slice(0, 15));
     player.sendMessage(`§e${b.name}§r is in front of you (the yellow box). Use the Blueprint to grab, move, turn or flip it, then Place it.`);
   });
+}
+
+async function nameBuild(player, s) {
+  const r = await show(textField(new ModalFormData().title('Name this build'), 'Name (empty = its own name):', 'Our house', s.label || ''), player);
+  if (r.canceled) return;
+  s.label = String(r.formValues[0] || '').replace(/§./g, '').trim().slice(0, 40) || undefined; save(player); reopen(player);
+}
+/** Every build you have in this world: which one, where, how far along. */
+async function buildsHere(player) {
+  const cur = sessions.get(player.id), list = parked(player);
+  const line = (s) => {
+    const where = s.dim && s.dim !== player.dimension.id ? `in ${DIM_NAMES[s.dim] || 'another dimension'}` : `${Math.round(Math.hypot(s.ox - player.location.x, s.oz - player.location.z))} blocks away`;
+    return `${titleOf(s)}\n§8${s.done ? 'done' : s.locked || s.placed ? `${s.pct || 0}%% done` : 'not placed yet'} · ${where}`;
+  };
+  const f = new ActionFormData().title('Builds here').body('Pick the one you want to go on with. The others keep their spot and their progress.');
+  if (cur) f.button('§2You are on: §r' + line(cur));
+  for (const s of list) f.button(line(s));
+  f.button('Back');
+  const r = await show(f, player);
+  if (r.canceled || r.selection === undefined) return;
+  const i = r.selection - (cur ? 1 : 0);
+  if (i < 0 || i >= list.length) { reopen(player); return; }
+  const s = list[i];
+  const q = await show(new ActionFormData().title(titleOf(s)).body(`${line(s)}\n§rIts corner is at ${s.ox}, ${s.oy}, ${s.oz}.`).button('Go on with this one').button('Give it a name').button('Take it off the list').button('Back'), player);
+  if (q.canceled) return;
+  if (q.selection === 0) switchTo(player, i);
+  else if (q.selection === 1) {
+    const n = await show(textField(new ModalFormData().title('Name this build'), 'Name (empty = its own name):', 'Our house', s.label || ''), player);
+    if (!n.canceled) { s.label = String(n.formValues[0] || '').replace(/§./g, '').trim().slice(0, 40) || undefined; writeList(player, 'bb:parked', list); }
+    await buildsHere(player);
+  } else if (q.selection === 2) { list.splice(i, 1); writeList(player, 'bb:parked', list); player.sendMessage(`${titleOf(s)} is off the list. The blocks you placed stay.`); if (list.length) await buildsHere(player); }
+  else await buildsHere(player);
 }
 
 /** Moving a build: by blocks, to exact coordinates, onto the ground, and undo. */
@@ -787,8 +855,8 @@ async function joinFriend(player) {
   }
   loadBuild(fs.id, (b) => {
     if (!b) return;
-    beforeChange(player, sessions.get(player.id));
-    const s = { id: fs.id, dim: fs.dim || friend.dimension.id, ox: fs.ox, oy: fs.oy, oz: fs.oz, turns: fs.turns, flip: fs.flip, locked: true, done: false, part: n > 1 ? { i: mineI, n } : undefined, layer: 0 };
+    if (!park(player)) return;
+    const s = { id: fs.id, dim: fs.dim || friend.dimension.id, ox: fs.ox, oy: fs.oy, oz: fs.oz, turns: fs.turns, flip: fs.flip, locked: true, placed: true, done: false, part: n > 1 ? { i: mineI, n } : undefined, layer: 0 };
     s.layer = firstLayer(b, s);
     sessions.set(player.id, s); save(player);
     player.sendMessage(`You joined §e${friend.name}§r's build` + (n > 1 ? ` - you build part ${mineI + 1} of ${n} (layers ${partLayers(b, s.part)[0] + 1}-${partLayers(b, s.part)[1] + 1}).` : '.'));
@@ -871,9 +939,9 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
     if (fast && mc.StructureRotation && mc.StructureMirrorAxis) {
       const R = mc.StructureRotation, M = mc.StructureMirrorAxis, small = BUILDS.filter((b) => b.size[0] <= 38 && b.size[2] <= 38 && b.size[1] <= 60 && b.n < 9000);
       const ways = [['turn 1', { rotation: R.Rotate90 }, 1, false], ['turn 2', { rotation: R.Rotate180 }, 2, false], ['turn 3', { rotation: R.Rotate270 }, 3, false], ['mirror X', { mirror: M.X }, 2, true], ['mirror Z', { mirror: M.Z }, 0, true]];
-      const off = new Map(); let checked = 0, differ = 0, gone = 0;
+      const off = new Map(); let checked = 0, differ = 0, gone = 0; const kinds = new Set();
       for (const info of small.filter((x, i) => i % Math.ceil(small.length / 60) === 0)) {
-        let b; loadBuild(info.id, (x) => { b = x || null; }); for (let i = 0; b === undefined && i < 400; i++) yield;
+        let b; loadBuild(info.id, (x) => { b = x || null; }); for (const until = Date.now() + 5000; b === undefined && Date.now() < until;) yield;
         if (!b) continue;
         for (const [way, opt, turns, flip] of ways) {
           try { world.structureManager.place(info.id, dim, { x: 0, y: 200, z: 0 }, { includeEntities: false, ...opt }); } catch (err) { off.set(way + ' could not place: ' + err, 1); continue; }
@@ -883,14 +951,14 @@ system.afterEvents.scriptEventReceive.subscribe((e) => {
             const wc = worldCell(s, b, c); let blk; try { blk = dim.getBlock(wc); } catch {}
             if (++k % 500 === 0) yield;
             if (!blk || !sameBlock(blk, wc.name)) { gone++; continue; }
-            checked++;
+            checked++; for (const key of CHECK) if (key in wc.states) kinds.add(wc.name.replace(/^.*?_(?=door|trapdoor|fence_gate|stairs|sign|button|rail|bed)/, '') + ' ' + key);
             const st = blk.permutation.getAllStates();
             for (const key of Object.keys(wc.states)) if (key in st && st[key] !== wc.states[key]) { differ++; const w = `${way} ${wc.name.replace('minecraft:', '').replace(/^(oak|spruce|birch|jungle|acacia|dark_oak|mangrove|cherry|bamboo|crimson|warped|pale_oak)_/, 'X_')} ${key} ${CHECK.includes(key) ? 'CHECKED' : ''}`; const v = off.get(w) || { n: 0, ex: `was ${c.states[key]} want ${st[key]} got ${wc.states[key]}` }; v.n++; off.set(w, v); }
           }
           yield;
         }
       }
-      console.warn(`BBTURN ${checked} blocks compared, ${differ} states differ, ${gone} not there`);
+      console.warn(`BBTURN ${checked} blocks compared, ${differ} states differ, ${gone} not there, kinds: ${[...kinds].sort().join(', ')}`);
       for (const [k, v] of [...off].sort((a, b) => (b[1].n || 0) - (a[1].n || 0)).slice(0, 60)) console.warn(`BBTURN ${k}: ${v.n || ''} ${v.ex || ''}`);
     }
     // 16 spots, 40 apart (one ticking area of 160 x 160): small builds of different kinds, straight and turned
