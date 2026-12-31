@@ -21,3 +21,5 @@
 1.26.40.8 modern
 1.26.52.3 modern
 1.26.66.1 modern
+1.26.70.3 modern
+1.26.71.1 modern
